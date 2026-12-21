@@ -1,0 +1,29 @@
+[
+  {
+    "id": "model-gh-joint",
+    "title": { "en": "Glenohumeral joint and capsule", "ar": "المفصل الحقاني العضدي والمحفظة" },
+    "region": "shoulder",
+    "note": {
+      "en": "3D viewer placeholder. The model slot is wired so a WebGL viewer can drop in without changing the data layer.",
+      "ar": "مكان عارض ثلاثي الأبعاد. الواجهة مهيأة لإضافة عارض WebGL دون تغيير طبقة البيانات."
+    }
+  },
+  {
+    "id": "model-cuff",
+    "title": { "en": "Rotator cuff attachments", "ar": "ارتباطات الكفة المدورة" },
+    "region": "shoulder",
+    "note": {
+      "en": "3D viewer placeholder. Intended to highlight the four tendon footprints.",
+      "ar": "مكان عارض ثلاثي الأبعاد. الهدف إبراز مواقع الأوتار الأربعة."
+    }
+  },
+  {
+    "id": "model-scapula",
+    "title": { "en": "Scapular planes of motion", "ar": "مستويات حركة اللوح" },
+    "region": "shoulder",
+    "note": {
+      "en": "3D viewer placeholder. Intended to animate upward rotation and posterior tilt.",
+      "ar": "مكان عارض ثلاثي الأبعاد. الهدف تحريك الدوران العلوي والإمالة الخلفية."
+    }
+  }
+]
