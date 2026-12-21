@@ -1,0 +1,326 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useLang } from '../i18n/LanguageProvider'
+import { LockedText } from '../i18n/termLock'
+import regionsData from '../data/regions.json'
+import type { RegionRecord, RegionTab } from '../types'
+import { REGION_TABS } from '../lib/router'
+import type { Route, View } from '../lib/router'
+import type { StringKey } from '../i18n/strings'
+import { regionSources } from '../lib/sources'
+import { buildStudyGuide, studyGuideToMarkdown } from '../lib/study-guide'
+import { usePanel } from '../lib/panel'
+import { sanitizeText } from '../lib/sanitize'
+import { triggerDownload } from '../lib/download'
+import { CitationChip } from './CitationChip'
+import { RegionGlyph } from './LeftRail'
+import {
+  Badge,
+  Card,
+  CloseIcon,
+  DownloadIcon,
+  EmptyState,
+  InfoIcon,
+  LockIcon,
+  SecondaryButton,
+  cx,
+} from './ui'
+
+const regions = regionsData as RegionRecord[]
+
+const tabKeys: Record<RegionTab, StringKey> = {
+  anatomy: 'tabAnatomy',
+  physio: 'tabPhysio',
+  tests: 'tabTests',
+  imaging: 'tabImaging',
+  pathology: 'tabPathology',
+  rehab: 'tabRehab',
+}
+
+interface Props {
+  route: Route
+  onNavigate: (next: { view: View } & Partial<Route>) => void
+}
+
+export function RegionView({ route, onNavigate }: Props) {
+  const { t, lang, L } = useLang()
+  const { setPageSources, openSources } = usePanel()
+  const [flagsOpen, setFlagsOpen] = useState(true)
+  const [guideOpen, setGuideOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const downloadRef = useRef<HTMLAnchorElement | null>(null)
+
+  const region = regions.find((item) => item.id === route.region) ?? regions[0]
+  const blocks = region.tabs[route.tab] ?? []
+  const hasAnyContent = Object.values(region.tabs).some((value) => (value?.length ?? 0) > 0)
+
+  const sources = useMemo(() => regionSources(region, lang), [region, lang])
+
+  useEffect(() => {
+    setPageSources(sources)
+  }, [sources, setPageSources])
+
+  const guide = useMemo(() => buildStudyGuide(region, lang), [region, lang])
+  const guideMarkdown = useMemo(() => studyGuideToMarkdown(region, lang), [region, lang])
+
+  const copyGuide = async () => {
+    try {
+      await navigator.clipboard.writeText(guideMarkdown)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1600)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  const downloadGuide = () => {
+    triggerDownload(downloadRef.current, `${region.id}-study-guide-${lang}.md`, guideMarkdown, 'text/markdown;charset=utf-8')
+  }
+
+  return (
+    <div className="mx-auto w-full max-w-[1080px] px-4 py-5 sm:px-6">
+      <a ref={downloadRef} className="hidden" aria-hidden="true" tabIndex={-1} />
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="grid h-11 w-11 place-items-center rounded-2xl border border-line bg-surface text-accent">
+            <RegionGlyph region={region.id} className="h-6 w-6" />
+          </span>
+          <div>
+            <h1 className="text-[22px] font-semibold leading-8 tracking-tight text-ink">
+              <LockedText text={sanitizeText(L(region.name))} />
+            </h1>
+            <p className="text-[12.5px] text-muted">
+              {region.placeholder ? t('placeholderBadge') : t('emptyRegionTitle')} · {t('sections')}: {blocks.length} ·{' '}
+              {sources.length} {t('sources').toLowerCase()}
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {region.placeholder ? (
+            <Badge tone="warn">
+              <InfoIcon className="h-3.5 w-3.5" />
+              {t('placeholderBadge')}
+            </Badge>
+          ) : null}
+          <SecondaryButton onClick={() => setGuideOpen(true)}>{t('studyGuide')}</SecondaryButton>
+          <SecondaryButton onClick={() => openSources()}>
+            <LockIcon className="h-3.5 w-3.5" />
+            {t('viewSources')}
+          </SecondaryButton>
+        </div>
+      </div>
+
+      {region.placeholder ? (
+        <div className="mt-3 flex items-start gap-2.5 rounded-xl2 border border-warn/40 bg-warnsoft px-3.5 py-2.5">
+          <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-warn" />
+          <div className="min-w-0">
+            <p className="text-[12.5px] font-semibold text-warn">{t('placeholderBannerTitle')}</p>
+            <p className="mt-0.5 text-[11.5px] leading-5 text-warn">{t('placeholderBannerBody')}</p>
+          </div>
+        </div>
+      ) : null}
+
+      {region.redFlags.length ? (
+        <div className="mt-3 rounded-xl2 border border-bad/40 bg-badsoft">
+          <button
+            type="button"
+            onClick={() => setFlagsOpen((current) => !current)}
+            className="flex w-full items-center gap-2 px-3.5 py-2.5 text-start"
+            aria-expanded={flagsOpen}
+          >
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-bad text-[13px] font-bold text-surface">!</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[12.5px] font-semibold text-bad">{t('redFlagsTitle')}</span>
+              <span className="block text-[10.5px] text-bad/80">{t('redFlagsNote')}</span>
+            </span>
+            <span className="shrink-0 text-[11px] font-semibold text-bad">
+              {flagsOpen ? t('redFlagsHide') : t('redFlagsShow')}
+            </span>
+          </button>
+          {flagsOpen ? (
+            <ul className="grid gap-1 border-t border-bad/25 px-3.5 py-2.5 sm:grid-cols-2">
+              {region.redFlags.map((flag, index) => (
+                <li key={index} className="flex gap-1.5 text-[11.5px] leading-5 text-bad">
+                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-bad" />
+                  <span>
+                    <LockedText text={sanitizeText(L(flag))} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="mt-4 flex gap-1.5 overflow-x-auto border-b border-line no-scrollbar">
+        {REGION_TABS.map((tab) => {
+          const active = route.tab === tab
+          const count = region.tabs[tab]?.length ?? 0
+          return (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => onNavigate({ view: 'region', tab })}
+              className={cx(
+                'flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-2.5 text-[13px] font-medium transition-colors',
+                active ? 'border-accent text-accent' : 'border-transparent text-muted hover:text-ink',
+              )}
+            >
+              {t(tabKeys[tab])}
+              {count > 0 ? <span className="rounded-full bg-bg px-1.5 text-[10px] text-muted">{count}</span> : null}
+            </button>
+          )
+        })}
+      </div>
+
+      {route.tab === 'tests' && region.testTable?.length ? (
+        <div className="mt-4 overflow-hidden rounded-xl2 border border-line bg-surface card-shadow">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3.5 py-2.5">
+            <h3 className="text-[14px] font-semibold text-ink">{t('testTableTitle')}</h3>
+            <div className="flex items-center gap-2">
+              <span className="text-[10.5px] text-muted">{t('testTableCaption')}</span>
+              <Badge tone="warn">{t('placeholderBadge')}</Badge>
+            </div>
+          </div>
+          <div className="overflow-x-auto scroll-area">
+            <table className="w-full min-w-[430px] border-collapse text-[11.5px]">
+              <thead>
+                <tr className="bg-panel text-start text-[10.5px] uppercase tracking-wide text-muted">
+                  <th className="px-2.5 py-2 text-start font-semibold">{t('colTest')}</th>
+                  <th className="px-2 py-2 text-end font-semibold">{t('colSensitivity')}</th>
+                  <th className="px-2 py-2 text-end font-semibold">{t('colSpecificity')}</th>
+                  <th className="px-2 py-2 text-end font-semibold">{t('colLRPos')}</th>
+                  <th className="px-2 py-2 text-end font-semibold">{t('colLRNeg')}</th>
+                  <th className="px-2.5 py-2 text-start font-semibold">{t('colNote')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {region.testTable.map((row) => (
+                  <tr key={row.test} className="border-t border-line">
+                    <td className="whitespace-nowrap px-2.5 py-2 font-medium text-ink">
+                      <bdi dir="ltr">{row.test}</bdi>
+                    </td>
+                    <td className="px-2 py-2 text-end tabular-nums text-inksoft">
+                      <bdi dir="ltr">{row.sensitivity}</bdi>
+                    </td>
+                    <td className="px-2 py-2 text-end tabular-nums text-inksoft">
+                      <bdi dir="ltr">{row.specificity}</bdi>
+                    </td>
+                    <td className="px-2 py-2 text-end tabular-nums text-inksoft">
+                      <bdi dir="ltr">{row.lrPos}</bdi>
+                    </td>
+                    <td className="px-2 py-2 text-end tabular-nums text-inksoft">
+                      <bdi dir="ltr">{row.lrNeg}</bdi>
+                    </td>
+                    <td className="px-2.5 py-2 text-inksoft">
+                      <LockedText text={sanitizeText(L(row.note))} />
+                      {row.sourceId ? <CitationChip sources={sources} sourceId={row.sourceId} /> : null}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="border-t border-line px-3.5 py-2 text-[10.5px] leading-4 text-muted">{t('testTableNote')}</p>
+        </div>
+      ) : null}
+
+      <div className="mt-4">
+        {!hasAnyContent ? (
+          <EmptyState
+            title={t('emptyRegionTitle')}
+            body={t('emptyRegionBody')}
+            icon={<RegionGlyph region={region.id} className="h-8 w-8" />}
+          />
+        ) : blocks.length === 0 ? (
+          <EmptyState title={t('emptyTabTitle')} body={t('emptyRegionBody')} />
+        ) : (
+          <div className="grid gap-3.5 xl:grid-cols-2">
+            {blocks.map((block, index) => (
+              <Card key={`${block.heading.en}-${index}`} className="fade-up p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-[15px] font-semibold leading-6 text-ink">
+                    <LockedText text={sanitizeText(L(block.heading))} />
+                    {block.sourceId ? <CitationChip sources={sources} sourceId={block.sourceId} /> : null}
+                  </h3>
+                  <Badge tone="warn">{t('placeholderBadge')}</Badge>
+                </div>
+                <p className="mt-2 text-[13px] leading-7 text-inksoft">
+                  <LockedText text={sanitizeText(L(block.body))} />
+                </p>
+                {block.tags?.length ? (
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {block.tags.map((tag) => (
+                      <span key={tag} className="rounded-full border border-line bg-bg px-2 py-0.5 text-[11px] font-medium text-muted">
+                        <bdi dir="ltr">{sanitizeText(tag)}</bdi>
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+              </Card>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {guideOpen ? (
+        <div
+          className="fixed inset-0 z-40 flex items-center justify-center bg-black/35 p-3 sm:p-6"
+          onClick={() => setGuideOpen(false)}
+          role="presentation"
+        >
+          <div
+            className="flex max-h-[86vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('studyGuide')}
+          >
+            <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3">
+              <div>
+                <h2 className="text-[15px] font-semibold text-ink">{t('studyGuide')}</h2>
+                <p className="text-[11px] text-muted">{t('studyGuideHint')}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setGuideOpen(false)}
+                aria-label={t('closePanel')}
+                className="tap grid place-items-center rounded-full text-muted hover:text-ink"
+              >
+                <CloseIcon className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto scroll-area px-4 py-3">
+              {guide.length === 0 ? (
+                <p className="text-[12.5px] text-muted">{t('emptyRegionBody')}</p>
+              ) : (
+                <div className="space-y-3">
+                  {guide.map((section) => (
+                    <div key={section.title}>
+                      <h3 className="text-[12.5px] font-semibold text-accent">{section.title}</h3>
+                      <ul className="mt-1 space-y-1">
+                        {section.points.map((point, index) => (
+                          <li key={index} className="text-[12px] leading-6 text-inksoft">
+                            <LockedText text={sanitizeText(point)} />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="flex items-center justify-end gap-2 border-t border-line px-4 py-2.5">
+              <SecondaryButton onClick={() => void copyGuide()}>
+                {copied ? t('copied') : t('copy')}
+              </SecondaryButton>
+              <SecondaryButton onClick={downloadGuide}>
+                <DownloadIcon className="h-3.5 w-3.5" />
+                {t('download')}
+              </SecondaryButton>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  )
+}
