@@ -1,0 +1,32 @@
+# gitleaks config: default ruleset plus Supabase-specific patterns and a narrow allowlist.
+title = "PT Clinical Hub"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "supabase-service-key"
+description = "Supabase service_role key or new secret key"
+regex = '''(?i)(service_role|sb_secret_)[A-Za-z0-9._-]{20,}'''
+tags = ["supabase", "key"]
+
+[[rules]]
+id = "supabase-jwt"
+description = "JWT-shaped string (check the payload role before assuming it is the anon key)"
+regex = '''eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}'''
+entropy = 3.5
+tags = ["supabase", "jwt"]
+
+[[rules]]
+id = "postgres-connection-string"
+description = "Postgres URL with an inline password"
+regex = '''postgres(ql)?://[^:\s]+:[^@\s]+@'''
+tags = ["database", "credential"]
+
+[allowlist]
+description = "Placeholders and documented examples only"
+paths = [
+  '''(^|/)\.gitleaks\.toml$''',
+  '''(^|/)docs/''',
+  '''(^|/)tests/fixtures/''',
+]
