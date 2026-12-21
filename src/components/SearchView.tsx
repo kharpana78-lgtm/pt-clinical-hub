@@ -162,7 +162,8 @@ export function SearchView({ route, onNavigate }: Props) {
 
   const showArticles = chip === 'all' || chip === 'research'
   const usingCache = response?.status === 'demo' && cached !== null && cached.results.length > 0
-  const noLiveMatches = response?.status === 'ok' && response.results.length === 0
+  const noLiveMatches =
+    (response?.status === 'ok' || response?.status === 'partial') && response.results.length === 0
   const articles: SearchResult[] = useMemo(() => {
     if (usingCache && cached) return cached.results
     if (noLiveMatches) return rankByQuery(demoResults(), query)
@@ -211,6 +212,14 @@ export function SearchView({ route, onNavigate }: Props) {
 
   const statusBadge = () => {
     if (!response) return null
+    if (noLiveMatches) {
+      return (
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-warn/40 bg-warnsoft px-3 py-2">
+          <Badge tone="warn">{t('demoBadge')}</Badge>
+          <p className="text-[11.5px] leading-5 text-warn">{t('noLiveMatches')}</p>
+        </div>
+      )
+    }
     if (response.status === 'demo') {
       if (response.reason === 'empty-query') return null
       if (usingCache) {
