@@ -1,0 +1,28 @@
+{
+  "allowed": [
+    "@eslint/js",
+    "@supabase/supabase-js",
+    "@types/node",
+    "@types/react",
+    "@types/react-dom",
+    "@vitejs/plugin-react",
+    "autoprefixer",
+    "dompurify",
+    "eslint",
+    "eslint-plugin-react-hooks",
+    "fake-indexeddb",
+    "globals",
+    "idb",
+    "jsdom",
+    "postcss",
+    "react",
+    "react-dom",
+    "tailwindcss",
+    "typescript",
+    "typescript-eslint",
+    "vite",
+    "vite-plugin-singlefile",
+    "vitest",
+    "zod"
+  ]
+}
