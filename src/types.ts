@@ -1,0 +1,130 @@
+export type Lang = 'en' | 'ar'
+
+export interface LocalizedText {
+  en: string
+  ar: string
+}
+
+export type RegionId = 'shoulder' | 'lumbar' | 'knee' | 'hip' | 'cervical' | 'ankle'
+
+export type RegionTab = 'anatomy' | 'physio' | 'tests' | 'imaging' | 'pathology' | 'rehab'
+
+export interface ContentBlock {
+  heading: LocalizedText
+  body: LocalizedText
+  tags?: string[]
+  sourceId?: string
+}
+
+export interface TestRow {
+  test: string
+  sensitivity: string
+  specificity: string
+  lrPos: string
+  lrNeg: string
+  note: LocalizedText
+  sourceId?: string
+}
+
+export interface RegionRecord {
+  id: RegionId
+  name: LocalizedText
+  placeholder: boolean
+  redFlags: LocalizedText[]
+  testTable?: TestRow[]
+  tabs: Partial<Record<RegionTab, ContentBlock[]>>
+}
+
+/** A source as the right panel shows it (strings already localized). */
+export interface SourceItem {
+  id: string
+  title: string
+  publisher: string
+  year?: string
+  url?: string
+  note?: string
+  kind?: string
+}
+
+/** A source as stored in data/sources.json (localized). */
+export interface SourceRecord {
+  id: string
+  title: LocalizedText
+  publisher: string
+  year: string
+  kind: string
+  url?: string
+  note: LocalizedText
+}
+
+export type SourceName = 'PubMed' | 'Europe PMC' | 'PEDro'
+
+export type ResultKind = 'article' | 'book' | 'model' | 'case' | 'library'
+
+export interface SearchResult {
+  id: string
+  kind: ResultKind
+  title: string
+  source: string
+  year?: string
+  authors?: string
+  journal?: string
+  abstract?: string
+  url?: string
+  isDemo?: boolean
+  region?: string
+}
+
+export type SummaryMode = 'quick' | 'pico' | 'appraisal' | 'detailed'
+
+export interface Flashcard {
+  id: string
+  front: LocalizedText
+  back: LocalizedText
+}
+
+export interface Deck {
+  id: string
+  title: LocalizedText
+  cards: Flashcard[]
+}
+
+export interface QuizOption {
+  id: string
+  text: LocalizedText
+}
+
+export interface QuizQuestion {
+  id: string
+  stem: LocalizedText
+  options: QuizOption[]
+  correctId: string
+  explanation: LocalizedText
+}
+
+export interface Quiz {
+  id: string
+  title: LocalizedText
+  questions: QuizQuestion[]
+}
+
+export interface CaseOption {
+  id: string
+  text: LocalizedText
+  correct: boolean
+  evidence: LocalizedText
+}
+
+export interface CaseStep {
+  id: string
+  kind: 'history' | 'tests' | 'imaging' | 'differential' | 'rehab'
+  prompt: LocalizedText
+  options: CaseOption[]
+}
+
+export interface ClinicalCase {
+  id: string
+  title: LocalizedText
+  summary: LocalizedText
+  steps: CaseStep[]
+}
