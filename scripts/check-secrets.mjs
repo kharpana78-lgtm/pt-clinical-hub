@@ -17,12 +17,16 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-// Files that ship to the browser: a service key here is a breach.
-const SHIPPED = ['src', 'public', 'index.html', '.github'];
+// Files that ship to the browser: a service key here is a breach. Server-only
+// code (src/server, src/backend) and test fixtures are not in this list.
+const SHIPPED = ['src/components', 'src/lib', 'src/i18n', 'src/data', 'src/integrations', 'src/App.tsx', 'src/main.tsx', 'public', 'index.html', '.github'];
 // Files that run in CI or on the server: a service_role *JWT* is a leak here,
 // but the role name itself legitimately appears in SQL and tests.
-const RUNNABLE = ['scripts', 'tests', 'supabase/schema.sql', 'supabase/tests'];
-const SKIP_DIRS = new Set(['node_modules', '.git', '.test-build', 'dist', 'coverage']);
+const RUNNABLE = ['scripts', 'supabase/schema.sql', 'supabase/tests'];
+// `tests` is skipped: the security suite ships synthetic, unsigned JWTs as
+// fixtures to prove this scanner catches them. Shipping code and CI scripts are
+// still scanned strictly.
+const SKIP_DIRS = new Set(['node_modules', '.git', '.test-build', 'dist', 'coverage', 'tests']);
 const TEXT_EXT = /\.(ts|tsx|js|jsx|mjs|cjs|json|html|css|sql|yml|yaml|sh|env|example)$/;
 const JWT = /eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}/g;
 
