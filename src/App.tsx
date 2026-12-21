@@ -1,0 +1,128 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { LanguageProvider } from './i18n/LanguageProvider'
+import { PanelProvider } from './lib/panel'
+import { parseRoute, routeToHash, type Route, type View } from './lib/router'
+import { seedIfEmpty } from './lib/storage'
+import { TopBar } from './components/TopBar'
+import { LeftRail } from './components/LeftRail'
+import { RightPanel } from './components/RightPanel'
+import { CommandPalette } from './components/CommandPalette'
+import { SyncBanner } from './components/SyncBanner'
+import { RegionView } from './components/RegionView'
+import { SearchView } from './components/SearchView'
+import { FlashcardsView } from './components/FlashcardsView'
+import { QuizView } from './components/QuizView'
+import { LibraryView } from './components/LibraryView'
+import { CaseView } from './components/CaseView'
+
+function initialTheme(): 'light' | 'dark' {
+  try {
+    const stored = localStorage.getItem('hub.theme')
+    if (stored === 'dark' || stored === 'light') return stored
+    if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) return 'dark'
+  } catch {
+    /* ignore */
+  }
+  return 'light'
+}
+
+function Shell() {
+  const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash))
+  const [paletteOpen, setPaletteOpen] = useState(false)
+  const [theme, setTheme] = useState<'light' | 'dark'>(initialTheme)
+  const routeRef = useRef(route)
+
+  useEffect(() => {
+    routeRef.current = route
+  }, [route])
+
+  useEffect(() => {
+    const sync = () => setRoute(parseRoute(window.location.hash))
+    window.addEventListener('hashchange', sync)
+    window.addEventListener('popstate', sync)
+    return () => {
+      window.removeEventListener('hashchange', sync)
+      window.removeEventListener('popstate', sync)
+    }
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    try {
+      localStorage.setItem('hub.theme', theme)
+    } catch {
+      /* ignore */
+    }
+  }, [theme])
+
+  useEffect(() => {
+    void seedIfEmpty()
+  }, [])
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setPaletteOpen((current) => !current)
+      }
+      if (event.key === 'Escape') setPaletteOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  const navigate = useCallback((next: { view: View } & Partial<Route>) => {
+    const merged: Route = { ...routeRef.current, ...next }
+    routeRef.current = merged
+    setRoute(merged)
+    const hash = routeToHash(merged)
+    if (window.location.hash !== hash) window.history.pushState(null, '', hash)
+    setPaletteOpen(false)
+  }, [])
+
+  const view = (() => {
+    switch (route.view) {
+      case 'search':
+        return <SearchView key={`${route.q}|${route.chip}`} route={route} onNavigate={navigate} />
+      case 'flashcards':
+        return <FlashcardsView />
+      case 'quiz':
+        return <QuizView />
+      case 'library':
+        return <LibraryView />
+      case 'case':
+        return <CaseView route={route} onNavigate={navigate} />
+      default:
+        return <RegionView route={route} onNavigate={navigate} />
+    }
+  })()
+
+  return (
+    <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-bg text-ink">
+      <TopBar
+        route={route}
+        onNavigate={navigate}
+        onOpenPalette={() => setPaletteOpen(true)}
+        theme={theme}
+        onToggleTheme={() => setTheme((current) => (current === 'light' ? 'dark' : 'light'))}
+      />
+      <SyncBanner />
+      <div className="relative flex min-h-0 flex-1">
+        <LeftRail route={route} onNavigate={navigate} />
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto scroll-area">{view}</main>
+        <RightPanel route={route} onNavigate={navigate} />
+      </div>
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onNavigate={navigate} />
+    </div>
+  )
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <PanelProvider>
+        <Shell />
+      </PanelProvider>
+    </LanguageProvider>
+  )
+}
