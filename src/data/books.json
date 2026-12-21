@@ -1,0 +1,46 @@
+[
+  {
+    "id": "book-shoulder-exam",
+    "title": { "en": "Shoulder examination sequence", "ar": "تسلسل فحص الكتف" },
+    "authors": "Sample chapter (placeholder)",
+    "year": "2022",
+    "region": "shoulder",
+    "summary": {
+      "en": "Observation, active ROM, passive ROM, resisted testing, then special tests. Special tests only refine a hypothesis built from the history.",
+      "ar": "الملاحظة ثم الـ ROM النشط ثم السلبي ثم الاختبار المقاوم ثم الاختبارات الخاصة. الاختبارات الخاصة تُحسّن فرضية مبنية على التاريخ المرضي فقط."
+    }
+  },
+  {
+    "id": "book-rotator-cuff",
+    "title": { "en": "Rotator cuff loading progression", "ar": "تدرج تحميل الكفة المدورة" },
+    "authors": "Sample chapter (placeholder)",
+    "year": "2021",
+    "region": "shoulder",
+    "summary": {
+      "en": "Isometric, then heavy slow resistance, then power. Pain monitored with a 0-10 NPRS and a 24-hour flare-up rule.",
+      "ar": "ثابت (Isometric) ثم مقاومة بطيئة ثقيلة ثم قوة انفجارية. يُراقب الألم بمقياس NPRS من 0 إلى 10 وبقاعدة التفاقم خلال 24 ساعة."
+    }
+  },
+  {
+    "id": "book-shoulder-imaging",
+    "title": { "en": "Reading a shoulder MRI report", "ar": "قراءة تقرير MRI للكتف" },
+    "authors": "Sample chapter (placeholder)",
+    "year": "2023",
+    "region": "shoulder",
+    "summary": {
+      "en": "Tendon signal, tear thickness, retraction, muscle fatty infiltration, and Labrum. Correlate every finding with strength and irritability.",
+      "ar": "إشارة الوتر وسماكة التمزق والتراجع والتغير الدهني في العضلة و Labrum. اربط كل نتيجة بالقوة ودرجة التهيج."
+    }
+  },
+  {
+    "id": "book-case-reasoning",
+    "title": { "en": "Clinical reasoning in shoulder pain", "ar": "الاستدلال السريري في ألم الكتف" },
+    "authors": "Sample chapter (placeholder)",
+    "year": "2020",
+    "region": "shoulder",
+    "summary": {
+      "en": "Irritability, stage of healing and psychosocial factors decide the plan more than the diagnostic label does.",
+      "ar": "درجة التهيج ومرحلة الالتئام والعوامل النفسية والاجتماعية تحدد الخطة أكثر من المسمى التشخيصي."
+    }
+  }
+]
