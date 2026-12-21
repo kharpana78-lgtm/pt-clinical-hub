@@ -1,0 +1,68 @@
+[
+  {
+    "id": "demo-1",
+    "title": "Progressive exercise versus usual care for rotator cuff related shoulder pain: a randomised trial (sample record)",
+    "source": "Europe PMC",
+    "year": "2021",
+    "authors": "Sample A, Example B, Placeholder C",
+    "journal": "Sample Journal of Rehabilitation",
+    "abstract": "Adults with rotator cuff related shoulder pain were randomised to a 12-week progressive exercise programme or usual care. Pain and function improved more in the exercise group at 12 weeks. Between-group differences were small at 12 months. The trial was single-blind and limited by a high dropout rate in the usual care arm.",
+    "url": "https://europepmc.org/search?query=rotator%20cuff%20shoulder%20pain%20exercise",
+    "isDemo": true
+  },
+  {
+    "id": "demo-2",
+    "title": "Diagnostic accuracy of the Neer and Hawkins-Kennedy tests for subacromial pain: a cross-sectional study (sample record)",
+    "source": "PubMed",
+    "year": "2019",
+    "authors": "Sample D, Example E",
+    "journal": "Sample Journal of Manual Therapy",
+    "abstract": "Two hundred participants with shoulder pain underwent a standardised examination before imaging. The Neer test was sensitive but poorly specific. Combining both tests raised specificity slightly. Reference standard was MRI, which itself has limitations for subacromial pain.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Neer+test+Hawkins-Kennedy+diagnostic+accuracy",
+    "isDemo": true
+  },
+  {
+    "id": "demo-3",
+    "title": "Physiotherapy for frozen shoulder: a systematic review and meta-analysis (sample record)",
+    "source": "Europe PMC",
+    "year": "2022",
+    "authors": "Sample F, Example G, Placeholder H",
+    "journal": "Sample Reviews in Musculoskeletal Care",
+    "abstract": "Twenty-three trials were included. Exercise and mobilisation reduced pain in the short term with moderate certainty. Corticosteroid injection showed a larger early effect than exercise alone. Heterogeneity was high and outcome measures varied across trials.",
+    "url": "https://europepmc.org/search?query=frozen%20shoulder%20physiotherapy%20meta-analysis",
+    "isDemo": true
+  },
+  {
+    "id": "demo-4",
+    "title": "Scapular dyskinesis and subacromial space: an observational study (sample record)",
+    "source": "PEDro",
+    "year": "2018",
+    "authors": "Sample I",
+    "journal": "Sample Journal of Sport Rehabilitation",
+    "abstract": "Scapular upward rotation was measured in 64 overhead athletes. Those with dyskinesis showed reduced subacromial space on ultrasound at 90 degrees of elevation. The design was cross-sectional, so causality cannot be assumed.",
+    "url": "https://search.pedro.org.au/search-results?search=scapular+dyskinesis",
+    "isDemo": true
+  },
+  {
+    "id": "demo-5",
+    "title": "Return to overhead sport after rotator cuff repair: a prospective cohort (sample record)",
+    "source": "PubMed",
+    "year": "2020",
+    "authors": "Sample J, Example K",
+    "journal": "Sample Orthopaedic Sports Medicine",
+    "abstract": "Ninety-four athletes were followed for 24 months after repair. Eighty-one percent returned to their pre-injury level. Time to return averaged 9 months. Younger age and higher pre-operative function predicted return. No control group was included.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=return+to+sport+rotator+cuff+repair+cohort",
+    "isDemo": true
+  },
+  {
+    "id": "demo-6",
+    "title": "Manual therapy added to exercise for shoulder pain: a pragmatic trial (sample record)",
+    "source": "PEDro",
+    "year": "2017",
+    "authors": "Sample L, Example M, Placeholder N",
+    "journal": "Sample Physical Therapy Journal",
+    "abstract": "Participants received exercise alone or exercise plus manual therapy for six sessions. Both groups improved. The added benefit of manual therapy was below the minimal clinically important difference at six weeks.",
+    "url": "https://search.pedro.org.au/search-results?search=manual+therapy+shoulder+pain",
+    "isDemo": true
+  }
+]
