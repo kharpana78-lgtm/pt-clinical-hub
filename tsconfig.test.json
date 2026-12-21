@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.backend.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": false,
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": ".test-build",
+    "rootDir": "src/backend"
+  },
+  "include": ["src/backend/lib/**/*.ts", "src/backend/env.d.ts"]
+}
