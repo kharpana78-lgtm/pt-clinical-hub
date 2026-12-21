@@ -1,0 +1,536 @@
+[
+  {
+    "id": "shoulder",
+    "name": {
+      "en": "Shoulder",
+      "ar": "الكتف"
+    },
+    "placeholder": true,
+    "tabs": {
+      "anatomy": [
+        {
+          "heading": {
+            "en": "Glenohumeral joint",
+            "ar": "المفصل الحقاني العضدي"
+          },
+          "body": {
+            "en": "A ball-and-socket joint between the humeral head and the glenoid. The labrum deepens the socket by roughly 50 percent, and the capsule is loose inferiorly to allow full elevation. Stability depends more on the Rotator cuff and capsule than on bony congruence.",
+            "ar": "مفصل كروي بين رأس العضد وتجويف الحق. يزيد الـ Labrum عمق التجويف بنحو 50%، والمحفظة رخوة من الأسفل لتسمح بالرفع الكامل. الثبات يعتمد على Rotator cuff والمحفظة أكثر من تطابق العظام."
+          },
+          "tags": [
+            "Glenohumeral joint",
+            "Labrum"
+          ],
+          "sourceId": "src-physiopedia-cuff"
+        },
+        {
+          "heading": {
+            "en": "Rotator cuff",
+            "ar": "الكفة المدورة"
+          },
+          "body": {
+            "en": "Four muscles: Supraspinatus, Infraspinatus, Teres minor and Subscapularis. Together they compress the humeral head into the glenoid during elevation. Supraspinatus initiates the first 15 degrees of abduction; Infraspinatus and Teres minor control external rotation.",
+            "ar": "أربع عضلات: Supraspinatus و Infraspinatus و Teres minor و Subscapularis. تعمل معاً على ضغط رأس العضد داخل التجويف أثناء الرفع. يبدأ Supraspinatus أول 15 درجة من الإبعاد، ويتحكم Infraspinatus و Teres minor في الدوران الخارجي."
+          },
+          "tags": [
+            "Rotator cuff",
+            "Supraspinatus"
+          ],
+          "sourceId": "src-physiopedia-cuff"
+        },
+        {
+          "heading": {
+            "en": "Scapulohumeral rhythm",
+            "ar": "الإيقاع الكتفي العضدي"
+          },
+          "body": {
+            "en": "For every 3 degrees of shoulder elevation, about 2 come from the Glenohumeral joint and 1 from the Scapulothoracic joint. Serratus anterior and Trapezius drive upward rotation and posterior tilt of the scapula.",
+            "ar": "لكل 3 درجات من رفع الكتف تأتي نحو درجتين من Glenohumeral joint ودرجة من Scapulothoracic joint. يقود Serratus anterior و Trapezius الدوران العلوي وإمالة اللوح الخلفية."
+          },
+          "tags": [
+            "Scapulohumeral rhythm",
+            "Serratus anterior"
+          ],
+          "sourceId": "src-physiopedia-exam"
+        }
+      ],
+      "physio": [
+        {
+          "heading": {
+            "en": "Elevation biomechanics",
+            "ar": "ميكانيكا الرفع"
+          },
+          "body": {
+            "en": "Abduction and flexion need an intact Rotator cuff plus a stable scapular base. Loss of scapular control reduces the Subacromial space and raises load on the tendon insertions. Thoracic extension adds roughly 20 degrees of apparent elevation.",
+            "ar": "الإبعاد والثني يحتاجان Rotator cuff سليمة وقاعدة كتفية ثابتة. فقدان التحكم الكتفي يقلل Subacromial space ويزيد الحمل على أوتار العضلات. امتداد الفقرات الصدرية يضيف نحو 20 درجة للرفع الظاهري."
+          },
+          "tags": [
+            "Scapular dyskinesis",
+            "Subacromial space"
+          ],
+          "sourceId": "src-physiopedia-cuff"
+        },
+        {
+          "heading": {
+            "en": "Force couples",
+            "ar": "الأزواج العضلية"
+          },
+          "body": {
+            "en": "Deltoid and Supraspinatus form a force couple in abduction; Pectoralis major and Latissimus dorsi drive extension and adduction. Weakness in one limb of a couple shifts the humeral head and changes joint mechanics.",
+            "ar": "يشكل Deltoid و Supraspinatus زوجاً عضلياً في الإبعاد، بينما يقود Pectoralis major و Latissimus dorsi البسط والضم. ضعف أحد أطراف الزوج يزيح رأس العضد ويغيّر ميكانيكا المفصل."
+          },
+          "tags": [
+            "Deltoid",
+            "Force couple"
+          ],
+          "sourceId": "src-physiopedia-cuff"
+        }
+      ],
+      "tests": [
+        {
+          "heading": {
+            "en": "Neer test",
+            "ar": "اختبار Neer"
+          },
+          "body": {
+            "en": "Passive elevation of the arm in internal rotation while the scapula is stabilised. Pain in the Subacromial space is a positive sign. Sensitive but not specific, so it is interpreted with the history.",
+            "ar": "رفع السلبي للذراع مع دوران داخلي وتثبيت اللوح. الألم في Subacromial space علامة إيجابية. الاختبار حساس لكنه غير نوعي، لذلك يُفسَّر مع التاريخ المرضي."
+          },
+          "tags": [
+            "Neer test",
+            "Subacromial pain syndrome"
+          ],
+          "sourceId": "src-pubmed-neer"
+        },
+        {
+          "heading": {
+            "en": "Hawkins-Kennedy test",
+            "ar": "اختبار Hawkins-Kennedy"
+          },
+          "body": {
+            "en": "Shoulder flexed to 90 degrees, elbow flexed, forearm internally rotated. Pain suggests Subacromial pain syndrome or Rotator cuff tendinopathy. Combine with the Neer test rather than using it alone.",
+            "ar": "ثني الكتف إلى 90 درجة وثني الكوع ثم دوران الساعد داخلياً. الألم يشير إلى Subacromial pain syndrome أو Rotator cuff tendinopathy. يُستخدم مع Neer test وليس منفرداً."
+          },
+          "tags": [
+            "Hawkins-Kennedy test"
+          ],
+          "sourceId": "src-pubmed-neer"
+        },
+        {
+          "heading": {
+            "en": "Jobe test (empty can)",
+            "ar": "اختبار Jobe (العلبة الفارغة)"
+          },
+          "body": {
+            "en": "Arm abducted to 90 degrees in the scapular plane, thumb pointing down, resisted elevation. Weakness or pain points to Supraspinatus involvement. Weakness matters more than pain.",
+            "ar": "إبعاد الذراع 90 درجة في مستوى اللوح مع اتجاه الإبهام للأسفل ومقاومة الرفع. الضعف أو الألم يشير إلى مشاركة Supraspinatus. الضعف أهم من الألم."
+          },
+          "tags": [
+            "Jobe test",
+            "Empty can test",
+            "Supraspinatus"
+          ],
+          "sourceId": "src-physiopedia-exam"
+        },
+        {
+          "heading": {
+            "en": "Apprehension test",
+            "ar": "اختبار الخوف من الخلع"
+          },
+          "body": {
+            "en": "Supine, arm abducted to 90 degrees with progressive external rotation. Apprehension rather than pain alone suggests anterior instability or Labral tear. The Relocation test is the confirmatory partner.",
+            "ar": "الوضع Supine مع إبعاد الذراع 90 درجة ودوران خارجي تدريجي. الشعور بالخوف من الخلع وليس الألم وحده يشير إلى عدم ثبات أمامي أو Labral tear. Relocation test هو الاختبار المكمل."
+          },
+          "tags": [
+            "Apprehension test",
+            "Relocation test",
+            "Labral tear"
+          ],
+          "sourceId": "src-physiopedia-exam"
+        },
+        {
+          "heading": {
+            "en": "Drop arm test",
+            "ar": "اختبار إسقاط الذراع"
+          },
+          "body": {
+            "en": "Passively abduct the arm to 90 degrees and ask the patient to lower it slowly. Inability to control the descent suggests a full-thickness Rotator cuff tear.",
+            "ar": "إبعاد الذراع سلبياً إلى 90 درجة ثم يُطلب من المريض إنزالها ببطء. عدم القدرة على التحكم في النزول يشير إلى Rotator cuff tear كامل السماكة."
+          },
+          "tags": [
+            "Drop arm test",
+            "Rotator cuff tear"
+          ],
+          "sourceId": "src-physiopedia-exam"
+        }
+      ],
+      "imaging": [
+        {
+          "heading": {
+            "en": "Radiographs first",
+            "ar": "الأشعة أولاً"
+          },
+          "body": {
+            "en": "Start with AP, Scapular Y and Axillary views. They show Glenohumeral osteoarthritis, Acromioclavicular joint osteoarthritis, calcific deposits and fracture, and they cost little.",
+            "ar": "ابدأ بـ AP view و Scapular Y view و Axillary view. تُظهر Glenohumeral osteoarthritis و Acromioclavicular joint osteoarthritis والترسبات الكلسية والكسور، وبتكلفة منخفضة."
+          },
+          "tags": [
+            "X-ray",
+            "Grashey view"
+          ],
+          "sourceId": "src-physiopedia-exam"
+        },
+        {
+          "heading": {
+            "en": "MRI",
+            "ar": "الرنين المغناطيسي"
+          },
+          "body": {
+            "en": "Best test for Rotator cuff tear, Labral tear and capsular assessment. An Arthrogram improves sensitivity for partial-thickness tears. Findings must match the clinical picture before they drive treatment.",
+            "ar": "أفضل اختبار لـ Rotator cuff tear و Labral tear وتقييم المحفظة. يزيد Arthrogram الحساسية للتمزقات الجزئية. يجب أن تتوافق النتائج مع الصورة السريرية قبل أن توجه العلاج."
+          },
+          "tags": [
+            "MRI",
+            "Arthrogram"
+          ],
+          "sourceId": "src-physiopedia-cuff"
+        },
+        {
+          "heading": {
+            "en": "Ultrasound",
+            "ar": "الموجات فوق الصوتية"
+          },
+          "body": {
+            "en": "Dynamic and cheap, but operator dependent. Useful for full-thickness Rotator cuff tear and Bursitis, and for guiding injections.",
+            "ar": "ديناميكي ورخيص لكنه يعتمد على المهارة. مفيد في Rotator cuff tear كامل السماكة و Bursitis وفي توجيه الحقن."
+          },
+          "tags": [
+            "Ultrasound"
+          ],
+          "sourceId": "src-physiopedia-exam"
+        }
+      ],
+      "pathology": [
+        {
+          "heading": {
+            "en": "Subacromial pain syndrome",
+            "ar": "متلازمة الألم تحت الأخرم"
+          },
+          "body": {
+            "en": "Non-traumatic lateral shoulder pain aggravated by overhead activity and lying on the side. It is a clinical label, not an imaging finding; the old Impingement model does not explain most cases.",
+            "ar": "ألم جانبي غير رضحي في الكتف يزداد مع النشاط فوق الرأس والنوم على الجانب. هو وصف سريري وليس نتيجة تصوير، ونموذج Impingement القديم لا يفسر معظم الحالات."
+          },
+          "tags": [
+            "Subacromial pain syndrome"
+          ],
+          "sourceId": "src-epmc-cuff"
+        },
+        {
+          "heading": {
+            "en": "Adhesive capsulitis",
+            "ar": "التهاب المحفظة اللاصق"
+          },
+          "body": {
+            "en": "Capsular fibrosis with global loss of passive ROM, external rotation first. Three phases: painful, frozen, thawing. Imaging is usually normal; the diagnosis is clinical.",
+            "ar": "تليف في المحفظة مع فقدان شامل للـ ROM السلبي يبدأ بالدوران الخارجي. ثلاث مراحل: مؤلمة ثم متجمدة ثم ذائبة. التصوير غالباً طبيعي والتشخيص سريري."
+          },
+          "tags": [
+            "Adhesive capsulitis",
+            "Frozen shoulder",
+            "ROM"
+          ],
+          "sourceId": "src-epmc-cuff"
+        },
+        {
+          "heading": {
+            "en": "Rotator cuff related shoulder pain",
+            "ar": "ألم الكتف المرتبط بالكفة المدورة"
+          },
+          "body": {
+            "en": "Pain and weakness with loading. Structural tears are common in people without symptoms, so a tear on MRI does not by itself explain the pain. Progressive loading is the mainstay.",
+            "ar": "ألم وضعف مع التحميل. التمزقات البنيوية شائعة عند أشخاص بلا أعراض، لذلك لا يفسر التمزق في MRI الألم وحده. التحميل التدريجي هو أساس العلاج."
+          },
+          "tags": [
+            "Rotator cuff related shoulder pain",
+            "MRI"
+          ],
+          "sourceId": "src-epmc-cuff"
+        }
+      ],
+      "rehab": [
+        {
+          "heading": {
+            "en": "Phase 1: 0-2 weeks",
+            "ar": "المرحلة الأولى: 0-2 أسبوع"
+          },
+          "body": {
+            "en": "Pain control and isometric loading within a comfortable range. Pendulum exercise, scapular setting, sleep positioning advice. Avoid overhead loading and end-range stretching.",
+            "ar": "التحكم في الألم وتحميل ثابت (Isometric) داخل مدى مريح. تمرين البندول وضبط اللوح ونصائح وضعية النوم. تجنب التحميل فوق الرأس والتمدد لنهاية المدى."
+          },
+          "tags": [
+            "Isometric",
+            "Pendulum exercise"
+          ],
+          "sourceId": "src-pedro-shoulder"
+        },
+        {
+          "heading": {
+            "en": "Phase 2: 2-6 weeks",
+            "ar": "المرحلة الثانية: 2-6 أسبوع"
+          },
+          "body": {
+            "en": "Progressive resistance for the Rotator cuff and Serratus anterior, restore passive ROM, begin closed-chain scapular work. Progress load when pain settles within 24 hours.",
+            "ar": "مقاومة تدريجية لـ Rotator cuff و Serratus anterior واستعادة الـ ROM السلبي وبدء عمل كتفي مغلق السلسلة. زد الحمل عندما يستقر الألم خلال 24 ساعة."
+          },
+          "tags": [
+            "Rotator cuff",
+            "Serratus anterior",
+            "ROM"
+          ],
+          "sourceId": "src-pedro-shoulder"
+        },
+        {
+          "heading": {
+            "en": "Phase 3: 6-12 weeks",
+            "ar": "المرحلة الثالثة: 6-12 أسبوع"
+          },
+          "body": {
+            "en": "Functional and sport-specific loading, overhead control, and return-to-work criteria. Discharge on a self-managed programme with clear flare-up rules.",
+            "ar": "تحميل وظيفي وخاص بالرياضة والتحكم فوق الرأس ومعايير العودة للعمل. الخروج ببرنامج ذاتي مع قواعد واضحة عند التفاقم."
+          },
+          "tags": [
+            "Rehab protocols"
+          ],
+          "sourceId": "src-pedro-shoulder"
+        }
+      ]
+    },
+    "redFlags": [
+      {
+        "en": "Trauma with deformity, or suspected fracture or dislocation",
+        "ar": "رضح مع تشوه أو اشتباه كسر أو خلع"
+      },
+      {
+        "en": "Fever, hot swollen joint, or the patient looks systemically unwell",
+        "ar": "حرارة أو مفصل ساخن متورم أو مريض يبدو عليه المرض الجهازي"
+      },
+      {
+        "en": "Progressive weakness or sensory loss in the arm",
+        "ar": "ضعف متزايد أو فقدان إحساس في الذراع"
+      },
+      {
+        "en": "Unexplained weight loss, night pain with a cancer history",
+        "ar": "نقص وزن غير مفسر أو ألم ليلي مع تاريخ سرطان"
+      }
+    ],
+    "testTable": [
+      {
+        "test": "Neer test",
+        "sensitivity": "0.79",
+        "specificity": "0.53",
+        "lrPos": "1.7",
+        "lrNeg": "0.40",
+        "note": {
+          "en": "Sensitive, poorly specific. Useful to rule out rather than rule in.",
+          "ar": "حساس وغير نوعي. مفيد للاستبعاد أكثر من الإثبات."
+        },
+        "sourceId": "src-pubmed-neer"
+      },
+      {
+        "test": "Hawkins-Kennedy test",
+        "sensitivity": "0.79",
+        "specificity": "0.59",
+        "lrPos": "1.9",
+        "lrNeg": "0.36",
+        "note": {
+          "en": "Similar profile to the Neer test; combine the two.",
+          "ar": "ملف مشابه لـ Neer test؛ استخدمهما معاً."
+        },
+        "sourceId": "src-pubmed-neer"
+      },
+      {
+        "test": "Jobe test (empty can)",
+        "sensitivity": "0.69",
+        "specificity": "0.66",
+        "lrPos": "2.0",
+        "lrNeg": "0.47",
+        "note": {
+          "en": "Weakness counts more than pain for Supraspinatus.",
+          "ar": "الضعف أهم من الألم بالنسبة لـ Supraspinatus."
+        },
+        "sourceId": "src-physiopedia-exam"
+      },
+      {
+        "test": "Drop arm test",
+        "sensitivity": "0.35",
+        "specificity": "0.88",
+        "lrPos": "2.9",
+        "lrNeg": "0.74",
+        "note": {
+          "en": "Low sensitivity, so a negative test does not exclude a tear.",
+          "ar": "حساسية منخفضة، لذا النتيجة السلبية لا تستبعد التمزق."
+        },
+        "sourceId": "src-physiopedia-exam"
+      },
+      {
+        "test": "Speed test",
+        "sensitivity": "0.32",
+        "specificity": "0.75",
+        "lrPos": "1.3",
+        "lrNeg": "0.91",
+        "note": {
+          "en": "Weak evidence for Biceps pathology on its own.",
+          "ar": "دليل ضعيف على مرض Biceps منفرداً."
+        },
+        "sourceId": "src-pubmed-neer"
+      },
+      {
+        "test": "Apprehension test",
+        "sensitivity": "0.72",
+        "specificity": "0.96",
+        "lrPos": "18.0",
+        "lrNeg": "0.29",
+        "note": {
+          "en": "High positive likelihood ratio for anterior instability.",
+          "ar": "نسبة إرجحية موجبة عالية لعدم الثبات الأمامي."
+        },
+        "sourceId": "src-physiopedia-exam"
+      }
+    ]
+  },
+  {
+    "id": "lumbar",
+    "name": {
+      "en": "Lumbar Spine",
+      "ar": "العمود الفقري القطني"
+    },
+    "placeholder": false,
+    "tabs": {},
+    "redFlags": [
+      {
+        "en": "Cauda equina: saddle anaesthesia, bladder or bowel changes, bilateral leg weakness",
+        "ar": "ذيل الفرس: تخدير في منطقة السرج أو تغيرات في المثانة أو الأمعاء أو ضعف في الساقين"
+      },
+      {
+        "en": "Fever, or IV drug use with new back pain",
+        "ar": "حرارة أو تعاطي مخدرات وريدية مع ألم ظهر جديد"
+      },
+      {
+        "en": "Progressive neurological deficit",
+        "ar": "عجز عصبي متزايد"
+      },
+      {
+        "en": "Night pain with a cancer history or unexplained weight loss",
+        "ar": "ألم ليلي مع تاريخ سرطان أو نقص وزن غير مفسر"
+      }
+    ]
+  },
+  {
+    "id": "knee",
+    "name": {
+      "en": "Knee",
+      "ar": "الركبة"
+    },
+    "placeholder": false,
+    "tabs": {},
+    "redFlags": [
+      {
+        "en": "Hot, swollen knee with fever",
+        "ar": "ركبة ساخنة متورمة مع حرارة"
+      },
+      {
+        "en": "Inability to weight-bear after trauma",
+        "ar": "عدم القدرة على تحمل الوزن بعد رضح"
+      },
+      {
+        "en": "Locked knee that will not extend",
+        "ar": "ركبة مقفلة لا تمتد"
+      },
+      {
+        "en": "Calf swelling and pain, possible deep vein thrombosis",
+        "ar": "تورم وألم في الساق، احتمال جلطة وريدية عميقة"
+      }
+    ]
+  },
+  {
+    "id": "hip",
+    "name": {
+      "en": "Hip",
+      "ar": "الورك"
+    },
+    "placeholder": false,
+    "tabs": {},
+    "redFlags": [
+      {
+        "en": "Inability to weight-bear after a fall in an older adult",
+        "ar": "عدم القدرة على تحمل الوزن بعد سقوط في مسن"
+      },
+      {
+        "en": "Fever with hip pain",
+        "ar": "حرارة مع ألم ورك"
+      },
+      {
+        "en": "Night pain with systemic features",
+        "ar": "ألم ليلي مع علامات جهازية"
+      },
+      {
+        "en": "Groin pain with loss of range in a child",
+        "ar": "ألم في الأربية مع فقدان مدى الحركة عند طفل"
+      }
+    ]
+  },
+  {
+    "id": "cervical",
+    "name": {
+      "en": "Cervical Spine",
+      "ar": "العمود الفقري العنقي"
+    },
+    "placeholder": false,
+    "tabs": {},
+    "redFlags": [
+      {
+        "en": "Bilateral hand numbness, gait disturbance, bladder or bowel change: possible myelopathy",
+        "ar": "تنميل في اليدين مع اضطراب مشي أو تغير في المثانة أو الأمعاء: احتمال اعتلال نخاعي"
+      },
+      {
+        "en": "Severe headache with neck stiffness and fever",
+        "ar": "صداع شديد مع تيبس رقبة وحرارة"
+      },
+      {
+        "en": "Dizziness, diplopia or dysarthria: possible vertebral artery involvement",
+        "ar": "دوخة أو ازدواج رؤية أو صعوبة كلام: احتمال مشاركة الشريان الفقري"
+      },
+      {
+        "en": "Progressive weakness in more than one myotome",
+        "ar": "ضعف متزايد في أكثر من مستوى عضلي"
+      }
+    ]
+  },
+  {
+    "id": "ankle",
+    "name": {
+      "en": "Ankle and Foot",
+      "ar": "الكاحل والقدم"
+    },
+    "placeholder": false,
+    "tabs": {},
+    "redFlags": [
+      {
+        "en": "Open fracture or gross deformity",
+        "ar": "كسر مفتوح أو تشوه واضح"
+      },
+      {
+        "en": "Inability to weight-bear with bony tenderness (Ottawa ankle rules)",
+        "ar": "عدم القدرة على تحمل الوزن مع ألم عظمي (Ottawa ankle rules)"
+      },
+      {
+        "en": "Cold, pale, pulseless foot",
+        "ar": "قدم باردة شاحبة بلا نبض"
+      },
+      {
+        "en": "Fever with a hot swollen ankle",
+        "ar": "حرارة مع كاحل ساخن متورم"
+      }
+    ]
+  }
+]
