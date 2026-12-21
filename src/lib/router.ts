@@ -33,7 +33,10 @@ export function parseRoute(hash: string): Route {
   const route: Route = {
     ...DEFAULT_ROUTE,
     q: params.get('q') ?? '',
-    chip: (CHIPS.includes((params.get('chip') ?? 'all') as Chip) ? params.get('chip') : 'all') as Chip,
+    chip: (() => {
+      const raw = params.get('chip')
+      return raw && CHIPS.includes(raw as Chip) ? (raw as Chip) : 'all'
+    })(),
   }
   const [view, a, b] = parts
   if (view === 'search') route.view = 'search'
