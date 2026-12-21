@@ -1,0 +1,82 @@
+{
+  "quizzes": [
+    {
+      "id": "shoulder-basics",
+      "title": { "en": "Shoulder: exam and pathology", "ar": "الكتف: الفحص والأمراض" },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": { "en": "A 45-year-old presents with lateral shoulder pain that worsens with overhead work and at night. Passive ROM is full. Which test is most useful first?", "ar": "مريض 45 عاماً يشكو من ألم جانبي في الكتف يزداد مع العمل فوق الرأس وليلاً. المدى السلبي كامل. أي اختبار هو الأنفع أولاً؟" },
+          "options": [
+            { "id": "a", "text": { "en": "Hawkins-Kennedy test", "ar": "Hawkins-Kennedy test" } },
+            { "id": "b", "text": { "en": "Lachman test", "ar": "Lachman test" } },
+            { "id": "c", "text": { "en": "Spurling test", "ar": "Spurling test" } },
+            { "id": "d", "text": { "en": "Thompson test", "ar": "Thompson test" } }
+          ],
+          "correctId": "a",
+          "explanation": { "en": "The picture fits Subacromial pain syndrome, so a subacromial provocation test is the useful next step. Lachman and Thompson belong to the knee and ankle.", "ar": "الصورة تناسب Subacromial pain syndrome، لذا فاختبار تحفيز تحت الأخرم هو الخطوة المفيدة. Lachman و Thompson يخصان الركبة والكاحل." }
+        },
+        {
+          "id": "q2",
+          "stem": { "en": "Which finding best distinguishes a full-thickness Rotator cuff tear from tendinopathy?", "ar": "أي نتيجة تفرق بين Rotator cuff tear كامل السماكة و Tendinopathy؟" },
+          "options": [
+            { "id": "a", "text": { "en": "Pain on resisted abduction", "ar": "ألم مع مقاومة الإبعاد" } },
+            { "id": "b", "text": { "en": "Weakness that persists after pain settles", "ar": "ضعف يستمر بعد استقرار الألم" } },
+            { "id": "c", "text": { "en": "Pain at end-range elevation", "ar": "ألم في نهاية مدى الرفع" } },
+            { "id": "d", "text": { "en": "Night pain", "ar": "ألم ليلي" } }
+          ],
+          "correctId": "b",
+          "explanation": { "en": "Persistent weakness after pain settles, and an inability to hold the arm, suggest a structural tear. Pain alone does not separate the two.", "ar": "استمرار الضعف بعد استقرار الألم وعدم القدرة على تثبيت الذراع يشيران إلى تمزق بنيوي. الألم وحده لا يفرق بينهما." }
+        },
+        {
+          "id": "q3",
+          "stem": { "en": "A patient cannot reach behind their back and has lost external rotation. What is the most likely diagnosis?", "ar": "مريض لا يستطيع الوصول خلف ظهره وفقد الدوران الخارجي. ما التشخيص الأرجح؟" },
+          "options": [
+            { "id": "a", "text": { "en": "Adhesive capsulitis", "ar": "Adhesive capsulitis" } },
+            { "id": "b", "text": { "en": "Acromioclavicular joint osteoarthritis", "ar": "Acromioclavicular joint osteoarthritis" } },
+            { "id": "c", "text": { "en": "Cervical Radiculopathy", "ar": "Cervical Radiculopathy" } },
+            { "id": "d", "text": { "en": "Labral tear", "ar": "Labral tear" } }
+          ],
+          "correctId": "a",
+          "explanation": { "en": "Global loss of passive ROM with external rotation lost first is the hallmark of Adhesive capsulitis.", "ar": "الفقدان الشامل للـ ROM السلبي مع فقدان الدوران الخارجي أولاً هو علامة Adhesive capsulitis المميزة." }
+        },
+        {
+          "id": "q4",
+          "stem": { "en": "Which imaging is the best next step for suspected Labral tear?", "ar": "ما أفضل تصوير عند الاشتباه في Labral tear؟" },
+          "options": [
+            { "id": "a", "text": { "en": "Ultrasound", "ar": "Ultrasound" } },
+            { "id": "b", "text": { "en": "MRI Arthrogram", "ar": "MRI Arthrogram" } },
+            { "id": "c", "text": { "en": "CT", "ar": "CT" } },
+            { "id": "d", "text": { "en": "Bone scan", "ar": "Bone scan" } }
+          ],
+          "correctId": "b",
+          "explanation": { "en": "Arthrography improves sensitivity for Labral tear and partial Rotator cuff tears. Ultrasound is better for tendons and Bursitis.", "ar": "الـ Arthrogram يزيد الحساسية لـ Labral tear والتمزقات الجزئية. Ultrasound أفضل للأوتار و Bursitis." }
+        },
+        {
+          "id": "q5",
+          "stem": { "en": "In early rehab for Rotator cuff related shoulder pain, which load is most appropriate?", "ar": "في بداية تأهيل Rotator cuff related shoulder pain، أي حمل أنسب؟" },
+          "options": [
+            { "id": "a", "text": { "en": "Heavy overhead press to tolerance", "ar": "ضغط ثقيل فوق الرأس حسب التحمل" } },
+            { "id": "b", "text": { "en": "Isometric loading in a pain-free range", "ar": "تحميل ثابت (Isometric) داخل مدى غير مؤلم" } },
+            { "id": "c", "text": { "en": "End-range stretching twice daily", "ar": "تمدد لنهاية المدى مرتين يومياً" } },
+            { "id": "d", "text": { "en": "Complete rest for six weeks", "ar": "راحة تامة ستة أسابيع" } }
+          ],
+          "correctId": "b",
+          "explanation": { "en": "Isometric loading in a comfortable range controls pain while maintaining tendon load tolerance. Complete rest and aggressive overhead work both tend to worsen outcomes.", "ar": "التحميل الثابت داخل مدى مريح يتحكم في الألم ويحافظ على تحمل الوتر. الراحة التامة والتحميل العنيف فوق الرأس يزيدان سوء النتيجة." }
+        },
+        {
+          "id": "q6",
+          "stem": { "en": "A trial reports a 6-point improvement on a 0-100 scale, with an MCID of 10. How should you read it?", "ar": "تجربة تُظهر تحسناً 6 نقاط على مقياس 0-100 مع MCID يساوي 10. كيف تقرأها؟" },
+          "options": [
+            { "id": "a", "text": { "en": "Clinically important, because it is statistically significant", "ar": "مهم سريرياً لأنه دال إحصائياً" } },
+            { "id": "b", "text": { "en": "Below the MCID, so probably not clinically important", "ar": "أقل من MCID، لذا غالباً غير مهم سريرياً" } },
+            { "id": "c", "text": { "en": "Impossible to interpret without the p-value", "ar": "لا يمكن تفسيره بدون قيمة p" } },
+            { "id": "d", "text": { "en": "Clinically important because the confidence interval is narrow", "ar": "مهم سريرياً لأن مجال الثقة ضيق" } }
+          ],
+          "correctId": "b",
+          "explanation": { "en": "Statistical significance and clinical importance are different questions. A 6-point change below an MCID of 10 is unlikely to be noticed by patients.", "ar": "الدلالة الإحصائية والأهمية السريرية سؤالان مختلفان. تغير 6 نقاط أقل من MCID البالغ 10 لا يلاحظه المريض عادة." }
+        }
+      ]
+    }
+  ]
+}
