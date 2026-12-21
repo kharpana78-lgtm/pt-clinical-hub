@@ -1,0 +1,62 @@
+[
+  {
+    "id": "src-physiopedia-exam",
+    "title": { "en": "Shoulder Examination", "ar": "فحص الكتف" },
+    "publisher": "Physiopedia",
+    "year": "2024",
+    "kind": "reference",
+    "url": "https://www.physio-pedia.com/Shoulder_Examination",
+    "note": {
+      "en": "Open reference page used to shape the examination sequence. Verify against the live page before teaching.",
+      "ar": "صفحة مرجعية مفتوحة استُخدمت لبناء تسلسل الفحص. تحقق من الصفحة المباشرة قبل التعليم."
+    }
+  },
+  {
+    "id": "src-physiopedia-cuff",
+    "title": { "en": "Rotator Cuff", "ar": "الكفة المدورة" },
+    "publisher": "Physiopedia",
+    "year": "2024",
+    "kind": "reference",
+    "url": "https://www.physio-pedia.com/Rotator_Cuff",
+    "note": {
+      "en": "Anatomy and loading reference. Placeholder for a reviewed chapter in the production build.",
+      "ar": "مرجع للتشريح والتحميل. بديل عن فصل مُراجَع في نسخة الإنتاج."
+    }
+  },
+  {
+    "id": "src-pubmed-neer",
+    "title": { "en": "Neer test diagnostic accuracy (PubMed search)", "ar": "دقة Neer test التشخيصية (بحث PubMed)" },
+    "publisher": "PubMed",
+    "year": "2024",
+    "kind": "database",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Neer+test+diagnostic+accuracy",
+    "note": {
+      "en": "Live PubMed search used for the test table. Sensitivity and specificity figures are placeholders until the reviewed table is loaded.",
+      "ar": "بحث PubMed مباشر استُخدم لجدول الاختبارات. قيم الحساسية والنوعية مؤقتة حتى تحميل الجدول المُراجَع."
+    }
+  },
+  {
+    "id": "src-epmc-cuff",
+    "title": { "en": "Rotator cuff rehabilitation (Europe PMC search)", "ar": "تأهيل الكفة المدورة (بحث Europe PMC)" },
+    "publisher": "Europe PMC",
+    "year": "2024",
+    "kind": "database",
+    "url": "https://europepmc.org/search?query=rotator%20cuff%20rehabilitation",
+    "note": {
+      "en": "Search entry point for the rehab protocol blocks.",
+      "ar": "نقطة بداية البحث لعناصر بروتوكول التأهيل."
+    }
+  },
+  {
+    "id": "src-pedro-shoulder",
+    "title": { "en": "PEDro: shoulder trials", "ar": "PEDro: تجارب الكتف" },
+    "publisher": "PEDro",
+    "year": "2024",
+    "kind": "database",
+    "url": "https://search.pedro.org.au/search-results?search=shoulder",
+    "note": {
+      "en": "Physiotherapy evidence database. No public API, so it is linked rather than queried.",
+      "ar": "قاعدة أدلة العلاج الطبيعي. لا توفر واجهة برمجية عامة، لذا تُربط ولا تُستعلم."
+    }
+  }
+]
