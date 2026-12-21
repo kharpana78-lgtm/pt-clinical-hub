@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+dist-single/
+coverage/
+
+# local env and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+secrets/
+keys/
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.log
+npm-debug.log*
