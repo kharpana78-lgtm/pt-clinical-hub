@@ -1,0 +1,74 @@
+{
+  "decks": [
+    {
+      "id": "shoulder-tests",
+      "title": { "en": "Shoulder special tests", "ar": "الاختبارات الخاصة للكتف" },
+      "cards": [
+        {
+          "id": "c1",
+          "front": { "en": "What does a positive Neer test suggest?", "ar": "إلى ماذا يشير Neer test الإيجابي؟" },
+          "back": {
+            "en": "Subacromial pain syndrome. Passive elevation in internal rotation reproduces pain under the acromion.",
+            "ar": "Subacromial pain syndrome. الرفع السلبي مع الدوران الداخلي يعيد إنتاج الألم تحت الأخرم."
+          }
+        },
+        {
+          "id": "c2",
+          "front": { "en": "Position for the Hawkins-Kennedy test?", "ar": "وضعية Hawkins-Kennedy test؟" },
+          "back": {
+            "en": "Shoulder flexed to 90 degrees, elbow flexed to 90 degrees, forearm internally rotated.",
+            "ar": "ثني الكتف 90 درجة وثني الكوع 90 درجة ودوران الساعد داخلياً."
+          }
+        },
+        {
+          "id": "c3",
+          "front": { "en": "Which muscle does the Jobe test load?", "ar": "أي عضلة يحمّلها Jobe test؟" },
+          "back": {
+            "en": "Supraspinatus. Arm at 90 degrees abduction in the scapular plane, thumb down, resisted elevation.",
+            "ar": "Supraspinatus. الذراع في إبعاد 90 درجة بمستوى اللوح والإبهام للأسفل مع مقاومة الرفع."
+          }
+        },
+        {
+          "id": "c4",
+          "front": { "en": "Apprehension test: what does apprehension mean?", "ar": "Apprehension test: ماذا يعني الشعور بالخوف؟" },
+          "back": {
+            "en": "A sense that the joint will dislocate, which points to anterior instability or a Labral tear more than pain alone does.",
+            "ar": "إحساس بأن المفصل سيخرج من مكانه، ويشير إلى عدم ثبات أمامي أو Labral tear أكثر من الألم وحده."
+          }
+        },
+        {
+          "id": "c5",
+          "front": { "en": "Drop arm test: what is a positive finding?", "ar": "Drop arm test: ما النتيجة الإيجابية؟" },
+          "back": {
+            "en": "The arm drops or the patient cannot lower it slowly from 90 degrees of abduction, suggesting a full-thickness Rotator cuff tear.",
+            "ar": "سقوط الذراع أو عدم القدرة على إنزالها ببطء من إبعاد 90 درجة، ما يشير إلى Rotator cuff tear كامل السماكة."
+          }
+        },
+        {
+          "id": "c6",
+          "front": { "en": "Speed test: which structure is being stressed?", "ar": "Speed test: أي بنية يتم تحميلها؟" },
+          "back": {
+            "en": "The Long head of biceps in the Bicipital groove. Resisted forward flexion with the forearm supinated.",
+            "ar": "Long head of biceps داخل Bicipital groove. مقاومة الثني الأمامي مع بسط الساعد (Supination)."
+          }
+        },
+        {
+          "id": "c7",
+          "front": { "en": "Which imaging test first for shoulder pain?", "ar": "أي تصوير أولاً في ألم الكتف؟" },
+          "back": {
+            "en": "X-ray with AP, Scapular Y and Axillary views, to rule out fracture, arthritis and calcific deposits.",
+            "ar": "X-ray مع AP view و Scapular Y view و Axillary view لاستبعاد الكسر و Osteoarthritis والترسبات الكلسية."
+          }
+        },
+        {
+          "id": "c8",
+          "front": { "en": "What is the hallmark of Adhesive capsulitis?", "ar": "ما العلامة المميزة لـ Adhesive capsulitis؟" },
+          "back": {
+            "en": "Global loss of passive ROM, with external rotation lost first, in a painful then stiff shoulder.",
+            "ar": "فقدان شامل للـ ROM السلبي مع فقدان الدوران الخارجي أولاً في كتف مؤلم ثم متيبس."
+          }
+        }
+      ]
+    }
+  ]
+}
