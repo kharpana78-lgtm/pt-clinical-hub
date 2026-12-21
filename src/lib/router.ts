@@ -1,0 +1,74 @@
+import type { RegionId, RegionTab } from '../types'
+
+export type Chip = 'all' | 'research' | 'books' | '3d' | 'cases' | 'library'
+export type View = 'region' | 'search' | 'flashcards' | 'quiz' | 'library' | 'case'
+
+export interface Route {
+  view: View
+  region: RegionId
+  tab: RegionTab
+  q: string
+  chip: Chip
+  caseId: string
+}
+
+export const REGION_IDS: RegionId[] = ['shoulder', 'lumbar', 'knee', 'hip', 'cervical', 'ankle']
+export const REGION_TABS: RegionTab[] = ['anatomy', 'physio', 'tests', 'imaging', 'pathology', 'rehab']
+export const CHIPS: Chip[] = ['all', 'research', 'books', '3d', 'cases', 'library']
+
+export const DEFAULT_ROUTE: Route = {
+  view: 'region',
+  region: 'shoulder',
+  tab: 'anatomy',
+  q: '',
+  chip: 'all',
+  caseId: '',
+}
+
+export function parseRoute(hash: string): Route {
+  const raw = hash.replace(/^#\/?/, '')
+  const [pathPart, queryPart] = raw.split('?')
+  const params = new URLSearchParams(queryPart ?? '')
+  const parts = pathPart.split('/').filter(Boolean)
+  const route: Route = {
+    ...DEFAULT_ROUTE,
+    q: params.get('q') ?? '',
+    chip: (CHIPS.includes((params.get('chip') ?? 'all') as Chip) ? params.get('chip') : 'all') as Chip,
+  }
+  const [view, a, b] = parts
+  if (view === 'search') route.view = 'search'
+  else if (view === 'flashcards') route.view = 'flashcards'
+  else if (view === 'quiz') route.view = 'quiz'
+  else if (view === 'library') route.view = 'library'
+  else if (view === 'case') {
+    route.view = 'case'
+    route.caseId = a ?? ''
+  } else if (view === 'region' && a) {
+    route.view = 'region'
+    if (REGION_IDS.includes(a as RegionId)) route.region = a as RegionId
+    if (b && REGION_TABS.includes(b as RegionTab)) route.tab = b as RegionTab
+  }
+  return route
+}
+
+export function routeToHash(route: Route): string {
+  switch (route.view) {
+    case 'search': {
+      const params = new URLSearchParams()
+      if (route.q) params.set('q', route.q)
+      if (route.chip !== 'all') params.set('chip', route.chip)
+      const qs = params.toString()
+      return `#/search${qs ? `?${qs}` : ''}`
+    }
+    case 'flashcards':
+      return '#/flashcards'
+    case 'quiz':
+      return '#/quiz'
+    case 'library':
+      return '#/library'
+    case 'case':
+      return route.caseId ? `#/case/${route.caseId}` : '#/case'
+    default:
+      return `#/region/${route.region}/${route.tab}`
+  }
+}
