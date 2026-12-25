@@ -1,5 +1,4 @@
 import type { SearchResult } from '../types'
-import demoRecords from '../data/demo-results.json'
 
 const EUROPE_PMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search'
 const EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils'
@@ -128,6 +127,11 @@ export function mergeResults(groups: SearchResult[][]): SearchResult[] {
   return merged
 }
 
+/** No stand-in records: a query with no real match returns nothing. */
+export function demoResults(): SearchResult[] {
+  return []
+}
+
 export function rankByQuery(results: SearchResult[], query: string): SearchResult[] {
   const terms = query.toLowerCase().split(/\s+/).filter((term) => term.length > 2)
   const score = (result: SearchResult): number => {
@@ -137,13 +141,6 @@ export function rankByQuery(results: SearchResult[], query: string): SearchResul
   return [...results].sort((a, b) => score(b) - score(a))
 }
 
-export function demoResults(): SearchResult[] {
-  return (demoRecords as Array<Omit<SearchResult, 'kind' | 'isDemo'>>).map((record) => ({
-    ...record,
-    kind: 'article',
-    isDemo: true,
-  }))
-}
 
 /* ------------------------------- network ------------------------------- */
 
