@@ -5,15 +5,25 @@ export interface LocalizedText {
   ar: string
 }
 
-export type RegionId = 'shoulder' | 'lumbar' | 'knee' | 'hip' | 'cervical' | 'ankle'
+export type RegionId = 'shoulder' | 'lumbar' | 'knee' | 'hip' | 'cervical' | 'ankle' | 'neuro'
 
 export type RegionTab = 'anatomy' | 'physio' | 'tests' | 'imaging' | 'pathology' | 'rehab'
+
+export interface BlockSource {
+  title: string
+  url: string
+  licence: string
+  journal?: string
+  year?: string
+}
 
 export interface ContentBlock {
   heading: LocalizedText
   body: LocalizedText
   tags?: string[]
   sourceId?: string
+  /** Where this block comes from. Empty means it is our own summary. */
+  sources?: BlockSource[]
 }
 
 export interface TestRow {
@@ -33,6 +43,8 @@ export interface RegionRecord {
   redFlags: LocalizedText[]
   testTable?: TestRow[]
   tabs: Partial<Record<RegionTab, ContentBlock[]>>
+  note?: LocalizedText
+  sourced?: boolean
 }
 
 /** A source as the right panel shows it (strings already localized). */

@@ -12,7 +12,7 @@ export interface Route {
   caseId: string
 }
 
-export const REGION_IDS: RegionId[] = ['shoulder', 'lumbar', 'knee', 'hip', 'cervical', 'ankle']
+export const REGION_IDS: RegionId[] = ['shoulder', 'lumbar', 'knee', 'hip', 'cervical', 'ankle', 'neuro']
 export const REGION_TABS: RegionTab[] = ['anatomy', 'physio', 'tests', 'imaging', 'pathology', 'rehab']
 export const CHIPS: Chip[] = ['all', 'research', 'books', '3d', 'cases', 'library']
 

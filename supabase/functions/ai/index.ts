@@ -17,13 +17,53 @@ const CORS = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } })
 
+// The publishable key ships in the page, so holding it proves nothing. These
+// guards are what stop a stranger using this function as a free model proxy on
+// the student's balance: only the site's own origins may call it, and each
+// caller gets a small allowance per minute.
+const ALLOWED_ORIGINS = (Deno.env.get('ALLOWED_ORIGINS') ??
+  'https://kharpana78-lgtm.github.io,http://localhost:5173,http://localhost:4173')
+  .split(',')
+  .map((value) => value.trim())
+  .filter(Boolean)
+
+const RATE_WINDOW_MS = 60_000
+const RATE_LIMIT_SITE = 30
+const RATE_LIMIT_OTHER = 5
+const hits = new Map<string, { count: number; resetAt: number }>()
+
+const clientIp = (req: Request) =>
+  req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'unknown'
+
+const overLimit = (ip: string, limit: number): boolean => {
+  const now = Date.now()
+  const entry = hits.get(ip)
+  if (!entry || entry.resetAt < now) {
+    hits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS })
+    return false
+  }
+  entry.count += 1
+  return entry.count > limit
+}
+
+const MAX_BODY_BYTES = 400_000
+
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405)
 
+  const origin = req.headers.get('origin')
+  const fromSite = origin !== null && ALLOWED_ORIGINS.includes(origin)
+  if (origin !== null && !fromSite) return json({ error: 'origin not allowed' }, 403)
+  if (overLimit(clientIp(req), fromSite ? RATE_LIMIT_SITE : RATE_LIMIT_OTHER)) {
+    return json({ error: 'too many requests, slow down' }, 429)
+  }
+
   let payload: { messages?: unknown; maxTokens?: number; temperature?: number; model?: string; json?: boolean; heavy?: boolean }
+  const raw = await req.text()
+  if (raw.length > MAX_BODY_BYTES) return json({ error: 'request too large' }, 413)
   try {
-    payload = await req.json()
+    payload = JSON.parse(raw)
   } catch {
     return json({ error: 'body must be JSON' }, 400)
   }

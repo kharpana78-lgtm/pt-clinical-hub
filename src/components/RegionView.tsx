@@ -95,6 +95,7 @@ export function RegionView({ route, onNavigate }: Props) {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {region.sourced ? <Badge tone="neutral">{t('sourcedReference')}</Badge> : null}
           {region.placeholder ? (
             <Badge tone="warn">
               <InfoIcon className="h-3.5 w-3.5" />
@@ -245,6 +246,25 @@ export function RegionView({ route, onNavigate }: Props) {
                 <p className="mt-2 text-[13px] leading-7 text-inksoft">
                   <LockedText text={sanitizeText(L(block.body))} />
                 </p>
+                {block.sources?.length ? (
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+                    {block.sources.map((source) => (
+                      <a
+                        key={source.url}
+                        href={source.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded-full border border-line px-2 py-0.5 text-accent underline decoration-dotted"
+                        title={`${source.title} · ${source.licence}`}
+                      >
+                        <bdi dir="ltr">{sanitizeText(source.journal || source.title)}</bdi>
+                        {source.year ? ` ${sanitizeText(source.year)}` : ''} · {sanitizeText(source.licence)}
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="mt-2 text-[11px] text-muted">{t('ourOwnSummary')}</p>
+                )}
                 {block.tags?.length ? (
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {block.tags.map((tag) => (

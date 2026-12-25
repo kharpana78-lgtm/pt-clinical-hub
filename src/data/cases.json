@@ -1,797 +1,1289 @@
 {
-  "cases": [
+ "cases": [
+  {
+   "id": "case-rc-tear",
+   "title": {
+    "en": "Case 1: Overhead athlete with night pain",
+    "ar": "الحالة 1: رياضي فوق الرأس مع ألم ليلي"
+   },
+   "summary": {
+    "en": "A 52-year-old recreational swimmer with six weeks of lateral shoulder pain, night pain and weakness lifting a bag.",
+    "ar": "مريض 52 عاماً يسبح للترفيه، يشكو منذ ستة أسابيع من ألم جانبي في الكتف وألم ليلي وضعف عند رفع حقيبة."
+   },
+   "steps": [
     {
-      "id": "case-rc-tear",
-      "title": {
-        "en": "Case 1: Overhead athlete with night pain",
-        "ar": "الحالة 1: رياضي فوق الرأس مع ألم ليلي"
+     "id": "s1",
+     "kind": "history",
+     "prompt": {
+      "en": "Which history feature most raises suspicion of a structural Rotator cuff tear rather than tendinopathy?",
+      "ar": "أي عنصر في التاريخ المرضي يزيد الشك في Rotator cuff tear بنيوي بدلاً من Tendinopathy؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Pain that wakes them at night",
+        "ar": "ألم يوقظه ليلاً"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Night pain is common in many shoulder conditions and does not separate tear from tendinopathy.",
+        "ar": "الألم الليلي شائع في حالات كتف كثيرة ولا يفرق بين التمزق و Tendinopathy."
+       }
       },
-      "summary": {
-        "en": "A 52-year-old recreational swimmer with six weeks of lateral shoulder pain, night pain and weakness lifting a bag.",
-        "ar": "مريض 52 عاماً يسبح للترفيه، يشكو منذ ستة أسابيع من ألم جانبي في الكتف وألم ليلي وضعف عند رفع حقيبة."
+      {
+       "id": "b",
+       "text": {
+        "en": "Sudden loss of active elevation with preserved passive range",
+        "ar": "فقدان مفاجئ للرفع النشط مع مدى سلبي محفوظ"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "A drop in active range with intact passive range points to a mechanical failure of the tendon.",
+        "ar": "انخفاض المدى النشط مع سلامة المدى السلبي يشير إلى فشل ميكانيكي في الوتر."
+       }
       },
-      "steps": [
-        {
-          "id": "s1",
-          "kind": "history",
-          "prompt": {
-            "en": "Which history feature most raises suspicion of a structural Rotator cuff tear rather than tendinopathy?",
-            "ar": "أي عنصر في التاريخ المرضي يزيد الشك في Rotator cuff tear بنيوي بدلاً من Tendinopathy؟"
-          },
-          "options": [
-            {
-              "id": "a",
-              "text": {
-                "en": "Pain that wakes them at night",
-                "ar": "ألم يوقظه ليلاً"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Night pain is common in many shoulder conditions and does not separate tear from tendinopathy.",
-                "ar": "الألم الليلي شائع في حالات كتف كثيرة ولا يفرق بين التمزق و Tendinopathy."
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "en": "Sudden loss of active elevation with preserved passive range",
-                "ar": "فقدان مفاجئ للرفع النشط مع مدى سلبي محفوظ"
-              },
-              "correct": true,
-              "evidence": {
-                "en": "A drop in active range with intact passive range points to a mechanical failure of the tendon.",
-                "ar": "انخفاض المدى النشط مع سلامة المدى السلبي يشير إلى فشل ميكانيكي في الوتر."
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "en": "Pain reproduced by the Hawkins-Kennedy test",
-                "ar": "ألم يتكرر مع Hawkins-Kennedy test"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "That test is sensitive to subacromial pain but not specific for a tear.",
-                "ar": "هذا الاختبار حساس للألم تحت الأخرم لكنه غير نوعي للتمزق."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "en": "A history of a single traumatic fall onto the hand",
-                "ar": "تاريخ سقوط رضحي واحد على اليد"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "A fall can cause a tear, but it is not the feature that best separates the two conditions here.",
-                "ar": "السقوط قد يسبب تمزقاً لكنه ليس العنصر الأفضل للتفريق بين الحالتين هنا."
-              }
-            }
-          ]
-        },
-        {
-          "id": "s2",
-          "kind": "tests",
-          "prompt": {
-            "en": "Which test combination is most informative next?",
-            "ar": "أي مجموعة اختبارات هي الأكثر إفادة بعد ذلك؟"
-          },
-          "options": [
-            {
-              "id": "a",
-              "text": {
-                "en": "Drop arm test plus External rotation lag sign",
-                "ar": "Drop arm test مع External rotation lag sign"
-              },
-              "correct": true,
-              "evidence": {
-                "en": "Both target loss of active control of the cuff, which matters when weakness is the main finding.",
-                "ar": "كلاهما يقيس فقدان التحكم النشط في الكفة، وهو المهم عندما يكون الضعف هو النتيجة الأساسية."
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "en": "Spurling test plus Slump test",
-                "ar": "Spurling test مع Slump test"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "These screen the cervical spine and neural tension, not the cuff.",
-                "ar": "هذان يفحصان العمود العنقي والتوتر العصبي وليس الكفة."
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "en": "Cross-body adduction test alone",
-                "ar": "Cross-body adduction test منفرداً"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "That test targets the Acromioclavicular joint and misses the cuff question.",
-                "ar": "هذا الاختبار يستهدف Acromioclavicular joint ولا يجيب عن سؤال الكفة."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "en": "Lachman test plus McMurray test",
-                "ar": "Lachman test مع McMurray test"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Both belong to the knee.",
-                "ar": "كلاهما يخص الركبة."
-              }
-            }
-          ]
-        },
-        {
-          "id": "s3",
-          "kind": "imaging",
-          "prompt": {
-            "en": "Which imaging sequence is most appropriate?",
-            "ar": "أي تسلسل تصوير هو الأنسب؟"
-          },
-          "options": [
-            {
-              "id": "a",
-              "text": {
-                "en": "MRI first, skip plain films",
-                "ar": "MRI أولاً وتخطي الأشعة العادية"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "MRI is sensitive, but plain films remain the first step to exclude fracture and arthritis.",
-                "ar": "MRI حساس لكن الأشعة العادية تبقى الخطوة الأولى لاستبعاد الكسر و Osteoarthritis."
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "en": "X-ray with AP, Scapular Y and Axillary views, then MRI",
-                "ar": "X-ray مع AP view و Scapular Y view و Axillary view ثم MRI"
-              },
-              "correct": true,
-              "evidence": {
-                "en": "Radiographs exclude bone pathology cheaply; MRI then grades the tear and retraction.",
-                "ar": "الأشعة تستبعد أمراض العظم بتكلفة منخفضة، ثم يحدد MRI درجة التمزق والتراجع."
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "en": "Ultrasound only",
-                "ar": "Ultrasound فقط"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Ultrasound is operator dependent and does not show bone or the Labrum well.",
-                "ar": "Ultrasound يعتمد على المهارة ولا يظهر العظم أو Labrum جيداً."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "en": "Bone scan",
-                "ar": "Bone scan"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "A bone scan adds little to this presentation.",
-                "ar": "Bone scan يضيف القليل في هذه الصورة."
-              }
-            }
-          ]
-        },
-        {
-          "id": "s4",
-          "kind": "differential",
-          "prompt": {
-            "en": "MRI shows a full-thickness Supraspinatus tear with 1 cm retraction. What is the most accurate clinical label?",
-            "ar": "يُظهر MRI تمزقاً كاملاً في Supraspinatus بتراجع 1 سم. ما أدق وصف سريري؟"
-          },
-          "options": [
-            {
-              "id": "a",
-              "text": {
-                "en": "Rotator cuff tear with related shoulder pain",
-                "ar": "Rotator cuff tear مع ألم كتف مرتبط"
-              },
-              "correct": true,
-              "evidence": {
-                "en": "Imaging and symptoms are combined; many tears are asymptomatic, so the label stays clinical.",
-                "ar": "يُجمع بين التصوير والأعراض، فكثير من التمزقات بلا أعراض، لذا يبقى الوصف سريرياً."
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "en": "Impingement syndrome",
-                "ar": "Impingement syndrome"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "The impingement model does not explain a full-thickness tear and is being retired as a diagnosis.",
-                "ar": "نموذج Impingement لا يفسر تمزقاً كاملاً ويُسحب تدريجياً كتشخيص."
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "en": "Adhesive capsulitis",
-                "ar": "Adhesive capsulitis"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Passive range is preserved, which argues against capsular restriction.",
-                "ar": "المدى السلبي محفوظ، وهذا ضد تقييد المحفظة."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "en": "Cervical Radiculopathy",
-                "ar": "Cervical Radiculopathy"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "There is no arm pain pattern or neurological finding to support it.",
-                "ar": "لا يوجد نمط ألم ذراعي أو علامة عصبية تدعمه."
-              }
-            }
-          ]
-        },
-        {
-          "id": "s5",
-          "kind": "rehab",
-          "prompt": {
-            "en": "What is the best initial rehab plan?",
-            "ar": "ما أفضل خطة تأهيل أولية؟"
-          },
-          "options": [
-            {
-              "id": "a",
-              "text": {
-                "en": "Immediate heavy overhead strengthening",
-                "ar": "تقوية ثقيلة فورية فوق الرأس"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Loading above current tolerance usually flares the tendon and reduces adherence.",
-                "ar": "التحميل فوق التحمل الحالي يزيد تهيج الوتر ويقلل الالتزام."
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "en": "Isometric loading, scapular control, sleep positioning, then progressive resistance",
-                "ar": "تحميل ثابت (Isometric) وتحكم كتفي ووضعية نوم ثم مقاومة تدريجية"
-              },
-              "correct": true,
-              "evidence": {
-                "en": "Start below the irritability threshold and progress load with a 24-hour flare-up rule.",
-                "ar": "ابدأ تحت عتبة التهيج وزد الحمل بقاعدة التفاقم خلال 24 ساعة."
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "en": "Six weeks of complete rest",
-                "ar": "راحة تامة ستة أسابيع"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Rest reduces tendon load tolerance and does not reverse the weakness.",
-                "ar": "الراحة تقلل تحمل الوتر ولا تعكس الضعف."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "en": "Refer for surgery before any trial of loading",
-                "ar": "إحالة للجراحة قبل تجربة التحميل"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Most people improve with loading; surgery is considered after a supervised trial.",
-                "ar": "معظم المرضى يتحسنون بالتحميل، وتُدرس الجراحة بعد تجربة مُشرفة."
-              }
-            }
-          ]
-        }
-      ]
+      {
+       "id": "c",
+       "text": {
+        "en": "Pain reproduced by the Hawkins-Kennedy test",
+        "ar": "ألم يتكرر مع Hawkins-Kennedy test"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "That test is sensitive to subacromial pain but not specific for a tear.",
+        "ar": "هذا الاختبار حساس للألم تحت الأخرم لكنه غير نوعي للتمزق."
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "A history of a single traumatic fall onto the hand",
+        "ar": "تاريخ سقوط رضحي واحد على اليد"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "A fall can cause a tear, but it is not the feature that best separates the two conditions here.",
+        "ar": "السقوط قد يسبب تمزقاً لكنه ليس العنصر الأفضل للتفريق بين الحالتين هنا."
+       }
+      }
+     ]
     },
     {
-      "id": "case-knee-oa",
-      "title": {
-        "en": "Case 2: Knee pain in a 60-year-old",
-        "ar": "الحالة 2: ألم ركبة في مريض 60 عاماً"
+     "id": "s2",
+     "kind": "tests",
+     "prompt": {
+      "en": "Which test combination is most informative next?",
+      "ar": "أي مجموعة اختبارات هي الأكثر إفادة بعد ذلك؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Drop arm test plus External rotation lag sign",
+        "ar": "Drop arm test مع External rotation lag sign"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Both target loss of active control of the cuff, which matters when weakness is the main finding.",
+        "ar": "كلاهما يقيس فقدان التحكم النشط في الكفة، وهو المهم عندما يكون الضعف هو النتيجة الأساسية."
+       }
       },
-      "summary": {
-        "en": "Six months of medial knee pain, morning stiffness under 30 minutes, pain on stairs.",
-        "ar": "ستة أشهر من ألم داخلي في الركبة مع تيبس صباحي أقل من 30 دقيقة وألم عند صعود السلم."
+      {
+       "id": "b",
+       "text": {
+        "en": "Spurling test plus Slump test",
+        "ar": "Spurling test مع Slump test"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "These screen the cervical spine and neural tension, not the cuff.",
+        "ar": "هذان يفحصان العمود العنقي والتوتر العصبي وليس الكفة."
+       }
       },
-      "steps": [
-        {
-          "id": "k1",
-          "kind": "history",
-          "prompt": {
-            "en": "Which feature best supports a mechanical knee presentation?",
-            "ar": "أي عنصر يدعم أكثر وجود مشكلة ميكانيكية في الركبة؟"
-          },
-          "options": [
-            {
-              "id": "a",
-              "text": {
-                "en": "Morning stiffness under 30 minutes that eases with movement",
-                "ar": "تيبس صباحي أقل من 30 دقيقة يتحسن بالحركة"
-              },
-              "correct": true,
-              "evidence": {
-                "en": "Short morning stiffness with movement ease fits mechanical knee pain better than inflammatory arthritis.",
-                "ar": "التيبس الصباحي القصير الذي يتحسن بالحركة يناسب الألم الميكانيكي أكثر من التهاب المفاصل الالتهابي."
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "en": "Fever and hot swollen joint",
-                "ar": "حرارة ومفصل ساخن متورم"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "That suggests infection or an inflammatory flare, which needs urgent review.",
-                "ar": "هذا يشير إلى عدوى أو تفاقم التهابي ويحتاج مراجعة عاجلة."
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "en": "Pain in multiple small joints of the hands",
-                "ar": "ألم في مفاصل صغيرة متعددة باليدين"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "A polyarticular pattern points away from a local knee problem.",
-                "ar": "النمط متعدد المفاصل يبعد عن مشكلة ركبة موضعية."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "en": "Weight loss and night sweats",
-                "ar": "نقص وزن وتعرق ليلي"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Systemic features raise concern for other pathology.",
-                "ar": "العلامات الجهازية تثير القلق من أمراض أخرى."
-              }
-            }
-          ]
-        },
-        {
-          "id": "k2",
-          "kind": "tests",
-          "prompt": {
-            "en": "Which test set screens the knee most efficiently?",
-            "ar": "أي مجموعة اختبارات تفحص الركبة بكفاءة أكبر؟"
-          },
-          "options": [
-            {
-              "id": "a",
-              "text": {
-                "en": "Lachman test, McMurray test, joint line palpation",
-                "ar": "Lachman test و McMurray test وجس خط المفصل"
-              },
-              "correct": true,
-              "evidence": {
-                "en": "This covers ligament, meniscus and joint line tenderness in one pass.",
-                "ar": "هذا يغطي الرباط و Meniscus وألم خط المفصل في مرة واحدة."
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "en": "Neer test and Hawkins-Kennedy test",
-                "ar": "Neer test و Hawkins-Kennedy test"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Both are shoulder tests.",
-                "ar": "كلاهما اختبار للكتف."
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "en": "Trendelenburg test only",
-                "ar": "Trendelenburg test فقط"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "It assesses hip abductor control, not knee structures.",
-                "ar": "يقيس تحكم مبعدات الورك وليس بنى الركبة."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "en": "Thompson test",
-                "ar": "Thompson test"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "That tests the Achilles tendon.",
-                "ar": "هذا يختبر Achilles tendon."
-              }
-            }
-          ]
-        },
-        {
-          "id": "k3",
-          "kind": "rehab",
-          "prompt": {
-            "en": "What is the core of a first-line programme?",
-            "ar": "ما جوهر البرنامج الأولي؟"
-          },
-          "options": [
-            {
-              "id": "a",
-              "text": {
-                "en": "Quadriceps and gluteal strengthening plus activity pacing",
-                "ar": "تقوية Quadriceps و Gluteus medius مع تنظيم النشاط"
-              },
-              "correct": true,
-              "evidence": {
-                "en": "Exercise and load management are the best-supported first-line care for knee Osteoarthritis.",
-                "ar": "التمرين وإدارة الحمل هما أفضل رعاية أولية مدعومة لـ Osteoarthritis الركبة."
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "en": "Passive stretching only",
-                "ar": "تمدد سلبي فقط"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Stretching alone does not build the strength that reduces load.",
-                "ar": "التمدد وحده لا يبني القوة التي تقلل الحمل."
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "en": "Bed rest until pain resolves",
-                "ar": "راحة بالفراش حتى يزول الألم"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Rest deconditions the muscle and worsens function.",
-                "ar": "الراحة تضعف العضلة وتزيد تدهور الوظيفة."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "en": "Immediate MRI before any exercise",
-                "ar": "MRI فوري قبل أي تمرين"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Imaging does not change first-line exercise management in a typical presentation.",
-                "ar": "التصوير لا يغيّر إدارة التمرين الأولية في الصورة النمطية."
-              }
-            }
-          ]
-        }
-      ]
+      {
+       "id": "c",
+       "text": {
+        "en": "Cross-body adduction test alone",
+        "ar": "Cross-body adduction test منفرداً"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "That test targets the Acromioclavicular joint and misses the cuff question.",
+        "ar": "هذا الاختبار يستهدف Acromioclavicular joint ولا يجيب عن سؤال الكفة."
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "Lachman test plus McMurray test",
+        "ar": "Lachman test مع McMurray test"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Both belong to the knee.",
+        "ar": "كلاهما يخص الركبة."
+       }
+      }
+     ]
     },
     {
-      "id": "case-knee-acl",
-      "title": {
-        "en": "Case 3: The knee that gave way on a pivot",
-        "ar": "الحالة 3: ركبة خذلته وهو بيلف"
+     "id": "s3",
+     "kind": "imaging",
+     "prompt": {
+      "en": "Which imaging sequence is most appropriate?",
+      "ar": "أي تسلسل تصوير هو الأنسب؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "MRI first, skip plain films",
+        "ar": "MRI أولاً وتخطي الأشعة العادية"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "MRI is sensitive, but plain films remain the first step to exclude fracture and arthritis.",
+        "ar": "MRI حساس لكن الأشعة العادية تبقى الخطوة الأولى لاستبعاد الكسر و Osteoarthritis."
+       }
       },
-      "summary": {
-        "en": "A 22-year-old footballer planted his right foot to change direction, felt a pop and was on the ground within seconds. The knee swelled within three hours. Three days later he walks with a limp and says the knee \"gives\" when he turns.",
-        "ar": "لاعب كرة قدم 22 سنة غرز رجله اليمين وهو بيغير اتجاهه، حس بـ pop ووقع على الأرض في ثواني. الركبة ورمت في أقل من تلات ساعات. بعد تلات أيام بيمشي بيعرج وبيقول إن الركبة \"بتخونه\" لما بيلف."
+      {
+       "id": "b",
+       "text": {
+        "en": "X-ray with AP, Scapular Y and Axillary views, then MRI",
+        "ar": "X-ray مع AP view و Scapular Y view و Axillary view ثم MRI"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Radiographs exclude bone pathology cheaply; MRI then grades the tear and retraction.",
+        "ar": "الأشعة تستبعد أمراض العظم بتكلفة منخفضة، ثم يحدد MRI درجة التمزق والتراجع."
+       }
       },
-      "steps": [
-        {
-          "id": "k1",
-          "kind": "history",
-          "prompt": {
-            "en": "Which history detail raises suspicion of an ACL rupture rather than a meniscal tear?",
-            "ar": "أي تفصيلة في التاريخ المرضي ترفع الشك في ACL rupture أكتر من Meniscal tear؟"
-          },
-          "options": [
-            {
-              "id": "a",
-              "text": {
-                "en": "A pop at the moment of injury, swelling within a few hours, and giving way when turning",
-                "ar": "سماع pop وقت الإصابة، ورم في خلال ساعات، وخيانة الركبة عند اللف"
-              },
-              "correct": true,
-              "evidence": {
-                "en": "A pop with a fast haemarthrosis and pivot instability is the classic acute ACL picture. The swelling is blood inside the joint, which fills quickly; a meniscal tear usually swells slowly over a day or more.",
-                "ar": "الـ pop مع haemarthrosis سريع وعدم ثبات عند اللف هو الصورة الكلاسيكية للـ acute ACL. الورم دم داخل المفصل وبيتجمّع بسرعة؛ الـ meniscal tear عادةً بيورم ببطء على مدار يوم أو أكتر."
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "en": "Swelling that appeared the next morning",
-                "ar": "ورم ظهر تاني يوم الصبح"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Slow swelling suggests a reactive effusion, more in keeping with meniscal or chondral irritation than an acute haemarthrosis.",
-                "ar": "الورم البطيء يوحي بـ reactive effusion، أقرب لتهيج meniscal أو chondral من haemarthrosis حاد."
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "en": "Pain exactly on the joint line with true locking",
-                "ar": "ألم بالظبط على خط المفصل مع locking حقيقي"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Joint-line pain with locking points at a meniscal tear, not at the ligament itself.",
-                "ar": "ألم خط المفصل مع locking بيوجّه للـ meniscal tear مش للرباط نفسه."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "en": "Pain only at the end of full flexion",
-                "ar": "ألم بس في آخر الثني الكامل"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "End-range pain is non-specific and appears in patellofemoral pain, fat-pad irritation and meniscal tears alike.",
-                "ar": "ألم آخر المدى غير نوعي وبيظهر في patellofemoral pain و fat-pad irritation و meniscal tears بنفس الدرجة."
-              }
-            }
-          ]
-        },
-        {
-          "id": "k2",
-          "kind": "tests",
-          "prompt": {
-            "en": "Which clinical test gives you the most information in this first visit?",
-            "ar": "أي اختبار في العيادة بيديك أكبر معلومة في أول زيارة؟"
-          },
-          "options": [
-            {
-              "id": "a",
-              "text": {
-                "en": "Lachman test at about 20-30 degrees of flexion",
-                "ar": "Lachman test عند 20-30 درجة ثني"
-              },
-              "correct": true,
-              "evidence": {
-                "en": "Lachman is the most sensitive clinical test for an ACL rupture and stays reliable in an acute, swollen, guarded knee, because the hamstrings cannot splint the tibia at that angle.",
-                "ar": "Lachman أكتر اختبار حساس للـ ACL rupture ويفضل موثوق في الركبة الحادة المتورمة والمتحفظة، لأن الـ hamstrings مش قادرة تثبّت الـ tibia في الزاوية دي."
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "en": "Anterior drawer at 90 degrees of flexion",
-                "ar": "Anterior drawer عند 90 درجة ثني"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "It tests the same ligament but hamstring guarding and the effusion make it less reliable in the acute knee.",
-                "ar": "بيختبر نفس الرباط لكن الـ hamstring guarding والـ effusion بيقللوا دقته في الركبة الحادة."
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "en": "Pivot shift test in the first week",
-                "ar": "Pivot shift test في أول أسبوع"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Pivot shift is highly specific but painful and hard to elicit while the knee is swollen and the patient is guarding. It is more useful once swelling settles or under anaesthesia.",
-                "ar": "الـ Pivot shift عالي الـ specificity لكنه مؤلم وصعب استثارته والركبة متورمة والمريض متحفظ. أنفع بعد ما الورم يهدى أو تحت التخدير."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "en": "McMurray test as the only test",
-                "ar": "McMurray test كاختبار وحيد"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "McMurray looks for a meniscal tear and says nothing about the ligament that is the main question here.",
-                "ar": "McMurray بيدوّر على meniscal tear ومش بيقول حاجة عن الرباط اللي هو السؤال الأساسي هنا."
-              }
-            }
-          ]
-        },
-        {
-          "id": "k3",
-          "kind": "differential",
-          "prompt": {
-            "en": "In a pivoting injury like this, which structure is most often injured together with the ACL?",
-            "ar": "في إصابة لف زي دي، أنهي تركيب بيتأذى مع الـ ACL أكتر من غيره؟"
-          },
-          "options": [
-            {
-              "id": "a",
-              "text": {
-                "en": "The lateral meniscus",
-                "ar": "الـ Lateral meniscus"
-              },
-              "correct": true,
-              "evidence": {
-                "en": "In acute ACL ruptures the lateral meniscus is the usual companion injury; the medial meniscus becomes the common one later, in a chronically unstable knee.",
-                "ar": "في الـ acute ACL ruptures الـ lateral meniscus هو الرفيق المعتاد؛ الـ medial meniscus بيبقى الأشهر بعد كده، في الركبة المزمنة غير المستقرة."
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "en": "The medial meniscus, always",
-                "ar": "الـ Medial meniscus دايماً"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Medial meniscal tears dominate in chronic ACL deficiency, not in the acute injury.",
-                "ar": "تمزقات الـ medial meniscus بتغلب في الـ chronic ACL deficiency مش في الإصابة الحادة."
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "en": "The patellar tendon",
-                "ar": "الـ Patellar tendon"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Patellar tendon rupture follows a different mechanism: a strong quadriceps contraction against a loaded, flexed knee, with a high patella and inability to straight-leg raise.",
-                "ar": "تمزق الـ patellar tendon ميكانيزم مختلف: انقباض quadriceps قوي على ركبة مثنية ومحمّلة، مع patella عالية وعدم قدرة على رفع الساق المستقيم."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "en": "The posterior cruciate ligament",
-                "ar": "الـ Posterior cruciate ligament"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "PCL injuries come from a direct blow to the front of the tibia, such as a dashboard injury, not from a pivot.",
-                "ar": "إصابات الـ PCL بتيجي من ضربة مباشرة على مقدمة الـ tibia زي dashboard injury، مش من اللف."
-              }
-            }
-          ]
-        },
-        {
-          "id": "k4",
-          "kind": "imaging",
-          "prompt": {
-            "en": "What imaging do you order, and when?",
-            "ar": "تطلب أنهي تصوير، وإمتى؟"
-          },
-          "options": [
-            {
-              "id": "a",
-              "text": {
-                "en": "Plain radiographs now to exclude a fracture, then MRI to confirm the ligament and look for meniscal and chondral damage",
-                "ar": "أشعة عادية دلوقتي لاستبعاد الكسر، وبعدين MRI لتأكيد الرباط والبحث عن إصابة meniscal و chondral"
-              },
-              "correct": true,
-              "evidence": {
-                "en": "Radiographs are cheap and exclude a fracture or a Segond avulsion; MRI then shows the ligament and the associated injuries that change the plan. In a young athlete MRI is worth doing before reconstruction.",
-                "ar": "الأشعة رخيصة وبتستبعد الكسر أو Segond avulsion؛ بعدها الـ MRI بيوضّح الرباط والإصابات المصاحبة اللي بتغيّر الخطة. في لاعب صغير الـ MRI مستحق قبل الـ reconstruction."
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "en": "MRI in the emergency department on day one",
-                "ar": "MRI في الطوارئ في أول يوم"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "An MRI in the first days is readable but the haemarthrosis and pain make the examination difficult, and it delays nothing that cannot wait for a clinic appointment.",
-                "ar": "الـ MRI في أول أيام بيكون مقروء لكن الـ haemarthrosis والألم بيصعّبوا الفحص، ومش بيوفّر وقت في حاجة مستعجلة."
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "en": "Ultrasound of the knee",
-                "ar": "Ultrasound على الركبة"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Ultrasound shows effusion, tendons and ligaments near the surface, but it cannot reliably show the ACL inside the joint.",
-                "ar": "الـ Ultrasound بيوضّح الـ effusion والأوتار والأربطة السطحية، لكنه مش بيعرض الـ ACL جوه المفصل بشكل موثوق."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "en": "No imaging unless he wants surgery",
-                "ar": "مفيش تصوير إلا لو عايز جراحة"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Rehabilitation planning, the meniscal question and the athlete's own decisions all need the diagnosis confirmed first.",
-                "ar": "خطة الـ rehabilitation وسؤال الـ meniscus وقرار اللاعب نفسه كلهم محتاجين تشخيص مؤكد الأول."
-              }
-            }
-          ]
-        },
-        {
-          "id": "k5",
-          "kind": "rehab",
-          "prompt": {
-            "en": "What is the first target of rehabilitation in the first two weeks?",
-            "ar": "إيه أول هدف في الـ rehabilitation في أول أسبوعين؟"
-          },
-          "options": [
-            {
-              "id": "a",
-              "text": {
-                "en": "Control the effusion and get full passive extension with a quadriceps that fires",
-                "ar": "السيطرة على الـ effusion والوصول لبسط سلبي كامل مع quadriceps بيشتغل"
-              },
-              "correct": true,
-              "evidence": {
-                "en": "Effusion inhibits the quadriceps, and lost extension is the deficit that is hardest to win back later. Both come before strength and before any running.",
-                "ar": "الـ effusion بيثبّط الـ quadriceps، وفقدان البسط هو النقص الأصعب في استرجاعه بعدين. الاتنين قبل القوة وقبل أي جري."
-              }
-            },
-            {
-              "id": "b",
-              "text": {
-                "en": "Cutting and agility drills as soon as pain allows",
-                "ar": "تدريبات الـ cutting والـ agility أول ما الألم يسمح"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Plyometric and cutting work needs a quiet knee, full extension and near-symmetrical quadriceps strength first.",
-                "ar": "شغل الـ plyometric والـ cutting محتاج ركبة هادية وبسط كامل وقوة quadriceps شبه متساوية الأول."
-              }
-            },
-            {
-              "id": "c",
-              "text": {
-                "en": "Heavy open-chain resisted extension from 90 degrees in week one",
-                "ar": "Open-chain resisted extension تقيل من 90 درجة في الأسبوع الأول"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Heavy open-chain work from deep flexion loads the graft and the patellofemoral joint early; it is introduced later and in a controlled range.",
-                "ar": "الشغل الـ open-chain التقيل من ثني عميق بيحمّل الـ graft والـ patellofemoral joint بدري؛ بيتأجل وبيبدأ بمدى محدد."
-              }
-            },
-            {
-              "id": "d",
-              "text": {
-                "en": "Return to play when the knee is pain-free",
-                "ar": "العودة للملعب لما الركبة تبقى بدون ألم"
-              },
-              "correct": false,
-              "evidence": {
-                "en": "Pain-free is not a criterion. Return needs full range, strength symmetry, hop-test symmetry and a psychological readiness check, usually nine months or more after reconstruction.",
-                "ar": "خلوّها من الألم مش معيار. العودة محتاجة مدى كامل وتماثل قوة وتماثل hop tests وفحص جاهزية نفسية، وغالباً تسع شهور أو أكتر بعد الـ reconstruction."
-              }
-            }
-          ]
-        }
-      ]
+      {
+       "id": "c",
+       "text": {
+        "en": "Ultrasound only",
+        "ar": "Ultrasound فقط"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Ultrasound is operator dependent and does not show bone or the Labrum well.",
+        "ar": "Ultrasound يعتمد على المهارة ولا يظهر العظم أو Labrum جيداً."
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "Bone scan",
+        "ar": "Bone scan"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "A bone scan adds little to this presentation.",
+        "ar": "Bone scan يضيف القليل في هذه الصورة."
+       }
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "kind": "differential",
+     "prompt": {
+      "en": "MRI shows a full-thickness Supraspinatus tear with 1 cm retraction. What is the most accurate clinical label?",
+      "ar": "يُظهر MRI تمزقاً كاملاً في Supraspinatus بتراجع 1 سم. ما أدق وصف سريري؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Rotator cuff tear with related shoulder pain",
+        "ar": "Rotator cuff tear مع ألم كتف مرتبط"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Imaging and symptoms are combined; many tears are asymptomatic, so the label stays clinical.",
+        "ar": "يُجمع بين التصوير والأعراض، فكثير من التمزقات بلا أعراض، لذا يبقى الوصف سريرياً."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Impingement syndrome",
+        "ar": "Impingement syndrome"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "The impingement model does not explain a full-thickness tear and is being retired as a diagnosis.",
+        "ar": "نموذج Impingement لا يفسر تمزقاً كاملاً ويُسحب تدريجياً كتشخيص."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Adhesive capsulitis",
+        "ar": "Adhesive capsulitis"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Passive range is preserved, which argues against capsular restriction.",
+        "ar": "المدى السلبي محفوظ، وهذا ضد تقييد المحفظة."
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "Cervical Radiculopathy",
+        "ar": "Cervical Radiculopathy"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "There is no arm pain pattern or neurological finding to support it.",
+        "ar": "لا يوجد نمط ألم ذراعي أو علامة عصبية تدعمه."
+       }
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "kind": "rehab",
+     "prompt": {
+      "en": "What is the best initial rehab plan?",
+      "ar": "ما أفضل خطة تأهيل أولية؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Immediate heavy overhead strengthening",
+        "ar": "تقوية ثقيلة فورية فوق الرأس"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Loading above current tolerance usually flares the tendon and reduces adherence.",
+        "ar": "التحميل فوق التحمل الحالي يزيد تهيج الوتر ويقلل الالتزام."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Isometric loading, scapular control, sleep positioning, then progressive resistance",
+        "ar": "تحميل ثابت (Isometric) وتحكم كتفي ووضعية نوم ثم مقاومة تدريجية"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Start below the irritability threshold and progress load with a 24-hour flare-up rule.",
+        "ar": "ابدأ تحت عتبة التهيج وزد الحمل بقاعدة التفاقم خلال 24 ساعة."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Six weeks of complete rest",
+        "ar": "راحة تامة ستة أسابيع"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Rest reduces tendon load tolerance and does not reverse the weakness.",
+        "ar": "الراحة تقلل تحمل الوتر ولا تعكس الضعف."
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "Refer for surgery before any trial of loading",
+        "ar": "إحالة للجراحة قبل تجربة التحميل"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Most people improve with loading; surgery is considered after a supervised trial.",
+        "ar": "معظم المرضى يتحسنون بالتحميل، وتُدرس الجراحة بعد تجربة مُشرفة."
+       }
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "case-knee-oa",
+   "title": {
+    "en": "Case 2: Knee pain in a 60-year-old",
+    "ar": "الحالة 2: ألم ركبة في مريض 60 عاماً"
+   },
+   "summary": {
+    "en": "Six months of medial knee pain, morning stiffness under 30 minutes, pain on stairs.",
+    "ar": "ستة أشهر من ألم داخلي في الركبة مع تيبس صباحي أقل من 30 دقيقة وألم عند صعود السلم."
+   },
+   "steps": [
+    {
+     "id": "k1",
+     "kind": "history",
+     "prompt": {
+      "en": "Which feature best supports a mechanical knee presentation?",
+      "ar": "أي عنصر يدعم أكثر وجود مشكلة ميكانيكية في الركبة؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Morning stiffness under 30 minutes that eases with movement",
+        "ar": "تيبس صباحي أقل من 30 دقيقة يتحسن بالحركة"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Short morning stiffness with movement ease fits mechanical knee pain better than inflammatory arthritis.",
+        "ar": "التيبس الصباحي القصير الذي يتحسن بالحركة يناسب الألم الميكانيكي أكثر من التهاب المفاصل الالتهابي."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Fever and hot swollen joint",
+        "ar": "حرارة ومفصل ساخن متورم"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "That suggests infection or an inflammatory flare, which needs urgent review.",
+        "ar": "هذا يشير إلى عدوى أو تفاقم التهابي ويحتاج مراجعة عاجلة."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Pain in multiple small joints of the hands",
+        "ar": "ألم في مفاصل صغيرة متعددة باليدين"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "A polyarticular pattern points away from a local knee problem.",
+        "ar": "النمط متعدد المفاصل يبعد عن مشكلة ركبة موضعية."
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "Weight loss and night sweats",
+        "ar": "نقص وزن وتعرق ليلي"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Systemic features raise concern for other pathology.",
+        "ar": "العلامات الجهازية تثير القلق من أمراض أخرى."
+       }
+      }
+     ]
+    },
+    {
+     "id": "k2",
+     "kind": "tests",
+     "prompt": {
+      "en": "Which test set screens the knee most efficiently?",
+      "ar": "أي مجموعة اختبارات تفحص الركبة بكفاءة أكبر؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Lachman test, McMurray test, joint line palpation",
+        "ar": "Lachman test و McMurray test وجس خط المفصل"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "This covers ligament, meniscus and joint line tenderness in one pass.",
+        "ar": "هذا يغطي الرباط و Meniscus وألم خط المفصل في مرة واحدة."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Neer test and Hawkins-Kennedy test",
+        "ar": "Neer test و Hawkins-Kennedy test"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Both are shoulder tests.",
+        "ar": "كلاهما اختبار للكتف."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Trendelenburg test only",
+        "ar": "Trendelenburg test فقط"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "It assesses hip abductor control, not knee structures.",
+        "ar": "يقيس تحكم مبعدات الورك وليس بنى الركبة."
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "Thompson test",
+        "ar": "Thompson test"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "That tests the Achilles tendon.",
+        "ar": "هذا يختبر Achilles tendon."
+       }
+      }
+     ]
+    },
+    {
+     "id": "k3",
+     "kind": "rehab",
+     "prompt": {
+      "en": "What is the core of a first-line programme?",
+      "ar": "ما جوهر البرنامج الأولي؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Quadriceps and gluteal strengthening plus activity pacing",
+        "ar": "تقوية Quadriceps و Gluteus medius مع تنظيم النشاط"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Exercise and load management are the best-supported first-line care for knee Osteoarthritis.",
+        "ar": "التمرين وإدارة الحمل هما أفضل رعاية أولية مدعومة لـ Osteoarthritis الركبة."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Passive stretching only",
+        "ar": "تمدد سلبي فقط"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Stretching alone does not build the strength that reduces load.",
+        "ar": "التمدد وحده لا يبني القوة التي تقلل الحمل."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Bed rest until pain resolves",
+        "ar": "راحة بالفراش حتى يزول الألم"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Rest deconditions the muscle and worsens function.",
+        "ar": "الراحة تضعف العضلة وتزيد تدهور الوظيفة."
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "Immediate MRI before any exercise",
+        "ar": "MRI فوري قبل أي تمرين"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Imaging does not change first-line exercise management in a typical presentation.",
+        "ar": "التصوير لا يغيّر إدارة التمرين الأولية في الصورة النمطية."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "case-knee-acl",
+   "title": {
+    "en": "Case 3: The knee that gave way on a pivot",
+    "ar": "الحالة 3: ركبة خذلته وهو بيلف"
+   },
+   "summary": {
+    "en": "A 22-year-old footballer planted his right foot to change direction, felt a pop and was on the ground within seconds. The knee swelled within three hours. Three days later he walks with a limp and says the knee \"gives\" when he turns.",
+    "ar": "لاعب كرة قدم 22 سنة غرز رجله اليمين وهو بيغير اتجاهه، حس بـ pop ووقع على الأرض في ثواني. الركبة ورمت في أقل من تلات ساعات. بعد تلات أيام بيمشي بيعرج وبيقول إن الركبة \"بتخونه\" لما بيلف."
+   },
+   "steps": [
+    {
+     "id": "k1",
+     "kind": "history",
+     "prompt": {
+      "en": "Which history detail raises suspicion of an ACL rupture rather than a meniscal tear?",
+      "ar": "أي تفصيلة في التاريخ المرضي ترفع الشك في ACL rupture أكتر من Meniscal tear؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "A pop at the moment of injury, swelling within a few hours, and giving way when turning",
+        "ar": "سماع pop وقت الإصابة، ورم في خلال ساعات، وخيانة الركبة عند اللف"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "A pop with a fast haemarthrosis and pivot instability is the classic acute ACL picture. The swelling is blood inside the joint, which fills quickly; a meniscal tear usually swells slowly over a day or more.",
+        "ar": "الـ pop مع haemarthrosis سريع وعدم ثبات عند اللف هو الصورة الكلاسيكية للـ acute ACL. الورم دم داخل المفصل وبيتجمّع بسرعة؛ الـ meniscal tear عادةً بيورم ببطء على مدار يوم أو أكتر."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Swelling that appeared the next morning",
+        "ar": "ورم ظهر تاني يوم الصبح"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Slow swelling suggests a reactive effusion, more in keeping with meniscal or chondral irritation than an acute haemarthrosis.",
+        "ar": "الورم البطيء يوحي بـ reactive effusion، أقرب لتهيج meniscal أو chondral من haemarthrosis حاد."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Pain exactly on the joint line with true locking",
+        "ar": "ألم بالظبط على خط المفصل مع locking حقيقي"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Joint-line pain with locking points at a meniscal tear, not at the ligament itself.",
+        "ar": "ألم خط المفصل مع locking بيوجّه للـ meniscal tear مش للرباط نفسه."
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "Pain only at the end of full flexion",
+        "ar": "ألم بس في آخر الثني الكامل"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "End-range pain is non-specific and appears in patellofemoral pain, fat-pad irritation and meniscal tears alike.",
+        "ar": "ألم آخر المدى غير نوعي وبيظهر في patellofemoral pain و fat-pad irritation و meniscal tears بنفس الدرجة."
+       }
+      }
+     ]
+    },
+    {
+     "id": "k2",
+     "kind": "tests",
+     "prompt": {
+      "en": "Which clinical test gives you the most information in this first visit?",
+      "ar": "أي اختبار في العيادة بيديك أكبر معلومة في أول زيارة؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Lachman test at about 20-30 degrees of flexion",
+        "ar": "Lachman test عند 20-30 درجة ثني"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Lachman is the most sensitive clinical test for an ACL rupture and stays reliable in an acute, swollen, guarded knee, because the hamstrings cannot splint the tibia at that angle.",
+        "ar": "Lachman أكتر اختبار حساس للـ ACL rupture ويفضل موثوق في الركبة الحادة المتورمة والمتحفظة، لأن الـ hamstrings مش قادرة تثبّت الـ tibia في الزاوية دي."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Anterior drawer at 90 degrees of flexion",
+        "ar": "Anterior drawer عند 90 درجة ثني"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "It tests the same ligament but hamstring guarding and the effusion make it less reliable in the acute knee.",
+        "ar": "بيختبر نفس الرباط لكن الـ hamstring guarding والـ effusion بيقللوا دقته في الركبة الحادة."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Pivot shift test in the first week",
+        "ar": "Pivot shift test في أول أسبوع"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Pivot shift is highly specific but painful and hard to elicit while the knee is swollen and the patient is guarding. It is more useful once swelling settles or under anaesthesia.",
+        "ar": "الـ Pivot shift عالي الـ specificity لكنه مؤلم وصعب استثارته والركبة متورمة والمريض متحفظ. أنفع بعد ما الورم يهدى أو تحت التخدير."
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "McMurray test as the only test",
+        "ar": "McMurray test كاختبار وحيد"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "McMurray looks for a meniscal tear and says nothing about the ligament that is the main question here.",
+        "ar": "McMurray بيدوّر على meniscal tear ومش بيقول حاجة عن الرباط اللي هو السؤال الأساسي هنا."
+       }
+      }
+     ]
+    },
+    {
+     "id": "k3",
+     "kind": "differential",
+     "prompt": {
+      "en": "In a pivoting injury like this, which structure is most often injured together with the ACL?",
+      "ar": "في إصابة لف زي دي، أنهي تركيب بيتأذى مع الـ ACL أكتر من غيره؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "The lateral meniscus",
+        "ar": "الـ Lateral meniscus"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "In acute ACL ruptures the lateral meniscus is the usual companion injury; the medial meniscus becomes the common one later, in a chronically unstable knee.",
+        "ar": "في الـ acute ACL ruptures الـ lateral meniscus هو الرفيق المعتاد؛ الـ medial meniscus بيبقى الأشهر بعد كده، في الركبة المزمنة غير المستقرة."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "The medial meniscus, always",
+        "ar": "الـ Medial meniscus دايماً"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Medial meniscal tears dominate in chronic ACL deficiency, not in the acute injury.",
+        "ar": "تمزقات الـ medial meniscus بتغلب في الـ chronic ACL deficiency مش في الإصابة الحادة."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "The patellar tendon",
+        "ar": "الـ Patellar tendon"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Patellar tendon rupture follows a different mechanism: a strong quadriceps contraction against a loaded, flexed knee, with a high patella and inability to straight-leg raise.",
+        "ar": "تمزق الـ patellar tendon ميكانيزم مختلف: انقباض quadriceps قوي على ركبة مثنية ومحمّلة، مع patella عالية وعدم قدرة على رفع الساق المستقيم."
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "The posterior cruciate ligament",
+        "ar": "الـ Posterior cruciate ligament"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "PCL injuries come from a direct blow to the front of the tibia, such as a dashboard injury, not from a pivot.",
+        "ar": "إصابات الـ PCL بتيجي من ضربة مباشرة على مقدمة الـ tibia زي dashboard injury، مش من اللف."
+       }
+      }
+     ]
+    },
+    {
+     "id": "k4",
+     "kind": "imaging",
+     "prompt": {
+      "en": "What imaging do you order, and when?",
+      "ar": "تطلب أنهي تصوير، وإمتى؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Plain radiographs now to exclude a fracture, then MRI to confirm the ligament and look for meniscal and chondral damage",
+        "ar": "أشعة عادية دلوقتي لاستبعاد الكسر، وبعدين MRI لتأكيد الرباط والبحث عن إصابة meniscal و chondral"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Radiographs are cheap and exclude a fracture or a Segond avulsion; MRI then shows the ligament and the associated injuries that change the plan. In a young athlete MRI is worth doing before reconstruction.",
+        "ar": "الأشعة رخيصة وبتستبعد الكسر أو Segond avulsion؛ بعدها الـ MRI بيوضّح الرباط والإصابات المصاحبة اللي بتغيّر الخطة. في لاعب صغير الـ MRI مستحق قبل الـ reconstruction."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "MRI in the emergency department on day one",
+        "ar": "MRI في الطوارئ في أول يوم"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "An MRI in the first days is readable but the haemarthrosis and pain make the examination difficult, and it delays nothing that cannot wait for a clinic appointment.",
+        "ar": "الـ MRI في أول أيام بيكون مقروء لكن الـ haemarthrosis والألم بيصعّبوا الفحص، ومش بيوفّر وقت في حاجة مستعجلة."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Ultrasound of the knee",
+        "ar": "Ultrasound على الركبة"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Ultrasound shows effusion, tendons and ligaments near the surface, but it cannot reliably show the ACL inside the joint.",
+        "ar": "الـ Ultrasound بيوضّح الـ effusion والأوتار والأربطة السطحية، لكنه مش بيعرض الـ ACL جوه المفصل بشكل موثوق."
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "No imaging unless he wants surgery",
+        "ar": "مفيش تصوير إلا لو عايز جراحة"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Rehabilitation planning, the meniscal question and the athlete's own decisions all need the diagnosis confirmed first.",
+        "ar": "خطة الـ rehabilitation وسؤال الـ meniscus وقرار اللاعب نفسه كلهم محتاجين تشخيص مؤكد الأول."
+       }
+      }
+     ]
+    },
+    {
+     "id": "k5",
+     "kind": "rehab",
+     "prompt": {
+      "en": "What is the first target of rehabilitation in the first two weeks?",
+      "ar": "إيه أول هدف في الـ rehabilitation في أول أسبوعين؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Control the effusion and get full passive extension with a quadriceps that fires",
+        "ar": "السيطرة على الـ effusion والوصول لبسط سلبي كامل مع quadriceps بيشتغل"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Effusion inhibits the quadriceps, and lost extension is the deficit that is hardest to win back later. Both come before strength and before any running.",
+        "ar": "الـ effusion بيثبّط الـ quadriceps، وفقدان البسط هو النقص الأصعب في استرجاعه بعدين. الاتنين قبل القوة وقبل أي جري."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Cutting and agility drills as soon as pain allows",
+        "ar": "تدريبات الـ cutting والـ agility أول ما الألم يسمح"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Plyometric and cutting work needs a quiet knee, full extension and near-symmetrical quadriceps strength first.",
+        "ar": "شغل الـ plyometric والـ cutting محتاج ركبة هادية وبسط كامل وقوة quadriceps شبه متساوية الأول."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Heavy open-chain resisted extension from 90 degrees in week one",
+        "ar": "Open-chain resisted extension تقيل من 90 درجة في الأسبوع الأول"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Heavy open-chain work from deep flexion loads the graft and the patellofemoral joint early; it is introduced later and in a controlled range.",
+        "ar": "الشغل الـ open-chain التقيل من ثني عميق بيحمّل الـ graft والـ patellofemoral joint بدري؛ بيتأجل وبيبدأ بمدى محدد."
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "Return to play when the knee is pain-free",
+        "ar": "العودة للملعب لما الركبة تبقى بدون ألم"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Pain-free is not a criterion. Return needs full range, strength symmetry, hop-test symmetry and a psychological readiness check, usually nine months or more after reconstruction.",
+        "ar": "خلوّها من الألم مش معيار. العودة محتاجة مدى كامل وتماثل قوة وتماثل hop tests وفحص جاهزية نفسية، وغالباً تسع شهور أو أكتر بعد الـ reconstruction."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "case-neuro-stroke",
+   "title": {
+    "en": "Case 1: Right hemiplegia on day three",
+    "ar": "الحالة 1: شلل نصفي أيمن في اليوم الثالث"
+   },
+   "summary": {
+    "en": "A 62-year-old man with left middle cerebral artery stroke, day three. He sits with the right arm hanging and complains of shoulder pain when the nurse moves him.",
+    "ar": "رجل 62 سنة بجلطة في الشريان الأوسط الأيسر، اليوم الثالث. قاعد والذراع اليمين مرتخية وبيشتكي من ألم في الكتف لما الممرضة تحركه."
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "assessment",
+     "prompt": {
+      "en": "What is the first thing to correct before any arm exercise?",
+      "ar": "إيه أول حاجة تتصحح قبل أي تمرين للذراع؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Support the hemiplegic arm and check for subluxation",
+        "ar": "نسند الذراع المشلولة ونفحص وجود انخلاع جزئي"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "An unsupported hemiplegic shoulder pulls on the capsule and the brachial plexus; pain and subluxation follow, and both block later training.",
+        "ar": "الكتف المشلول من غير سند بيشد المحفظة والضفيرة العضدية، فبييجي ألم وانخلاع جزئي، والاتنين بيوقفوا التدريب بعدين."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Start resisted biceps work straight away",
+        "ar": "نبدأ مقاومة على البايسبس فورًا"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Resistance on a flaccid arm with no scapular control trains compensation and increases pain.",
+        "ar": "المقاومة على ذراع مرتخية من غير تحكم في اللوح بتدرّب التعويض وتزود الألم."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Test full passive range through pain",
+        "ar": "نختبر المدى السلبي الكامل رغم الألم"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Forcing range into pain in the flaccid phase injures the shoulder and teaches the patient to guard.",
+        "ar": "الدخول بالمدى للألم في المرحلة المرتخية بيأذي الكتف وبيعلّم المريض الحذر الزايد."
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "kind": "plan",
+     "prompt": {
+      "en": "Which plan fits day three best?",
+      "ar": "أنهي خطة تناسب اليوم الثالث أكتر؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Sit out of bed, supported arm, task practice with the affected side, measure sitting balance",
+        "ar": "يقعد برة السرير، ذراع مسنودة، تدريب مهام بالناحية المصابة، وقياس توازن القعود"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Early task-specific practice with a protected shoulder is what the evidence supports in the first days.",
+        "ar": "التدريب المبكر على مهام مع حماية الكتف هو اللي بتدعمه الأدلة في الأيام الأولى."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Bed rest until tone returns",
+        "ar": "راحة في السرير لحد ما التوتر يرجع"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Waiting costs the window when neuroplastic change is easiest.",
+        "ar": "الانتظار بيضيع الفترة اللي التغيير العصبي فيها أسهل."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Only passive movements by the family",
+        "ar": "حركات سلبية بس من الأهل"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Passive work alone does not build the task practice that drives recovery.",
+        "ar": "الشغل السلبي لوحده مش بيبني تدريب المهام اللي بيحرك الشفاء."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "case-neuro-parkinson",
+   "title": {
+    "en": "Case 2: Freezing at the doorway",
+    "ar": "الحالة 2: تجمّد عند الباب"
+   },
+   "summary": {
+    "en": "A 71-year-old with Parkinson's freezes in doorways and has fallen twice in the last month, both times while turning.",
+    "ar": "مريض 71 سنة بباركنسون بيتجمد عند الأبواب ووقع مرتين الشهر اللي فات، الاتنين وقت اللف."
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "assessment",
+     "prompt": {
+      "en": "What do you assess first?",
+      "ar": "تقيّم إيه الأول؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Turning strategy and backward balance",
+        "ar": "استراتيجية اللف والتوازن الخلفي"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Both falls happened turning, so turning and the pull test are the highest-yield measures.",
+        "ar": "الوقعتين حصلوا وقت اللف، فاللف واختبار السحب أعلى فايدة في القياس."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Grip strength",
+        "ar": "قوة القبضة"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Grip does not explain freezing or falls in Parkinson's.",
+        "ar": "القبضة مش بتفسر التجمّد ولا السقوط في باركنسون."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Passive knee range",
+        "ar": "المدى السلبي للركبة"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Useful background, but not what the history points at.",
+        "ar": "مفيد كخلفية، بس مش اللي التاريخ بيشير له."
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "kind": "plan",
+     "prompt": {
+      "en": "Which intervention targets the freezing?",
+      "ar": "أنهي تدخل بيستهدف التجمّد؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "External cues and large-step practice through the doorway",
+        "ar": "إشارات خارجية وتدريب خطوة كبيرة من الباب"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Cueing and big-step practice reduce freezing and are supported by gait-focused trials.",
+        "ar": "الإشارات وتدريب الخطوة الكبيرة بيقللوا التجمّد ومدعومين بأبحاث المشي."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Fast walking on a treadmill without cues",
+        "ar": "مشي سريع على تريد ميل من غير إشارات"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Speed without a strategy increases freezing and fall risk in this picture.",
+        "ar": "السرعة من غير استراتيجية بتزود التجمّد وخطر السقوط في الصورة دي."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Strengthen only the arms",
+        "ar": "تقوية الذراعين بس"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Does not address the problem that causes the falls.",
+        "ar": "مش بيعالج المشكلة اللي بتسبب السقوط."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "case-neuro-sci",
+   "title": {
+    "en": "Case 3: Headache and sweating at T6",
+    "ar": "الحالة 3: صداع وعرق عند T6"
+   },
+   "summary": {
+    "en": "A man with a complete T6 injury becomes sweaty with a pounding headache during a transfer. Blood pressure is 178/104, his usual is 110/70.",
+    "ar": "مريض بإصابة كاملة عند T6 بيطلع عرق وصداع شديد أثناء النقل. الضغط 178/104 والمعتاد 110/70."
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "redflag",
+     "prompt": {
+      "en": "What is happening?",
+      "ar": "بيحصل إيه؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Autonomic dysreflexia: sit him up and find the trigger",
+        "ar": "Autonomic dysreflexia: اقعد المريض ودوّر على السبب"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Above T6 a noxious stimulus below the lesion causes vasoconstriction and a hypertensive crisis. Sitting up lowers pressure while the cause is found (bladder, bowel, skin, tight clothing).",
+        "ar": "فوق T6 أي منبه مؤلم تحت الإصابة بيعمل انقباض أوعية وأزمة ضغط. القعود بيقلل الضغط لحد ما نلاقي السبب (مثانة، أمعاء، جلد، هدوم ضيقة)."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "A panic attack, reassure and continue",
+        "ar": "نوبة هلع، طمّنه وكمّل"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Treating this as anxiety misses a hypertensive emergency.",
+        "ar": "التعامل معاها كقلق بيضيع أزمة ضغط حقيقية."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Give a hot drink and rest",
+        "ar": "اديله مشروب سخن واستريح"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Heat and delay both worsen it.",
+        "ar": "الحرارة والتأخير بيزودوا المشكلة."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "case-neuro-footdrop",
+   "title": {
+    "en": "Case 4: The foot that slaps the floor",
+    "ar": "الحالة 4: القدم اللي بتخبط في الأرض"
+   },
+   "summary": {
+    "en": "Three weeks after a knee operation a patient drags the right foot. He cannot dorsiflex or evert it, and the top of the foot is numb.",
+    "ar": "بعد تلات أسابيع من عملية ركبة، المريض بيجرّ قدمه اليمين. مش قادر يبسط ولا يقلب ظهر القدم، وظهر القدم مخدّر."
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "assessment",
+     "prompt": {
+      "en": "Which nerve is involved?",
+      "ar": "أنهي عصب مصاب؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Common peroneal nerve at the fibular neck",
+        "ar": "العصب الشظوي المشترك عند رقبة الشظية"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Foot drop with loss of eversion and numbness over the dorsum fits the common peroneal nerve, which is vulnerable where it winds round the fibular neck.",
+        "ar": "القدم الساقطة مع فقد القلب وتنميل ظهر القدم تناسب العصب الشظوي المشترك، وهو معرض للإصابة عند التفافه حول رقبة الشظية."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Tibial nerve",
+        "ar": "العصب الظنبوبي"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "A tibial lesion affects plantarflexion and the sole, not dorsiflexion.",
+        "ar": "إصابة الظنبوبي بتأثر أخمص القدم والباطن، مش البسط."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Femoral nerve",
+        "ar": "العصب الفخذي"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "A femoral lesion gives quadriceps weakness and loss of the knee jerk.",
+        "ar": "إصابة الفخذي بتدي ضعف Quadriceps وفقد منعكس الركبة."
+       }
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "kind": "plan",
+     "prompt": {
+      "en": "What protects the ankle while it recovers?",
+      "ar": "إيه اللي بيحمي الكاحل لحد ما يرجع؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Ankle-foot orthosis, range work, sensory retraining, and skin checks",
+        "ar": "دعامة كاحل وقدم، شغل مدى، إعادة تدريب إحساس، وفحص الجلد"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "The splint prevents equinus and falls, range keeps the joint usable, and numb skin must be checked before it is injured.",
+        "ar": "الدعامة بتمنع التسمك والسقوط، والمدى بيحفظ المفصل صالح، والجلد المخدّر لازم يتفحص قبل ما يتأذي."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Stretch the calf hard every day and walk barefoot",
+        "ar": "شد السمانة بقوة كل يوم وامشي حافي"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Barefoot walking with a drop foot invites falls and skin injury.",
+        "ar": "المشي حافي مع قدم ساقطة بيعرّض للسقوط وإصابة الجلد."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Rest the leg completely for six weeks",
+        "ar": "راحة تامة للساق ست أسابيع"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Rest loses range and strength that the recovery needs.",
+        "ar": "الراحة بتضيع مدى وقوة الشفاء محتاجهم."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "case-neuro-gbs",
+   "title": {
+    "en": "Case 5: Weakness that climbs",
+    "ar": "الحالة 5: ضعف بيطلع لفوق"
+   },
+   "summary": {
+    "en": "Two weeks after diarrhoea a 34-year-old has symmetrical leg weakness, absent ankle reflexes and tingling in both feet. Today he says he feels fine but his voice is quieter.",
+    "ar": "بعد أسبوعين من إسهال، مريض 34 سنة عنده ضعف متماثل في الرجلين، منعكسات كاحل غايبة، وتنميل في القدمين. النهاردة بيقول إنه كويس بس صوته بقى أهدى."
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "redflag",
+     "prompt": {
+      "en": "What must be measured now, before anything else?",
+      "ar": "إيه اللي لازم يتقاس دلوقتي قبل أي حاجة؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Vital capacity and bulbar signs",
+        "ar": "السعة الحيوية وعلامات الأعصاب البصلية"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "In Guillain-Barre respiratory failure comes before the patient feels breathless, and a quieter voice suggests bulbar involvement. Vital capacity decides escalation.",
+        "ar": "في جيلان باري الفشل التنفسي بييجي قبل ما المريض يحس بضيق النفس، وصوت أهدى بيشير لمشاركة بصلية. السعة الحيوية هي اللي بتحدد التصعيد."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Grip strength",
+        "ar": "قوة القبضة"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Grip does not detect the danger that kills in this disease.",
+        "ar": "القبضة مش بتكشف الخطر القاتل في المرض ده."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "A six-minute walk test",
+        "ar": "اختبار مشي ست دقايق"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Exertion testing is unsafe when respiratory reserve is falling.",
+        "ar": "اختبار مجهود غير آمن واحتياطي التنفس بينزل."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "case-neuro-ms",
+   "title": {
+    "en": "Case 6: Worse in the heat",
+    "ar": "الحالة 6: أسوأ في الحر"
+   },
+   "summary": {
+    "en": "A woman with relapsing-remitting MS reports that her leg weakness and blurred vision worsen after a hot shower and settle within an hour of cooling.",
+    "ar": "مريضة تصلب متعدد انتكاسي هدأة بتقول إن ضعف الرجل وتشوش الرؤية بيزيدوا بعد دش سخن ويهدوا في خلال ساعة من التبريد."
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "assessment",
+     "prompt": {
+      "en": "How do you read this?",
+      "ar": "تفسرها إزاي؟"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Uhthoff phenomenon, not a relapse: adjust the exercise environment",
+        "ar": "ظاهرة Uhthoff مش انتكاسة: نظّم بيئة التمرين"
+       },
+       "correct": true,
+       "evidence": {
+        "en": "Heat-sensitive symptoms that recover on cooling are Uhthoff. They still guide training: cool room, shorter sets, cooling before and after.",
+        "ar": "الأعراض الحساسة للحرارة اللي بترجع بالتبريد هي Uhthoff. وبرضه بتوجّه التدريب: مكان بارد، مجموعات أقصر، وتبريد قبل وبعد."
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Stop all exercise permanently",
+        "ar": "نوقف كل رياضة بشكل دائم"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Stopping costs strength, endurance and function that exercise protects.",
+        "ar": "التوقف بيضيع قوة وتحمل ووظيفة الرياضة بتحميها."
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Increase training intensity to push through",
+        "ar": "نزود الشدة عشان نتخطى الموضوع"
+       },
+       "correct": false,
+       "evidence": {
+        "en": "Pushing through heat worsens symptoms and fatigue.",
+        "ar": "الدفع مع الحرارة بيزود الأعراض والإجهاد."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
