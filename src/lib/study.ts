@@ -351,6 +351,8 @@ export async function studySection(
     signal?: AbortSignal
     parts?: StudyPart[]
     onProgress?: (progress: StudyProgress) => void
+    /** Fires after each part lands, with everything merged so far. */
+    onPart?: (partial: SectionStudy) => void
   } = {},
 ): Promise<StudyResult> {
   const wanted = options.parts && options.parts.length ? options.parts : ALL_STUDY_PARTS
@@ -388,6 +390,14 @@ export async function studySection(
         answers[index] = parseStudyJson(reply.text)
         done.count += 1
         options.onProgress?.({ part: done.count, parts: part.count })
+        const soFar = answers.filter(Boolean)
+        if (soFar.length) {
+          try {
+            options.onPart?.(mergeStudies(section, soFar))
+          } catch {
+            /* a partial pack is a bonus, never a reason to fail the run */
+          }
+        }
         break
       } catch (error) {
         attempt += 1

@@ -123,6 +123,10 @@ export function StudyView() {
       try {
         const result = await studySection(section as PdfSection, lecture.title, {
           parts,
+          onPart: (partial) => {
+            setStudies((current) => ({ ...current, [section.id]: partial }))
+            setOpenSection(section.id)
+          },
           onProgress: (step) => {
             const parts = step.parts > 1 ? ` · ${step.part}/${step.parts}` : ''
             const retry = step.retrying ? ` · ${t('studyRetrying')}` : ''
