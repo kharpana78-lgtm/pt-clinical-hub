@@ -58,11 +58,11 @@ Ordered as received. Status updated as each closes.
 |---|---|---|---|
 | 13 | Site | Mixed numeral systems: landing Arabic-Indic, region pages Latin, Latin digits inside Arabic headings. | open |
 | 14 | Header | Search placeholder clipped vertically. | open |
-| 15 | Right rail | Labels truncate at desktop ("تشريح ثلاثي الأ...", "البطاقات التعليمي..."). | open |
+| 15 | Right rail | Labels truncated at desktop. | fixed (d82b4e0): labels wrap; zero clipped labels measured |
 | 16 | 3D / regions | 3D control row wraps "إعادة العرض" onto its own line; region pages show the quick/full toggle twice. | open |
-| 17 | #/region/neuro/tests | Empty h3. | open |
+| 17 | #/region/neuro/tests | Empty h3. | fixed (data repair): two headings, none empty |
 | 18 | Header | Shows "⌘K" on an iPad-targeted site. | open |
-| 19 | 3D search | Suggestions duplicate the label ("Tibia · Tibia"). | open |
+| 19 | 3D search | Suggestions duplicated the label. | fixed (a3284fd) |
 
 ### Verified correct, do not re-check
 58 = 24 quiz + 34 flashcards; 70 papers in library.json; every region card count matches its tabs; all 70 DOIs resolve; quiz per-option explanations, flashcard deck switching, library folders, sync badge and reload persistence.
@@ -73,5 +73,5 @@ Ordered as received. Status updated as each closes.
 |---|---|---|---|
 | 20 | 3D panel | Muscle detail missing for parts of muscles ("Acromial part of deltoid"). | fixed (9e40269): qualifier stripping plus containment fallback; 81 of 264 muscle structures resolve, 183 have no entry and the panel says so |
 | 21 | 3D | Canvas clicks selected bones rather than muscles. | fixed (9e40269): nearest muscle hit wins when the muscle layer is on; verified on the upper chest |
-| 22 | 3D | Two clicks on the thigh selected nothing. | open - not reproduced yet |
+| 22 | 3D | Thigh clicks selected nothing. | fixed (69c53dd): not reproducible after the picking change; testing it exposed and fixed stale isolation showing two different structures in one panel |
 | 23 | #/study | Provider timeout inside the edge function cannot be deployed: the Supabase token is rejected and the dashboard session belongs to another account. | open - needs a fresh token |
