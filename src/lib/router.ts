@@ -1,7 +1,7 @@
 import type { RegionId, RegionTab } from '../types'
 
 export type Chip = 'all' | 'research' | 'books' | '3d' | 'cases' | 'library'
-export type View = 'region' | 'search' | 'flashcards' | 'quiz' | 'library' | 'case'
+export type View = 'region' | 'search' | 'flashcards' | 'quiz' | 'library' | 'case' | 'study'
 
 export interface Route {
   view: View
@@ -43,6 +43,7 @@ export function parseRoute(hash: string): Route {
   else if (view === 'flashcards') route.view = 'flashcards'
   else if (view === 'quiz') route.view = 'quiz'
   else if (view === 'library') route.view = 'library'
+  else if (view === 'study') route.view = 'study'
   else if (view === 'case') {
     route.view = 'case'
     route.caseId = a ?? ''
@@ -69,6 +70,8 @@ export function routeToHash(route: Route): string {
       return '#/quiz'
     case 'library':
       return '#/library'
+    case 'study':
+      return '#/study'
     case 'case':
       return route.caseId ? `#/case/${route.caseId}` : '#/case'
     default:

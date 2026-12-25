@@ -75,8 +75,12 @@ export function sectionise(pages: PdfPage[]): PdfSection[] {
 
 export async function extractPdf(file: File): Promise<ExtractedLecture> {
   const pdfjs = await import('pdfjs-dist')
-  const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url')
-  pdfjs.GlobalWorkerOptions.workerSrc = (worker as { default: string }).default
+  // The worker is inlined as text and started from a blob URL: that keeps the
+  // single-file build (iPad, opened from Files) working with no server and no
+  // second request.
+  const workerSource = await import('pdfjs-dist/build/pdf.worker.min.mjs?raw')
+  const blob = new Blob([workerSource.default], { type: 'text/javascript' })
+  pdfjs.GlobalWorkerOptions.workerSrc = URL.createObjectURL(blob)
 
   const data = new Uint8Array(await file.arrayBuffer())
   const doc = await pdfjs.getDocument({ data }).promise

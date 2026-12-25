@@ -1,0 +1,460 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useLang } from '../i18n/LanguageProvider'
+import { LockedText } from '../i18n/termLock'
+import sampleStudy from '../data/sample-study.json'
+import { AI_PRESETS, hasAiKey, readAiConfig, saveAiConfig } from '../lib/ai'
+import { extractPdf, type ExtractedLecture, type PdfSection } from '../lib/pdf'
+import { studySection, type SectionStudy } from '../lib/study'
+import { getKV, setKV, saveItem, uid } from '../lib/storage'
+import { Badge, Card, DownloadIcon, EmptyState, PrimaryButton, SecondaryButton, SectionHeading, SparkIcon, UploadIcon, cx, inputClass } from './ui'
+
+interface SavedLecture {
+  id: string
+  title: string
+  createdAt: number
+  sections: Array<{ id: string; title: string; text: string; pages: number[] }>
+  studies: Record<string, SectionStudy>
+}
+
+const STORE_KEY = 'study.lectures'
+
+const sample = sampleStudy as unknown as SectionStudy & { _meta?: { note?: string } }
+
+type Tab = 'summary' | 'points' | 'practical' | 'questions' | 'exam' | 'tables' | 'cards' | 'map' | 'spoken'
+
+export function StudyView() {
+  const { t, lang } = useLang()
+  const [keyReady, setKeyReady] = useState(hasAiKey)
+  const [keyDraft, setKeyDraft] = useState('')
+  const [presetId, setPresetId] = useState<string>(AI_PRESETS[0].id)
+  const [lecture, setLecture] = useState<SavedLecture | null>(null)
+  const [pending, setPending] = useState<ExtractedLecture | null>(null)
+  const [selected, setSelected] = useState<Record<string, boolean>>({})
+  const [studies, setStudies] = useState<Record<string, SectionStudy>>({})
+  const [busy, setBusy] = useState<string>('')
+  const [error, setError] = useState('')
+  const [tab, setTab] = useState<Tab>('summary')
+  const [openSection, setOpenSection] = useState<string>('')
+  const fileRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    void (async () => {
+      const saved = await getKV<SavedLecture[]>(STORE_KEY, [])
+      if (saved.length) {
+        setLecture(saved[0])
+        setStudies(saved[0].studies)
+        setOpenSection(saved[0].sections[0]?.id ?? '')
+      }
+    })()
+  }, [])
+
+  const persist = useCallback(async (next: SavedLecture) => {
+    const all = await getKV<SavedLecture[]>(STORE_KEY, [])
+    const rest = all.filter((item) => item.id !== next.id)
+    await setKV(STORE_KEY, [next, ...rest].slice(0, 20))
+    setLecture(next)
+  }, [])
+
+  const onFile = async (file: File) => {
+    setError('')
+    setBusy('extract')
+    try {
+      const extracted = await extractPdf(file)
+      setPending(extracted)
+      setSelected(Object.fromEntries(extracted.sections.map((s) => [s.id, true])))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t('studyExtractFailed'))
+    } finally {
+      setBusy('')
+    }
+  }
+
+  const startFromPending = async () => {
+    if (!pending) return
+    const created: SavedLecture = {
+      id: uid('lecture'),
+      title: pending.sections[0]?.title?.slice(0, 80) || t('studyUntitled'),
+      createdAt: Date.now(),
+      sections: pending.sections,
+      studies: {},
+    }
+    await persist(created)
+    setPending(null)
+    setOpenSection(created.sections[0]?.id ?? '')
+    setStudies({})
+    await saveItem({
+      folderId: '',
+      title: created.title,
+      source: t('studyLecture'),
+      kind: 'lecture',
+    })
+  }
+
+  const generate = async () => {
+    if (!lecture) return
+    setError('')
+    const chosen = lecture.sections.filter((s) => selected[s.id])
+    for (const section of chosen) {
+      setBusy(section.id)
+      try {
+        const result = await studySection(section as PdfSection, lecture.title)
+        setStudies((current) => {
+          const next = { ...current, [section.id]: result.study }
+          void persist({ ...lecture, studies: next })
+          return next
+        })
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'failed')
+        break
+      }
+    }
+    setBusy('')
+  }
+
+  const currentStudy = lecture ? studies[openSection] : undefined
+  const currentSection = lecture?.sections.find((s) => s.id === openSection)
+
+  const speak = (text: string) => {
+    if (!('speechSynthesis' in window) || !text) return
+    window.speechSynthesis.cancel()
+    const utterance = new SpeechSynthesisUtterance(text)
+    utterance.lang = lang === 'ar' ? 'ar-EG' : 'en-GB'
+    window.speechSynthesis.speak(utterance)
+  }
+
+  const tabs: Array<{ id: Tab; label: string; count: number }> = useMemo(() => {
+    const study = currentStudy
+    return [
+      { id: 'summary', label: t('studySummary'), count: study?.summary ? 1 : 0 },
+      { id: 'points', label: t('studyKeyPoints'), count: study?.keyPoints.length ?? 0 },
+      { id: 'practical', label: t('studyPractical'), count: study?.practical.length ?? 0 },
+      { id: 'questions', label: t('studyQuestions'), count: study?.questions.length ?? 0 },
+      { id: 'exam', label: t('studyExam'), count: study?.examPrediction.length ?? 0 },
+      { id: 'tables', label: t('studyTables'), count: study?.tables.length ?? 0 },
+      { id: 'cards', label: t('studyCards'), count: study?.flashcards.length ?? 0 },
+      { id: 'map', label: t('studyMindMap'), count: study?.mindMap.length ?? 0 },
+      { id: 'spoken', label: t('studySpoken'), count: study?.spokenSummary ? 1 : 0 },
+    ]
+  }, [currentStudy, t])
+
+  return (
+    <div className="mx-auto w-full max-w-[900px] px-4 py-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-[22px] font-semibold text-ink">{t('studyTitle')}</h1>
+          <p className="mt-1 max-w-[60ch] text-[13px] text-muted">{t('studyIntro')}</p>
+        </div>
+        {keyReady ? <Badge tone="ok">{t('studyKeyOn')}</Badge> : <Badge tone="warn">{t('studyKeyOff')}</Badge>}
+      </div>
+
+      {!keyReady ? (
+        <Card className="mt-4 p-4">
+          <SectionHeading title={t('studyKeyTitle')} />
+          <p className="mt-1 max-w-[70ch] text-[13px] text-muted">{t('studyKeyBody')}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <select className={cx(inputClass, 'h-9 w-auto')} value={presetId} onChange={(e) => setPresetId(e.target.value)}>
+              {AI_PRESETS.map((preset) => (
+                <option key={preset.id} value={preset.id}>
+                  {preset.label} · {preset.model}
+                </option>
+              ))}
+            </select>
+            <input
+              className={cx(inputClass, 'h-9 min-w-[260px] flex-1')}
+              placeholder={t('studyKeyPlaceholder')}
+              value={keyDraft}
+              onChange={(e) => setKeyDraft(e.target.value)}
+            />
+            <PrimaryButton
+              className="!min-h-0 !py-1.5 text-[12px]"
+              disabled={!keyDraft.trim()}
+              onClick={() => {
+                const preset = AI_PRESETS.find((p) => p.id === presetId) ?? AI_PRESETS[0]
+                saveAiConfig({ key: keyDraft, baseUrl: preset.baseUrl, model: preset.model })
+                setKeyReady(true)
+                setKeyDraft('')
+              }}
+            >
+              {t('studyKeySave')}
+            </PrimaryButton>
+          </div>
+          <p className="mt-2 text-[11px] text-muted">{t('studyKeyNote')}</p>
+          <div className="mt-4 border-t border-line pt-3">
+            <p className="text-[12px] text-muted">{t('studySampleNote')}</p>
+            <SecondaryButton
+              className="mt-2 !min-h-0 !py-1.5 text-[12px]"
+              onClick={() => {
+                setLecture({
+                  id: 'sample',
+                  title: t('studySampleTitle'),
+                  createdAt: Date.now(),
+                  sections: [{ id: 's1', title: t('studySampleSection'), text: '', pages: [1] }],
+                  studies: { s1: sample },
+                })
+                setStudies({ s1: sample })
+                setOpenSection('s1')
+              }}
+            >
+              {t('studySampleOpen')}
+            </SecondaryButton>
+          </div>
+        </Card>
+      ) : null}
+
+      {keyReady ? (
+        <Card className="mt-4 p-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <input
+              ref={fileRef}
+              type="file"
+              accept="application/pdf"
+              className="hidden"
+              onChange={(e) => {
+                const file = e.target.files?.[0]
+                if (file) void onFile(file)
+                e.target.value = ''
+              }}
+            />
+            <PrimaryButton className="!min-h-0 !py-2 text-[13px]" onClick={() => fileRef.current?.click()} disabled={busy === 'extract'}>
+              <UploadIcon className="h-4 w-4" /> {busy === 'extract' ? t('studyExtracting') : t('studyUpload')}
+            </PrimaryButton>
+            <span className="text-[12px] text-muted">{t('studyUploadHint')}</span>
+          </div>
+          {error ? <p className="mt-2 text-[12px] text-bad">{error}</p> : null}
+        </Card>
+      ) : null}
+
+      {pending ? (
+        <Card className="mt-4 p-4">
+          <SectionHeading title={t('studySectionsFound')} />
+          <p className="mt-1 text-[12px] text-muted">
+            {pending.pageCount} {t('studyPages')} · {pending.sections.length} {t('studySections')}
+          </p>
+          <ul className="mt-3 max-h-[280px] space-y-1 overflow-auto">
+            {pending.sections.map((section) => (
+              <li key={section.id} className="flex items-center gap-2 rounded-lg border border-line px-2 py-1.5">
+                <input
+                  type="checkbox"
+                  checked={Boolean(selected[section.id])}
+                  onChange={(e) => setSelected((current) => ({ ...current, [section.id]: e.target.checked }))}
+                />
+                <span className="truncate text-[13px] text-ink">{section.title}</span>
+                <span className="ms-auto shrink-0 text-[11px] text-muted">{section.text.split(/\s+/).length} {t('studyWords')}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-3 flex items-center gap-2">
+            <PrimaryButton className="!min-h-0 !py-1.5 text-[12px]" onClick={startFromPending}>
+              {t('studyUseLecture')}
+            </PrimaryButton>
+            <SecondaryButton className="!min-h-0 !py-1.5 text-[12px]" onClick={() => setPending(null)}>
+              {t('studyCancel')}
+            </SecondaryButton>
+          </div>
+        </Card>
+      ) : null}
+
+      {lecture && !pending ? (
+        <div className="mt-4 grid gap-4 md:grid-cols-[260px_1fr]">
+          <Card className="h-fit p-3">
+            <p className="truncate text-[13px] font-semibold text-ink" title={lecture.title}>{lecture.title}</p>
+            <ul className="mt-2 space-y-1">
+              {lecture.sections.map((section) => {
+                const done = Boolean(studies[section.id])
+                return (
+                  <li key={section.id}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenSection(section.id)}
+                      className={cx(
+                        'flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-start text-[12.5px]',
+                        openSection === section.id ? 'bg-accentsoft text-accent' : 'text-inksoft hover:bg-panel',
+                      )}
+                    >
+                      <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', done ? 'bg-ok' : 'bg-line')} />
+                      <span className="truncate">{section.title}</span>
+                      {busy === section.id ? <span className="ms-auto text-[10px] text-accent">…</span> : null}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+            <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3">
+              <PrimaryButton className="!min-h-0 !py-1.5 text-[12px]" onClick={generate} disabled={Boolean(busy)}>
+                <SparkIcon className="h-4 w-4" /> {busy ? t('studyWorking') : t('studyGenerate')}
+              </PrimaryButton>
+            </div>
+          </Card>
+
+          <div>
+            {!currentStudy ? (
+              <EmptyState title={t('studyEmptyTitle')} body={t('studyEmptyBody')} />
+            ) : (
+              <Card className="p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-[12px] text-muted">{currentSection?.title}</p>
+                    <p className="text-[11px] text-muted">{t('studySampleNoteShort')}</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <SecondaryButton className="!min-h-0 !py-1 text-[11px]" onClick={() => speak(currentStudy.spokenSummary)}>
+                      {t('studyListen')}
+                    </SecondaryButton>
+                    <SecondaryButton
+                      className="!min-h-0 !py-1 text-[11px]"
+                      onClick={() => {
+                        const blob = new Blob([JSON.stringify(currentStudy, null, 2)], { type: 'application/json' })
+                        const url = URL.createObjectURL(blob)
+                        const link = document.createElement('a')
+                        link.href = url
+                        link.download = `${currentSection?.title ?? 'study'}.json`
+                        link.click()
+                        URL.revokeObjectURL(url)
+                      }}
+                    >
+                      <DownloadIcon className="h-3.5 w-3.5" /> {t('studyExport')}
+                    </SecondaryButton>
+                  </div>
+                </div>
+
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {tabs.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setTab(item.id)}
+                      className={cx(
+                        'rounded-full border px-2.5 py-1 text-[11.5px] font-medium',
+                        tab === item.id ? 'border-accent bg-accentsoft text-accent' : 'border-line text-inksoft hover:border-accent',
+                      )}
+                    >
+                      {item.label}
+                      {item.count ? <span className="ms-1 text-muted">{item.count}</span> : null}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="mt-4 space-y-3 text-[13.5px] leading-relaxed text-ink">
+                  {tab === 'summary' ? <p><LockedText text={currentStudy.summary} /></p> : null}
+                  {tab === 'points' ? (
+                    <ul className="list-disc space-y-1.5 ps-5">
+                      {currentStudy.keyPoints.map((point, i) => (
+                        <li key={i}><LockedText text={point} /></li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {tab === 'practical' ? (
+                    currentStudy.practical.length ? (
+                      <ol className="list-decimal space-y-1.5 ps-5">
+                        {currentStudy.practical.map((step, i) => (
+                          <li key={i}><LockedText text={step} /></li>
+                        ))}
+                      </ol>
+                    ) : (
+                      <p className="text-muted">{t('studyNoPractical')}</p>
+                    )
+                  ) : null}
+                  {tab === 'questions' ? (
+                    <div className="space-y-4">
+                      {currentStudy.questions.map((question, qi) => (
+                        <div key={qi} className="rounded-xl border border-line p-3">
+                          <p className="font-medium"><LockedText text={question.stem} /></p>
+                          <ul className="mt-2 space-y-1">
+                            {question.options.map((option, oi) => (
+                              <li
+                                key={oi}
+                                className={cx(
+                                  'rounded-lg px-2 py-1',
+                                  oi === question.answer ? 'bg-oksoft text-ok' : 'text-inksoft',
+                                )}
+                              >
+                                <LockedText text={`${String.fromCharCode(65 + oi)}. ${option}`} />
+                              </li>
+                            ))}
+                          </ul>
+                          <p className="mt-2 text-[12.5px] text-ok"><LockedText text={question.whyRight} /></p>
+                          <ul className="mt-1 space-y-1 text-[12px] text-muted">
+                            {question.whyWrong.map((why, wi) => (
+                              <li key={wi}><LockedText text={why} /></li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                  {tab === 'exam' ? (
+                    <ul className="list-disc space-y-1.5 ps-5">
+                      {currentStudy.examPrediction.map((item, i) => (
+                        <li key={i}><LockedText text={item} /></li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {tab === 'tables' ? (
+                    <div className="space-y-4">
+                      {currentStudy.tables.map((table, ti) => (
+                        <div key={ti}>
+                          <p className="mb-1 font-medium"><LockedText text={table.title} /></p>
+                          <div className="overflow-auto">
+                            <table className="w-full border-collapse text-[12.5px]">
+                              <thead>
+                                <tr>
+                                  {table.columns.map((column, ci) => (
+                                    <th key={ci} className="border border-line bg-panel px-2 py-1 text-start font-semibold">
+                                      <LockedText text={column} />
+                                    </th>
+                                  ))}
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {table.rows.map((row, ri) => (
+                                  <tr key={ri}>
+                                    {row.map((cell, ci) => (
+                                      <td key={ci} className="border border-line px-2 py-1 align-top">
+                                        <LockedText text={cell} />
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                  {tab === 'cards' ? (
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {currentStudy.flashcards.map((card, ci) => (
+                        <div key={ci} className="rounded-xl border border-line p-2.5">
+                          <p className="font-medium"><LockedText text={card.front} /></p>
+                          <p className="mt-1 text-[12.5px] text-muted"><LockedText text={card.back} /></p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                  {tab === 'map' ? (
+                    <ul className="space-y-2">
+                      {currentStudy.mindMap.map((node, ni) => (
+                        <li key={ni} className="rounded-xl border border-line p-2.5">
+                          <p className="font-medium"><LockedText text={node.label} /></p>
+                          <ul className="mt-1 flex flex-wrap gap-1.5">
+                            {node.children.map((child, ci) => (
+                              <li key={ci} className="rounded-full bg-panel px-2 py-0.5 text-[11.5px] text-inksoft">
+                                <LockedText text={child} />
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {tab === 'spoken' ? <p><LockedText text={currentStudy.spokenSummary} /></p> : null}
+                </div>
+              </Card>
+            )}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  )
+}

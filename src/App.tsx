@@ -14,6 +14,7 @@ import { FlashcardsView } from './components/FlashcardsView'
 import { QuizView } from './components/QuizView'
 import { LibraryView } from './components/LibraryView'
 import { CaseView } from './components/CaseView'
+import { StudyView } from './components/StudyView'
 
 function initialTheme(): 'light' | 'dark' {
   try {
@@ -90,6 +91,8 @@ function Shell() {
         return <QuizView />
       case 'library':
         return <LibraryView />
+      case 'study':
+        return <StudyView />
       case 'case':
         return <CaseView route={route} onNavigate={navigate} />
       default:
