@@ -34,9 +34,9 @@ export function RegionGrid({ onNavigate }: { onNavigate: (route: Route) => void 
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-60 transition duration-500 group-hover:scale-[1.04] group-hover:opacity-80"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.85] transition duration-500 group-hover:scale-[1.04] group-hover:opacity-100"
                 />
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0b0d] via-[#0a0b0d]/75 to-[#0a0b0d]/10" />
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0b0d] via-[#0a0b0d]/55 to-transparent" />
                 <span className="relative block text-[17px] font-medium">{region.name[lang]}</span>
                 <span className="relative mt-1 block text-[13px] text-white/60">
                   {sections} {lang === 'ar' ? 'قسمًا' : 'sections'} · {region.redFlags.length} {lang === 'ar' ? 'علامة خطر' : 'red flags'}
