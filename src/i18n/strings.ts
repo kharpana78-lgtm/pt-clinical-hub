@@ -324,6 +324,7 @@ export const S = {
   progressSaved: { en: 'Saved on this device', ar: 'محفوظ على هذا الجهاز' },
   importDone: { en: 'Imported', ar: 'تم الاستيراد' },
   importFailed: { en: 'Import failed: not a hub export file', ar: 'فشل الاستيراد: الملف ليس نسخة من المركز' },
+  searchSectionEmpty: { en: 'Nothing in this section matches that search.', ar: 'مفيش نتيجة في القسم ده لكلمة البحث دي.' },
   noLiveMatches: {
     en: 'No live matches for this query.',
     ar: 'لا توجد نتائج مباشرة لهذا البحث.',

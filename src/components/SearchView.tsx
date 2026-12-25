@@ -287,7 +287,7 @@ export function SearchView({ route, onNavigate }: Props) {
           </div>
           <Card className="p-3.5">
             <p className="text-[12.5px] text-inksoft">
-              {lang === 'ar' ? 'مفيش نتيجة في القسم ده لكلمة البحث دي.' : 'Nothing in this section matches that search.'}
+              {t('searchSectionEmpty')}
             </p>
           </Card>
         </section>
