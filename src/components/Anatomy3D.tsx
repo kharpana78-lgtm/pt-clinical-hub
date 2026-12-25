@@ -381,7 +381,8 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               if (wanted && !meshesById.has(id)) await ensureLayer(wanted)
               const meshes = meshesById.get(id) ?? []
               if (!meshes.length) return
-            const layer = structureOf.get(meshes[0])?.layer ?? 'muscles'
+            const target = structureOf.get(meshes[0])
+            const layer = target?.layer ?? 'muscles'
             for (const item of LAYERS) {
               const group = groups[item.id]
               group.visible = item.id === layer
@@ -389,7 +390,12 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
                 const mesh = child as import('three').Mesh
                 if (!mesh.isMesh) return
                 const info = structureOf.get(mesh)
-                mesh.visible = Boolean(info && info.id === id)
+                // A sided structure can be indexed as two records that share a
+                // name, so matching the id alone isolated one half of the muscle.
+                const sameStructure = Boolean(
+                  info && (info.id === id || (target && info.name === target.name && info.layer === target.layer)),
+                )
+                mesh.visible = sameStructure
               })
             }
             // Frame what is left on screen. World matrices are refreshed first:
