@@ -473,10 +473,10 @@ export function Anatomy3D({ onClose }: Props) {
         ) : null}
 
         {selection ? (
-          <div className="absolute end-2 top-2 w-[280px] max-w-[80%] rounded-xl border border-line bg-surface/95 p-3 text-[12.5px] shadow-lg backdrop-blur">
+          <div className="absolute end-2 top-2 w-[290px] max-w-[82%] rounded-xl border border-line bg-surface p-3 text-[12.5px] text-ink shadow-xl">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <p className="font-semibold text-ink">{selection.name}</p>
+                <p className="text-[13.5px] font-semibold text-ink">{selection.name}</p>
                 {selection.latin ? <p className="text-[11px] italic text-muted">{selection.latin}</p> : null}
               </div>
               <Badge tone="neutral">{selection.side}</Badge>
