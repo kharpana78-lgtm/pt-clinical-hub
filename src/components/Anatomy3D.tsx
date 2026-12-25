@@ -393,7 +393,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               groupsInfo[layer.id] = shown
               if (group.visible) visible += shown
             }
-            return { groups: groupsInfo, visibleMeshes: visible, known: structureOf.size, camera: camera.position.toArray().map((v) => Number(v.toFixed(2))) }
+            return { groups: groupsInfo, visibleMeshes: visible, known: meshesById.size, camera: camera.position.toArray().map((v) => Number(v.toFixed(2))) }
           },
           clearIsolation: () => {
             applyVisibility(visibleRef.current, null, sideRef.current)
