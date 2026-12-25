@@ -549,9 +549,11 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
                         <span className="block truncate text-[12.5px] text-white">
                           {lang === 'ar' && record.ar ? record.ar : record.en}
                         </span>
-                        <span className="block truncate text-[10.5px] text-white/45" dir="ltr">
-                          {record.en}
-                        </span>
+                        {lang === 'ar' && record.ar && record.ar !== record.en ? (
+                          <span className="block truncate text-[10.5px] text-white/45" dir="ltr">
+                            {record.en}
+                          </span>
+                        ) : null}
                       </span>
                     </button>
                   ))
