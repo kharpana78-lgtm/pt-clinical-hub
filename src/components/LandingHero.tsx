@@ -95,7 +95,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 bg-[#0a0b0d] px-5 pb-4 pt-3 sm:px-8 lg:right-auto lg:w-[58.333%] lg:ps-[72px]">
+      <div className="pointer-events-none relative z-10 mt-2 flex flex-col gap-2 bg-[#0a0b0d] px-5 pb-4 pt-3 sm:px-8 lg:absolute lg:inset-x-0 lg:bottom-0 lg:right-auto lg:w-[58.333%] lg:ps-[72px]">
         <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
           {SCENE_LAYERS.map((item) => (
             <button
