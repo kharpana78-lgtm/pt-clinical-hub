@@ -430,36 +430,54 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             const centre = bounds.getCenter(new THREE.Vector3())
             const radius = Math.max(size.length() / 2, 0.01)
             const vertical = (camera.fov * Math.PI) / 360
-            // Fit the box, not a sphere around it: the tall thin shapes of a
-            // limb leave most of a sphere empty and the frame reads as too far.
-            const halfHeight = Math.max(size.y / 2, 0.01)
-            const halfWidth = Math.max(size.x / 2, 0.01) / Math.max(camera.aspect, 0.2)
-            // The detail panel covers ~320px of the canvas on the start side, so
-            // framing the full width parks the structure behind it or against the
-            // far edge. Frame the free area and shift the view off centre.
+            const fromPos = camera.position.clone()
+            const fromTarget = controls.target.clone()
+            // Contain, never cover. An analytic fit goes wrong on skinned meshes
+            // (the geometry box is the bind pose, not the drawn pose), so the
+            // distance is solved by projecting the box corners and pulling back
+            // until every corner sits inside the canvas with a 12% margin.
             const canvasWidth = hostRef.current?.clientWidth ?? 1000
             const panelFraction = Math.min(0.38, 320 / Math.max(canvasWidth, 1))
             const freeFraction = 1 - panelFraction
-            const distance = (Math.max(halfHeight, halfWidth / freeFraction) / Math.tan(vertical)) * 1.12
-            const visibleHalfWidth = Math.tan(vertical) * distance * Math.max(camera.aspect, 0.2)
-            const shift = (panelFraction / 2) * visibleHalfWidth
-            const sphere = { center: centre }
+            const corners: import('three').Vector3[] = []
+            for (const x of [bounds.min.x, bounds.max.x]) {
+              for (const y of [bounds.min.y, bounds.max.y]) {
+                for (const z of [bounds.min.z, bounds.max.z]) corners.push(new THREE.Vector3(x, y, z))
+              }
+            }
+            const pad = 0.88
+            const aspect = Math.max(camera.aspect, 0.2)
+            let distance = Math.max(size.y / 2, size.x / 2 / freeFraction) / Math.tan(vertical)
+            let shift = 0
+            for (let pass = 0; pass < 6; pass += 1) {
+              camera.position.set(centre.x - shift, centre.y, centre.z + distance)
+              camera.lookAt(centre.x - shift, centre.y, centre.z)
+              camera.updateMatrixWorld(true)
+              camera.updateProjectionMatrix()
+              let worstY = 0
+              let worstX = 0
+              for (const corner of corners) {
+                const p = corner.clone().project(camera)
+                worstY = Math.max(worstY, Math.abs(p.y))
+                worstX = Math.max(worstX, Math.abs(p.x))
+              }
+              const need = Math.max(worstY / pad, worstX / pad)
+              if (need <= 1) break
+              distance *= need
+              shift = (panelFraction / 2) * Math.tan(vertical) * distance * aspect
+            }
             const target = new THREE.Vector3(centre.x - shift, centre.y, centre.z + distance)
             camera.near = Math.max(0.002, radius / 200)
             camera.far = Math.max(distance * 40, radius * 200)
             camera.updateProjectionMatrix()
             controls.minDistance = radius * 0.35
             controls.maxDistance = Math.max(radius * 60, fitDistance * 2.4)
-            // A short glide instead of a jump: the structure stays oriented in the
-            // reader's head while the camera closes on it.
-            const fromPos = camera.position.clone()
-            const fromTarget = controls.target.clone()
             const started = performance.now()
             const glide = () => {
               const p = Math.min(1, (performance.now() - started) / 420)
               const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2
               camera.position.lerpVectors(fromPos, target, e)
-              controls.target.lerpVectors(fromTarget, new THREE.Vector3(sphere.center.x - shift, sphere.center.y, sphere.center.z), e)
+              controls.target.lerpVectors(fromTarget, centre, e)
               controls.update()
               if (p < 1) requestAnimationFrame(glide)
             }
