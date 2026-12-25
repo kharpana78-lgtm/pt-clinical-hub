@@ -40,11 +40,55 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
     <header
       className={
         overlay
-          ? 'shrink-0 border-b border-transparent bg-transparent text-white [&_input]:bg-white/10 [&_input]:text-white [&_input::placeholder]:text-white/50'
+          ? 'absolute inset-x-0 top-0 z-30 h-16 border-b border-transparent bg-transparent text-white'
           : 'shrink-0 border-b border-line bg-surface'
       }
     >
+      {overlay ? (
+        <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-4">
+          <span className="text-[15px] font-semibold tracking-tight text-white">{t('appName')}</span>
+          <div className="ms-auto flex items-center gap-1 rounded-lg border border-white/20 p-0.5 text-[12px]">
+            {(['en', 'ar'] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => setLang(code)}
+                className={
+                  lang === code
+                    ? 'rounded-md bg-white px-2 py-1 font-semibold text-[#0a0b0d]'
+                    : 'rounded-md px-2 py-1 text-white/70 hover:text-white'
+                }
+              >
+                {code.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {!overlay ? (
       <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-4">
+        {false ? (
+          <>
+            <span className="text-[15px] font-semibold tracking-tight text-white">{t('appName')}</span>
+            <div className="ms-auto flex items-center gap-1 rounded-lg border border-white/20 p-0.5 text-[12px]">
+              {(['en', 'ar'] as const).map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setLang(code)}
+                  className={
+                    lang === code
+                      ? 'rounded-md bg-white px-2 py-1 font-semibold text-[#0a0b0d]'
+                      : 'rounded-md px-2 py-1 text-white/70 hover:text-white'
+                  }
+                >
+                  {code.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          </>
+        ) : null}
         <button
           type="button"
           onClick={() => onNavigate({ view: 'region', region: 'shoulder', tab: 'anatomy' })}
@@ -155,8 +199,9 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
           </button>
         </div>
       </div>
+      ) : null}
 
-      {showChips ? (
+      {!overlay && showChips ? (
         <div className="flex items-center gap-2 overflow-x-auto px-3 pb-2.5 no-scrollbar sm:px-4">
           {CHIPS.map((chip) => (
             <button

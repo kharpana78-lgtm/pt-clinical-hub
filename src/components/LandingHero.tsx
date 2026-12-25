@@ -78,8 +78,12 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
         </div>
 
         <div className="order-1 relative min-h-[46vh] lg:order-2 lg:col-span-7 lg:min-h-0">
-          <div className="absolute inset-0">
-            <Anatomy3D variant="hero" layerOverride={layer} />
+          <div className="absolute inset-0 overflow-hidden">
+            {/* A floor glow so the figure is standing on something, not floating. */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-[radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.13),rgba(255,255,255,0.03)_45%,transparent_72%)]" />
+            <div className="absolute inset-0 origin-bottom translate-y-[7%] scale-[1.42]">
+              <Anatomy3D variant="hero" layerOverride={layer} />
+            </div>
           </div>
         </div>
       </div>
