@@ -464,10 +464,7 @@
     },
     "placeholder": false,
     "redFlags": [
-      {
-        "en": "Locked knee that cannot fully extend, or a hot swollen joint: urgent assessment, infection and a displaced meniscal tear are the two you cannot miss.",
-        "ar": "ركبة مقفولة مش بتفرد بالكامل أو مفصل ساخن متورم: تقييم عاجل، العدوى والتمزق المنزاح للـ Meniscus هما اللي مينفعش يتفوتوا."
-      },
+      "ركبة مقفولة لا تستطيع الفرد الكامل، أو مفصل ساخن متورم: تقييم عاجل؛ فالعدوى والتمزق المنزاح للـ Meniscus هما ما لا يصح تفويته.",
       {
         "en": "Inability to weight bear after trauma, or a knee that gives way with a loud pop and swells within hours: suspect fracture or an acute ligament rupture.",
         "ar": "عدم القدرة على تحميل الوزن بعد رضح، أو ركبة بتخون مع صوت طقطعة وتورم في ساعات: شك في كسر أو تمزق رباط حاد."
@@ -499,10 +496,7 @@
           "sourceId": "src-openstax-joints"
         },
         {
-          "heading": {
-            "en": "Menisci, ligaments and what holds the knee",
-            "ar": "الغضاريف والأربطة وإيه اللي بيثبّت الركبة"
-          },
+          "heading": "الغضاريف والأربطة وما يثبّت الركبة",
           "body": {
             "en": "The menisci deepen the surface, spread load and protect the cartilage; the medial meniscus is less mobile and tears more often. The ACL stops anterior translation of the tibia and controls rotation; the PCL stops posterior translation; the MCL resists valgus and the LCL resists varus. The iliotibial band and the pes anserinus are the two structures most often blamed for medial and lateral pain.",
             "ar": "الـ Menisci بتعمّق السطح وتوزع الحمل وتحمي الغضروف؛ الإنسي أقل حركة وبيتمزق أكتر. الـ ACL بيمنع انزلاق الظنبوب للأمام وبيتحكم في الدوران؛ الـ PCL بيمنع الانزياح للخلف؛ الـ MCL بيقاوم الـ Valgus والـ LCL بيقاوم الـ Varus. الـ ITB والـ Pes anserinus أكتر تركيبين بيتحملوا مسؤولية الألم الإنسي والوحشي."
@@ -519,10 +513,7 @@
             "en": "Quadriceps, hamstrings and the patella",
             "ar": "Quadriceps و Hamstrings والرضفة"
           },
-          "body": {
-            "en": "Quadriceps extends the knee; the VMO portion is the part everyone talks about in patellofemoral pain, but the whole quadriceps matters more than one portion. Hamstrings flex and protect the ACL by pulling the tibia posteriorly. The patella is a pulley: it increases the lever arm of the quadriceps, and its tracking depends on the balance of the vastus medialis, the ITB and the hip external rotators.",
-            "ar": "الـ Quadriceps ببسط الركبة؛ جزء الـ VMO هو اللي الكل بيتكلم عنه في ألم الرضفة، لكن العضلة كلها أهم من جزء واحد. الـ Hamstrings بتثني وبتحمي الـ ACL بسحب الظنبوب للخلف. الرضفة بكرة: بتزيد ذراع الرافعة للـ Quadriceps، ومسارها بيعتمد على توازن الـ Vastus medialis والـ ITB ومُدوّري الورك الخارجيين."
-          },
+          "body": "يبسط الـ Quadriceps الركبة؛ وجزء الـ VMO هو ما يتحدث عنه الجميع في ألم الرضفة، لكن العضلة كلها أهم من جزء واحد. تثني الـ Hamstrings وتحمي الـ ACL بسحب الظنبوب للخلف. الرضفة بكرة: تزيد ذراع الرافعة للـ Quadriceps، ويعتمد مسارها على توازن الـ Vastus medialis والـ ITB ومُدوّري الورك الخارجيين.",
           "tags": [
             "Quadriceps",
             "Hamstrings",
@@ -552,10 +543,7 @@
             "en": "Patellofemoral joint reaction force",
             "ar": "قوة رد الفعل في مفصل الرضفة"
           },
-          "body": {
-            "en": "Force across the patellofemoral joint rises steeply with knee flexion and is highest in a deep squat and going down stairs. That is why a patient with patellofemoral pain tolerates a shallow lunge before a deep squat, and why the first change in a programme is usually depth and speed, not the exercise itself.",
-            "ar": "القوة على مفصل الرضفة بتزيد بسرعة مع ثني الركبة وأعلى ما تكون في السكوات العميق ونزول السلالم. عشان كده مريض ألم الرضفة بيتحمل Lunge سطحي قبل سكوات عميق، وعشان كده أول تعديل في البرنامج بيكون العمق والسرعة مش التمرين نفسه."
-          },
+          "body": "تزداد القوة على مفصل الرضفة سريعًا مع ثني الركبة، وأعلى ما تكون في السكوات العميق ونزول السلالم. لذلك يتحمل مريض ألم الرضفة Lunge سطحيًا قبل سكوات عميق، ولذلك يكون أول تعديل في البرنامج هو العمق والسرعة لا التمرين نفسه.",
           "tags": [
             "Patellofemoral joint",
             "Joint reaction force"
@@ -565,14 +553,8 @@
       ],
       "tests": [
         {
-          "heading": {
-            "en": "Lachman: the test to trust for the ACL",
-            "ar": "Lachman: الاختبار اللي تثق فيه للـ ACL"
-          },
-          "body": {
-            "en": "Supine, knee flexed about 20 to 30 degrees, stabilise the femur with one hand and pull the tibia anteriorly with the other while watching for a soft or absent end point. It is more sensitive than the anterior drawer because the hamstrings are less able to guard in this position. A hard end point is a negative; a mushy end point with increased translation is positive.",
-            "ar": "نائم على الضهر، الركبة 20-30 درجة ثني، ثبّت الفخذ بإيد واسحب الظنبوب للأمام بالتانية وراقب نهاية الحركة: لو طرية أو غايبة يبقى موجب. حساسيته أعلى من الـ Anterior drawer لأن الـ Hamstrings أقل قدرة على المقاومة في الوضع ده. النهاية الصلبة سالبة؛ الطرية مع زيادة الانزياح موجبة."
-          },
+          "heading": "Lachman: الاختبار الذي تثق فيه للـ ACL",
+          "body": "المريض مستلقٍ على الظهر، والركبة 20-30 درجة ثنيًا، ثبّت الفخذ بيد واسحب الظنبوب للأمام باليد الأخرى وراقب نهاية الحركة: إذا كانت طرية أو غائبة فالاختبار موجب. حساسيته أعلى من الـ Anterior drawer لأن الـ Hamstrings أقل قدرة على المقاومة في هذا الوضع. النهاية الصلبة سالبة؛ والطرية مع زيادة الانزياح موجبة.",
           "tags": [
             "Lachman test",
             "ACL"
@@ -600,10 +582,7 @@
             "en": "Valgus and varus stress, and the pivot shift",
             "ar": "اختبار Valgus و Varus و Pivot shift"
           },
-          "body": {
-            "en": "Valgus stress at 30 degrees tests the MCL with the knee slightly flexed; at 0 degrees a positive test suggests a combined ligament injury. Varus stress at 30 degrees tests the LCL. Pivot shift is specific for the ACL but hard to perform on a guarded patient; it reproduces the giving-way the patient describes.",
-            "ar": "الـ Valgus عند 30 درجة بيختبر الـ MCL والركبة مثنية قليلًا؛ عند صفر درجة الموجب بيشير لإصابة مركبة. الـ Varus عند 30 بيختبر الـ LCL. الـ Pivot shift نوعي للـ ACL لكن صعب على مريض متحفظ؛ بيعيد إحساس الخيانة اللي المريض بيوصفه."
-          },
+          "body": "يختبر الـ Valgus عند 30 درجة الـ MCL والركبة مثنية قليلًا؛ وعند صفر درجة يشير الموجب إلى إصابة مركبة. ويختبر الـ Varus عند 30 درجة الـ LCL. الـ Pivot shift نوعي للـ ACL لكنه صعب على مريض متحفظ؛ ويعيد إحساس الخيانة الذي يصفه المريض.",
           "tags": [
             "Valgus stress",
             "Varus stress",
@@ -616,10 +595,7 @@
             "en": "Patellar apprehension and the patellofemoral compression test",
             "ar": "Patellar apprehension واختبار الضغط"
           },
-          "body": {
-            "en": "Apprehension: with the knee relaxed in extension, push the patella laterally; the patient catching your hand or looking alarmed is positive, and pain alone is not. Compression: press the patella into the trochlea while asking for a quadriceps contraction; pain suggests patellofemoral involvement but does not identify the cause.",
-            "ar": "Apprehension: الركبة مرتخية في البسط وادفع الرضفة للخارج؛ إمساك المريض لإيدك أو خوفه موجب، والألم لوحده مش موجب. Compression: اضغط الرضفة داخل التروكليا واطلب انقباض Quadriceps؛ الألم يشير لمشاركة مفصل الرضفة لكنه مش بيحدد السبب."
-          },
+          "body": "Apprehension: الركبة مرتخية في البسط وادفع الرضفة للخارج؛ إمساك المريض ليدك أو خوفه موجب، والألم وحده ليس موجبًا. Compression: اضغط الرضفة داخل التروكليا واطلب انقباض Quadriceps؛ الألم يشير إلى مشاركة مفصل الرضفة لكنه لا يحدد السبب.",
           "tags": [
             "Patellar apprehension",
             "Patellofemoral pain"
@@ -666,10 +642,7 @@
             "en": "ACL injury",
             "ar": "إصابة الـ ACL"
           },
-          "body": {
-            "en": "A non-contact twist, a pop, swelling within hours, and a knee that gives way on turning. The swelling is blood inside the joint, which is why it is fast. Not every tear needs reconstruction: a patient who does not pivot, has a stable knee on examination and completes rehab can be managed without surgery, but recurrent instability damages the meniscus and the cartilage.",
-            "ar": "لَيّ من غير تلامس، وطقطعة، وتورم في ساعات، وركبة بتخون عند اللف. التورم دم داخل المفصل، وعشان كده بيحصل بسرعة. مش كل تمزق محتاج إعادة بناء: مريض مش بيلف على الركبة والركبة ثابتة في الفحص وخلص تأهيل ممكن يمشي بدون جراحة، لكن عدم الثبات المتكرر بيأذي الـ Meniscus والغضروف."
-          },
+          "body": "لَيّ من غير تلامس، وطقطقة، وتورم في ساعات، وركبة تخون عند اللف. التورم دم داخل المفصل، ولذلك يحدث بسرعة. ليس كل تمزق يحتاج إعادة بناء: مريض لا يلف على الركبة والركبة ثابتة في الفحص وأتم التأهيل قد يمضي دون جراحة، لكن عدم الثبات المتكرر يؤذي الـ Meniscus والغضروف.",
           "tags": [
             "ACL tear",
             "Instability"
@@ -696,10 +669,7 @@
             "en": "Meniscal tear: traumatic or degenerative",
             "ar": "تمزق الـ Meniscus: رضحي ولا تنكسي"
           },
-          "body": {
-            "en": "A traumatic tear comes from a twist with the foot planted, in a younger knee, and often needs surgery if it locks. A degenerative tear comes with age and osteoarthritis, and most improve with exercise: the tear is a finding, not the whole diagnosis. Locking and a block to extension are the findings that push toward a scope.",
-            "ar": "التمزق الرضحي من لَيّ والقدم ثابتة، في ركبة أصغر، وغالبًا محتاج جراحة لو فيه قفل. التمزق التنكسي بيجي مع السن والـ Osteoarthritis، وأغلبه بيتحسن بالتمرين: التمزق نتيجة في التصوير مش التشخيص كله. القفل ومنع البسط هما اللي بيدفعوا للمنظار."
-          },
+          "body": "التمزق الرضحي من لَيّ والقدم ثابتة، في ركبة أصغر، وغالبًا يحتاج جراحة إذا وجد قفل. التمزق التنكسي يأتي مع السن والـ Osteoarthritis، وأغلبه يتحسن بالتمرين: التمزق نتيجة في التصوير لا التشخيص كله. والقفل ومنع البسط هما ما يدفع إلى المنظار.",
           "tags": [
             "Meniscal tear",
             "Degenerative tear"
@@ -709,14 +679,8 @@
       ],
       "rehab": [
         {
-          "heading": {
-            "en": "After ACL reconstruction: criteria, not dates",
-            "ar": "بعد إعادة بناء ACL: معايير مش تواريخ"
-          },
-          "body": {
-            "en": "Early: control swelling, restore extension fully, activate quadriceps, walk normally. Middle: strength within about a tenth of the other side, single-leg control, no giving way. Late: hop tests and a running and cutting progression. Return to pivoting sport is a decision made on strength, hop symmetry and psychological readiness, not on the calendar month.",
-            "ar": "بدري: تحكم في التورم، بسط كامل، تنشيط Quadriceps، مشي طبيعي. الوسط: قوة قريبة من الجانب التاني بحدود 10%، تحكم على رجل واحدة، بدون خيانة. المتأخر: Hop tests وتدرج جري وتغيير اتجاه. العودة للرياضة اللي فيها لف قرار على أساس القوة وتناظر الـ Hop والجهوزية النفسية، مش على أساس الشهر."
-          },
+          "heading": "بعد إعادة بناء ACL: معايير لا تواريخ",
+          "body": "المبكر: تحكم في التورم، وبسط كامل، وتنشيط Quadriceps، ومشي طبيعي. الأوسط: قوة قريبة من الجانب الآخر بحدود 10%، وتوازن على رجل واحدة، ودون خيانة. المتأخر: Hop tests وتدرج جري وتغيير اتجاه. والعودة إلى رياضة فيها لف قرار على أساس القوة وتناظر الـ Hop والجهوزية النفسية، لا على أساس الشهر.",
           "tags": [
             "ACL reconstruction",
             "Return to sport"
@@ -724,14 +688,8 @@
           "sourceId": "src-pubmed-acl-rehab"
         },
         {
-          "heading": {
-            "en": "Patellofemoral pain: what actually changes the pain",
-            "ar": "ألم الرضفة: إيه اللي بيغيّر الألم فعلًا"
-          },
-          "body": {
-            "en": "Combine hip abductor and external rotator strengthening with quadriceps work, then gradually reload the movements that hurt: stairs, squats, running. Temporary pain during exercise up to about three out of ten that settles within a day is acceptable and does not harm the joint. Total rest makes it worse, not better.",
-            "ar": "اجمع تقوية مُبعّدات ومُدوّري الورك الخارجيين مع شغل الـ Quadriceps، وبعدين حمّل الحركات اللي بتوجع تدريجيًا: السلالم والسكوات والجري. ألم مؤقت أثناء التمرين لحد حوالي 3 من 10 وبيهدأ في نفس اليوم مقبول ومش بيأذي المفصل. الراحة الكاملة بتزوّدها مش بتقللها."
-          },
+          "heading": "ألم الرضفة: ما يغيّر الألم فعليًا",
+          "body": "اجمع تقوية مُبعّدات ومُدوّري الورك الخارجيين مع عمل الـ Quadriceps، ثم حمّل الحركات المؤلمة تدريجيًا: السلالم والسكوات والجري. الألم المؤقت أثناء التمرين إلى نحو 3 من 10 والذي يهدأ في اليوم نفسه مقبول ولا يؤذي المفصل. والراحة الكاملة تزيده لا تقلله.",
           "tags": [
             "Patellofemoral pain",
             "Hip strengthening"
@@ -739,10 +697,7 @@
           "sourceId": "src-pubmed-knee-tests"
         },
         {
-          "heading": {
-            "en": "Post-operative meniscus: what protects the repair",
-            "ar": "بعد جراحة الـ Meniscus: إيه اللي بيحمي الإصلاح"
-          },
+          "heading": "بعد جراحة الـ Meniscus: ما يحمي الإصلاح",
           "body": {
             "en": "After a repair, avoid deep squatting and twisting under load while the tissue heals, keep full extension, and load the quadriceps early with straight-leg work. After a partial meniscectomy the aim is to restore normal walking and strength quickly, because the remaining cartilage now takes more load and the knee needs the muscle to protect it.",
             "ar": "بعد الإصلاح تجنّب السكوات العميق واللف تحت الحمل أثناء الشفاء، حافظ على بسط كامل، وحمّل الـ Quadriceps بدري بشغل الذراع الممتدة. بعد الاستئصال الجزئي الهدف رجوع المشي والقوة بسرعة، لأن الغضروف الباقي بياخد حمل أكتر والركبة محتاجة العضلة تحميها."

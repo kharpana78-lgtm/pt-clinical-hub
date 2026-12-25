@@ -1,1199 +1,1175 @@
 {
- "quizzes": [
-  {
-   "id": "shoulder-basics",
-   "title": {
-    "en": "Shoulder: exam and pathology",
-    "ar": "الكتف: الفحص والأمراض"
-   },
-   "questions": [
+  "quizzes": [
     {
-     "id": "q1",
-     "stem": {
-      "en": "A 45-year-old presents with lateral shoulder pain that worsens with overhead work and at night. Passive ROM is full. Which test is most useful first?",
-      "ar": "مريض 45 عاماً يشكو من ألم جانبي في الكتف يزداد مع العمل فوق الرأس وليلاً. المدى السلبي كامل. أي اختبار هو الأنفع أولاً؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Hawkins-Kennedy test",
-        "ar": "Hawkins-Kennedy test"
-       }
+      "id": "shoulder-basics",
+      "title": {
+        "en": "Shoulder: exam and pathology",
+        "ar": "الكتف: الفحص والأمراض"
       },
-      {
-       "id": "b",
-       "text": {
-        "en": "Lachman test",
-        "ar": "Lachman test"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Spurling test",
-        "ar": "Spurling test"
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Thompson test",
-        "ar": "Thompson test"
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "The picture fits Subacromial pain syndrome, so a subacromial provocation test is the useful next step. Lachman and Thompson belong to the knee and ankle.",
-      "ar": "الصورة تناسب Subacromial pain syndrome، لذا فاختبار تحفيز تحت الأخرم هو الخطوة المفيدة. Lachman و Thompson يخصان الركبة والكاحل."
-     }
+      "questions": [
+        {
+          "id": "q1",
+          "stem": {
+            "en": "A 45-year-old presents with lateral shoulder pain that worsens with overhead work and at night. Passive ROM is full. Which test is most useful first?",
+            "ar": "مريض 45 عاماً يشكو من ألم جانبي في الكتف يزداد مع العمل فوق الرأس وليلاً. المدى السلبي كامل. أي اختبار هو الأنفع أولاً؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Hawkins-Kennedy test",
+                "ar": "Hawkins-Kennedy test"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Lachman test",
+                "ar": "Lachman test"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Spurling test",
+                "ar": "Spurling test"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Thompson test",
+                "ar": "Thompson test"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "The picture fits Subacromial pain syndrome, so a subacromial provocation test is the useful next step. Lachman and Thompson belong to the knee and ankle.",
+            "ar": "الصورة تناسب Subacromial pain syndrome، لذا فاختبار تحفيز تحت الأخرم هو الخطوة المفيدة. Lachman و Thompson يخصان الركبة والكاحل."
+          }
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "en": "Which finding best distinguishes a full-thickness Rotator cuff tear from tendinopathy?",
+            "ar": "أي نتيجة تفرق بين Rotator cuff tear كامل السماكة و Tendinopathy؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Pain on resisted abduction",
+                "ar": "ألم مع مقاومة الإبعاد"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Weakness that persists after pain settles",
+                "ar": "ضعف يستمر بعد استقرار الألم"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Pain at end-range elevation",
+                "ar": "ألم في نهاية مدى الرفع"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Night pain",
+                "ar": "ألم ليلي"
+              }
+            }
+          ],
+          "correctId": "b",
+          "explanation": {
+            "en": "Persistent weakness after pain settles, and an inability to hold the arm, suggest a structural tear. Pain alone does not separate the two.",
+            "ar": "استمرار الضعف بعد استقرار الألم وعدم القدرة على تثبيت الذراع يشيران إلى تمزق بنيوي. الألم وحده لا يفرق بينهما."
+          }
+        },
+        {
+          "id": "q3",
+          "stem": {
+            "en": "A patient cannot reach behind their back and has lost external rotation. What is the most likely diagnosis?",
+            "ar": "مريض لا يستطيع الوصول خلف ظهره وفقد الدوران الخارجي. ما التشخيص الأرجح؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Adhesive capsulitis",
+                "ar": "Adhesive capsulitis"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Acromioclavicular joint osteoarthritis",
+                "ar": "Acromioclavicular joint osteoarthritis"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Cervical Radiculopathy",
+                "ar": "Cervical Radiculopathy"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Labral tear",
+                "ar": "Labral tear"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Global loss of passive ROM with external rotation lost first is the hallmark of Adhesive capsulitis.",
+            "ar": "الفقدان الشامل للـ ROM السلبي مع فقدان الدوران الخارجي أولاً هو علامة Adhesive capsulitis المميزة."
+          }
+        },
+        {
+          "id": "q4",
+          "stem": {
+            "en": "Which imaging is the best next step for suspected Labral tear?",
+            "ar": "ما أفضل تصوير عند الاشتباه في Labral tear؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Ultrasound",
+                "ar": "Ultrasound"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "MRI Arthrogram",
+                "ar": "MRI Arthrogram"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "CT",
+                "ar": "CT"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Bone scan",
+                "ar": "Bone scan"
+              }
+            }
+          ],
+          "correctId": "b",
+          "explanation": {
+            "en": "Arthrography improves sensitivity for Labral tear and partial Rotator cuff tears. Ultrasound is better for tendons and Bursitis.",
+            "ar": "الـ Arthrogram يزيد الحساسية لـ Labral tear والتمزقات الجزئية. Ultrasound أفضل للأوتار و Bursitis."
+          }
+        },
+        {
+          "id": "q5",
+          "stem": {
+            "en": "In early rehab for Rotator cuff related shoulder pain, which load is most appropriate?",
+            "ar": "في بداية تأهيل Rotator cuff related shoulder pain، أي حمل أنسب؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Heavy overhead press to tolerance",
+                "ar": "ضغط ثقيل فوق الرأس حسب التحمل"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Isometric loading in a pain-free range",
+                "ar": "تحميل ثابت (Isometric) داخل مدى غير مؤلم"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "End-range stretching twice daily",
+                "ar": "تمدد لنهاية المدى مرتين يومياً"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Complete rest for six weeks",
+                "ar": "راحة تامة ستة أسابيع"
+              }
+            }
+          ],
+          "correctId": "b",
+          "explanation": {
+            "en": "Isometric loading in a comfortable range controls pain while maintaining tendon load tolerance. Complete rest and aggressive overhead work both tend to worsen outcomes.",
+            "ar": "التحميل الثابت داخل مدى مريح يتحكم في الألم ويحافظ على تحمل الوتر. الراحة التامة والتحميل العنيف فوق الرأس يزيدان سوء النتيجة."
+          }
+        },
+        {
+          "id": "q6",
+          "stem": {
+            "en": "A trial reports a 6-point improvement on a 0-100 scale, with an MCID of 10. How should you read it?",
+            "ar": "تجربة تُظهر تحسناً 6 نقاط على مقياس 0-100 مع MCID يساوي 10. كيف تقرأها؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Clinically important, because it is statistically significant",
+                "ar": "مهم سريرياً لأنه دال إحصائياً"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Below the MCID, so probably not clinically important",
+                "ar": "أقل من MCID، لذا غالباً غير مهم سريرياً"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Impossible to interpret without the p-value",
+                "ar": "لا يمكن تفسيره بدون قيمة p"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Clinically important because the confidence interval is narrow",
+                "ar": "مهم سريرياً لأن مجال الثقة ضيق"
+              }
+            }
+          ],
+          "correctId": "b",
+          "explanation": {
+            "en": "Statistical significance and clinical importance are different questions. A 6-point change below an MCID of 10 is unlikely to be noticed by patients.",
+            "ar": "الدلالة الإحصائية والأهمية السريرية سؤالان مختلفان. تغير 6 نقاط أقل من MCID البالغ 10 لا يلاحظه المريض عادة."
+          }
+        }
+      ]
     },
     {
-     "id": "q2",
-     "stem": {
-      "en": "Which finding best distinguishes a full-thickness Rotator cuff tear from tendinopathy?",
-      "ar": "أي نتيجة تفرق بين Rotator cuff tear كامل السماكة و Tendinopathy؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Pain on resisted abduction",
-        "ar": "ألم مع مقاومة الإبعاد"
-       }
+      "id": "knee-basics",
+      "title": {
+        "en": "Knee: mechanism, tests and injuries",
+        "ar": "الركبة: الميكانيزم والاختبارات والإصابات"
       },
-      {
-       "id": "b",
-       "text": {
-        "en": "Weakness that persists after pain settles",
-        "ar": "ضعف يستمر بعد استقرار الألم"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Pain at end-range elevation",
-        "ar": "ألم في نهاية مدى الرفع"
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Night pain",
-        "ar": "ألم ليلي"
-       }
-      }
-     ],
-     "correctId": "b",
-     "explanation": {
-      "en": "Persistent weakness after pain settles, and an inability to hold the arm, suggest a structural tear. Pain alone does not separate the two.",
-      "ar": "استمرار الضعف بعد استقرار الألم وعدم القدرة على تثبيت الذراع يشيران إلى تمزق بنيوي. الألم وحده لا يفرق بينهما."
-     }
+      "questions": [
+        {
+          "id": "kq1",
+          "stem": {
+            "en": "A 19-year-old lands from a jump, feels a pop and swells within two hours. Which mechanism best fits an ACL rupture?",
+            "ar": "لاعب 19 سنة نزل من قفزة، حس بـ pop وورم في خلال ساعتين. أنهي ميكانيزم يناسب ACL rupture أكتر؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Non-contact deceleration with the knee near extension and a valgus twist",
+                "ar": "Deceleration بدون احتكاك والركبة قريبة من البسط مع valgus ولف"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A direct blow to the front of the bent knee",
+                "ar": "ضربة مباشرة على مقدمة الركبة المثنية"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A fall onto the point of the flexed knee",
+                "ar": "الوقوع على نقطة الركبة المثنية"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A twisting injury with the knee flexed past 120 degrees",
+                "ar": "إصابة لف والركبة مثنية أكتر من 120 درجة"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Most ACL ruptures are non-contact: deceleration, landing or a pivot with the knee close to extension and the tibia rotating on the femur. A blow to the front of the bent knee is the PCL mechanism.",
+            "ar": "أغلب تمزقات الـ ACL غير احتكاكية: deceleration أو landing أو pivot والركبة قريبة من البسط والـ tibia بتلف على الـ femur. الضربة على مقدمة الركبة المثنية هي ميكانيزم الـ PCL."
+          }
+        },
+        {
+          "id": "kq2",
+          "stem": "مريض يشكو من طقطقة وألم على خط المفصل الإنسي، يزيد مع القرفصاء، ويعيد McMurray إنتاج الألم. إلى ماذا يوحي ذلك؟",
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Medial meniscal tear",
+                "ar": "Medial meniscal tear"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "ACL rupture",
+                "ar": "ACL rupture"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Patellar tendinopathy",
+                "ar": "Patellar tendinopathy"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Lateral collateral ligament sprain",
+                "ar": "Lateral collateral ligament sprain"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": "ألم خط المفصل والطقطقة و McMurray الإيجابي توجّه إلى الـ meniscus، والـ medial meniscus هو الذي يتحمل في القرفصاء العميق."
+        },
+        {
+          "id": "kq3",
+          "stem": {
+            "en": "A knee is locked in about 30 degrees of flexion and cannot be straightened. What is the most likely cause?",
+            "ar": "ركبة مقفولة عند حوالي 30 درجة ثني ومش قادرة تتفرد. إيه السبب الأرجح؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A displaced bucket-handle meniscal tear",
+                "ar": "Displaced bucket-handle meniscal tear"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "An ACL rupture alone",
+                "ar": "ACL rupture لوحده"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Patellofemoral pain syndrome",
+                "ar": "Patellofemoral pain syndrome"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A quadriceps strain",
+                "ar": "Quadriceps strain"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": "الـ locking الحقيقي معناه عائق ميكانيكي: جزء meniscus متزحلق، غالبًا bucket-handle tear، محشور بين الـ condyles. ويحتاج تحويلًا عاجلًا إلى جراحة لا إلى تمارين."
+        },
+        {
+          "id": "kq4",
+          "stem": {
+            "en": "Which finding supports patellofemoral pain rather than a meniscal tear?",
+            "ar": "أنهي نتيجة تدعم patellofemoral pain أكتر من meniscal tear؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Pain on stairs and prolonged sitting, with a quiet joint and no effusion",
+                "ar": "ألم على السلالم والجلوس الطويل، مع مفصل هادي بدون effusion"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A large effusion with a positive ballottement",
+                "ar": "Effusion كبير مع ballottement إيجابي"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Locking in flexion",
+                "ar": "Locking في الثني"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Pain reproduced only by a varus stress test",
+                "ar": "ألم بيتولد بس مع varus stress test"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": "ألم الـ patellofemoral تشخيص سريري: ألم مع الثني المحمّل مثل السلالم والقرفصاء والجلوس، وغالبًا دون effusion ودون عائق ميكانيكي."
+        },
+        {
+          "id": "kq5",
+          "stem": {
+            "en": "A 16-year-old had a patella dislocate laterally and is now anxious about it happening again. Which test assesses the main stabiliser?",
+            "ar": "شاب 16 سنة حصل له خلع للـ patella للخارج وخايف يتكرر. أنهي اختبار بيقيّم المثبّت الأساسي؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Patellar apprehension test with lateral glide",
+                "ar": "Patellar apprehension test مع lateral glide"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Lachman test",
+                "ar": "Lachman test"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "McMurray test",
+                "ar": "McMurray test"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Posterior drawer test",
+                "ar": "Posterior drawer test"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": "الـ medial patellofemoral ligament هو المثبّت الأساسي ضد الانزياح للخارج. والـ apprehension مع lateral glide، لا الألم وحده، هو النتيجة؛ وهو الرباط نفسه الذي تجرى له reconstruction في الخلع المتكرر."
+        },
+        {
+          "id": "kq6",
+          "stem": {
+            "en": "Which feature is least typical of knee osteoarthritis?",
+            "ar": "أنهي صفة أقل ما تكون نموذجية في خشونة الركبة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Morning stiffness lasting more than an hour every day",
+                "ar": "Stiffness صباحي أكتر من ساعة كل يوم"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Pain worse with walking and relieved by rest",
+                "ar": "ألم بيزيد مع المشي ويرتاح بالراحة"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Crepitus and bony enlargement at the joint line",
+                "ar": "Crepitus وتضخم عظمي على خط المفصل"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Pain on climbing stairs and rising from a chair",
+                "ar": "ألم مع طلوع السلالم والقيام من الكرسي"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Osteoarthritis stiffness is short, usually under 30 minutes. Morning stiffness over an hour, with swelling and warmth, points to an inflammatory arthritis and needs a different workup.",
+            "ar": "stiffness الخشونة قصير، عادةً أقل من 30 دقيقة. الـ stiffness الصباحي أكتر من ساعة مع ورم وسخونة بيوجّه لالتهاب مفاصل التهابي ومحتاج فحوصات مختلفة."
+          }
+        },
+        {
+          "id": "kq7",
+          "stem": "لماذا نختبر valgus stress عند 30 درجة ثني لا في البسط الكامل؟",
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "At 30 degrees the capsule and cruciates are slack, so the test isolates the MCL",
+                "ar": "عند 30 درجة الكبسولة والـ cruciates مرتخية، فالاختبار بيعزل الـ MCL"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Because the MCL is longest in extension",
+                "ar": "لأن الـ MCL أطول ما يكون في البسط"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Because the patella blocks the test in extension",
+                "ar": "لأن الـ patella بيعوق الاختبار في البسط"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Because hamstring tone is highest in extension",
+                "ar": "لأن توتر الـ hamstrings أعلى في البسط"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": "في البسط الكامل تكون الكبسولة والـ cruciates مشدودة وتشارك في الحمل، فاختبار إيجابي يعني أكثر من MCL sprain. وعند 30 درجة يكون الـ MCL وحده هو المقاوم للـ valgus."
+        },
+        {
+          "id": "kq8",
+          "stem": "مريض في حادثة سيارة أصاب فيها ركبته التابلوه، ولديه posterior sag و posterior drawer إيجابي. ما الذي تأذى؟",
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The posterior cruciate ligament",
+                "ar": "الـ Posterior cruciate ligament"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The anterior cruciate ligament",
+                "ar": "الـ Anterior cruciate ligament"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The medial collateral ligament",
+                "ar": "الـ Medial collateral ligament"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "The patellar tendon",
+                "ar": "الـ Patellar tendon"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "A dashboard injury drives the tibia backwards and ruptures the PCL. The posterior sag sign is the tibia settling back; the posterior drawer confirms it.",
+            "ar": "إصابة التابلوه بتدفع الـ tibia للخلف وبتقطع الـ PCL. الـ posterior sag هو نزول الـ tibia للخلف؛ والـ posterior drawer بيأكد."
+          }
+        }
+      ]
     },
     {
-     "id": "q3",
-     "stem": {
-      "en": "A patient cannot reach behind their back and has lost external rotation. What is the most likely diagnosis?",
-      "ar": "مريض لا يستطيع الوصول خلف ظهره وفقد الدوران الخارجي. ما التشخيص الأرجح؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Adhesive capsulitis",
-        "ar": "Adhesive capsulitis"
-       }
+      "id": "neuro-basics",
+      "title": {
+        "en": "Neurology: exam, levels and lesions",
+        "ar": "الجهاز العصبي: الفحص والمستويات والإصابات"
       },
-      {
-       "id": "b",
-       "text": {
-        "en": "Acromioclavicular joint osteoarthritis",
-        "ar": "Acromioclavicular joint osteoarthritis"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Cervical Radiculopathy",
-        "ar": "Cervical Radiculopathy"
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Labral tear",
-        "ar": "Labral tear"
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "Global loss of passive ROM with external rotation lost first is the hallmark of Adhesive capsulitis.",
-      "ar": "الفقدان الشامل للـ ROM السلبي مع فقدان الدوران الخارجي أولاً هو علامة Adhesive capsulitis المميزة."
-     }
-    },
-    {
-     "id": "q4",
-     "stem": {
-      "en": "Which imaging is the best next step for suspected Labral tear?",
-      "ar": "ما أفضل تصوير عند الاشتباه في Labral tear؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Ultrasound",
-        "ar": "Ultrasound"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "MRI Arthrogram",
-        "ar": "MRI Arthrogram"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "CT",
-        "ar": "CT"
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Bone scan",
-        "ar": "Bone scan"
-       }
-      }
-     ],
-     "correctId": "b",
-     "explanation": {
-      "en": "Arthrography improves sensitivity for Labral tear and partial Rotator cuff tears. Ultrasound is better for tendons and Bursitis.",
-      "ar": "الـ Arthrogram يزيد الحساسية لـ Labral tear والتمزقات الجزئية. Ultrasound أفضل للأوتار و Bursitis."
-     }
-    },
-    {
-     "id": "q5",
-     "stem": {
-      "en": "In early rehab for Rotator cuff related shoulder pain, which load is most appropriate?",
-      "ar": "في بداية تأهيل Rotator cuff related shoulder pain، أي حمل أنسب؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Heavy overhead press to tolerance",
-        "ar": "ضغط ثقيل فوق الرأس حسب التحمل"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "Isometric loading in a pain-free range",
-        "ar": "تحميل ثابت (Isometric) داخل مدى غير مؤلم"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "End-range stretching twice daily",
-        "ar": "تمدد لنهاية المدى مرتين يومياً"
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Complete rest for six weeks",
-        "ar": "راحة تامة ستة أسابيع"
-       }
-      }
-     ],
-     "correctId": "b",
-     "explanation": {
-      "en": "Isometric loading in a comfortable range controls pain while maintaining tendon load tolerance. Complete rest and aggressive overhead work both tend to worsen outcomes.",
-      "ar": "التحميل الثابت داخل مدى مريح يتحكم في الألم ويحافظ على تحمل الوتر. الراحة التامة والتحميل العنيف فوق الرأس يزيدان سوء النتيجة."
-     }
-    },
-    {
-     "id": "q6",
-     "stem": {
-      "en": "A trial reports a 6-point improvement on a 0-100 scale, with an MCID of 10. How should you read it?",
-      "ar": "تجربة تُظهر تحسناً 6 نقاط على مقياس 0-100 مع MCID يساوي 10. كيف تقرأها؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Clinically important, because it is statistically significant",
-        "ar": "مهم سريرياً لأنه دال إحصائياً"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "Below the MCID, so probably not clinically important",
-        "ar": "أقل من MCID، لذا غالباً غير مهم سريرياً"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Impossible to interpret without the p-value",
-        "ar": "لا يمكن تفسيره بدون قيمة p"
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Clinically important because the confidence interval is narrow",
-        "ar": "مهم سريرياً لأن مجال الثقة ضيق"
-       }
-      }
-     ],
-     "correctId": "b",
-     "explanation": {
-      "en": "Statistical significance and clinical importance are different questions. A 6-point change below an MCID of 10 is unlikely to be noticed by patients.",
-      "ar": "الدلالة الإحصائية والأهمية السريرية سؤالان مختلفان. تغير 6 نقاط أقل من MCID البالغ 10 لا يلاحظه المريض عادة."
-     }
+      "questions": [
+        {
+          "id": "n1",
+          "stem": {
+            "en": "A patient has increased tone, brisk knee jerk and an extensor plantar response. What kind of lesion is this?",
+            "ar": "مريض لديه زيادة في التوتر، ومنعكس ركبة مبالغ فيه، واستجابة أخمصية باسطة. ما نوع هذه الإصابة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Upper motor neurone",
+                "ar": "عصبون حركي علوي"
+              },
+              "why": {
+                "en": "Correct: spasticity, hyperreflexia and an extensor plantar are the upper motor neurone set.",
+                "ar": "صحيح: التشنج وزيادة المنعكسات واستجابة أخمصية باسطة هي مجموعة العصبون الحركي العلوي."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Lower motor neurone",
+                "ar": "عصبون حركي سفلي"
+              },
+              "why": {
+                "en": "Wrong: a lower motor neurone lesion gives flaccid tone, reduced reflexes and wasting.",
+                "ar": "خطأ: إصابة العصبون الحركي السفلي تعطي توترًا مرتخيًا ومنعكسات ضعيفة وضمورًا."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Muscle disease",
+                "ar": "مرض عضلي"
+              },
+              "why": {
+                "en": "Wrong: muscle disease gives proximal weakness with normal tone, reflexes and sensation.",
+                "ar": "خطأ: مرض العضلات يعطي ضعفًا قريبًا مع سلامة التوتر والمنعكسات والإحساس."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Peripheral sensory nerve",
+                "ar": "عصب حسي طرفي"
+              },
+              "why": {
+                "en": "Wrong: a sensory nerve lesion changes sensation only, not tone or the plantar response.",
+                "ar": "خطأ: إصابة العصب الحسي تغيّر الإحساس فقط، لا التوتر ولا الاستجابة الأخمصية."
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Spasticity, hyperreflexia and an extensor plantar are the upper motor neurone set. Lower motor neurone lesions give flaccid tone, reduced reflexes and wasting.",
+            "ar": "التشنج وزيادة المنعكسات واستجابة Babinski الباسطة هي مجموعة العصبون الحركي العلوي، أما إصابة العصبون الحركي السفلي فتُنتج توترًا مرتخيًا ومنعكسات ضعيفة وضمورًا."
+          }
+        },
+        {
+          "id": "n2",
+          "stem": {
+            "en": "Which level must be watched for breathing after a cervical injury?",
+            "ar": "أي مستوى يجب مراقبة التنفس عنده بعد إصابة عنقية؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Above C4, because the diaphragm is driven from C3-C5",
+                "ar": "فوق C4، لأن الحجاب الحاجز يتغذى من C3-C5"
+              },
+              "why": {
+                "en": "Correct: the phrenic nerve comes from C3-C5, so a lesion above C4 threatens ventilation.",
+                "ar": "صحيح: العصب الحجابي من C3-C5، فأي إصابة فوق C4 تهدد التهوية."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Above L1",
+                "ar": "فوق L1"
+              },
+              "why": {
+                "en": "Wrong: above L1 spares the diaphragm, though it costs the trunk and legs.",
+                "ar": "خطأ: فوق L1 لا تمس الحجاب الحاجز، وإن كانت تضحي بالجذع والطرفين."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "At S1",
+                "ar": "عند S1"
+              },
+              "why": {
+                "en": "Wrong: S1 affects the ankle and the plantar flexors, not breathing.",
+                "ar": "خطأ: S1 يخص الكاحل وباسطات أخمص القدم، لا التنفس."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Only below T12",
+                "ar": "تحت T12 بس"
+              },
+              "why": {
+                "en": "Wrong: below T12 the arms and breathing are spared.",
+                "ar": "خطأ: تحت T12 تكون الذراعان والتنفس سليمين."
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "The phrenic nerve arises from C3-C5, so a lesion above C4 threatens ventilation and needs respiratory monitoring.",
+            "ar": "ينشأ العصب الحجابي من C3-C5، لذا تهدد أي إصابة فوق C4 التهوية وتستوجب متابعة تنفسية."
+          }
+        },
+        {
+          "id": "n3",
+          "stem": {
+            "en": "A patient cannot dorsiflex or evert the foot and the dorsum is numb. Which nerve?",
+            "ar": "مريض لا يستطيع بسط ظهر القدم ولا قلبها، وظهر القدم مخدّر. أي عصب؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Common peroneal",
+                "ar": "الشظوي المشترك"
+              },
+              "why": {
+                "en": "Correct: dorsiflexion, eversion and the dorsum of the foot are common peroneal territory.",
+                "ar": "صحيح: البسط والقلب وظهر القدم هي منطقة العصب الشظوي المشترك."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Tibial",
+                "ar": "الظنبوبي"
+              },
+              "why": {
+                "en": "Wrong: the tibial nerve supplies plantarflexion and the sole.",
+                "ar": "خطأ: العصب الظنبوبي يغذي ثني أخمص القدم وباطنها."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Sural",
+                "ar": "السمعي (Sural)"
+              },
+              "why": {
+                "en": "Wrong: the sural nerve is sensory only, over the lateral foot.",
+                "ar": "خطأ: العصب السمعي حسي فقط، على الجانب الوحشي للقدم."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Obturator",
+                "ar": "السدادي"
+              },
+              "why": {
+                "en": "Wrong: the obturator nerve supplies the adductors of the hip.",
+                "ar": "خطأ: العصب السدادي يغذي مقربات الورك."
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Dorsiflexion, eversion and sensation over the dorsum are all common peroneal territory; the nerve is compressed where it crosses the fibular neck.",
+            "ar": "البسط والقلب والإحساس على ظهر القدم كلها منطقة العصب الشظوي المشترك، وينضغط العصب عند مروره على عنق الشظية."
+          }
+        },
+        {
+          "id": "n4",
+          "stem": {
+            "en": "Sweating, pounding headache and a blood pressure of 180/100 in a T6 complete injury. First action?",
+            "ar": "تعرّق وصداع شديد وضغط 180/100 في إصابة كاملة عند T6. ما أول تصرف؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Sit him up and look for the trigger",
+                "ar": "أجلسه وابحث عن السبب"
+              },
+              "why": {
+                "en": "Correct: sitting up lowers the pressure while the trigger is found and removed.",
+                "ar": "صحيح: الجلوس يخفض الضغط ريثما يُحدَّد السبب ويُزال."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Lay him flat and give fluids",
+                "ar": "أرقده وأعطه سوائل"
+              },
+              "why": {
+                "en": "Wrong: lying flat raises the pressure further in autonomic dysreflexia.",
+                "ar": "خطأ: الاستلقاء يرفع الضغط أكثر في خلل المنعكسات اللاإرادي."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Continue the transfer",
+                "ar": "أكمل النقل"
+              },
+              "why": {
+                "en": "Wrong: carrying on lets a hypertensive crisis build.",
+                "ar": "خطأ: الاستمرار يترك أزمة ارتفاع ضغط تتفاقم."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Give a hot drink",
+                "ar": "أعطه مشروبًا ساخنًا"
+              },
+              "why": {
+                "en": "Wrong: heat and swallowing add to the problem instead of removing it.",
+                "ar": "خطأ: الحرارة والبلع يزيدان المشكلة بدل حلها."
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "This is autonomic dysreflexia. Sitting up reduces the pressure while the cause (bladder, bowel, skin, clothing) is found and removed.",
+            "ar": "هذا خلل المنعكسات اللاإرادي. والجلوس يخفض الضغط ريثما يُحدَّد السبب (مثانة، أمعاء، جلد، ملابس) ويُزال."
+          }
+        },
+        {
+          "id": "n5",
+          "stem": {
+            "en": "Which finding is most typical of Parkinson's disease?",
+            "ar": "أي علامة هي الأكثر شيوعًا في باركنسون؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Rest tremor with bradykinesia and rigidity",
+                "ar": "رعشة في الراحة مع بطء حركة وتصلب"
+              },
+              "why": {
+                "en": "Correct: rest tremor, bradykinesia and rigidity are the cardinal set.",
+                "ar": "صحيح: الرعشة وقت الراحة وبطء الحركة والتصلب هي المجموعة الأساسية."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Intention tremor only",
+                "ar": "رعشة قصدية بس"
+              },
+              "why": {
+                "en": "Wrong: an intention tremor that worsens near the target points to the cerebellum.",
+                "ar": "خطأ: الرعشة القصدية التي تسوء قرب الهدف تشير إلى المخيخ."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Loss of vibration sense",
+                "ar": "فقد الإحساس بالاهتزاز"
+              },
+              "why": {
+                "en": "Wrong: vibration loss is a sensory pathway finding, not a Parkinson feature.",
+                "ar": "خطأ: فقد الإحساس بالاهتزاز علامة في المسار الحسي، وليست من باركنسون."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A sensory level on the trunk",
+                "ar": "مستوى حسي على الجذع"
+              },
+              "why": {
+                "en": "Wrong: a sensory level on the trunk points to a spinal cord lesion.",
+                "ar": "خطأ: المستوى الحسي على الجذع يشير إلى إصابة في الحبل الشوكي."
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Rest tremor, bradykinesia and rigidity are the cardinal set; intention tremor belongs to cerebellar disease and a sensory level to cord lesions.",
+            "ar": "الرعشة وقت الراحة وبطء الحركة والتصلب هي المجموعة الأساسية؛ فالرعشة القصدية للمخيخ، والمستوى الحسي لإصابات الحبل الشوكي."
+          }
+        },
+        {
+          "id": "n6",
+          "stem": {
+            "en": "A patient with MS says symptoms worsen in a hot shower and settle on cooling. What is it?",
+            "ar": "مريضة بتصلب متعدد تذكر أن الأعراض تزداد في الحمام الساخن وتتحسن بالتبريد. ما هذا؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Uhthoff phenomenon",
+                "ar": "ظاهرة Uhthoff"
+              },
+              "why": {
+                "en": "Correct: heat-sensitive symptoms that recover on cooling are Uhthoff phenomenon.",
+                "ar": "صحيح: الأعراض المرتبطة بالحرارة والتي تتحسن بالتبريد هي ظاهرة Uhthoff."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A new relapse",
+                "ar": "انتكاسة جديدة"
+              },
+              "why": {
+                "en": "Wrong: a relapse lasts more than 24 hours and does not settle with cooling.",
+                "ar": "خطأ: الانتكاسة تستمر أكثر من 24 ساعة ولا تتحسن بالتبريد."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A seizure",
+                "ar": "نوبة صرع"
+              },
+              "why": {
+                "en": "Wrong: nothing here describes a seizure.",
+                "ar": "خطأ: الوصف لا يتضمن نوبة صرع."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Autonomic dysreflexia",
+                "ar": "Autonomic dysreflexia"
+              },
+              "why": {
+                "en": "Wrong: dysreflexia belongs to spinal cord injury above T6.",
+                "ar": "خطأ: خلل المنعكسات اللاإرادي يخص إصابة الحبل فوق T6."
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Heat-sensitive symptoms that recover on cooling are Uhthoff. A relapse lasts more than 24 hours and does not resolve with cooling.",
+            "ar": "الأعراض المرتبطة بالحرارة والتي تتحسن بالتبريد هي ظاهرة Uhthoff، أما الانتكاسة فتستمر أكثر من 24 ساعة ولا تتحسن بالتبريد."
+          }
+        },
+        {
+          "id": "n7",
+          "stem": {
+            "en": "In Guillain-Barre, which measure detects deterioration earliest?",
+            "ar": "في جيلان-باري، أي قياس يكشف التدهور أبكر؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Vital capacity",
+                "ar": "السعة الحيوية"
+              },
+              "why": {
+                "en": "Correct: vital capacity falls before the patient feels breathless.",
+                "ar": "صحيح: السعة الحيوية تنخفض قبل أن يشعر المريض بضيق النفس."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Grip strength",
+                "ar": "قوة القبضة"
+              },
+              "why": {
+                "en": "Wrong: grip strength tracks the limbs, not the breathing that kills.",
+                "ar": "خطأ: قوة القبضة تتابع الأطراف لا التنفس الذي يقتل."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Pain score",
+                "ar": "درجة الألم"
+              },
+              "why": {
+                "en": "Wrong: pain matters but does not predict respiratory failure.",
+                "ar": "خطأ: الألم مهم لكنه لا يتنبأ بالفشل التنفسي."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Walking speed",
+                "ar": "سرعة المشي"
+              },
+              "why": {
+                "en": "Wrong: walking speed is not measurable once the patient is deteriorating.",
+                "ar": "خطأ: سرعة المشي لا تُقاس عند تدهور المريض."
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Vital capacity falls before the patient feels breathless, so serial measurement is what catches the danger.",
+            "ar": "تنخفض السعة الحيوية قبل أن يشعر المريض بضيق النفس، فالقياس المتكرر هو ما يلتقط الخطر."
+          }
+        },
+        {
+          "id": "n8",
+          "stem": {
+            "en": "Duchenne muscular dystrophy: which exercise approach fits?",
+            "ar": "ضمور دوشين العضلي: أي أسلوب تمرين مناسب؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Submaximal, consistent work with contracture prevention",
+                "ar": "شغل تحت الأقصى بانتظام مع منع التقلصات"
+              },
+              "why": {
+                "en": "Correct: submaximal regular work preserves function without damaging fragile muscle.",
+                "ar": "صحيح: العمل المنتظم تحت الأقصى يحافظ على الوظيفة دون إضرار العضلة الهشة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Heavy eccentric loading",
+                "ar": "أحمال عالية غريبة (Eccentric)"
+              },
+              "why": {
+                "en": "Wrong: heavy eccentric loading injures dystrophic muscle.",
+                "ar": "خطأ: الأحمال الغريبة العالية تؤذي العضلة المصابة بالضمور."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Complete rest",
+                "ar": "راحة تامة"
+              },
+              "why": {
+                "en": "Wrong: complete rest accelerates contracture and weakness.",
+                "ar": "خطأ: الراحة التامة تعجّل التقلص والضعف."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Sprint intervals daily",
+                "ar": "جري سريع يوميًا"
+              },
+              "why": {
+                "en": "Wrong: sprint intervals are high intensity by definition.",
+                "ar": "خطأ: جري المسافات القصيرة عالي الشدة بطبيعته."
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "High-resistance work damages fragile dystrophic muscle; submaximal regular activity preserves function and range.",
+            "ar": "المقاومة العالية تُضرّ العضلة الهشة، أما النشاط المنتظم تحت الأقصى فيحافظ على الوظيفة والمدى."
+          }
+        },
+        {
+          "id": "n9",
+          "stem": {
+            "en": "During a generalised seizure, what do you do?",
+            "ar": "أثناء نوبة صرع عامة، ماذا تفعل؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Protect the head, do not restrain, time it",
+                "ar": "حماية الرأس، وعدم تقييد المريض، وحساب المدة"
+              },
+              "why": {
+                "en": "Correct: protect the head, do not restrain, and time the seizure.",
+                "ar": "صحيح: حماية الرأس وعدم التقييد وحساب مدة النوبة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Hold the limbs down",
+                "ar": "تثبيت الأطراف"
+              },
+              "why": {
+                "en": "Wrong: restraint causes injury to the patient and to you.",
+                "ar": "خطأ: التقييد يسبب إصابة للمريض ولك."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Put something in the mouth",
+                "ar": "وضع شيء في الفم"
+              },
+              "why": {
+                "en": "Wrong: anything in the mouth risks broken teeth and a blocked airway.",
+                "ar": "خطأ: أي شيء في الفم يعرّض لكسر الأسنان وانسداد المسلك الهوائي."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Give water",
+                "ar": "إعطاؤه ماء"
+              },
+              "why": {
+                "en": "Wrong: nothing goes in the mouth during a seizure, including water.",
+                "ar": "خطأ: لا شيء يدخل الفم أثناء النوبة، ولا الماء."
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Protect the head, remove danger, do not restrain and never put anything in the mouth. Time it, and escalate past five minutes or repeated seizures without recovery.",
+            "ar": "احمِ الرأس، وأزل المخاطر، ولا تقيّد المريض ولا تضع شيئًا في فمه. واحسب المدة واصعّد إذا تجاوزت خمس دقائق أو تكررت دون استعادة الوعي."
+          }
+        },
+        {
+          "id": "n10",
+          "stem": {
+            "en": "New back pain with saddle numbness and bladder retention. What is the priority?",
+            "ar": "ألم ظهر جديد مع خدر في منطقة السرج واحتباس بول. ما الأولوية؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Same-day urgent referral for suspected cauda equina",
+                "ar": "تحويل عاجل في اليوم نفسه للاشتباه في ذيل الفرس"
+              },
+              "why": {
+                "en": "Correct: saddle anaesthesia with retention is cauda equina until imaging says otherwise.",
+                "ar": "صحيح: خدر السرج مع احتباس البول يعني ذيل الفرس حتى يثبت التصوير العكس."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Two weeks of traction",
+                "ar": "أسبوعان من الشد"
+              },
+              "why": {
+                "en": "Wrong: traction delays the referral that protects bladder and sexual function.",
+                "ar": "خطأ: الشد يؤخر التحويل الذي يحمي المثانة والوظيفة الجنسية."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Core exercises at home",
+                "ar": "تمارين عضلات الجذع في المنزل"
+              },
+              "why": {
+                "en": "Wrong: exercise does not treat a compressed cauda equina.",
+                "ar": "خطأ: التمرين لا يعالج انضغاط ذيل الفرس."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Reassure and review in a month",
+                "ar": "طمأنته ومراجعته بعد شهر"
+              },
+              "why": {
+                "en": "Wrong: a month of waiting risks permanent deficit.",
+                "ar": "خطأ: انتظار شهر يعرّض لعجز دائم."
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Saddle anaesthesia with retention is cauda equina until imaging proves otherwise, and delay risks permanent bladder and sexual dysfunction.",
+            "ar": "خدر منطقة السرج مع احتباس البول يعني ذيل الفرس حتى يثبت التصوير العكس، والتأخير يعرّض لوظيفة المثانة والوظيفة الجنسية الدائمة للخطر."
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "knee-basics",
-   "title": {
-    "en": "Knee: mechanism, tests and injuries",
-    "ar": "الركبة: الميكانيزم والاختبارات والإصابات"
-   },
-   "questions": [
-    {
-     "id": "kq1",
-     "stem": {
-      "en": "A 19-year-old lands from a jump, feels a pop and swells within two hours. Which mechanism best fits an ACL rupture?",
-      "ar": "لاعب 19 سنة نزل من قفزة، حس بـ pop وورم في خلال ساعتين. أنهي ميكانيزم يناسب ACL rupture أكتر؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Non-contact deceleration with the knee near extension and a valgus twist",
-        "ar": "Deceleration بدون احتكاك والركبة قريبة من البسط مع valgus ولف"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "A direct blow to the front of the bent knee",
-        "ar": "ضربة مباشرة على مقدمة الركبة المثنية"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "A fall onto the point of the flexed knee",
-        "ar": "الوقوع على نقطة الركبة المثنية"
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "A twisting injury with the knee flexed past 120 degrees",
-        "ar": "إصابة لف والركبة مثنية أكتر من 120 درجة"
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "Most ACL ruptures are non-contact: deceleration, landing or a pivot with the knee close to extension and the tibia rotating on the femur. A blow to the front of the bent knee is the PCL mechanism.",
-      "ar": "أغلب تمزقات الـ ACL غير احتكاكية: deceleration أو landing أو pivot والركبة قريبة من البسط والـ tibia بتلف على الـ femur. الضربة على مقدمة الركبة المثنية هي ميكانيزم الـ PCL."
-     }
-    },
-    {
-     "id": "kq2",
-     "stem": {
-      "en": "A patient reports clicking and pain on the medial joint line, worse on squatting. McMurray reproduces the pain. What does this suggest?",
-      "ar": "مريض بيشكو من طقطقة وألم على خط المفصل الإنسي، بيزيد مع القرفصاء. McMurray بيعيد إنتاج الألم. ده يوحي بإيه؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Medial meniscal tear",
-        "ar": "Medial meniscal tear"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "ACL rupture",
-        "ar": "ACL rupture"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Patellar tendinopathy",
-        "ar": "Patellar tendinopathy"
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Lateral collateral ligament sprain",
-        "ar": "Lateral collateral ligament sprain"
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "Joint-line pain, clicking and a positive McMurray point at the meniscus. The medial meniscus is the one loaded in a deep squat.",
-      "ar": "ألم خط المفصل والطقطقة و McMurray إيجابي بيوجّهوا للـ meniscus. الـ medial meniscus هو اللي بيتحمّل في القرفصاء العميق."
-     }
-    },
-    {
-     "id": "kq3",
-     "stem": {
-      "en": "A knee is locked in about 30 degrees of flexion and cannot be straightened. What is the most likely cause?",
-      "ar": "ركبة مقفولة عند حوالي 30 درجة ثني ومش قادرة تتفرد. إيه السبب الأرجح؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "A displaced bucket-handle meniscal tear",
-        "ar": "Displaced bucket-handle meniscal tear"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "An ACL rupture alone",
-        "ar": "ACL rupture لوحده"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Patellofemoral pain syndrome",
-        "ar": "Patellofemoral pain syndrome"
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "A quadriceps strain",
-        "ar": "Quadriceps strain"
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "True locking means a mechanical block: a displaced meniscal fragment, usually a bucket-handle tear, caught between the condyles. It needs prompt orthopaedic referral, not exercises.",
-      "ar": "الـ locking الحقيقي معناه عائق ميكانيكي: جزء meniscus متزحلق، غالباً bucket-handle tear، محشور بين الـ condyles. محتاج تحويل عاجل لعظام مش تمارين."
-     }
-    },
-    {
-     "id": "kq4",
-     "stem": {
-      "en": "Which finding supports patellofemoral pain rather than a meniscal tear?",
-      "ar": "أنهي نتيجة تدعم patellofemoral pain أكتر من meniscal tear؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Pain on stairs and prolonged sitting, with a quiet joint and no effusion",
-        "ar": "ألم على السلالم والجلوس الطويل، مع مفصل هادي بدون effusion"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "A large effusion with a positive ballottement",
-        "ar": "Effusion كبير مع ballottement إيجابي"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Locking in flexion",
-        "ar": "Locking في الثني"
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Pain reproduced only by a varus stress test",
-        "ar": "ألم بيتولد بس مع varus stress test"
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "Patellofemoral pain is a clinical diagnosis: pain on loaded flexion such as stairs, squats and sitting, usually with no effusion and no mechanical block.",
-      "ar": "ألم الـ patellofemoral تشخيص سريري: ألم مع الثني المحمّل زي السلالم والقرفصاء والجلوس، وغالباً بدون effusion وبدون عائق ميكانيكي."
-     }
-    },
-    {
-     "id": "kq5",
-     "stem": {
-      "en": "A 16-year-old had a patella dislocate laterally and is now anxious about it happening again. Which test assesses the main stabiliser?",
-      "ar": "شاب 16 سنة حصل له خلع للـ patella للخارج وخايف يتكرر. أنهي اختبار بيقيّم المثبّت الأساسي؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Patellar apprehension test with lateral glide",
-        "ar": "Patellar apprehension test مع lateral glide"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "Lachman test",
-        "ar": "Lachman test"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "McMurray test",
-        "ar": "McMurray test"
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Posterior drawer test",
-        "ar": "Posterior drawer test"
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "The medial patellofemoral ligament is the main restraint to lateral displacement. Apprehension with a lateral glide, not pain alone, is the finding; the same ligament is the one reconstructed after recurrent dislocation.",
-      "ar": "الـ medial patellofemoral ligament هو المثبّت الأساسي ضد الانزياح للخارج. الـ apprehension مع lateral glide، مش الألم لوحده، هو النتيجة؛ ونفس الرباط هو اللي بيتعمله reconstruction في الخلع المتكرر."
-     }
-    },
-    {
-     "id": "kq6",
-     "stem": {
-      "en": "Which feature is least typical of knee osteoarthritis?",
-      "ar": "أنهي صفة أقل ما تكون نموذجية في خشونة الركبة؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Morning stiffness lasting more than an hour every day",
-        "ar": "Stiffness صباحي أكتر من ساعة كل يوم"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "Pain worse with walking and relieved by rest",
-        "ar": "ألم بيزيد مع المشي ويرتاح بالراحة"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Crepitus and bony enlargement at the joint line",
-        "ar": "Crepitus وتضخم عظمي على خط المفصل"
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Pain on climbing stairs and rising from a chair",
-        "ar": "ألم مع طلوع السلالم والقيام من الكرسي"
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "Osteoarthritis stiffness is short, usually under 30 minutes. Morning stiffness over an hour, with swelling and warmth, points to an inflammatory arthritis and needs a different workup.",
-      "ar": "stiffness الخشونة قصير، عادةً أقل من 30 دقيقة. الـ stiffness الصباحي أكتر من ساعة مع ورم وسخونة بيوجّه لالتهاب مفاصل التهابي ومحتاج فحوصات مختلفة."
-     }
-    },
-    {
-     "id": "kq7",
-     "stem": {
-      "en": "Why is valgus stress tested at 30 degrees of flexion rather than in full extension?",
-      "ar": "ليه بنختبر valgus stress عند 30 درجة ثني مش في البسط الكامل؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "At 30 degrees the capsule and cruciates are slack, so the test isolates the MCL",
-        "ar": "عند 30 درجة الكبسولة والـ cruciates مرتخية، فالاختبار بيعزل الـ MCL"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "Because the MCL is longest in extension",
-        "ar": "لأن الـ MCL أطول ما يكون في البسط"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Because the patella blocks the test in extension",
-        "ar": "لأن الـ patella بيعوق الاختبار في البسط"
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Because hamstring tone is highest in extension",
-        "ar": "لأن توتر الـ hamstrings أعلى في البسط"
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "In full extension the capsule and cruciates are taut and share the load, so a positive test means more than an MCL sprain. At 30 degrees only the MCL resists valgus.",
-      "ar": "في البسط الكامل الكبسولة والـ cruciates مشدودة وبتشارك في الحمل، فاختبار إيجابي معناه أكتر من MCL sprain. عند 30 درجة الـ MCL لوحده هو اللي بيقاوم الـ valgus."
-     }
-    },
-    {
-     "id": "kq8",
-     "stem": {
-      "en": "A patient was in a car crash and his knee hit the dashboard. He has a posterior sag and a positive posterior drawer. What is injured?",
-      "ar": "مريض في حادثة عربية وركبته خبطت في التابلوه. عنده posterior sag و posterior drawer إيجابي. إيه اللي اتأذى؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "The posterior cruciate ligament",
-        "ar": "الـ Posterior cruciate ligament"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "The anterior cruciate ligament",
-        "ar": "الـ Anterior cruciate ligament"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "The medial collateral ligament",
-        "ar": "الـ Medial collateral ligament"
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "The patellar tendon",
-        "ar": "الـ Patellar tendon"
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "A dashboard injury drives the tibia backwards and ruptures the PCL. The posterior sag sign is the tibia settling back; the posterior drawer confirms it.",
-      "ar": "إصابة التابلوه بتدفع الـ tibia للخلف وبتقطع الـ PCL. الـ posterior sag هو نزول الـ tibia للخلف؛ والـ posterior drawer بيأكد."
-     }
-    }
-   ]
-  },
-  {
-   "id": "neuro-basics",
-   "title": {
-    "en": "Neurology: exam, levels and lesions",
-    "ar": "الجهاز العصبي: الفحص والمستويات والإصابات"
-   },
-   "questions": [
-    {
-     "id": "n1",
-     "stem": {
-      "en": "A patient has increased tone, brisk knee jerk and an extensor plantar response. What kind of lesion is this?",
-      "ar": "مريض لديه زيادة في التوتر، ومنعكس ركبة مبالغ فيه، واستجابة أخمصية باسطة. ما نوع هذه الإصابة؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Upper motor neurone",
-        "ar": "عصبون حركي علوي"
-       },
-       "why": {
-        "en": "Correct: spasticity, hyperreflexia and an extensor plantar are the upper motor neurone set.",
-        "ar": "صحيح: التشنج وزيادة المنعكسات واستجابة أخمصية باسطة هي مجموعة العصبون الحركي العلوي."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "Lower motor neurone",
-        "ar": "عصبون حركي سفلي"
-       },
-       "why": {
-        "en": "Wrong: a lower motor neurone lesion gives flaccid tone, reduced reflexes and wasting.",
-        "ar": "خطأ: إصابة العصبون الحركي السفلي تعطي توترًا مرتخيًا ومنعكسات ضعيفة وضمورًا."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Muscle disease",
-        "ar": "مرض عضلي"
-       },
-       "why": {
-        "en": "Wrong: muscle disease gives proximal weakness with normal tone, reflexes and sensation.",
-        "ar": "خطأ: مرض العضلات يعطي ضعفًا قريبًا مع سلامة التوتر والمنعكسات والإحساس."
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Peripheral sensory nerve",
-        "ar": "عصب حسي طرفي"
-       },
-       "why": {
-        "en": "Wrong: a sensory nerve lesion changes sensation only, not tone or the plantar response.",
-        "ar": "خطأ: إصابة العصب الحسي تغيّر الإحساس فقط، لا التوتر ولا الاستجابة الأخمصية."
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "Spasticity, hyperreflexia and an extensor plantar are the upper motor neurone set. Lower motor neurone lesions give flaccid tone, reduced reflexes and wasting.",
-      "ar": "التشنج وزيادة المنعكسات واستجابة Babinski الباسطة هي مجموعة العصبون الحركي العلوي، أما إصابة العصبون الحركي السفلي فتُنتج توترًا مرتخيًا ومنعكسات ضعيفة وضمورًا."
-     }
-    },
-    {
-     "id": "n2",
-     "stem": {
-      "en": "Which level must be watched for breathing after a cervical injury?",
-      "ar": "أي مستوى يجب مراقبة التنفس عنده بعد إصابة عنقية؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Above C4, because the diaphragm is driven from C3-C5",
-        "ar": "فوق C4، لأن الحجاب الحاجز يتغذى من C3-C5"
-       },
-       "why": {
-        "en": "Correct: the phrenic nerve comes from C3-C5, so a lesion above C4 threatens ventilation.",
-        "ar": "صحيح: العصب الحجابي من C3-C5، فأي إصابة فوق C4 تهدد التهوية."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "Above L1",
-        "ar": "فوق L1"
-       },
-       "why": {
-        "en": "Wrong: above L1 spares the diaphragm, though it costs the trunk and legs.",
-        "ar": "خطأ: فوق L1 لا تمس الحجاب الحاجز، وإن كانت تضحي بالجذع والطرفين."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "At S1",
-        "ar": "عند S1"
-       },
-       "why": {
-        "en": "Wrong: S1 affects the ankle and the plantar flexors, not breathing.",
-        "ar": "خطأ: S1 يخص الكاحل وباسطات أخمص القدم، لا التنفس."
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Only below T12",
-        "ar": "تحت T12 بس"
-       },
-       "why": {
-        "en": "Wrong: below T12 the arms and breathing are spared.",
-        "ar": "خطأ: تحت T12 تكون الذراعان والتنفس سليمين."
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "The phrenic nerve arises from C3-C5, so a lesion above C4 threatens ventilation and needs respiratory monitoring.",
-      "ar": "ينشأ العصب الحجابي من C3-C5، لذا تهدد أي إصابة فوق C4 التهوية وتستوجب متابعة تنفسية."
-     }
-    },
-    {
-     "id": "n3",
-     "stem": {
-      "en": "A patient cannot dorsiflex or evert the foot and the dorsum is numb. Which nerve?",
-      "ar": "مريض لا يستطيع بسط ظهر القدم ولا قلبها، وظهر القدم مخدّر. أي عصب؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Common peroneal",
-        "ar": "الشظوي المشترك"
-       },
-       "why": {
-        "en": "Correct: dorsiflexion, eversion and the dorsum of the foot are common peroneal territory.",
-        "ar": "صحيح: البسط والقلب وظهر القدم هي منطقة العصب الشظوي المشترك."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "Tibial",
-        "ar": "الظنبوبي"
-       },
-       "why": {
-        "en": "Wrong: the tibial nerve supplies plantarflexion and the sole.",
-        "ar": "خطأ: العصب الظنبوبي يغذي ثني أخمص القدم وباطنها."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Sural",
-        "ar": "السمعي (Sural)"
-       },
-       "why": {
-        "en": "Wrong: the sural nerve is sensory only, over the lateral foot.",
-        "ar": "خطأ: العصب السمعي حسي فقط، على الجانب الوحشي للقدم."
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Obturator",
-        "ar": "السدادي"
-       },
-       "why": {
-        "en": "Wrong: the obturator nerve supplies the adductors of the hip.",
-        "ar": "خطأ: العصب السدادي يغذي مقربات الورك."
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "Dorsiflexion, eversion and sensation over the dorsum are all common peroneal territory; the nerve is compressed where it crosses the fibular neck.",
-      "ar": "البسط والقلب والإحساس على ظهر القدم كلها منطقة العصب الشظوي المشترك، وينضغط العصب عند مروره على عنق الشظية."
-     }
-    },
-    {
-     "id": "n4",
-     "stem": {
-      "en": "Sweating, pounding headache and a blood pressure of 180/100 in a T6 complete injury. First action?",
-      "ar": "تعرّق وصداع شديد وضغط 180/100 في إصابة كاملة عند T6. ما أول تصرف؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Sit him up and look for the trigger",
-        "ar": "أجلسه وابحث عن السبب"
-       },
-       "why": {
-        "en": "Correct: sitting up lowers the pressure while the trigger is found and removed.",
-        "ar": "صحيح: الجلوس يخفض الضغط ريثما يُحدَّد السبب ويُزال."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "Lay him flat and give fluids",
-        "ar": "أرقده وأعطه سوائل"
-       },
-       "why": {
-        "en": "Wrong: lying flat raises the pressure further in autonomic dysreflexia.",
-        "ar": "خطأ: الاستلقاء يرفع الضغط أكثر في خلل المنعكسات اللاإرادي."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Continue the transfer",
-        "ar": "أكمل النقل"
-       },
-       "why": {
-        "en": "Wrong: carrying on lets a hypertensive crisis build.",
-        "ar": "خطأ: الاستمرار يترك أزمة ارتفاع ضغط تتفاقم."
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Give a hot drink",
-        "ar": "أعطه مشروبًا ساخنًا"
-       },
-       "why": {
-        "en": "Wrong: heat and swallowing add to the problem instead of removing it.",
-        "ar": "خطأ: الحرارة والبلع يزيدان المشكلة بدل حلها."
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "This is autonomic dysreflexia. Sitting up reduces the pressure while the cause (bladder, bowel, skin, clothing) is found and removed.",
-      "ar": "هذا خلل المنعكسات اللاإرادي. والجلوس يخفض الضغط ريثما يُحدَّد السبب (مثانة، أمعاء، جلد، ملابس) ويُزال."
-     }
-    },
-    {
-     "id": "n5",
-     "stem": {
-      "en": "Which finding is most typical of Parkinson's disease?",
-      "ar": "أي علامة هي الأكثر شيوعًا في باركنسون؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Rest tremor with bradykinesia and rigidity",
-        "ar": "رعشة في الراحة مع بطء حركة وتصلب"
-       },
-       "why": {
-        "en": "Correct: rest tremor, bradykinesia and rigidity are the cardinal set.",
-        "ar": "صحيح: الرعشة وقت الراحة وبطء الحركة والتصلب هي المجموعة الأساسية."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "Intention tremor only",
-        "ar": "رعشة قصدية بس"
-       },
-       "why": {
-        "en": "Wrong: an intention tremor that worsens near the target points to the cerebellum.",
-        "ar": "خطأ: الرعشة القصدية التي تسوء قرب الهدف تشير إلى المخيخ."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Loss of vibration sense",
-        "ar": "فقد الإحساس بالاهتزاز"
-       },
-       "why": {
-        "en": "Wrong: vibration loss is a sensory pathway finding, not a Parkinson feature.",
-        "ar": "خطأ: فقد الإحساس بالاهتزاز علامة في المسار الحسي، وليست من باركنسون."
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "A sensory level on the trunk",
-        "ar": "مستوى حسي على الجذع"
-       },
-       "why": {
-        "en": "Wrong: a sensory level on the trunk points to a spinal cord lesion.",
-        "ar": "خطأ: المستوى الحسي على الجذع يشير إلى إصابة في الحبل الشوكي."
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "Rest tremor, bradykinesia and rigidity are the cardinal set; intention tremor belongs to cerebellar disease and a sensory level to cord lesions.",
-      "ar": "الرعشة وقت الراحة وبطء الحركة والتصلب هي المجموعة الأساسية؛ فالرعشة القصدية للمخيخ، والمستوى الحسي لإصابات الحبل الشوكي."
-     }
-    },
-    {
-     "id": "n6",
-     "stem": {
-      "en": "A patient with MS says symptoms worsen in a hot shower and settle on cooling. What is it?",
-      "ar": "مريضة بتصلب متعدد تذكر أن الأعراض تزداد في الحمام الساخن وتتحسن بالتبريد. ما هذا؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Uhthoff phenomenon",
-        "ar": "ظاهرة Uhthoff"
-       },
-       "why": {
-        "en": "Correct: heat-sensitive symptoms that recover on cooling are Uhthoff phenomenon.",
-        "ar": "صحيح: الأعراض المرتبطة بالحرارة والتي تتحسن بالتبريد هي ظاهرة Uhthoff."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "A new relapse",
-        "ar": "انتكاسة جديدة"
-       },
-       "why": {
-        "en": "Wrong: a relapse lasts more than 24 hours and does not settle with cooling.",
-        "ar": "خطأ: الانتكاسة تستمر أكثر من 24 ساعة ولا تتحسن بالتبريد."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "A seizure",
-        "ar": "نوبة صرع"
-       },
-       "why": {
-        "en": "Wrong: nothing here describes a seizure.",
-        "ar": "خطأ: الوصف لا يتضمن نوبة صرع."
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Autonomic dysreflexia",
-        "ar": "Autonomic dysreflexia"
-       },
-       "why": {
-        "en": "Wrong: dysreflexia belongs to spinal cord injury above T6.",
-        "ar": "خطأ: خلل المنعكسات اللاإرادي يخص إصابة الحبل فوق T6."
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "Heat-sensitive symptoms that recover on cooling are Uhthoff. A relapse lasts more than 24 hours and does not resolve with cooling.",
-      "ar": "الأعراض المرتبطة بالحرارة والتي تتحسن بالتبريد هي ظاهرة Uhthoff، أما الانتكاسة فتستمر أكثر من 24 ساعة ولا تتحسن بالتبريد."
-     }
-    },
-    {
-     "id": "n7",
-     "stem": {
-      "en": "In Guillain-Barre, which measure detects deterioration earliest?",
-      "ar": "في جيلان-باري، أي قياس يكشف التدهور أبكر؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Vital capacity",
-        "ar": "السعة الحيوية"
-       },
-       "why": {
-        "en": "Correct: vital capacity falls before the patient feels breathless.",
-        "ar": "صحيح: السعة الحيوية تنخفض قبل أن يشعر المريض بضيق النفس."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "Grip strength",
-        "ar": "قوة القبضة"
-       },
-       "why": {
-        "en": "Wrong: grip strength tracks the limbs, not the breathing that kills.",
-        "ar": "خطأ: قوة القبضة تتابع الأطراف لا التنفس الذي يقتل."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Pain score",
-        "ar": "درجة الألم"
-       },
-       "why": {
-        "en": "Wrong: pain matters but does not predict respiratory failure.",
-        "ar": "خطأ: الألم مهم لكنه لا يتنبأ بالفشل التنفسي."
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Walking speed",
-        "ar": "سرعة المشي"
-       },
-       "why": {
-        "en": "Wrong: walking speed is not measurable once the patient is deteriorating.",
-        "ar": "خطأ: سرعة المشي لا تُقاس عند تدهور المريض."
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "Vital capacity falls before the patient feels breathless, so serial measurement is what catches the danger.",
-      "ar": "تنخفض السعة الحيوية قبل أن يشعر المريض بضيق النفس، فالقياس المتكرر هو ما يلتقط الخطر."
-     }
-    },
-    {
-     "id": "n8",
-     "stem": {
-      "en": "Duchenne muscular dystrophy: which exercise approach fits?",
-      "ar": "ضمور دوشين العضلي: أي أسلوب تمرين مناسب؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Submaximal, consistent work with contracture prevention",
-        "ar": "شغل تحت الأقصى بانتظام مع منع التقلصات"
-       },
-       "why": {
-        "en": "Correct: submaximal regular work preserves function without damaging fragile muscle.",
-        "ar": "صحيح: العمل المنتظم تحت الأقصى يحافظ على الوظيفة دون إضرار العضلة الهشة."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "Heavy eccentric loading",
-        "ar": "أحمال عالية غريبة (Eccentric)"
-       },
-       "why": {
-        "en": "Wrong: heavy eccentric loading injures dystrophic muscle.",
-        "ar": "خطأ: الأحمال الغريبة العالية تؤذي العضلة المصابة بالضمور."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Complete rest",
-        "ar": "راحة تامة"
-       },
-       "why": {
-        "en": "Wrong: complete rest accelerates contracture and weakness.",
-        "ar": "خطأ: الراحة التامة تعجّل التقلص والضعف."
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Sprint intervals daily",
-        "ar": "جري سريع يوميًا"
-       },
-       "why": {
-        "en": "Wrong: sprint intervals are high intensity by definition.",
-        "ar": "خطأ: جري المسافات القصيرة عالي الشدة بطبيعته."
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "High-resistance work damages fragile dystrophic muscle; submaximal regular activity preserves function and range.",
-      "ar": "المقاومة العالية تُضرّ العضلة الهشة، أما النشاط المنتظم تحت الأقصى فيحافظ على الوظيفة والمدى."
-     }
-    },
-    {
-     "id": "n9",
-     "stem": {
-      "en": "During a generalised seizure, what do you do?",
-      "ar": "أثناء نوبة صرع عامة، ماذا تفعل؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Protect the head, do not restrain, time it",
-        "ar": "حماية الرأس، وعدم تقييد المريض، وحساب المدة"
-       },
-       "why": {
-        "en": "Correct: protect the head, do not restrain, and time the seizure.",
-        "ar": "صحيح: حماية الرأس وعدم التقييد وحساب مدة النوبة."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "Hold the limbs down",
-        "ar": "تثبيت الأطراف"
-       },
-       "why": {
-        "en": "Wrong: restraint causes injury to the patient and to you.",
-        "ar": "خطأ: التقييد يسبب إصابة للمريض ولك."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Put something in the mouth",
-        "ar": "وضع شيء في الفم"
-       },
-       "why": {
-        "en": "Wrong: anything in the mouth risks broken teeth and a blocked airway.",
-        "ar": "خطأ: أي شيء في الفم يعرّض لكسر الأسنان وانسداد المسلك الهوائي."
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Give water",
-        "ar": "إعطاؤه ماء"
-       },
-       "why": {
-        "en": "Wrong: nothing goes in the mouth during a seizure, including water.",
-        "ar": "خطأ: لا شيء يدخل الفم أثناء النوبة، ولا الماء."
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "Protect the head, remove danger, do not restrain and never put anything in the mouth. Time it, and escalate past five minutes or repeated seizures without recovery.",
-      "ar": "احمِ الرأس، وأزل المخاطر، ولا تقيّد المريض ولا تضع شيئًا في فمه. واحسب المدة واصعّد إذا تجاوزت خمس دقائق أو تكررت دون استعادة الوعي."
-     }
-    },
-    {
-     "id": "n10",
-     "stem": {
-      "en": "New back pain with saddle numbness and bladder retention. What is the priority?",
-      "ar": "ألم ظهر جديد مع خدر في منطقة السرج واحتباس بول. ما الأولوية؟"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "en": "Same-day urgent referral for suspected cauda equina",
-        "ar": "تحويل عاجل في اليوم نفسه للاشتباه في ذيل الفرس"
-       },
-       "why": {
-        "en": "Correct: saddle anaesthesia with retention is cauda equina until imaging says otherwise.",
-        "ar": "صحيح: خدر السرج مع احتباس البول يعني ذيل الفرس حتى يثبت التصوير العكس."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "en": "Two weeks of traction",
-        "ar": "أسبوعان من الشد"
-       },
-       "why": {
-        "en": "Wrong: traction delays the referral that protects bladder and sexual function.",
-        "ar": "خطأ: الشد يؤخر التحويل الذي يحمي المثانة والوظيفة الجنسية."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "en": "Core exercises at home",
-        "ar": "تمارين عضلات الجذع في المنزل"
-       },
-       "why": {
-        "en": "Wrong: exercise does not treat a compressed cauda equina.",
-        "ar": "خطأ: التمرين لا يعالج انضغاط ذيل الفرس."
-       }
-      },
-      {
-       "id": "d",
-       "text": {
-        "en": "Reassure and review in a month",
-        "ar": "طمأنته ومراجعته بعد شهر"
-       },
-       "why": {
-        "en": "Wrong: a month of waiting risks permanent deficit.",
-        "ar": "خطأ: انتظار شهر يعرّض لعجز دائم."
-       }
-      }
-     ],
-     "correctId": "a",
-     "explanation": {
-      "en": "Saddle anaesthesia with retention is cauda equina until imaging proves otherwise, and delay risks permanent bladder and sexual dysfunction.",
-      "ar": "خدر منطقة السرج مع احتباس البول يعني ذيل الفرس حتى يثبت التصوير العكس، والتأخير يعرّض لوظيفة المثانة والوظيفة الجنسية الدائمة للخطر."
-     }
-    }
-   ]
-  }
- ]
+  ]
 }

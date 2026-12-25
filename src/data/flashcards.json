@@ -1,405 +1,390 @@
 {
- "decks": [
-  {
-   "id": "shoulder-tests",
-   "title": {
-    "en": "Shoulder special tests",
-    "ar": "الاختبارات الخاصة للكتف"
-   },
-   "cards": [
+  "decks": [
     {
-     "id": "c1",
-     "front": {
-      "en": "What does a positive Neer test suggest?",
-      "ar": "إلى ماذا يشير Neer test الإيجابي؟"
-     },
-     "back": {
-      "en": "Subacromial pain syndrome. Passive elevation in internal rotation reproduces pain under the acromion.",
-      "ar": "Subacromial pain syndrome. الرفع السلبي مع الدوران الداخلي يعيد إنتاج الألم تحت الأخرم."
-     }
+      "id": "shoulder-tests",
+      "title": {
+        "en": "Shoulder special tests",
+        "ar": "الاختبارات الخاصة للكتف"
+      },
+      "cards": [
+        {
+          "id": "c1",
+          "front": {
+            "en": "What does a positive Neer test suggest?",
+            "ar": "إلى ماذا يشير Neer test الإيجابي؟"
+          },
+          "back": {
+            "en": "Subacromial pain syndrome. Passive elevation in internal rotation reproduces pain under the acromion.",
+            "ar": "Subacromial pain syndrome. الرفع السلبي مع الدوران الداخلي يعيد إنتاج الألم تحت الأخرم."
+          }
+        },
+        {
+          "id": "c2",
+          "front": {
+            "en": "Position for the Hawkins-Kennedy test?",
+            "ar": "وضعية Hawkins-Kennedy test؟"
+          },
+          "back": {
+            "en": "Shoulder flexed to 90 degrees, elbow flexed to 90 degrees, forearm internally rotated.",
+            "ar": "ثني الكتف 90 درجة وثني الكوع 90 درجة ودوران الساعد داخلياً."
+          }
+        },
+        {
+          "id": "c3",
+          "front": {
+            "en": "Which muscle does the Jobe test load?",
+            "ar": "أي عضلة يحمّلها Jobe test؟"
+          },
+          "back": {
+            "en": "Supraspinatus. Arm at 90 degrees abduction in the scapular plane, thumb down, resisted elevation.",
+            "ar": "Supraspinatus. الذراع في إبعاد 90 درجة بمستوى اللوح والإبهام للأسفل مع مقاومة الرفع."
+          }
+        },
+        {
+          "id": "c4",
+          "front": {
+            "en": "Apprehension test: what does apprehension mean?",
+            "ar": "Apprehension test: ماذا يعني الشعور بالخوف؟"
+          },
+          "back": {
+            "en": "A sense that the joint will dislocate, which points to anterior instability or a Labral tear more than pain alone does.",
+            "ar": "إحساس بأن المفصل سيخرج من مكانه، ويشير إلى عدم ثبات أمامي أو Labral tear أكثر من الألم وحده."
+          }
+        },
+        {
+          "id": "c5",
+          "front": {
+            "en": "Drop arm test: what is a positive finding?",
+            "ar": "Drop arm test: ما النتيجة الإيجابية؟"
+          },
+          "back": {
+            "en": "The arm drops or the patient cannot lower it slowly from 90 degrees of abduction, suggesting a full-thickness Rotator cuff tear.",
+            "ar": "سقوط الذراع أو عدم القدرة على إنزالها ببطء من إبعاد 90 درجة، ما يشير إلى Rotator cuff tear كامل السماكة."
+          }
+        },
+        {
+          "id": "c6",
+          "front": {
+            "en": "Speed test: which structure is being stressed?",
+            "ar": "Speed test: أي بنية يتم تحميلها؟"
+          },
+          "back": {
+            "en": "The Long head of biceps in the Bicipital groove. Resisted forward flexion with the forearm supinated.",
+            "ar": "Long head of biceps داخل Bicipital groove. مقاومة الثني الأمامي مع بسط الساعد (Supination)."
+          }
+        },
+        {
+          "id": "c7",
+          "front": {
+            "en": "Which imaging test first for shoulder pain?",
+            "ar": "أي تصوير أولاً في ألم الكتف؟"
+          },
+          "back": {
+            "en": "X-ray with AP, Scapular Y and Axillary views, to rule out fracture, arthritis and calcific deposits.",
+            "ar": "X-ray مع AP view و Scapular Y view و Axillary view لاستبعاد الكسر و Osteoarthritis والترسبات الكلسية."
+          }
+        },
+        {
+          "id": "c8",
+          "front": {
+            "en": "What is the hallmark of Adhesive capsulitis?",
+            "ar": "ما العلامة المميزة لـ Adhesive capsulitis؟"
+          },
+          "back": {
+            "en": "Global loss of passive ROM, with external rotation lost first, in a painful then stiff shoulder.",
+            "ar": "فقدان شامل للـ ROM السلبي مع فقدان الدوران الخارجي أولاً في كتف مؤلم ثم متيبس."
+          }
+        }
+      ]
     },
     {
-     "id": "c2",
-     "front": {
-      "en": "Position for the Hawkins-Kennedy test?",
-      "ar": "وضعية Hawkins-Kennedy test؟"
-     },
-     "back": {
-      "en": "Shoulder flexed to 90 degrees, elbow flexed to 90 degrees, forearm internally rotated.",
-      "ar": "ثني الكتف 90 درجة وثني الكوع 90 درجة ودوران الساعد داخلياً."
-     }
+      "id": "knee-tests",
+      "title": {
+        "en": "Knee special tests",
+        "ar": "الاختبارات الخاصة للركبة"
+      },
+      "cards": [
+        {
+          "id": "kc1",
+          "front": {
+            "en": "What does the Lachman test assess and how is it done?",
+            "ar": "الـ Lachman test بيقيّم إيه وإزاي بيتعمل؟"
+          },
+          "back": {
+            "en": "ACL integrity. Knee at 20-30 degrees of flexion, stabilise the femur, draw the tibia forward. A soft end point with increased translation is positive, and it is the most sensitive test for an ACL rupture.",
+            "ar": "سلامة الـ ACL. الركبة عند 20-30 درجة ثني، ثبّت الـ femur واسحب الـ tibia للأمام. نهاية طرية مع زيادة الإزاحة = إيجابي، وهو أكتر اختبار حساس للـ ACL rupture."
+          }
+        },
+        {
+          "id": "kc2",
+          "front": {
+            "en": "What does the pivot shift test look like when positive?",
+            "ar": "الـ Pivot shift test شكله إيه لما يكون إيجابي؟"
+          },
+          "back": {
+            "en": "With the knee extended and the tibia internally rotated, valgus and flexion make the tibia subluxate forward; around 30 degrees it clunks back into place. Highly specific for ACL rupture.",
+            "ar": "والركبة مفرودة والـ tibia مدوّرة داخلياً، الـ valgus مع الثني بيخلّي الـ tibia تنزلق للأمام؛ عند حوالي 30 درجة بترجع مكانها بـ clunk. عالي الـ specificity للـ ACL rupture."
+          }
+        },
+        {
+          "id": "kc3",
+          "front": "عن أي شيء يبحث الـ McMurray، وما الذي يعد إيجابيًا؟",
+          "back": {
+            "en": "A meniscal tear. Flex the knee fully, rotate the tibia and extend; a click or pain on the joint line is positive. External rotation loads the medial meniscus, internal rotation the lateral.",
+            "ar": "Meniscal tear. اثني الركبة بالكامل، دوّر الـ tibia وافرد؛ طقطقة أو ألم على خط المفصل = إيجابي. الدوران الخارجي بيحمّل الـ medial meniscus والداخلي الـ lateral."
+          }
+        },
+        {
+          "id": "kc4",
+          "front": {
+            "en": "When is the Thessaly test used and what is a positive result?",
+            "ar": "إمتى بنستخدم Thessaly test وإيه النتيجة الإيجابية؟"
+          },
+          "back": {
+            "en": "A meniscal screen. The patient stands on one leg and twists the body with the knee at 20 degrees of flexion. Pain or a click at the joint line is positive; it is cheap and quick but depends on the patient balancing.",
+            "ar": "فحص للـ meniscus. المريض واقف على رجل واحدة ويلف جسمه والركبة عند 20 درجة ثني. ألم أو طقطقة على خط المفصل = إيجابي؛ سريع ورخيص لكن بيعتمد على توازن المريض."
+          }
+        },
+        {
+          "id": "kc5",
+          "front": {
+            "en": "Why test valgus stress at both 0 and 30 degrees?",
+            "ar": "ليه بنختبر valgus stress عند 0 و30 درجة؟"
+          },
+          "back": {
+            "en": "At 30 degrees the MCL is isolated. In full extension the capsule and cruciates are taut, so laxity there means a more severe, multi-ligament injury.",
+            "ar": "عند 30 درجة الـ MCL معزول. في البسط الكامل الكبسولة والـ cruciates مشدودة، فالرخاوة هناك معناها إصابة أشد ومتعددة الأربطة."
+          }
+        },
+        {
+          "id": "kc6",
+          "front": {
+            "en": "What is the posterior sag sign?",
+            "ar": "إيه هو الـ posterior sag sign؟"
+          },
+          "back": {
+            "en": "With the hip and knee flexed to 90 degrees and the leg supported, a PCL-deficient tibia drops backwards relative to the femur. It is the visual partner of the posterior drawer test.",
+            "ar": "والـ hip والـ knee عند 90 درجة والساق مسنودة، الـ tibia الناقص منه الـ PCL بيهبط للخلف بالنسبة للـ femur. هو الشكل المرئي للـ posterior drawer test."
+          }
+        },
+        {
+          "id": "kc7",
+          "front": {
+            "en": "What does the patellar apprehension test look for?",
+            "ar": "الـ Patellar apprehension test بيدوّر على إيه؟"
+          },
+          "back": "عدم ثبات الـ patella للخارج. والركبة مرتخية في ثني بسيط يدفع الفاحص الـ patella للخارج؛ فيتوتر المريض أو يمسك ساقه أو يقول إنه خائف من الخلع. والـ apprehension هو المعيار لا الألم وحده."
+        },
+        {
+          "id": "kc8",
+          "front": "كيف تختبر وجود effusion في الركبة؟",
+          "back": {
+            "en": "Ballottement: empty the suprapatellar pouch with one hand and tap the patella down with the other; a floating tap means a moderate effusion. A bulge sign appears with smaller amounts.",
+            "ar": "Ballottement: افرّغ الـ suprapatellar pouch بإيد واضرب الـ patella لتحت بالتانية؛ نقرة عائمة معناها effusion متوسط. الـ bulge sign بيظهر مع كميات أقل."
+          }
+        },
+        {
+          "id": "kc9",
+          "front": {
+            "en": "What does the sweep (bulge) test detect?",
+            "ar": "الـ Sweep test بيكشف إيه؟"
+          },
+          "back": {
+            "en": "A small effusion. Stroke the medial gutter upwards to push fluid laterally, then stroke the lateral side; a fluid wave returning to the medial side is positive.",
+            "ar": "Effusion صغير. امسح الجانب الإنسي لأعلى لدفع السائل للخارج، وبعدين امسح الجانب الخارجي؛ رجوع موجة السائل للإنسي = إيجابي."
+          }
+        },
+        {
+          "id": "kc10",
+          "front": {
+            "en": "What does the Apley grind test assess?",
+            "ar": "الـ Apley grind test بيقيّم إيه؟"
+          },
+          "back": {
+            "en": "Meniscal pathology. Prone, knee flexed to 90 degrees: compression with rotation (grind) stresses the meniscus, distraction with rotation stresses the ligaments. Pain on compression points to the meniscus.",
+            "ar": " pathology الـ meniscus. على البطن والركبة عند 90 درجة: ضغط مع دوران (grind) بيحمّل الـ meniscus، والشد مع الدوران بيحمّل الأربطة. الألم مع الضغط بيوجّه للـ meniscus."
+          }
+        },
+        {
+          "id": "kc11",
+          "front": {
+            "en": "What does a positive Clarke patellofemoral grind test mean?",
+            "ar": "الـ Clarke grind test الإيجابي معناه إيه؟"
+          },
+          "back": "تهيج الـ patellofemoral. والركبة مفرودة يدفع الفاحص الـ patella للأسفل ويطلب انقباض quadriceps؛ وألم تحت الـ patella يجعل المريض يتوقف = إيجابي. اختبار استثارة لا تشخيص لوحده."
+        },
+        {
+          "id": "kc12",
+          "front": {
+            "en": "Which test screens the posterolateral corner?",
+            "ar": "أنهي اختبار بيفحص الـ posterolateral corner؟"
+          },
+          "back": "Dial test: على البطن والركبتان عند 90 درجة، تدوران خارجيًا. وزيادة أكثر من 10 درجات عن الناحية الأخرى توحي بإصابة posterolateral corner أو مع الـ PCL؛ ويُختبر عند 30 درجة أيضًا للتفريق."
+        }
+      ]
     },
     {
-     "id": "c3",
-     "front": {
-      "en": "Which muscle does the Jobe test load?",
-      "ar": "أي عضلة يحمّلها Jobe test؟"
-     },
-     "back": {
-      "en": "Supraspinatus. Arm at 90 degrees abduction in the scapular plane, thumb down, resisted elevation.",
-      "ar": "Supraspinatus. الذراع في إبعاد 90 درجة بمستوى اللوح والإبهام للأسفل مع مقاومة الرفع."
-     }
-    },
-    {
-     "id": "c4",
-     "front": {
-      "en": "Apprehension test: what does apprehension mean?",
-      "ar": "Apprehension test: ماذا يعني الشعور بالخوف؟"
-     },
-     "back": {
-      "en": "A sense that the joint will dislocate, which points to anterior instability or a Labral tear more than pain alone does.",
-      "ar": "إحساس بأن المفصل سيخرج من مكانه، ويشير إلى عدم ثبات أمامي أو Labral tear أكثر من الألم وحده."
-     }
-    },
-    {
-     "id": "c5",
-     "front": {
-      "en": "Drop arm test: what is a positive finding?",
-      "ar": "Drop arm test: ما النتيجة الإيجابية؟"
-     },
-     "back": {
-      "en": "The arm drops or the patient cannot lower it slowly from 90 degrees of abduction, suggesting a full-thickness Rotator cuff tear.",
-      "ar": "سقوط الذراع أو عدم القدرة على إنزالها ببطء من إبعاد 90 درجة، ما يشير إلى Rotator cuff tear كامل السماكة."
-     }
-    },
-    {
-     "id": "c6",
-     "front": {
-      "en": "Speed test: which structure is being stressed?",
-      "ar": "Speed test: أي بنية يتم تحميلها؟"
-     },
-     "back": {
-      "en": "The Long head of biceps in the Bicipital groove. Resisted forward flexion with the forearm supinated.",
-      "ar": "Long head of biceps داخل Bicipital groove. مقاومة الثني الأمامي مع بسط الساعد (Supination)."
-     }
-    },
-    {
-     "id": "c7",
-     "front": {
-      "en": "Which imaging test first for shoulder pain?",
-      "ar": "أي تصوير أولاً في ألم الكتف؟"
-     },
-     "back": {
-      "en": "X-ray with AP, Scapular Y and Axillary views, to rule out fracture, arthritis and calcific deposits.",
-      "ar": "X-ray مع AP view و Scapular Y view و Axillary view لاستبعاد الكسر و Osteoarthritis والترسبات الكلسية."
-     }
-    },
-    {
-     "id": "c8",
-     "front": {
-      "en": "What is the hallmark of Adhesive capsulitis?",
-      "ar": "ما العلامة المميزة لـ Adhesive capsulitis؟"
-     },
-     "back": {
-      "en": "Global loss of passive ROM, with external rotation lost first, in a painful then stiff shoulder.",
-      "ar": "فقدان شامل للـ ROM السلبي مع فقدان الدوران الخارجي أولاً في كتف مؤلم ثم متيبس."
-     }
+      "id": "neuro-essentials",
+      "title": {
+        "en": "Neurology essentials",
+        "ar": "أساسيات الجهاز العصبي"
+      },
+      "cards": [
+        {
+          "id": "nc1",
+          "front": {
+            "en": "Which findings separate an upper from a lower motor neurone lesion?",
+            "ar": "ما العلامات التي تفرّق إصابة العصبون الحركي العلوي عن السفلي؟"
+          },
+          "back": {
+            "en": "Upper: increased tone, hyperreflexia, extensor plantar (Babinski), no early wasting. Lower: flaccid tone, reduced reflexes, wasting, fasciculation.",
+            "ar": "العلوي: زيادة التوتر، ومنعكسات مبالغ فيها، واستجابة أخمصية باسطة (Babinski)، دون ضمور مبكر. السفلي: توتر مرتخٍ، ومنعكسات ضعيفة، وضمور، وارتجاف ليفي."
+          }
+        },
+        {
+          "id": "nc2",
+          "front": {
+            "en": "Which levels drive the diaphragm, and which injury threatens breathing?",
+            "ar": "أي مستويات تغذي الحجاب الحاجز، وأي إصابة تهدد التنفس؟"
+          },
+          "back": {
+            "en": "C3-C5. Any lesion above C4 threatens ventilation and needs respiratory monitoring.",
+            "ar": "من C3 إلى C5. وأي إصابة فوق C4 تهدد التهوية وتستوجب متابعة تنفسية."
+          }
+        },
+        {
+          "id": "nc3",
+          "front": {
+            "en": "Muscle actions by level: C5, C6, C7, L4, L5, S1",
+            "ar": "وظائف العضلات حسب المستوى: C5 وC6 وC7 وL4 وL5 وS1"
+          },
+          "back": {
+            "en": "C5 deltoid and biceps, C6 wrist extension, C7 triceps, L4 knee extension, L5 ankle dorsiflexion, S1 plantarflexion.",
+            "ar": "C5 الدالية وذات الرأسين، C6 بسط الرسغ، C7 ثلاثية الرؤوس، L4 بسط الركبة، L5 بسط ظهر القدم، S1 ثني أخمص القدم."
+          }
+        },
+        {
+          "id": "nc4",
+          "front": {
+            "en": "Foot drop with loss of eversion: which nerve, and where is it compressed?",
+            "ar": "قدم ساقطة مع فقدان القلب: أي عصب، وأين ينضغط؟"
+          },
+          "back": {
+            "en": "Common peroneal nerve at the fibular neck, with sensory loss over the dorsum of the foot.",
+            "ar": "العصب الشظوي المشترك عند عنق الشظية، مع فقدان الإحساس على ظهر القدم."
+          }
+        },
+        {
+          "id": "nc5",
+          "front": {
+            "en": "Hand signs of median and ulnar lesions",
+            "ar": "علامات إصابة العصب المتوسط والزندي في اليد"
+          },
+          "back": {
+            "en": "Median: thenar wasting, loss of thumb abduction, ape hand. Ulnar: claw hand, weak little-finger abduction, numbness of the little finger.",
+            "ar": "المتوسط: ضمور راندة الإبهام، وفقدان إبعاد الإبهام، ويد القرد. الزندي: يد مخلبية، وضعف إبعاد الخنصر، وتنميل الخنصر."
+          }
+        },
+        {
+          "id": "nc6",
+          "front": {
+            "en": "First hours of a suspected stroke: what decides treatment?",
+            "ar": "أول ساعات اشتباه الجلطة: ما الذي يحدد العلاج؟"
+          },
+          "back": {
+            "en": "Time of onset and a CT that excludes haemorrhage. Thrombolysis and thrombectomy windows are counted from the last known well time.",
+            "ar": "وقت البداية وأشعة مقطعية تستبعد النزيف، ونوافذ إذابة الجلطة والاستخراج تُحسب من آخر وقت معروف فيه المريض بخير."
+          }
+        },
+        {
+          "id": "nc7",
+          "front": {
+            "en": "Cardinal signs of Parkinson's disease",
+            "ar": "العلامات الأساسية لمرض باركنسون"
+          },
+          "back": {
+            "en": "Bradykinesia, rigidity, rest tremor, loss of postural reflexes, with freezing at doorways and turns.",
+            "ar": "بطء الحركة، والتصلب، والرعشة وقت الراحة، وفقدان منعكسات الوضع، مع التجمّد عند الأبواب والالتفات."
+          }
+        },
+        {
+          "id": "nc8",
+          "front": {
+            "en": "Uhthoff phenomenon versus a relapse in MS",
+            "ar": "ظاهرة Uhthoff مقابل الانتكاسة في التصلب المتعدد"
+          },
+          "back": {
+            "en": "Uhthoff: heat-sensitive worsening that recovers on cooling within about an hour. A relapse lasts more than 24 hours and does not settle with cooling.",
+            "ar": "Uhthoff: تدهور مرتبط بالحرارة يتحسن بالتبريد في غضون ساعة تقريبًا. والانتكاسة تستمر أكثر من 24 ساعة ولا تتحسن بالتبريد."
+          }
+        },
+        {
+          "id": "nc9",
+          "front": {
+            "en": "Autonomic dysreflexia: level, signs, first action",
+            "ar": "خلل المنعكسات اللاإرادي: المستوى والعلامات وأول تصرف"
+          },
+          "back": {
+            "en": "Above T6. Pounding headache, sweating and high blood pressure from bladder, bowel, skin or tight clothing. Sit the patient up and remove the trigger.",
+            "ar": "فوق T6. صداع شديد وتعرّق وارتفاع ضغط، ومصدره المثانة أو الأمعاء أو الجلد أو ملابس ضيقة. أجلس المريض وأزل السبب."
+          }
+        },
+        {
+          "id": "nc10",
+          "front": {
+            "en": "Seddon's grades of nerve injury",
+            "ar": "تصنيف Seddon لإصابات الأعصاب"
+          },
+          "back": {
+            "en": "Neurapraxia recovers in weeks with the nerve intact, axonotmesis regrows about 1 mm a day, neurotmesis needs surgery.",
+            "ar": "Neurapraxia يشفى في أسابيع مع سلامة العصب، وAxonotmesis ينمو بمعدل ملليمتر يوميًا، وNeurotmesis يحتاج جراحة."
+          }
+        },
+        {
+          "id": "nc11",
+          "front": {
+            "en": "Guillain-Barre: what do you measure, and how often?",
+            "ar": "جيلان-باري: ما الذي تقيسه، وبأي تكرار؟"
+          },
+          "back": {
+            "en": "Vital capacity, serially: it falls before the patient feels breathless. Watch swallowing and voice too.",
+            "ar": "السعة الحيوية بشكل متكرر، فهي تنخفض قبل أن يشعر المريض بضيق النفس. وراقب البلع والصوت أيضًا."
+          }
+        },
+        {
+          "id": "nc12",
+          "front": {
+            "en": "Exercise in Duchenne muscular dystrophy",
+            "ar": "التمرين في ضمور دوشين العضلي"
+          },
+          "back": {
+            "en": "Submaximal, consistent work with contracture prevention. High-resistance work damages fragile muscle.",
+            "ar": "عمل تحت الأقصى بانتظام مع منع التقلصات، فالمقاومة العالية تُضرّ العضلة الهشة."
+          }
+        },
+        {
+          "id": "nc13",
+          "front": {
+            "en": "Cauda equina red flags",
+            "ar": "علامات خطر ذيل الفرس"
+          },
+          "back": {
+            "en": "Saddle anaesthesia, bladder retention or incontinence, bilateral leg weakness and new back pain: same-day urgent referral.",
+            "ar": "خدر منطقة السرج، واحتباس أو سلس البول، وضعف الطرفين السفليين، وألم ظهر جديد: تحويل عاجل في اليوم نفسه."
+          }
+        },
+        {
+          "id": "nc14",
+          "front": {
+            "en": "Modified Ashworth scale: what does it measure?",
+            "ar": "مقياس Modified Ashworth: ماذا يقيس؟"
+          },
+          "back": {
+            "en": "Resistance felt during passive movement, scored 0 to 4, as a measure of spasticity. It does not measure function.",
+            "ar": "المقاومة المحسوسة أثناء الحركة السلبية، بدرجة من 0 إلى 4، كمقياس للتشنج. وهو لا يقيس الوظيفة."
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "knee-tests",
-   "title": {
-    "en": "Knee special tests",
-    "ar": "الاختبارات الخاصة للركبة"
-   },
-   "cards": [
-    {
-     "id": "kc1",
-     "front": {
-      "en": "What does the Lachman test assess and how is it done?",
-      "ar": "الـ Lachman test بيقيّم إيه وإزاي بيتعمل؟"
-     },
-     "back": {
-      "en": "ACL integrity. Knee at 20-30 degrees of flexion, stabilise the femur, draw the tibia forward. A soft end point with increased translation is positive, and it is the most sensitive test for an ACL rupture.",
-      "ar": "سلامة الـ ACL. الركبة عند 20-30 درجة ثني، ثبّت الـ femur واسحب الـ tibia للأمام. نهاية طرية مع زيادة الإزاحة = إيجابي، وهو أكتر اختبار حساس للـ ACL rupture."
-     }
-    },
-    {
-     "id": "kc2",
-     "front": {
-      "en": "What does the pivot shift test look like when positive?",
-      "ar": "الـ Pivot shift test شكله إيه لما يكون إيجابي؟"
-     },
-     "back": {
-      "en": "With the knee extended and the tibia internally rotated, valgus and flexion make the tibia subluxate forward; around 30 degrees it clunks back into place. Highly specific for ACL rupture.",
-      "ar": "والركبة مفرودة والـ tibia مدوّرة داخلياً، الـ valgus مع الثني بيخلّي الـ tibia تنزلق للأمام؛ عند حوالي 30 درجة بترجع مكانها بـ clunk. عالي الـ specificity للـ ACL rupture."
-     }
-    },
-    {
-     "id": "kc3",
-     "front": {
-      "en": "What does McMurray test for, and what counts as positive?",
-      "ar": "الـ McMurray بيدوّر على إيه، وإيه اللي يعتبر إيجابي؟"
-     },
-     "back": {
-      "en": "A meniscal tear. Flex the knee fully, rotate the tibia and extend; a click or pain on the joint line is positive. External rotation loads the medial meniscus, internal rotation the lateral.",
-      "ar": "Meniscal tear. اثني الركبة بالكامل، دوّر الـ tibia وافرد؛ طقطقة أو ألم على خط المفصل = إيجابي. الدوران الخارجي بيحمّل الـ medial meniscus والداخلي الـ lateral."
-     }
-    },
-    {
-     "id": "kc4",
-     "front": {
-      "en": "When is the Thessaly test used and what is a positive result?",
-      "ar": "إمتى بنستخدم Thessaly test وإيه النتيجة الإيجابية؟"
-     },
-     "back": {
-      "en": "A meniscal screen. The patient stands on one leg and twists the body with the knee at 20 degrees of flexion. Pain or a click at the joint line is positive; it is cheap and quick but depends on the patient balancing.",
-      "ar": "فحص للـ meniscus. المريض واقف على رجل واحدة ويلف جسمه والركبة عند 20 درجة ثني. ألم أو طقطقة على خط المفصل = إيجابي؛ سريع ورخيص لكن بيعتمد على توازن المريض."
-     }
-    },
-    {
-     "id": "kc5",
-     "front": {
-      "en": "Why test valgus stress at both 0 and 30 degrees?",
-      "ar": "ليه بنختبر valgus stress عند 0 و30 درجة؟"
-     },
-     "back": {
-      "en": "At 30 degrees the MCL is isolated. In full extension the capsule and cruciates are taut, so laxity there means a more severe, multi-ligament injury.",
-      "ar": "عند 30 درجة الـ MCL معزول. في البسط الكامل الكبسولة والـ cruciates مشدودة، فالرخاوة هناك معناها إصابة أشد ومتعددة الأربطة."
-     }
-    },
-    {
-     "id": "kc6",
-     "front": {
-      "en": "What is the posterior sag sign?",
-      "ar": "إيه هو الـ posterior sag sign؟"
-     },
-     "back": {
-      "en": "With the hip and knee flexed to 90 degrees and the leg supported, a PCL-deficient tibia drops backwards relative to the femur. It is the visual partner of the posterior drawer test.",
-      "ar": "والـ hip والـ knee عند 90 درجة والساق مسنودة، الـ tibia الناقص منه الـ PCL بيهبط للخلف بالنسبة للـ femur. هو الشكل المرئي للـ posterior drawer test."
-     }
-    },
-    {
-     "id": "kc7",
-     "front": {
-      "en": "What does the patellar apprehension test look for?",
-      "ar": "الـ Patellar apprehension test بيدوّر على إيه؟"
-     },
-     "back": {
-      "en": "Lateral patellar instability. With the knee relaxed in slight flexion the examiner pushes the patella laterally; the patient tenses, grabs the leg or reports fear of dislocation. Apprehension counts, not pain alone.",
-      "ar": "عدم ثبات الـ patella للخارج. والركبة مرتخية في ثني بسيط الفاحص بيدفع الـ patella للخارج؛ المريض بيتوتر أو بيمسك رجله أو بيقول خايف تتخلع. الـ apprehension هو المعيار مش الألم لوحده."
-     }
-    },
-    {
-     "id": "kc8",
-     "front": {
-      "en": "How do you test for a knee effusion?",
-      "ar": "إزاي تختبر وجود effusion في الركبة؟"
-     },
-     "back": {
-      "en": "Ballottement: empty the suprapatellar pouch with one hand and tap the patella down with the other; a floating tap means a moderate effusion. A bulge sign appears with smaller amounts.",
-      "ar": "Ballottement: افرّغ الـ suprapatellar pouch بإيد واضرب الـ patella لتحت بالتانية؛ نقرة عائمة معناها effusion متوسط. الـ bulge sign بيظهر مع كميات أقل."
-     }
-    },
-    {
-     "id": "kc9",
-     "front": {
-      "en": "What does the sweep (bulge) test detect?",
-      "ar": "الـ Sweep test بيكشف إيه؟"
-     },
-     "back": {
-      "en": "A small effusion. Stroke the medial gutter upwards to push fluid laterally, then stroke the lateral side; a fluid wave returning to the medial side is positive.",
-      "ar": "Effusion صغير. امسح الجانب الإنسي لأعلى لدفع السائل للخارج، وبعدين امسح الجانب الخارجي؛ رجوع موجة السائل للإنسي = إيجابي."
-     }
-    },
-    {
-     "id": "kc10",
-     "front": {
-      "en": "What does the Apley grind test assess?",
-      "ar": "الـ Apley grind test بيقيّم إيه؟"
-     },
-     "back": {
-      "en": "Meniscal pathology. Prone, knee flexed to 90 degrees: compression with rotation (grind) stresses the meniscus, distraction with rotation stresses the ligaments. Pain on compression points to the meniscus.",
-      "ar": " pathology الـ meniscus. على البطن والركبة عند 90 درجة: ضغط مع دوران (grind) بيحمّل الـ meniscus، والشد مع الدوران بيحمّل الأربطة. الألم مع الضغط بيوجّه للـ meniscus."
-     }
-    },
-    {
-     "id": "kc11",
-     "front": {
-      "en": "What does a positive Clarke patellofemoral grind test mean?",
-      "ar": "الـ Clarke grind test الإيجابي معناه إيه؟"
-     },
-     "back": {
-      "en": "Patellofemoral irritation. With the knee extended the examiner pushes the patella distally and asks the patient to contract the quadriceps; pain under the patella that makes them release is positive. It is a provocation test, not a diagnosis on its own.",
-      "ar": "تهيج الـ patellofemoral. والركبة مفرودة الفاحص بيدفع الـ patella لتحت ويطلب انقباض quadriceps؛ ألم تحت الـ patella يخلّي المريض يبطل = إيجابي. اختبار استثارة مش تشخيص لوحده."
-     }
-    },
-    {
-     "id": "kc12",
-     "front": {
-      "en": "Which test screens the posterolateral corner?",
-      "ar": "أنهي اختبار بيفحص الـ posterolateral corner؟"
-     },
-     "back": {
-      "en": "The dial test: prone with knees at 90 degrees, both tibias are externally rotated. More than 10 degrees of extra external rotation than the other side suggests posterolateral corner or combined PCL injury; test at 30 degrees as well to separate the two.",
-      "ar": "Dial test: على البطن والركبتين عند 90 درجة، الاتنين بيتدوّروا خارجياً. زيادة أكتر من 10 درجات عن الناحية التانية بتوحي بإصابة posterolateral corner أو مع الـ PCL؛ اختبر عند 30 درجة كمان للتفريق."
-     }
-    }
-   ]
-  },
-  {
-   "id": "neuro-essentials",
-   "title": {
-    "en": "Neurology essentials",
-    "ar": "أساسيات الجهاز العصبي"
-   },
-   "cards": [
-    {
-     "id": "nc1",
-     "front": {
-      "en": "Which findings separate an upper from a lower motor neurone lesion?",
-      "ar": "ما العلامات التي تفرّق إصابة العصبون الحركي العلوي عن السفلي؟"
-     },
-     "back": {
-      "en": "Upper: increased tone, hyperreflexia, extensor plantar (Babinski), no early wasting. Lower: flaccid tone, reduced reflexes, wasting, fasciculation.",
-      "ar": "العلوي: زيادة التوتر، ومنعكسات مبالغ فيها، واستجابة أخمصية باسطة (Babinski)، دون ضمور مبكر. السفلي: توتر مرتخٍ، ومنعكسات ضعيفة، وضمور، وارتجاف ليفي."
-     }
-    },
-    {
-     "id": "nc2",
-     "front": {
-      "en": "Which levels drive the diaphragm, and which injury threatens breathing?",
-      "ar": "أي مستويات تغذي الحجاب الحاجز، وأي إصابة تهدد التنفس؟"
-     },
-     "back": {
-      "en": "C3-C5. Any lesion above C4 threatens ventilation and needs respiratory monitoring.",
-      "ar": "من C3 إلى C5. وأي إصابة فوق C4 تهدد التهوية وتستوجب متابعة تنفسية."
-     }
-    },
-    {
-     "id": "nc3",
-     "front": {
-      "en": "Muscle actions by level: C5, C6, C7, L4, L5, S1",
-      "ar": "وظائف العضلات حسب المستوى: C5 وC6 وC7 وL4 وL5 وS1"
-     },
-     "back": {
-      "en": "C5 deltoid and biceps, C6 wrist extension, C7 triceps, L4 knee extension, L5 ankle dorsiflexion, S1 plantarflexion.",
-      "ar": "C5 الدالية وذات الرأسين، C6 بسط الرسغ، C7 ثلاثية الرؤوس، L4 بسط الركبة، L5 بسط ظهر القدم، S1 ثني أخمص القدم."
-     }
-    },
-    {
-     "id": "nc4",
-     "front": {
-      "en": "Foot drop with loss of eversion: which nerve, and where is it compressed?",
-      "ar": "قدم ساقطة مع فقدان القلب: أي عصب، وأين ينضغط؟"
-     },
-     "back": {
-      "en": "Common peroneal nerve at the fibular neck, with sensory loss over the dorsum of the foot.",
-      "ar": "العصب الشظوي المشترك عند عنق الشظية، مع فقدان الإحساس على ظهر القدم."
-     }
-    },
-    {
-     "id": "nc5",
-     "front": {
-      "en": "Hand signs of median and ulnar lesions",
-      "ar": "علامات إصابة العصب المتوسط والزندي في اليد"
-     },
-     "back": {
-      "en": "Median: thenar wasting, loss of thumb abduction, ape hand. Ulnar: claw hand, weak little-finger abduction, numbness of the little finger.",
-      "ar": "المتوسط: ضمور راندة الإبهام، وفقدان إبعاد الإبهام، ويد القرد. الزندي: يد مخلبية، وضعف إبعاد الخنصر، وتنميل الخنصر."
-     }
-    },
-    {
-     "id": "nc6",
-     "front": {
-      "en": "First hours of a suspected stroke: what decides treatment?",
-      "ar": "أول ساعات اشتباه الجلطة: ما الذي يحدد العلاج؟"
-     },
-     "back": {
-      "en": "Time of onset and a CT that excludes haemorrhage. Thrombolysis and thrombectomy windows are counted from the last known well time.",
-      "ar": "وقت البداية وأشعة مقطعية تستبعد النزيف، ونوافذ إذابة الجلطة والاستخراج تُحسب من آخر وقت معروف فيه المريض بخير."
-     }
-    },
-    {
-     "id": "nc7",
-     "front": {
-      "en": "Cardinal signs of Parkinson's disease",
-      "ar": "العلامات الأساسية لمرض باركنسون"
-     },
-     "back": {
-      "en": "Bradykinesia, rigidity, rest tremor, loss of postural reflexes, with freezing at doorways and turns.",
-      "ar": "بطء الحركة، والتصلب، والرعشة وقت الراحة، وفقدان منعكسات الوضع، مع التجمّد عند الأبواب والالتفات."
-     }
-    },
-    {
-     "id": "nc8",
-     "front": {
-      "en": "Uhthoff phenomenon versus a relapse in MS",
-      "ar": "ظاهرة Uhthoff مقابل الانتكاسة في التصلب المتعدد"
-     },
-     "back": {
-      "en": "Uhthoff: heat-sensitive worsening that recovers on cooling within about an hour. A relapse lasts more than 24 hours and does not settle with cooling.",
-      "ar": "Uhthoff: تدهور مرتبط بالحرارة يتحسن بالتبريد في غضون ساعة تقريبًا. والانتكاسة تستمر أكثر من 24 ساعة ولا تتحسن بالتبريد."
-     }
-    },
-    {
-     "id": "nc9",
-     "front": {
-      "en": "Autonomic dysreflexia: level, signs, first action",
-      "ar": "خلل المنعكسات اللاإرادي: المستوى والعلامات وأول تصرف"
-     },
-     "back": {
-      "en": "Above T6. Pounding headache, sweating and high blood pressure from bladder, bowel, skin or tight clothing. Sit the patient up and remove the trigger.",
-      "ar": "فوق T6. صداع شديد وتعرّق وارتفاع ضغط، ومصدره المثانة أو الأمعاء أو الجلد أو ملابس ضيقة. أجلس المريض وأزل السبب."
-     }
-    },
-    {
-     "id": "nc10",
-     "front": {
-      "en": "Seddon's grades of nerve injury",
-      "ar": "تصنيف Seddon لإصابات الأعصاب"
-     },
-     "back": {
-      "en": "Neurapraxia recovers in weeks with the nerve intact, axonotmesis regrows about 1 mm a day, neurotmesis needs surgery.",
-      "ar": "Neurapraxia يشفى في أسابيع مع سلامة العصب، وAxonotmesis ينمو بمعدل ملليمتر يوميًا، وNeurotmesis يحتاج جراحة."
-     }
-    },
-    {
-     "id": "nc11",
-     "front": {
-      "en": "Guillain-Barre: what do you measure, and how often?",
-      "ar": "جيلان-باري: ما الذي تقيسه، وبأي تكرار؟"
-     },
-     "back": {
-      "en": "Vital capacity, serially: it falls before the patient feels breathless. Watch swallowing and voice too.",
-      "ar": "السعة الحيوية بشكل متكرر، فهي تنخفض قبل أن يشعر المريض بضيق النفس. وراقب البلع والصوت أيضًا."
-     }
-    },
-    {
-     "id": "nc12",
-     "front": {
-      "en": "Exercise in Duchenne muscular dystrophy",
-      "ar": "التمرين في ضمور دوشين العضلي"
-     },
-     "back": {
-      "en": "Submaximal, consistent work with contracture prevention. High-resistance work damages fragile muscle.",
-      "ar": "عمل تحت الأقصى بانتظام مع منع التقلصات، فالمقاومة العالية تُضرّ العضلة الهشة."
-     }
-    },
-    {
-     "id": "nc13",
-     "front": {
-      "en": "Cauda equina red flags",
-      "ar": "علامات خطر ذيل الفرس"
-     },
-     "back": {
-      "en": "Saddle anaesthesia, bladder retention or incontinence, bilateral leg weakness and new back pain: same-day urgent referral.",
-      "ar": "خدر منطقة السرج، واحتباس أو سلس البول، وضعف الطرفين السفليين، وألم ظهر جديد: تحويل عاجل في اليوم نفسه."
-     }
-    },
-    {
-     "id": "nc14",
-     "front": {
-      "en": "Modified Ashworth scale: what does it measure?",
-      "ar": "مقياس Modified Ashworth: ماذا يقيس؟"
-     },
-     "back": {
-      "en": "Resistance felt during passive movement, scored 0 to 4, as a measure of spasticity. It does not measure function.",
-      "ar": "المقاومة المحسوسة أثناء الحركة السلبية، بدرجة من 0 إلى 4، كمقياس للتشنج. وهو لا يقيس الوظيفة."
-     }
-    }
-   ]
-  }
- ]
+  ]
 }
