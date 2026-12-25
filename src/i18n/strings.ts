@@ -152,6 +152,7 @@ export const S = {
   never: { en: 'never', ar: 'أبداً' },
   syncError: { en: 'Sync failed', ar: 'فشلت المزامنة' },
   syncOffline: { en: 'No connection to the cloud - everything is still saved on this device.', ar: 'مفيش اتصال بالسحابة - كل حاجة محفوظة على الجهاز.' },
+  railTitle: { en: 'On this page', ar: 'في هذه الصفحة' },
   keyFactsTitle: { en: 'Key facts first', ar: 'أهم الحقائق أولاً' },
   keyFactsStructures: { en: 'Main structures', ar: 'أهم التراكيب' },
   keyFactsTests: { en: 'Key tests', ar: 'أهم الاختبارات' },

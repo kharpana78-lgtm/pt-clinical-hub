@@ -4,9 +4,9 @@ export function cx(...values: Array<string | false | null | undefined>): string 
   return values.filter(Boolean).join(' ')
 }
 
-export function Card({ children, className }: { children: ReactNode; className?: string }) {
+export function Card({ children, className, id }: { children: ReactNode; className?: string; id?: string }) {
   return (
-    <div className={cx('rounded-xl2 border border-line bg-surface card-shadow', className)}>{children}</div>
+    <div id={id} className={cx('rounded-xl2 border border-line bg-surface card-shadow', className)}>{children}</div>
   )
 }
 

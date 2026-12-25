@@ -5,7 +5,7 @@ import regionsData from '../data/regions.json'
 import quizzesData from '../data/quiz.json'
 import contentMeta from '../data/meta.json'
 import keyFactsData from '../data/keyfacts.json'
-import type { Lang, RegionRecord, RegionTab } from '../types'
+import type { ContentBlock, Lang, RegionRecord, RegionTab } from '../types'
 import { REGION_TABS } from '../lib/router'
 import type { Route, View } from '../lib/router'
 import type { StringKey } from '../i18n/strings'
@@ -229,7 +229,8 @@ export function RegionView({ route, onNavigate }: Props) {
         </div>
       ) : null}
 
-      <div className="mt-4">
+      <div className="mt-4 lg:grid lg:grid-cols-[minmax(0,1fr)_188px] lg:gap-5">
+        <div className="min-w-0">
         {!hasAnyContent ? (
           <EmptyState
             title={t('emptyRegionTitle')}
@@ -241,7 +242,7 @@ export function RegionView({ route, onNavigate }: Props) {
         ) : (
           <div className="grid gap-3.5 xl:grid-cols-2">
             {blocks.map((block, index) => (
-              <Card key={`${block.heading.en}-${index}`} className="fade-up p-4">
+              <Card key={`${block.heading.en}-${index}`} id={`block-${index}`} className="fade-up scroll-mt-24 p-4">
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="text-[15px] font-semibold leading-6 text-ink">
                     <LockedText text={sanitizeText(L(block.heading))} />
@@ -285,6 +286,8 @@ export function RegionView({ route, onNavigate }: Props) {
             ))}
           </div>
         )}
+        </div>
+        {blocks.length > 1 ? <SectionRail blocks={blocks} lang={lang} /> : null}
       </div>
 
       {guideOpen ? (
@@ -392,5 +395,59 @@ function KeyFacts({ region, lang, route, onNavigate }: { region: RegionRecord; l
         ))}
       </dl>
     </Card>
+  )
+}
+
+/** A sticky list of this tab's sections, so a long page stays navigable. */
+function SectionRail({ blocks, lang }: { blocks: ContentBlock[]; lang: Lang }) {
+  const { t } = useLang()
+  const [active, setActive] = useState(0)
+
+  useEffect(() => {
+    const nodes = blocks
+      .map((_, index) => document.getElementById(`block-${index}`))
+      .filter((node): node is HTMLElement => Boolean(node))
+    if (!nodes.length || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+        if (!visible) return
+        const index = Number(visible.target.id.replace('block-', ''))
+        if (Number.isFinite(index)) setActive(index)
+      },
+      { rootMargin: '-96px 0px -60% 0px', threshold: 0 },
+    )
+    nodes.forEach((node) => observer.observe(node))
+    return () => observer.disconnect()
+  }, [blocks])
+
+  const jump = (index: number) => {
+    document.getElementById(`block-${index}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  return (
+    <nav className="hidden lg:block" aria-label="sections">
+      <div className="sticky top-4 max-h-[calc(100vh-2rem)] overflow-y-auto pe-1">
+        <p className="mb-1.5 text-[10.5px] font-semibold uppercase tracking-wide text-muted">{t('railTitle')}</p>
+        <ol className="space-y-0.5 border-s border-line ps-2.5">
+          {blocks.map((block, index) => (
+            <li key={`${block.heading.en}-${index}`}>
+              <button
+                type="button"
+                onClick={() => jump(index)}
+                className={
+                  'block w-full rounded px-1.5 py-1 text-start text-[11px] leading-4 transition-colors ' +
+                  (active === index ? 'bg-accentsoft font-semibold text-accent' : 'text-muted hover:text-ink')
+                }
+              >
+                <span className="line-clamp-2">{sanitizeText(block.heading[lang])}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </nav>
   )
 }
