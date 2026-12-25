@@ -24,7 +24,7 @@ interface Props {
   onToggleTheme: () => void
 }
 
-export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme }: Props) {
+export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme, overlay = false }: Props & { overlay?: boolean }) {
   const { t, lang, setLang } = useLang()
   const { open, openAssistant, close } = usePanel()
   const online = useOnline()
@@ -37,7 +37,13 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme 
   const showChips = route.view !== 'search'
 
   return (
-    <header className="shrink-0 border-b border-line bg-surface">
+    <header
+      className={
+        overlay
+          ? 'shrink-0 border-b border-transparent bg-transparent text-white [&_input]:bg-white/10 [&_input]:text-white [&_input::placeholder]:text-white/50'
+          : 'shrink-0 border-b border-line bg-surface'
+      }
+    >
       <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-4">
         <button
           type="button"

@@ -122,9 +122,10 @@ function Shell() {
         onOpenPalette={() => setPaletteOpen(true)}
         theme={theme}
         onToggleTheme={() => setTheme((current) => (current === 'light' ? 'dark' : 'light'))}
+        overlay={route.view === 'home'}
       />
-      <SyncBanner />
-      <div className="relative flex min-h-0 flex-1">
+      {route.view === 'home' ? null : <SyncBanner />}
+      <div className={route.view === 'home' ? 'relative flex min-h-0 flex-1 bg-[#0a0b0d]' : 'relative flex min-h-0 flex-1'}>
         {route.view === 'home' ? null : <LeftRail route={route} onNavigate={navigate} />}
         <main className="min-h-0 min-w-0 flex-1 overflow-y-auto scroll-area">{view}</main>
         {route.view === 'home' ? null : <RightPanel route={route} onNavigate={navigate} />}
