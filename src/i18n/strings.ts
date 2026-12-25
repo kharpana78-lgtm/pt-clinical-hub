@@ -325,8 +325,8 @@ export const S = {
   importDone: { en: 'Imported', ar: 'تم الاستيراد' },
   importFailed: { en: 'Import failed: not a hub export file', ar: 'فشل الاستيراد: الملف ليس نسخة من المركز' },
   noLiveMatches: {
-    en: 'No live matches for this query. Bundled sample records are shown below.',
-    ar: 'لا توجد نتائج مباشرة لهذا البحث. تُعرض سجلات تجريبية مرفقة أدناه.',
+    en: 'No live matches for this query.',
+    ar: 'لا توجد نتائج مباشرة لهذا البحث.',
   },
   demoSearchPrompt: { en: 'Try: rotator cuff, Neer test, adhesive capsulitis', ar: 'جرّب: rotator cuff أو Neer test أو adhesive capsulitis' },
   labelPoint: { en: 'Point', ar: 'نقطة' },
