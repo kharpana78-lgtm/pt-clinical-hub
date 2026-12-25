@@ -422,7 +422,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             if (!counted) return 0
             const sphere = box.getBoundingSphere(new THREE.Sphere())
             const radius = Math.max(sphere.radius, 0.02)
-            const distance = (radius / Math.sin((camera.fov * Math.PI) / 360)) * 1.25
+            const distance = (radius / Math.sin((camera.fov * Math.PI) / 360)) * 2.3
             camera.position.set(sphere.center.x, sphere.center.y, sphere.center.z + distance)
             camera.near = Math.max(0.004, radius / 60)
             camera.far = Math.max(distance * 20, radius * 60)
