@@ -185,20 +185,9 @@ export const S = {
   },
   studyKeyOn: { en: 'Model connected', ar: 'الموديل متصل' },
   studyKeyOff: { en: 'Study engine ready', ar: 'محرك المذاكرة جاهز' },
-  studyKeyTitle: { en: 'Use your own model key (optional)', ar: 'استخدم مفتاح المزوّد الخاص بك (اختياري)' },
-  studyKeyBody: {
-    en: 'The study engine already works through this project without a key. Add your own key only if you want your own provider (Gemini and OpenAI both work from a browser). It stays in this browser.',
-    ar: 'محرك المذاكرة يعمل عبر هذا المشروع دون أي مفتاح. وأضف مفتاحك فقط إن أردت مزوّدك الخاص (Gemini و OpenAI يعملان من المتصفح). ويبقى المفتاح في هذا المتصفح.',
-  },
-  studyKeyPlaceholder: { en: 'Paste your API key', ar: 'الصق مفتاح الـ API' },
-  studyKeySave: { en: 'Save key', ar: 'احفظ المفتاح' },
-  studyKeyNote: {
-    en: 'Arena, Gemini and OpenAI all work. Requests go straight from this device to the provider you pick.',
-    ar: 'Arena و Gemini و OpenAI جميعها تعمل. والطلبات تنتقل من هذا الجهاز مباشرة إلى المزوّد الذي تختاره.',
-  },
   studySampleNote: {
     en: 'Want to see the output shape first? Open a real generated sample from a shoulder section.',
-    ar: 'عايز تشوف الشكل قبل ما تبدأ؟ افتح نموذج حقيقي متولد من جزء في الكتف.',
+    ar: 'أتريد أن ترى شكل الناتج أولًا؟ افتح نموذجًا حقيقيًا مولّدًا من جزء في الكتف.',
   },
   studySampleOpen: { en: 'Open the sample', ar: 'افتح النموذج' },
   studySampleTitle: { en: 'Sample: Rotator cuff', ar: 'نموذج: Rotator cuff' },
