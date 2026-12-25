@@ -77,7 +77,36 @@ export function sectionise(pages: PdfPage[]): PdfSection[] {
       .filter((page) => page.text.trim())
       .map((page, index) => ({ id: `s${index + 1}`, title: `Page ${page.page}`, text: page.text, pages: [page.page] }))
   }
-  return sections
+  return mergeSmallSections(sections)
+}
+
+const MIN_SECTION_WORDS = 120
+const MAX_MERGED_WORDS = 1800
+
+/**
+ * A deck with a heading on every slide would otherwise produce one section per
+ * slide. Small neighbours are folded into the section before them, up to a
+ * readable size, so a 300-page deck becomes a handful of study units instead of
+ * three hundred.
+ */
+export function mergeSmallSections(sections: PdfSection[]): PdfSection[] {
+  const merged: PdfSection[] = []
+  for (const section of sections) {
+    const words = section.text.split(/\s+/).filter(Boolean).length
+    const previous = merged[merged.length - 1]
+    const previousWords = previous ? previous.text.split(/\s+/).filter(Boolean).length : 0
+    if (
+      previous &&
+      (words < MIN_SECTION_WORDS || previousWords < MIN_SECTION_WORDS) &&
+      previousWords + words <= MAX_MERGED_WORDS
+    ) {
+      previous.text = `${previous.text.trim()}\n${section.title}\n${section.text}`.trim()
+      previous.pages = Array.from(new Set([...previous.pages, ...section.pages]))
+      continue
+    }
+    merged.push({ ...section })
+  }
+  return merged.map((section, index) => ({ ...section, id: `s${index + 1}` }))
 }
 
 export class NoTextLayerError extends Error {
