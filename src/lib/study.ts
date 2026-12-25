@@ -272,17 +272,31 @@ export async function studySection(
       { role: 'user' as const, content: buildUserPrompt(section, lectureTitle, options.questionCount ?? 6, part) },
     ]
     let attempt = 0
+    let budget = part.count > 1 ? 6000 : 8000
+    let prompt = messages[1].content
     for (;;) {
       try {
-        const reply = await aiChat(messages, { maxTokens: part.count > 1 ? 6000 : 8000, signal: options.signal })
+        const reply = await aiChat(
+          [{ role: 'system', content: messages[0].content }, { role: 'user', content: prompt }],
+          { maxTokens: budget, signal: options.signal },
+        )
         usage = reply.usage
         parts.push(parseStudyJson(reply.text))
         break
       } catch (error) {
         attempt += 1
-        if (attempt >= 2 || options.signal?.aborted) {
+        const message = error instanceof Error ? error.message : 'failed'
+        // A cut-off answer and an empty answer are the same fault from the
+        // reader's side: the model ran out of room before it finished. Ask
+        // again with more room, and ask for less prose the second time.
+        const truncated = /JSON|no text back|empty/i.test(message)
+        if (attempt >= 3 || options.signal?.aborted) {
           const label = chunks.length > 1 ? ` (part ${part.index} of ${part.count})` : ''
-          throw new Error(`${error instanceof Error ? error.message : 'failed'}${label}`)
+          throw new Error(`${message}${label}`)
+        }
+        if (truncated) {
+          budget = Math.min(budget * 2, 16000)
+          prompt = `${messages[1].content}\n\nReturn only the JSON object. No commentary, no reasoning, keep every field short.`
         }
         options.onProgress?.({ part: part.index, parts: part.count, retrying: true })
       }
