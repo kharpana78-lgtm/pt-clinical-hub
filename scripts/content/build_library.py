@@ -122,7 +122,42 @@ def main() -> None:
         'blocks': blocks,
     }
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
+    publish(payload)
     print(f'library.json: {len(blocks)} blocks from {len(sources)} sources')
+
+
+PUBLIC_FULL = ROOT / 'public' / 'library.json'
+PUBLIC_MANIFEST = ROOT / 'public' / 'library-manifest.json'
+
+
+def publish(payload: dict) -> None:
+    """Serve the same data as plain files, so anyone (or any agent) can read it."""
+    PUBLIC_FULL.parent.mkdir(parents=True, exist_ok=True)
+    PUBLIC_FULL.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
+    regions = {}
+    for block in payload['blocks']:
+        regions[block['region']] = regions.get(block['region'], 0) + 1
+    manifest = {
+        'name': 'Open reference library',
+        'generated': payload['generated'],
+        'licencePolicy': payload['licencePolicy'],
+        'counts': {'sources': len(payload['sources']), 'blocks': len(payload['blocks']), 'byRegion': regions},
+        'full': 'library.json',
+        'sources': [
+            {
+                'id': s['id'],
+                'title': s['title'],
+                'authors': s.get('authors', ''),
+                'journal': s.get('journal', ''),
+                'year': s.get('year', ''),
+                'licence': s['licence'],
+                'url': s['url'],
+                'pmid': s.get('pmid', ''),
+            }
+            for s in payload['sources']
+        ],
+    }
+    PUBLIC_MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n', encoding='utf8')
 
 
 if __name__ == '__main__':

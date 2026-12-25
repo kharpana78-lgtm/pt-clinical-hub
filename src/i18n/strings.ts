@@ -155,6 +155,8 @@ export const S = {
   sourcesNav: { en: 'Open references', ar: 'مراجع مفتوحة' },
   sourcesTitle: { en: 'Open references', ar: 'المراجع المفتوحة' },
   sourcesIntro: { en: 'Peer-reviewed work from sources whose licence allows reuse, with the licence and the original link on every block. The words are the authors, not ours.', ar: 'أبحاث محكّمة من مصادر رخصتها بتسمح بإعادة الاستخدام، وكل جزء معاه رخصته ولينك الأصل. الكلام لكاتبه مش لينا.' },
+  sourcesManifest: { en: 'Manifest (JSON)', ar: 'بيانات المراجع (JSON)' },
+  sourcesFull: { en: 'All blocks (JSON)', ar: 'كل الأجزاء (JSON)' },
   sourcesAll: { en: 'All regions', ar: 'كل المناطق' },
   sourcesRegion: { en: 'Region', ar: 'المنطقة' },
   sourcesPolicy: { en: 'Only CC BY and CC BY-SA sources are included. NonCommercial texts such as the Oregon State and OpenStax anatomy books are deliberately left out, because this site may be sold.', ar: 'بندخل مصادر CC BY و CC BY-SA بس. النصوص اللي فيها NonCommercial زي كتب Oregon State و OpenStax متسابة برّا بقصد، لأن الموقع ممكن يتاخد بفلوس.' },

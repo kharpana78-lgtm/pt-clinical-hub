@@ -107,6 +107,14 @@ export function SourcesView() {
       </div>
 
       <p className="mt-4 text-[11px] leading-5 text-muted">{t('sourcesPolicy')}</p>
+      <p className="mt-2 flex flex-wrap gap-3 text-[11px]">
+        <a className="text-accent underline" href={`${import.meta.env.BASE_URL}library-manifest.json`} target="_blank" rel="noreferrer">
+          {t('sourcesManifest')}
+        </a>
+        <a className="text-accent underline" href={`${import.meta.env.BASE_URL}library.json`} target="_blank" rel="noreferrer">
+          {t('sourcesFull')}
+        </a>
+      </p>
     </div>
   )
 }

@@ -1,0 +1,720 @@
+{
+ "name": "Open reference library",
+ "generated": "2026-12-25",
+ "licencePolicy": "CC BY and CC BY-SA only. NonCommercial sources are excluded.",
+ "counts": {
+  "sources": 70,
+  "blocks": 70,
+  "byRegion": {
+   "shoulder": 12,
+   "knee": 12,
+   "hip": 12,
+   "lumbar": 12,
+   "cervical": 11,
+   "ankle": 11
+  }
+ },
+ "full": "library.json",
+ "sources": [
+  {
+   "id": "src-med-27206853",
+   "title": "Using the modified Delphi method to establish clinical consensus for the diagnosis and treatment of patients with rotator cuff pathology.",
+   "authors": "Eubank BH, Mohtadi NG, Lafave MR, Wiley JP, Bois AJ, Boorman RS, Sheps DM.",
+   "journal": "BMC medical research methodology",
+   "year": "2016",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/s12874-016-0165-8",
+   "pmid": "27206853"
+  },
+  {
+   "id": "src-med-36476476",
+   "title": "A systematic review of the global prevalence and incidence of shoulder pain.",
+   "authors": "Lucas J, van Doorn P, Hegedus E, Lewis J, van der Windt D.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2022",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/s12891-022-05973-8",
+   "pmid": "36476476"
+  },
+  {
+   "id": "src-med-33239091",
+   "title": "Bone marrow mesenchymal stem cell-derived exosomes promote rotator cuff tendon-bone healing by promoting angiogenesis and regulating M1 macrophages in rats.",
+   "authors": "Huang Y, He B, Wang L, Yuan B, Shu H, Zhang F, Sun L.",
+   "journal": "Stem cell research & therapy",
+   "year": "2020",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/s13287-020-02005-x",
+   "pmid": "33239091"
+  },
+  {
+   "id": "src-med-27445360",
+   "title": "Psychological factors are associated with the outcome of physiotherapy for people with shoulder pain: a multicentre longitudinal cohort study.",
+   "authors": "Chester R, Jerosch-Herold C, Lewis J, Shepstone L.",
+   "journal": "British journal of sports medicine",
+   "year": "2018",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1136/bjsports-2016-096084",
+   "pmid": "27445360"
+  },
+  {
+   "id": "src-med-34465332",
+   "title": "Retear rates after rotator cuff surgery: a systematic review and meta-analysis.",
+   "authors": "Longo UG, Carnevale A, Piergentili I, Berton A, Candela V, Schena E, Denaro V.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2021",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/s12891-021-04634-6",
+   "pmid": "34465332"
+  },
+  {
+   "id": "src-med-20198404",
+   "title": "Massive rotator cuff tears: functional outcome after debridement or arthroscopic partial repair.",
+   "authors": "Berth A, Neumann W, Awiszus F, Pap G.",
+   "journal": "Journal of orthopaedics and traumatology : official journal of the Italian Society of Orthopaedics and Traumatology",
+   "year": "2010",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1007/s10195-010-0084-0",
+   "pmid": "20198404"
+  },
+  {
+   "id": "src-med-19885061",
+   "title": "The factors affecting the clinical outcome and integrity of arthroscopically repaired rotator cuff tears of the shoulder.",
+   "authors": "Cho NS, Rhee YG.",
+   "journal": "Clinics in orthopedic surgery",
+   "year": "2009",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.4055/cios.2009.1.2.96",
+   "pmid": "19885061"
+  },
+  {
+   "id": "src-med-22325050",
+   "title": "Costs of shoulder pain and resource use in primary health care: a cost-of-illness study in Sweden.",
+   "authors": "Virta L, Joranger P, Brox JI, Eriksson R.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2012",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/1471-2474-13-17",
+   "pmid": "22325050"
+  },
+  {
+   "id": "src-med-16472394",
+   "title": "The Shoulder Pain and Disability Index demonstrates factor, construct and longitudinal validity.",
+   "authors": "MacDermid JC, Solomon P, Prkachin K.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2006",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/1471-2474-7-12",
+   "pmid": "16472394"
+  },
+  {
+   "id": "src-med-20646281",
+   "title": "Lifestyle and metabolic factors in relation to shoulder pain and rotator cuff tendinitis: a population-based study.",
+   "authors": "Rechardt M, Shiri R, Karppinen J, Jula A, Heliövaara M, Viikari-Juntura E.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2010",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/1471-2474-11-165",
+   "pmid": "20646281"
+  },
+  {
+   "id": "src-med-24147114",
+   "title": "Correlational analysis of neck/shoulder pain and low back pain with the use of digital products, physical activity and psychological status among adolescents in Shanghai.",
+   "authors": "Shan Z, Deng G, Li J, Li Y, Zhang Y, Zhao Q.",
+   "journal": "PloS one",
+   "year": "2013",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1371/journal.pone.0078109",
+   "pmid": "24147114"
+  },
+  {
+   "id": "src-med-30026230",
+   "title": "Subacromial decompression versus diagnostic arthroscopy for shoulder impingement: randomised, placebo surgery controlled clinical trial.",
+   "authors": "Paavola M, Malmivaara A, Taimela S, Kanto K, Inkinen J, Kalske J, Sinisaari I, Savolainen V, Ranstam J, Järvinen TLN, Finnish Subacromial Impingement Arthroscopy Controlled Trial (FIMPACT) Investigato",
+   "journal": "BMJ (Clinical research ed.)",
+   "year": "2018",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1136/bmj.k2860",
+   "pmid": "30026230"
+  },
+  {
+   "id": "src-med-18764949",
+   "title": "The discordance between clinical and radiographic knee osteoarthritis: a systematic search and summary of the literature.",
+   "authors": "Bedson J, Croft PR.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2008",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/1471-2474-9-116",
+   "pmid": "18764949"
+  },
+  {
+   "id": "src-med-29324820",
+   "title": "Incidence and prevalence of patellofemoral pain: A systematic review and meta-analysis.",
+   "authors": "Smith BE, Selfe J, Thacker D, Hendrick P, Bateman M, Moffatt F, Rathleff MS, Smith TO, Logan P.",
+   "journal": "PloS one",
+   "year": "2018",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1371/journal.pone.0190892",
+   "pmid": "29324820"
+  },
+  {
+   "id": "src-med-32650828",
+   "title": "Bone marrow mesenchymal stem cell-derived exosomes protect cartilage damage and relieve knee osteoarthritis pain in a rat model of osteoarthritis.",
+   "authors": "He L, He T, Xing J, Zhou Q, Fan L, Liu C, Chen Y, Wu D, Tian Z, Liu B, Rong L.",
+   "journal": "Stem cell research & therapy",
+   "year": "2020",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/s13287-020-01781-w",
+   "pmid": "32650828"
+  },
+  {
+   "id": "src-med-32722615",
+   "title": "Knee Osteoarthritis: A Review of Pathogenesis and State-Of-The-Art Non-Operative Therapeutic Considerations.",
+   "authors": "Primorac D, Molnar V, Rod E, Jeleč Ž, Čukelj F, Matišić V, Vrdoljak T, Hudetz D, Hajsok H, Borić I.",
+   "journal": "Genes",
+   "year": "2020",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.3390/genes11080854",
+   "pmid": "32722615"
+  },
+  {
+   "id": "src-med-29379060",
+   "title": "Automatic Knee Osteoarthritis Diagnosis from Plain Radiographs: A Deep Learning-Based Approach.",
+   "authors": "Tiulpin A, Thevenot J, Rahtu E, Lehenkari P, Saarakkala S.",
+   "journal": "Scientific reports",
+   "year": "2018",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1038/s41598-018-20132-7",
+   "pmid": "29379060"
+  },
+  {
+   "id": "src-med-19565477",
+   "title": "Interleukin-6 is a significant predictor of radiographic knee osteoarthritis: The Chingford Study.",
+   "authors": "Livshits G, Zhai G, Hart DJ, Kato BS, Wang H, Williams FM, Spector TD.",
+   "journal": "Arthritis and rheumatism",
+   "year": "2009",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1002/art.24598",
+   "pmid": "19565477"
+  },
+  {
+   "id": "src-med-27733199",
+   "title": "Identification of clinical phenotypes in knee osteoarthritis: a systematic review of the literature.",
+   "authors": "Dell'Isola A, Allan R, Smith SL, Marreiros SS, Steultjens M.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2016",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/s12891-016-1286-2",
+   "pmid": "27733199"
+  },
+  {
+   "id": "src-med-37047377",
+   "title": "Knee Osteoarthritis: Epidemiology, Pathogenesis, and Mesenchymal Stem Cells: What Else Is New? An Update.",
+   "authors": "Giorgino R, Albano D, Fusco S, Peretti GM, Mangiavini L, Messina C.",
+   "journal": "International journal of molecular sciences",
+   "year": "2023",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.3390/ijms24076405",
+   "pmid": "37047377"
+  },
+  {
+   "id": "src-med-31431274",
+   "title": "Evidence-based recommendations for the management of anterior cruciate ligament (ACL) rupture.",
+   "authors": "Filbay SR, Grindem H.",
+   "journal": "Best practice & research. Clinical rheumatology",
+   "year": "2019",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1016/j.berh.2019.01.018",
+   "pmid": "31431274"
+  },
+  {
+   "id": "src-med-27565858",
+   "title": "Intra-articular injection of two different doses of autologous bone marrow mesenchymal stem cells versus hyaluronic acid in the treatment of knee osteoarthritis: multicenter randomized controlled clinical trial (phase I/II).",
+   "authors": "Lamo-Espinosa JM, Mora G, Blanco JF, Granero-Moltó F, Nuñez-Córdoba JM, Sánchez-Echenique C, Bondía JM, Aquerreta JD, Andreu EJ, Ornilla E, Villarón EM, Valentí-Azcárate A, Sánchez-Guijo F, Del Cañizo",
+   "journal": "Journal of translational medicine",
+   "year": "2016",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/s12967-016-0998-2",
+   "pmid": "27565858"
+  },
+  {
+   "id": "src-med-27423208",
+   "title": "Development of a test battery to enhance safe return to sports after anterior cruciate ligament reconstruction.",
+   "authors": "Gokeler A, Welling W, Zaffagnini S, Seil R, Padua D.",
+   "journal": "Knee surgery, sports traumatology, arthroscopy : official journal of the ESSKA",
+   "year": "2017",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1007/s00167-016-4246-3",
+   "pmid": "27423208"
+  },
+  {
+   "id": "src-med-28220268",
+   "title": "Anterolateral Ligament Expert Group consensus paper on the management of internal rotation and instability of the anterior cruciate ligament - deficient knee.",
+   "authors": "Sonnery-Cottet B, Daggett M, Fayard JM, Ferretti A, Helito CP, Lind M, Monaco E, de Pádua VBC, Thaunat M, Wilson A, Zaffagnini S, Zijl J, Claes S.",
+   "journal": "Journal of orthopaedics and traumatology : official journal of the Italian Society of Orthopaedics and Traumatology",
+   "year": "2017",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1007/s10195-017-0449-8",
+   "pmid": "28220268"
+  },
+  {
+   "id": "src-med-31663402",
+   "title": "Consensus statement for perioperative care in total hip replacement and total knee replacement surgery: Enhanced Recovery After Surgery (ERAS ® ) Society recommendations.",
+   "authors": "Wainwright TW, Gill M, McDonald DA, Middleton RG, Reed M, Sahota O, Yates P, Ljungqvist O.",
+   "journal": "Acta orthopaedica",
+   "year": "2020",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1080/17453674.2019.1683790",
+   "pmid": "31663402"
+  },
+  {
+   "id": "src-med-15679884",
+   "title": "Assessing stability and change of four performance measures: a longitudinal study evaluating outcome following total hip and knee arthroplasty.",
+   "authors": "Kennedy DM, Stratford PW, Wessel J, Gollish JD, Penney D.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2005",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/1471-2474-6-3",
+   "pmid": "15679884"
+  },
+  {
+   "id": "src-med-20180715",
+   "title": "Uncemented and cemented primary total hip arthroplasty in the Swedish Hip Arthroplasty Register.",
+   "authors": "Hailer NP, Garellick G, Kärrholm J.",
+   "journal": "Acta orthopaedica",
+   "year": "2010",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.3109/17453671003685400",
+   "pmid": "20180715"
+  },
+  {
+   "id": "src-med-30733197",
+   "title": "Arthroscopic hip surgery compared with physiotherapy and activity modification for the treatment of symptomatic femoroacetabular impingement: multicentre randomised controlled trial.",
+   "authors": "Palmer AJR, Ayyar Gupta V, Fernquest S, Rombach I, Dutton SJ, Mansour R, Wood S, Khanduja V, Pollard TCB, McCaskie AW, Barker KL, Andrade TJMD, Carr AJ, Beard DJ, Glyn-Jones S, FAIT Study Group.",
+   "journal": "BMJ (Clinical research ed.)",
+   "year": "2019",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1136/bmj.l185",
+   "pmid": "30733197"
+  },
+  {
+   "id": "src-med-22623062",
+   "title": "Total hip arthroplasty versus hemiarthroplasty for displaced femoral neck fractures in the healthy elderly: a meta-analysis and systematic review of randomized trials.",
+   "authors": "Burgers PT, Van Geene AR, Van den Bekerom MP, Van Lieshout EM, Blom B, Aleem IS, Bhandari M, Poolman RW.",
+   "journal": "International orthopaedics",
+   "year": "2012",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1007/s00264-012-1569-7",
+   "pmid": "22623062"
+  },
+  {
+   "id": "src-med-29282257",
+   "title": "Barriers and facilitators of physical activity in knee and hip osteoarthritis: a systematic review of qualitative evidence.",
+   "authors": "Kanavaki AM, Rushton A, Efstathiou N, Alrushud A, Klocke R, Abhishek A, Duda JL.",
+   "journal": "BMJ open",
+   "year": "2017",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1136/bmjopen-2017-017042",
+   "pmid": "29282257"
+  },
+  {
+   "id": "src-med-27286675",
+   "title": "Clinically important improvement thresholds for Harris Hip Score and its ability to predict revision risk after primary total hip arthroplasty.",
+   "authors": "Singh JA, Schleck C, Harmsen S, Lewallen D.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2016",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/s12891-016-1106-8",
+   "pmid": "27286675"
+  },
+  {
+   "id": "src-med-27829422",
+   "title": "Indication criteria for total hip or knee arthroplasty in osteoarthritis: a state-of-the-science overview.",
+   "authors": "Gademan MG, Hofstede SN, Vliet Vlieland TP, Nelissen RG, Marang-van de Mheen PJ.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2016",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/s12891-016-1325-z",
+   "pmid": "27829422"
+  },
+  {
+   "id": "src-med-22798966",
+   "title": "The validation of the visual analogue scale for patient satisfaction after total hip arthroplasty.",
+   "authors": "Brokelman RB, Haverkamp D, van Loon C, Hol A, van Kampen A, Veth R.",
+   "journal": "European orthopaedics and traumatology",
+   "year": "2012",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1007/s12570-012-0100-3",
+   "pmid": "22798966"
+  },
+  {
+   "id": "src-med-22880711",
+   "title": "High complication rate in the early experience of minimally invasive total hip arthroplasty by the direct anterior approach.",
+   "authors": "Spaans AJ, van den Hout JA, Bolder SB.",
+   "journal": "Acta orthopaedica",
+   "year": "2012",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.3109/17453674.2012.711701",
+   "pmid": "22880711"
+  },
+  {
+   "id": "src-med-22489886",
+   "title": "Low BMD affects initial stability and delays stem osseointegration in cementless total hip arthroplasty in women: a 2-year RSA study of 39 patients.",
+   "authors": "Aro HT, Alm JJ, Moritz N, Mäkinen TJ, Lankinen P.",
+   "journal": "Acta orthopaedica",
+   "year": "2012",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.3109/17453674.2012.678798",
+   "pmid": "22489886"
+  },
+  {
+   "id": "src-med-23241396",
+   "title": "Risk factors for revision of primary total hip arthroplasty: a systematic review.",
+   "authors": "Prokopetz JJ, Losina E, Bliss RL, Wright J, Baron JA, Katz JN.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2012",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/1471-2474-13-251",
+   "pmid": "23241396"
+  },
+  {
+   "id": "src-med-37273833",
+   "title": "Global, regional, and national burden of low back pain, 1990-2020, its attributable risk factors, and projections to 2050: a systematic analysis of the Global Burden of Disease Study 2021.",
+   "authors": "GBD 2021 Low Back Pain Collaborators.",
+   "journal": "The Lancet. Rheumatology",
+   "year": "2023",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1016/s2665-9913(23)00098-x",
+   "pmid": "37273833"
+  },
+  {
+   "id": "src-med-29971708",
+   "title": "Clinical practice guidelines for the management of non-specific low back pain in primary care: an updated overview.",
+   "authors": "Oliveira CB, Maher CG, Pinto RZ, Traeger AC, Lin CC, Chenot JF, van Tulder M, Koes BW.",
+   "journal": "European spine journal : official publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society",
+   "year": "2018",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1007/s00586-018-5673-2",
+   "pmid": "29971708"
+  },
+  {
+   "id": "src-med-26487293",
+   "title": "Prevalence of chronic low back pain: systematic review.",
+   "authors": "Meucci RD, Fassa AG, Faria NM.",
+   "journal": "Revista de saude publica",
+   "year": "2015",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1590/s0034-8910.2015049005874",
+   "pmid": "26487293"
+  },
+  {
+   "id": "src-med-17254322",
+   "title": "Are MRI-defined fat infiltrations in the multifidus muscles associated with low back pain?",
+   "authors": "Kjaer P, Bendix T, Sorensen JS, Korsholm L, Leboeuf-Yde C.",
+   "journal": "BMC medicine",
+   "year": "2007",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/1741-7015-5-2",
+   "pmid": "17254322"
+  },
+  {
+   "id": "src-med-33064878",
+   "title": "Evidence-based treatment recommendations for neck and low back pain across Europe: A systematic review of guidelines.",
+   "authors": "Corp N, Mansell G, Stynes S, Wynne-Jones G, Morsø L, Hill JC, van der Windt DA.",
+   "journal": "European journal of pain (London, England)",
+   "year": "2021",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1002/ejp.1679",
+   "pmid": "33064878"
+  },
+  {
+   "id": "src-med-36613651",
+   "title": "Discogenic Low Back Pain: Anatomy, Pathophysiology and Treatments of Intervertebral Disc Degeneration.",
+   "authors": "Mohd Isa IL, Teoh SL, Mohd Nor NH, Mokhtar SA.",
+   "journal": "International journal of molecular sciences",
+   "year": "2022",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.3390/ijms24010208",
+   "pmid": "36613651"
+  },
+  {
+   "id": "src-med-23208945",
+   "title": "Efficacy of classification-based cognitive functional therapy in patients with non-specific chronic low back pain: a randomized controlled trial.",
+   "authors": "Vibe Fersum K, O'Sullivan P, Skouen JS, Smith A, Kvåle A.",
+   "journal": "European journal of pain (London, England)",
+   "year": "2013",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1002/j.1532-2149.2012.00252.x",
+   "pmid": "23208945"
+  },
+  {
+   "id": "src-med-17064410",
+   "title": "Responsiveness and minimal clinically important difference for pain and disability instruments in low back pain patients.",
+   "authors": "Lauridsen HH, Hartvigsen J, Manniche C, Korsholm L, Grunnet-Nilsson N.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2006",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/1471-2474-7-82",
+   "pmid": "17064410"
+  },
+  {
+   "id": "src-med-25841358",
+   "title": "Core outcome domains for clinical trials in non-specific low back pain.",
+   "authors": "Chiarotto A, Deyo RA, Terwee CB, Boers M, Buchbinder R, Corbin TP, Costa LO, Foster NE, Grotle M, Koes BW, Kovacs FM, Lin CW, Maher CG, Pearson AM, Peul WC, Schoene ML, Turk DC, van Tulder MW, Ostelo ",
+   "journal": "European spine journal : official publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society",
+   "year": "2015",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1007/s00586-015-3892-3",
+   "pmid": "25841358"
+  },
+  {
+   "id": "src-med-28435906",
+   "title": "Low back pain in older adults: risk factors, management options and future directions.",
+   "authors": "Wong AYL, Karppinen J, Samartzis D.",
+   "journal": "Scoliosis and spinal disorders",
+   "year": "2017",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/s13013-017-0121-3",
+   "pmid": "28435906"
+  },
+  {
+   "id": "src-med-24559519",
+   "title": "A systematic review and meta-synthesis of the impact of low back pain on people's lives.",
+   "authors": "Froud R, Patterson S, Eldridge S, Seale C, Pincus T, Rajendran D, Fossum C, Underwood M.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2014",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/1471-2474-15-50",
+   "pmid": "24559519"
+  },
+  {
+   "id": "src-med-27209166",
+   "title": "What have we learned from ten years of trajectory research in low back pain?",
+   "authors": "Kongsted A, Kent P, Axen I, Downie AS, Dunn KM.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2016",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/s12891-016-1071-2",
+   "pmid": "27209166"
+  },
+  {
+   "id": "src-med-31812369",
+   "title": "Estimates of incidence and mortality of cervical cancer in 2018: a worldwide analysis.",
+   "authors": "Arbyn M, Weiderpass E, Bruni L, de Sanjosé S, Saraiya M, Ferlay J, Bray F.",
+   "journal": "The Lancet. Global health",
+   "year": "2020",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1016/s2214-109x(19)30482-6",
+   "pmid": "31812369"
+  },
+  {
+   "id": "src-med-28112728",
+   "title": "Integrated genomic and molecular characterization of cervical cancer.",
+   "authors": "Cancer Genome Atlas Research Network, Albert Einstein College of Medicine, Analytical Biological Services, Barretos Cancer Hospital, Baylor College of Medicine, Beckman Research Institute of City of H",
+   "journal": "Nature",
+   "year": "2017",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1038/nature21386",
+   "pmid": "28112728"
+  },
+  {
+   "id": "src-med-12556961",
+   "title": "Human papillomavirus types in invasive cervical cancer worldwide: a meta-analysis.",
+   "authors": "Clifford GM, Smith JS, Plummer M, Muñoz N, Franceschi S.",
+   "journal": "British journal of cancer",
+   "year": "2003",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1038/sj.bjc.6600688",
+   "pmid": "12556961"
+  },
+  {
+   "id": "src-med-22384132",
+   "title": "Early versus delayed decompression for traumatic cervical spinal cord injury: results of the Surgical Timing in Acute Spinal Cord Injury Study (STASCIS).",
+   "authors": "Fehlings MG, Vaccaro A, Wilson JR, Singh A, W Cadotte D, Harrop JS, Aarabi B, Shaffrey C, Dvorak M, Fisher C, Arnold P, Massicotte EM, Lewis S, Rampersaud R.",
+   "journal": "PloS one",
+   "year": "2012",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1371/journal.pone.0032037",
+   "pmid": "22384132"
+  },
+  {
+   "id": "src-med-33212031",
+   "title": "Estimates of the global burden of cervical cancer associated with HIV.",
+   "authors": "Stelzle D, Tanaka LF, Lee KK, Ibrahim Khalil A, Baussano I, Shah ASV, McAllister DA, Gottlieb SL, Klug SJ, Winkler AS, Bray F, Baggaley R, Clifford GM, Broutet N, Dalal S.",
+   "journal": "The Lancet. Global health",
+   "year": "2021",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1016/s2214-109x(20)30459-9",
+   "pmid": "33212031"
+  },
+  {
+   "id": "src-med-18801868",
+   "title": "Perinatal mortality and other severe adverse pregnancy outcomes associated with treatment of cervical intraepithelial neoplasia: meta-analysis.",
+   "authors": "Arbyn M, Kyrgiou M, Simoens C, Raifu AO, Koliopoulos G, Martin-Hirsch P, Prendiville W, Paraskevaidis E.",
+   "journal": "BMJ (Clinical research ed.)",
+   "year": "2008",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1136/bmj.a1284",
+   "pmid": "18801868"
+  },
+  {
+   "id": "src-med-12838308",
+   "title": "Comparison of HPV type distribution in high-grade cervical lesions and cervical cancer: a meta-analysis.",
+   "authors": "Clifford GM, Smith JS, Aguado T, Franceschi S.",
+   "journal": "British journal of cancer",
+   "year": "2003",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1038/sj.bjc.6601024",
+   "pmid": "12838308"
+  },
+  {
+   "id": "src-med-32038557",
+   "title": "Human Papillomavirus E6 and E7: The Cervical Cancer Hallmarks and Targets for Therapy.",
+   "authors": "Pal A, Kundu R.",
+   "journal": "Frontiers in microbiology",
+   "year": "2019",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.3389/fmicb.2019.03116",
+   "pmid": "32038557"
+  },
+  {
+   "id": "src-med-37127326",
+   "title": "ESGO/ESTRO/ESP Guidelines for the management of patients with cervical cancer - Update 2023.",
+   "authors": "Cibula D, Raspollini MR, Planchamp F, Centeno C, Chargari C, Felix A, Fischerová D, Jahnn-Kuch D, Joly F, Kohler C, Lax S, Lorusso D, Mahantshetty U, Mathevet P, Naik R, Nout RA, Oaknin A, Peccatori F",
+   "journal": "International journal of gynecological cancer : official journal of the International Gynecological Cancer Society",
+   "year": "2023",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1136/ijgc-2023-004429",
+   "pmid": "37127326"
+  },
+  {
+   "id": "src-med-18852164",
+   "title": "Long term predictive values of cytology and human papillomavirus testing in cervical cancer screening: joint European cohort study.",
+   "authors": "Dillner J, Rebolj M, Birembaut P, Petry KU, Szarewski A, Munk C, de Sanjose S, Naucler P, Lloveras B, Kjaer S, Cuzick J, van Ballegooijen M, Clavel C, Iftner T, Joint European Cohort Study.",
+   "journal": "BMJ (Clinical research ed.)",
+   "year": "2008",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1136/bmj.a1754",
+   "pmid": "18852164"
+  },
+  {
+   "id": "src-med-34980079",
+   "title": "Neck pain: global epidemiology, trends and risk factors.",
+   "authors": "Kazeminasab S, Nejadghaderi SA, Amiri P, Pourfathi H, Araj-Khodaei M, Sullman MJM, Kolahi AA, Safiri S.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2022",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/s12891-021-04957-4",
+   "pmid": "34980079"
+  },
+  {
+   "id": "src-med-25754370",
+   "title": "The Achilles' heel of senescent cells: from transcriptome to senolytic drugs.",
+   "authors": "Zhu Y, Tchkonia T, Pirtskhalava T, Gower AC, Ding H, Giorgadze N, Palmer AK, Ikeno Y, Hubbard GB, Lenburg M, O'Hara SP, LaRusso NF, Miller JD, Roos CM, Verzosa GC, LeBrasseur NK, Wren JD, Farr JN, Kho",
+   "journal": "Aging cell",
+   "year": "2015",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1111/acel.12344",
+   "pmid": "25754370"
+  },
+  {
+   "id": "src-med-31842878",
+   "title": "Calibration: the Achilles heel of predictive analytics.",
+   "authors": "Van Calster B, McLernon DJ, van Smeden M, Wynants L, Steyerberg EW, Topic Group ‘Evaluating diagnostic tests and prediction models’ of the STRATOS initiative.",
+   "journal": "BMC medicine",
+   "year": "2019",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/s12916-019-1466-7",
+   "pmid": "31842878"
+  },
+  {
+   "id": "src-med-27594929",
+   "title": "Biomechanics of the ankle.",
+   "authors": "Brockett CL, Chapman GJ.",
+   "journal": "Orthopaedics and trauma",
+   "year": "2016",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1016/j.mporth.2016.04.015",
+   "pmid": "27594929"
+  },
+  {
+   "id": "src-med-28951826",
+   "title": "Endoplasmic reticulum stress and eIF2α phosphorylation: The Achilles heel of pancreatic β cells.",
+   "authors": "Cnop M, Toivonen S, Igoillo-Esteve M, Salpea P.",
+   "journal": "Molecular metabolism",
+   "year": "2017",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1016/j.molmet.2017.06.001",
+   "pmid": "28951826"
+  },
+  {
+   "id": "src-med-28915713",
+   "title": "The reverse Warburg effect is likely to be an Achilles' heel of cancer that can be exploited for cancer therapy.",
+   "authors": "Fu Y, Liu S, Yin S, Niu W, Xiong W, Tan M, Li G, Zhou M.",
+   "journal": "Oncotarget",
+   "year": "2017",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.18632/oncotarget.18175",
+   "pmid": "28915713"
+  },
+  {
+   "id": "src-med-28521779",
+   "title": "Total ankle arthroplasty versus ankle arthrodesis-a comparison of outcomes over the last decade.",
+   "authors": "Lawton CD, Butler BA, Dekker RG, Prescott A, Kadakia AR.",
+   "journal": "Journal of orthopaedic surgery and research",
+   "year": "2017",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/s13018-017-0576-1",
+   "pmid": "28521779"
+  },
+  {
+   "id": "src-med-15203885",
+   "title": "Cross-linking in collagen by nonenzymatic glycation increases the matrix stiffness in rabbit achilles tendon.",
+   "authors": "Reddy GK.",
+   "journal": "Experimental diabesity research",
+   "year": "2004",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1080/15438600490277860",
+   "pmid": "15203885"
+  },
+  {
+   "id": "src-med-29118051",
+   "title": "Chronic inflammation is a feature of Achilles tendinopathy and rupture.",
+   "authors": "Dakin SG, Newton J, Martinez FO, Hedley R, Gwilym S, Jones N, Reid HAB, Wood S, Wells G, Appleton L, Wheway K, Watkins B, Carr AJ.",
+   "journal": "British journal of sports medicine",
+   "year": "2018",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1136/bjsports-2017-098161",
+   "pmid": "29118051"
+  },
+  {
+   "id": "src-med-17233912",
+   "title": "The clinimetric qualities of patient-assessed instruments for measuring chronic ankle instability: a systematic review.",
+   "authors": "Eechaute C, Vaes P, Van Aerschot L, Asman S, Duquet W.",
+   "journal": "BMC musculoskeletal disorders",
+   "year": "2007",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/1471-2474-8-6",
+   "pmid": "17233912"
+  },
+  {
+   "id": "src-med-26583139",
+   "title": "The Role of Ankle Proprioception for Balance Control in relation to Sports Performance and Injury.",
+   "authors": "Han J, Anson J, Waddington G, Adams R, Liu Y.",
+   "journal": "BioMed research international",
+   "year": "2015",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1155/2015/842804",
+   "pmid": "26583139"
+  },
+  {
+   "id": "src-med-19640309",
+   "title": "Understanding acute ankle ligamentous sprain injury in sports.",
+   "authors": "Fong DT, Chan YY, Mok KM, Yung PS, Chan KM.",
+   "journal": "Sports medicine, arthroscopy, rehabilitation, therapy & technology : SMARTT",
+   "year": "2009",
+   "licence": "CC BY",
+   "url": "https://doi.org/10.1186/1758-2555-1-14",
+   "pmid": "19640309"
+  }
+ ]
+}
