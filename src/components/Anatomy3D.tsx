@@ -167,7 +167,15 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               material.metalness = 0
               // Bone is warm ivory, not white: on a black stage pure white reads as
               // a plastic model, and the warmth is most of what sells the material.
-              if (variant === 'hero' && layer === 'bones') material.color = new THREE.Color(0xf2e8d5)
+              if (variant === 'hero') {
+                // Hero materials are chosen to read as anatomy, not plasticine:
+                // warm ivory bone, and muscle in a desaturated flesh tone rather
+                // than the flat clay red of the source asset.
+                if (layer === 'bones') material.color = new THREE.Color(0xf2e8d5)
+                if (layer === 'muscles') material.color = new THREE.Color(0xb46a5c)
+                if (layer === 'vessels') material.color = new THREE.Color(0xc2564f)
+                if (layer === 'nerves') material.color = new THREE.Color(0xd8c07a)
+              }
             }
           })
           groups[layer].add(gltf.scene)

@@ -41,7 +41,7 @@ export function DepthSection() {
   return (
     <section ref={ref} className="border-t border-white/10 bg-[#0a0b0d] pb-24 pt-24 text-white">
       <p className="mx-auto max-w-[1180px] px-6 text-center text-[28px] font-medium leading-tight lg:px-[72px]">
-        {lang === 'ar' ? 'تركيب واحد، أربع طبقات.' : 'One structure, four layers.'}
+        {lang === 'ar' ? 'تركيب واحد، ثلاث طبقات.' : 'One structure, three layers.'}
       </p>
       <div className="mt-10 grid grid-cols-1 gap-0 sm:grid-cols-3">
         {PANELS.map((panel, index) => (
