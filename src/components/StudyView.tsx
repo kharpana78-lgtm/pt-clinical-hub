@@ -3,7 +3,8 @@ import { useLang } from '../i18n/LanguageProvider'
 import { LockedText } from '../i18n/termLock'
 import sampleStudy from '../data/sample-study.json'
 
-import { NoTextLayerError, extractPdf, type ExtractedLecture, type PdfSection } from '../lib/pdf'
+import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type PdfSection } from '../lib/pdf'
+import { ocrPdf } from '../lib/ocr'
 import { ALL_STUDY_PARTS, explainLine, studySection, type SectionStudy, type StudyPart } from '../lib/study'
 import { getKV, setKV, saveItem, uid } from '../lib/storage'
 import { triggerDownload } from '../lib/download'
@@ -45,6 +46,7 @@ export function StudyView() {
   const [busy, setBusy] = useState<string>('')
   const [progress, setProgress] = useState<string>('')
   const [parts, setParts] = useState<StudyPart[]>(ALL_STUDY_PARTS)
+  const [scanned, setScanned] = useState<{ file: File; pages: number } | null>(null)
   const [error, setError] = useState('')
   const [tab, setTab] = useState<Tab>('summary')
   const [openSection, setOpenSection] = useState<string>('')
@@ -72,6 +74,28 @@ export function StudyView() {
     setLecture(next)
   }, [])
 
+  const runOcr = async () => {
+    if (!scanned) return
+    setError('')
+    setBusy('extract')
+    try {
+      const pages = await ocrPdf(scanned.file, {
+        onProgress: (progress) =>
+          setProgress(`${progress.page}/${progress.total}${progress.phase === 'render' ? '' : ' · OCR'}`),
+      })
+      const sections = sectionise(pages)
+      if (!sections.length) throw new Error(t('studyScannedEmpty'))
+      setPending({ pageCount: pages.length, pages, sections })
+      setSelected(Object.fromEntries(sections.map((section) => [section.id, true])))
+      setScanned(null)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t('studyScannedEmpty'))
+    } finally {
+      setBusy('')
+      setProgress('')
+    }
+  }
+
   const onFile = async (file: File) => {
     setError('')
     setBusy('extract')
@@ -82,9 +106,12 @@ export function StudyView() {
       setPending(extracted)
       setSelected(Object.fromEntries(extracted.sections.map((s) => [s.id, true])))
     } catch (err) {
-      setError(
-        err instanceof NoTextLayerError ? t('studyScannedPdf') : err instanceof Error ? err.message : t('studyExtractFailed'),
-      )
+      if (err instanceof NoTextLayerError) {
+        setScanned({ file, pages: err.pageCount })
+        setError('')
+      } else {
+        setError(err instanceof Error ? err.message : t('studyExtractFailed'))
+      }
     } finally {
       setBusy('')
     }
@@ -266,6 +293,22 @@ export function StudyView() {
             <span className="text-[12px] text-muted">{t('studyUploadHint')}</span>
           </div>
           {error ? <p className="mt-2 text-[12px] text-bad">{error}</p> : null}
+          {scanned ? (
+            <div className="mt-3 rounded-xl border border-line bg-panel p-3">
+              <p className="text-[12.5px] text-ink">{t('studyScannedTitle')}</p>
+              <p className="mt-1 text-[11.5px] text-muted">
+                {scanned.pages} {t('studyPages')} · {t('studyScannedBody')}
+              </p>
+              <div className="mt-2 flex items-center gap-2">
+                <PrimaryButton className="!min-h-0 !py-1.5 text-[12px]" onClick={runOcr} disabled={busy === 'extract'}>
+                  {busy === 'extract' ? `${t('studyScannedRunning')} ${progress}`.trim() : t('studyScannedStart')}
+                </PrimaryButton>
+                <SecondaryButton className="!min-h-0 !py-1.5 text-[12px]" onClick={() => setScanned(null)}>
+                  {t('studyCancel')}
+                </SecondaryButton>
+              </div>
+            </div>
+          ) : null}
       </Card>
 
       {pending ? (
