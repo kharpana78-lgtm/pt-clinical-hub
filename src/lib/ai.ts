@@ -1,0 +1,123 @@
+/**
+ * Model access for the study engine.
+ *
+ * The key is the student's own: it is pasted once in Settings, kept in this
+ * browser's localStorage, and never built into the bundle. Any OpenAI-compatible
+ * endpoint works - Arena by default, Gemini or OpenAI by changing the base URL.
+ */
+export interface AiConfig {
+  baseUrl: string
+  model: string
+  key: string
+}
+
+export interface AiUsage {
+  model: string
+  promptTokens?: number
+  completionTokens?: number
+  cost?: number
+}
+
+export interface AiReply {
+  text: string
+  usage: AiUsage
+}
+
+const KEY_STORE = 'ai.key'
+const BASE_STORE = 'ai.base'
+const MODEL_STORE = 'ai.model'
+
+export const AI_PRESETS = [
+  { id: 'arena', label: 'Arena', baseUrl: 'https://api.arena.ai/v1', model: 'arena-auto' },
+  { id: 'gemini', label: 'Gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.5-flash' },
+  { id: 'openai', label: 'OpenAI', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+] as const
+
+export function readAiConfig(): AiConfig | null {
+  try {
+    const key = localStorage.getItem(KEY_STORE) ?? ''
+    if (!key) return null
+    return {
+      key,
+      baseUrl: localStorage.getItem(BASE_STORE) || AI_PRESETS[0].baseUrl,
+      model: localStorage.getItem(MODEL_STORE) || AI_PRESETS[0].model,
+    }
+  } catch {
+    return null
+  }
+}
+
+export function saveAiConfig(config: AiConfig): void {
+  try {
+    localStorage.setItem(KEY_STORE, config.key.trim())
+    localStorage.setItem(BASE_STORE, config.baseUrl.trim().replace(/\/$/, ''))
+    localStorage.setItem(MODEL_STORE, config.model.trim())
+  } catch {
+    /* storage disabled: the study engine stays off rather than pretending */
+  }
+}
+
+export function clearAiConfig(): void {
+  try {
+    localStorage.removeItem(KEY_STORE)
+  } catch {
+    /* ignore */
+  }
+}
+
+export function hasAiKey(): boolean {
+  return readAiConfig() !== null
+}
+
+/** One chat completion. Throws with the provider's own message on failure. */
+export async function aiChat(
+  messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
+  options: { maxTokens?: number; temperature?: number; signal?: AbortSignal } = {},
+): Promise<AiReply> {
+  const config = readAiConfig()
+  if (!config) throw new Error('No model key saved on this device')
+
+  const response = await fetch(`${config.baseUrl}/chat/completions`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${config.key}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      model: config.model,
+      messages,
+      temperature: options.temperature ?? 0.2,
+      max_tokens: options.maxTokens ?? 4000,
+    }),
+    signal: options.signal,
+  })
+
+  if (!response.ok) {
+    let detail = `Model call failed (HTTP ${response.status})`
+    try {
+      const body = (await response.json()) as { error?: { message?: string } | string; message?: string }
+      const message = typeof body.error === 'string' ? body.error : body.error?.message ?? body.message
+      if (message) detail = message
+    } catch {
+      /* keep the status message */
+    }
+    throw new Error(detail)
+  }
+
+  const body = (await response.json()) as {
+    model?: string
+    choices?: Array<{ message?: { content?: string } }>
+    usage?: { prompt_tokens?: number; completion_tokens?: number; cost?: number }
+  }
+  const text = body.choices?.[0]?.message?.content ?? ''
+  if (!text.trim()) throw new Error('The model returned an empty answer')
+  return {
+    text,
+    usage: {
+      model: body.model ?? config.model,
+      promptTokens: body.usage?.prompt_tokens,
+      completionTokens: body.usage?.completion_tokens,
+      cost: body.usage?.cost,
+    },
+  }
+}

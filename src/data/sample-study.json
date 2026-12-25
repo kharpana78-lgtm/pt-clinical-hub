@@ -1,0 +1,161 @@
+{
+  "summary": "الـ Rotator cuff بيتكوّن من أربع عضلات: Supraspinatus و Infraspinatus و Teres minor و Subscapularis. الـ Supraspinatus هي اللي بتبدأ أول 15 degrees من الـ abduction، يعني لو الطالب اتسأل عن أول part من الحركة دي الإجابة هي Supraspinatus. الـ External rotation lag sign بيختبر الـ Infraspinatus. الـ Drop arm test لو إيجابي بيدل على full-thickness Supraspinatus tear. الـ Painful arc اللي بيحصل بين 60 و 120 degrees بيدل على Subacromial pain. يعني الصورة الكاملة: عضلة واحدة مسؤولة عن بداية الـ abduction، واختبارين سريريين للـ Supraspinatus/Infraspinatus، وfinding للألم في المدى المتوسط.",
+  "keyPoints": [
+    "الـ Rotator cuff أربع عضلات: Supraspinatus, Infraspinatus, Teres minor, Subscapularis.",
+    "الـ Supraspinatus هي اللي بتبدأ أول 15 degrees من الـ abduction.",
+    "الـ External rotation lag sign بيختبر الـ Infraspinatus.",
+    "الـ Drop arm test الإيجابي بيشير لـ full-thickness Supraspinatus tear.",
+    "الـ Painful arc بين 60 و 120 degrees بيشير لـ Subacromial pain.",
+    "أول 15 degrees abduction = Supraspinatus (سؤال كلاسيكي).",
+    "External rotation lag sign = Infraspinatus (مش Supraspinatus).",
+    "Drop arm test = full-thickness tear وليس مجرد Subacromial pain.",
+    "الـ Teres minor و الـ Subscapularis مذكورين كأعضاء في الـ Rotator cuff بدون اختبار مخصص في النص.",
+    "الـ Painful arc محدد المدى 60–120 degrees، أي ألم خارج المدى ده مش الـ Subacromial pain حسب النص.",
+    "الـ Supraspinatus بيتلخبط مع باقي العضلات في الامتحان، فربطها بالـ first 15 degrees abduction و الـ drop arm test هو المفتاح.",
+    "الـ Infraspinatus بيرتبط بالـ External rotation lag sign، والربط ده لوحده بيحل أسئلة الـ matching."
+  ],
+  "practical": [],
+  "questions": [
+    {
+      "stem": "أي عضلة في الـ Rotator cuff هي المسؤولة عن بدء أول 15 degrees من الـ abduction؟",
+      "options": [
+        "Supraspinatus",
+        "Infraspinatus",
+        "Teres minor",
+        "Subscapularis"
+      ],
+      "answer": 0,
+      "whyRight": "النص بيقول صريح إن الـ Supraspinatus هي اللي بتبدأ أول 15 degrees من الـ abduction.",
+      "whyWrong": [
+        "الـ Infraspinatus مرتبطة في النص بالـ External rotation lag sign، مش ببداية الـ abduction.",
+        "الـ Teres minor مذكورة كعضلة في الـ Rotator cuff بس بدون دور في بداية الـ abduction.",
+        "الـ Subscapularis مذكورة كعضلة في الـ Rotator cuff بس بدون دور في بداية الـ abduction."
+      ]
+    },
+    {
+      "stem": "الـ External rotation lag sign بيختبر أي عضلة؟",
+      "options": [
+        "Supraspinatus",
+        "Infraspinatus",
+        "Teres minor",
+        "Subscapularis"
+      ],
+      "answer": 1,
+      "whyRight": "النص بيقول إن الـ External rotation lag sign tests Infraspinatus.",
+      "whyWrong": [
+        "الـ Supraspinatus مرتبطة بالـ Drop arm test وأول 15 degrees abduction، مش بالـ External rotation lag sign.",
+        "الـ Teres minor مذكورة كعضلة في الـ Rotator cuff بس بدون اختبار مخصص في النص.",
+        "الـ Subscapularis مذكورة كعضلة في الـ Rotator cuff بس بدون اختبار مخصص في النص."
+      ]
+    },
+    {
+      "stem": "الـ Drop arm test الإيجابي بيشير إلى إيه؟",
+      "options": [
+        "Subacromial pain",
+        "External rotation weakness",
+        "full-thickness Supraspinatus tear",
+        "Teres minor injury"
+      ],
+      "answer": 2,
+      "whyRight": "النص بيقول إن الـ Drop arm test suggests a full-thickness Supraspinatus tear.",
+      "whyWrong": [
+        "الـ Subacromial pain مرتبطة في النص بالـ Painful arc بين 60 و 120 degrees.",
+        "الـ External rotation مرتبطة في النص بالـ External rotation lag sign و الـ Infraspinatus.",
+        "الـ Teres minor مذكورة كعضلة في الـ Rotator cuff بدون اختبار أو finding مخصص في النص."
+      ]
+    }
+  ],
+  "examPrediction": [
+    "سؤال مباشر: أول 15 degrees من الـ abduction مسؤول عنها أي عضلة؟ الإجابة Supraspinatus.",
+    "سؤال matching: External rotation lag sign ← Infraspinatus.",
+    "سؤال: الـ Drop arm test الإيجابي معناه full-thickness Supraspinatus tear.",
+    "سؤال: الـ Painful arc بين 60 و 120 degrees بيدل على Subacromial pain.",
+    "سؤال عدّ: عدد عضلات الـ Rotator cuff أربعة، واذكرهم.",
+    "سؤال MCQ بخيارات فيها Infraspinatus و Teres minor و Subscapularis كـ distractors لسؤال الـ Supraspinatus.",
+    "سؤال صح/خطأ: الـ External rotation lag sign بيختبر الـ Supraspinatus (العبارة غلط)."
+  ],
+  "tables": [
+    {
+      "title": "Rotator cuff: muscles vs clinical test/finding",
+      "columns": [
+        "Muscle",
+        "Test / Finding"
+      ],
+      "rows": [
+        [
+          "Supraspinatus",
+          "First 15 degrees of abduction - Drop arm test (full-thickness tear)"
+        ],
+        [
+          "Infraspinatus",
+          "External rotation lag sign"
+        ],
+        [
+          "Teres minor",
+          "Not specified in the text"
+        ],
+        [
+          "Subscapularis",
+          "Not specified in the text"
+        ]
+      ]
+    },
+    {
+      "title": "Clinical findings",
+      "columns": [
+        "Finding",
+        "Suggests"
+      ],
+      "rows": [
+        [
+          "Drop arm test",
+          "full-thickness Supraspinatus tear"
+        ],
+        [
+          "Painful arc 60-120 degrees",
+          "Subacromial pain"
+        ]
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "front": "اذكر عضلات الـ Rotator cuff الأربعة.",
+      "back": "Supraspinatus, Infraspinatus, Teres minor, Subscapularis."
+    },
+    {
+      "front": "أي عضلة بتبدأ أول 15 degrees من الـ abduction؟",
+      "back": "Supraspinatus."
+    },
+    {
+      "front": "الـ External rotation lag sign بيختبر أي عضلة؟",
+      "back": "Infraspinatus."
+    },
+    {
+      "front": "الـ Drop arm test بيشير لإيه؟",
+      "back": "full-thickness Supraspinatus tear."
+    },
+    {
+      "front": "الـ Painful arc بين 60 و 120 degrees بيشير لإيه؟",
+      "back": "Subacromial pain."
+    }
+  ],
+  "mindMap": [
+    {
+      "label": "Rotator cuff",
+      "children": [
+        "Supraspinatus: first 15 degrees of abduction",
+        "Infraspinatus: External rotation lag sign",
+        "Teres minor",
+        "Subscapularis",
+        "Drop arm test → full-thickness Supraspinatus tear",
+        "Painful arc 60-120 degrees → Subacromial pain"
+      ]
+    }
+  ],
+  "spokenSummary": "الـ Rotator cuff عندنا فيه أربع عضلات، وهم الـ Supraspinatus و الـ Infraspinatus و الـ Teres minor و الـ Subscapularis. أهم واحدة فيهم للامتحان هي الـ Supraspinatus، لأنها هي اللي بتبدأ أول 15 degrees من الـ abduction، ودي نقطة بتتسأل كتير. الاختبارات السريرية في النص اتنين: الـ External rotation lag sign وده بيختبر الـ Infraspinatus، والـ Drop arm test وده لو إيجابي بيشير إلى full-thickness Supraspinatus tear. وفيه finding تالت خاص بالألم، وهو الـ Painful arc اللي بيحصل بين 60 و 120 degrees، وده بيدل على Subacromial pain. يعني لو جالك سؤال عن أول 15 degrees abduction تختار Supraspinatus، ولو جالك External rotation lag sign تختار Infraspinatus، ولو جالك Drop arm test تختار full-thickness Supraspinatus tear، ولو جالك painful arc من 60 لـ 120 تختار Subacromial pain. خلاص كده القسم ده كله متغطي.",
+  "_meta": {
+    "note": "Sample output from the study engine (Arena arena-auto) for the shoulder Rotator cuff section. Used to preview the study view without a key.",
+    "model": "arena-router"
+  }
+}
