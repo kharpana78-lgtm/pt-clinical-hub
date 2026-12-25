@@ -41,7 +41,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const setLang = useCallback((next: Lang) => setLangState(next), [])
   const toggleLang = useCallback(() => setLangState((current) => (current === 'en' ? 'ar' : 'en')), [])
   const t = useCallback((key: StringKey) => translate(key, lang), [lang])
-  const L = useCallback((value: LocalizedText) => (lang === 'ar' ? value.ar : value.en), [lang])
+  // A field missing in the current language falls back to the other one rather
+  // than rendering an empty heading, which is what a bare number on a card was.
+  const L = useCallback(
+    (value: LocalizedText) => (lang === 'ar' ? value.ar || value.en : value.en || value.ar),
+    [lang],
+  )
 
   const value = useMemo<LangContextValue>(() => ({ lang, setLang, toggleLang, t, L }), [lang, setLang, toggleLang, t, L])
 
