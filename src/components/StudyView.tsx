@@ -7,6 +7,7 @@ import { extractPdf, type ExtractedLecture, type PdfSection } from '../lib/pdf'
 import { ALL_STUDY_PARTS, explainLine, studySection, type SectionStudy, type StudyPart } from '../lib/study'
 import { getKV, setKV, saveItem, uid } from '../lib/storage'
 import { triggerDownload } from '../lib/download'
+import { bestArabicVoice, buildSpeakPlan, pickArabicVoices } from '../lib/speech'
 import { Card, DownloadIcon, EmptyState, PrimaryButton, SecondaryButton, SectionHeading, SparkIcon, UploadIcon, cx, inputClass } from './ui'
 
 interface SavedLecture {
@@ -151,12 +152,51 @@ export function StudyView() {
   const currentStudy = lecture ? studies[openSection] : undefined
   const currentSection = lecture?.sections.find((s) => s.id === openSection)
 
-  const speak = (text: string) => {
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
+  const [voiceName, setVoiceName] = useState<string>(() => {
+    try {
+      return localStorage.getItem('hub.voice') ?? ''
+    } catch {
+      return ''
+    }
+  })
+
+  useEffect(() => {
+    if (!('speechSynthesis' in window)) return
+    const load = () => setVoices(pickArabicVoices(window.speechSynthesis.getVoices()))
+    load()
+    window.speechSynthesis.addEventListener('voiceschanged', load)
+    return () => window.speechSynthesis.removeEventListener('voiceschanged', load)
+  }, [])
+
+  /**
+   * Reads the summary that already exists - never a second model call. The best
+   * installed Arabic voice speaks the Arabic phrases and an English voice takes
+   * the medical terms, with a short pause between paragraphs.
+   */
+  const speak = (text: string, title: string) => {
     if (!('speechSynthesis' in window) || !text) return
-    window.speechSynthesis.cancel()
-    const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = lang === 'ar' ? 'ar-EG' : 'en-GB'
-    window.speechSynthesis.speak(utterance)
+    const synth = window.speechSynthesis
+    synth.cancel()
+    const arabic = bestArabicVoice(synth.getVoices(), voiceName)
+    const english = synth.getVoices().find((voice) => voice.lang.toLowerCase().startsWith('en')) ?? null
+    const plan = buildSpeakPlan(title, text, lang === 'ar' ? 'ملخص الجزء:' : 'Summary of')
+    const queue: SpeechSynthesisUtterance[] = []
+    const push = (value: string, phraseLang: 'ar' | 'en') => {
+      const utterance = new SpeechSynthesisUtterance(value)
+      const voice = phraseLang === 'ar' ? arabic : english
+      if (voice) utterance.voice = voice
+      utterance.lang = voice?.lang ?? (phraseLang === 'ar' ? 'ar-EG' : 'en-GB')
+      utterance.rate = 0.95
+      utterance.pitch = 1
+      queue.push(utterance)
+    }
+    push(plan.intro, lang === 'ar' ? 'ar' : 'en')
+    for (const phrase of plan.phrases) {
+      if (phrase.text) push(phrase.text, phrase.lang)
+      if (phrase.pauseAfterMs > 200) push('. . .', phrase.lang)
+    }
+    for (const utterance of queue) synth.speak(utterance)
   }
 
   const tabs: Array<{ id: Tab; label: string; count: number }> = useMemo(() => {
@@ -337,9 +377,33 @@ export function StudyView() {
                     <p className="text-[11px] text-muted">{t('studySampleNoteShort')}</p>
                   </div>
                   <div className="flex gap-2">
-                    <SecondaryButton className="!min-h-0 !py-1 text-[11px]" onClick={() => speak(currentStudy.spokenSummary)}>
+                    <SecondaryButton
+                      className="!min-h-0 !py-1 text-[11px]"
+                      onClick={() => speak(currentStudy.spokenSummary, currentSection?.title ?? '')}
+                    >
                       {t('studyListen')}
                     </SecondaryButton>
+                    {voices.length > 1 ? (
+                      <select
+                        aria-label={t('studyVoice')}
+                        className="h-7 rounded-lg border border-line bg-surface px-1.5 text-[11px] text-inksoft"
+                        value={voiceName || voices[0]?.name || ''}
+                        onChange={(event) => {
+                          setVoiceName(event.target.value)
+                          try {
+                            localStorage.setItem('hub.voice', event.target.value)
+                          } catch {
+                            /* the choice just does not persist */
+                          }
+                        }}
+                      >
+                        {voices.map((voice) => (
+                          <option key={voice.name} value={voice.name}>
+                            {voice.name}
+                          </option>
+                        ))}
+                      </select>
+                    ) : null}
                     <SecondaryButton
                       className="!min-h-0 !py-1 text-[11px]"
                       onClick={() => {

@@ -193,6 +193,7 @@ export const S = {
   studyCancel: { en: 'Cancel', ar: 'إلغاء' },
   studyGenerate: { en: 'Generate study pack', ar: 'ولّد حزمة المذاكرة' },
   studyWorking: { en: 'Working...', ar: 'بيشتغل...' },
+  studyVoice: { en: 'Voice', ar: 'الصوت' },
   studyPickOutputs: { en: 'What to generate', ar: 'تولّد إيه' },
   studyEverything: { en: 'Everything', ar: 'كل حاجة' },
   studyRetrying: { en: 'retrying', ar: 'بيعيد المحاولة' },
