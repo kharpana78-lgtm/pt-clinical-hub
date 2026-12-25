@@ -80,7 +80,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
     setLayer: (layer: Layer, on: boolean) => void
     setSide: (side: 'both' | 'left' | 'right') => void
     reset: () => void
-    isolate: (id: string, layer?: Layer) => void
+    isolate: (id: string, layer?: Layer) => Promise<number>
     clearIsolation: () => void
     preset: (site: string) => number
     debug: () => Record<string, unknown>
@@ -376,11 +376,11 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             frameAll()
           },
           isolate: (id, wanted) => {
-            const run = async () => {
+            const run = async (): Promise<number> => {
               userMoved = true
               if (wanted && !meshesById.has(id)) await ensureLayer(wanted)
               const meshes = meshesById.get(id) ?? []
-              if (!meshes.length) return
+              if (!meshes.length) return 0
             const targetInfo = structureOf.get(meshes[0])
             const layer = targetInfo?.layer ?? 'muscles'
             for (const item of LAYERS) {
@@ -425,7 +425,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
                 bounds.union(box)
               })
             }
-            if (bounds.isEmpty()) return
+            if (bounds.isEmpty()) return 0
             const size = bounds.getSize(new THREE.Vector3())
             const centre = bounds.getCenter(new THREE.Vector3())
             const radius = Math.max(size.length() / 2, 0.01)
@@ -464,8 +464,16 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               if (p < 1) requestAnimationFrame(glide)
             }
             glide()
+            let drawn = 0
+            for (const item of LAYERS) {
+              groups[item.id].traverse((child) => {
+                const mesh = child as import('three').Mesh
+                if (mesh.isMesh && mesh.visible) drawn += 1
+              })
             }
-            void run()
+            return drawn
+            }
+            return run()
           },
           preset: (site) => {
             userMoved = true
@@ -641,7 +649,13 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
   const pick = (record: StructureRecord) => {
     setIsolated(record)
     setSelection({ id: record.id, side: 'median', layer: record.layer, name: record.en, latin: record.la })
-    api.current?.isolate(record.id, record.layer)
+    // Label the side from what the isolate actually draws: a paired muscle draws
+    // two halves and is not a midline structure, whatever the record says.
+    void api.current?.isolate(record.id, record.layer).then((drawn) => {
+      setSelection((prev) =>
+        prev && prev.id === record.id ? ({ ...prev, side: drawn > 1 ? 'both' : 'median' } as StructureInfo) : prev,
+      )
+    })
     setQuery('')
   }
 
