@@ -26,7 +26,7 @@ Living list. Severity: blocker / major / minor. Page, what is wrong, status.
 
 | # | What is wrong | Severity | Status |
 |---|---|---|---|
-| 11 | Six regions were in Egyptian dialect while neurology was MSA, so the site spoke in two voices. | blocker | fixed: all six regions plus neuro rewritten in medical MSA, deployed region by region |
+| 11 | Six regions were in Egyptian dialect while neurology was MSA, so the site spoke in two voices. | blocker | REOPENED then fixed: the first pass left 35 region strings, 10 case strings, 10 quiz, 19 flashcard and 22 sample-study strings in dialect. Full sweep in scripts/content/msa_sweep.py and msa_sweep2.py, 59 strings rewritten, rescanned to zero dialect markers |
 | 12 | Sticky region bar was translucent, so titles and red-flag text bled through it. | major | fixed (4406b8c): solid surface, hairline, 112px scroll margin |
 
 ## Independent QA pass (19 items, Dec 25)
@@ -82,4 +82,4 @@ Ordered as received. Status updated as each closes.
 |---|---|---|---|
 | 24 | 3D panel | 183 of 264 muscle structures had no origin/insertion/action/nerve. | partly fixed (762e08b): Humanome OIA dataset imported (CC BY-SA 4.0, Zenodo 10.5281/zenodo.25195287), 43 muscles added, coverage 81 -> 135 of 264, attribution shown in the panel; 129 still have no entry |
 | 25 | 3D | No per-region view; the stage always opened on the whole body. | knee hand-tuned and awaiting sign-off (18491fb): camera [0, 0.42, 0.8], joint slightly above centre with context above and below; other six not tuned yet, card renders not started |
-| 26 | Study / quiz / cards | Egyptian dialect still in a few strings outside the region pages. | open: flashcards 3, models.json 3, quiz 2, sample-study 10 - scanned, not yet rewritten |
+| 26 | Study / quiz / cards | Egyptian dialect still in a few strings outside the region pages. | fixed: the count in this row was wrong - the real scan found 61 strings across cases, quiz, flashcards, models and sample-study. All rewritten in MSA (msa_sweep.py, msa_sweep2.py), rescanned clean |

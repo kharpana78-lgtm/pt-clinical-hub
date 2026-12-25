@@ -49,7 +49,7 @@
           },
           "body": {
             "en": "The Acromioclavicular joint is a plane synovial joint that allows small glides and rotation of the scapula; it takes load in cross-body adduction and at the end of elevation. The Sternoclavicular joint is the only true bony attachment of the upper limb to the trunk: every scapular and arm movement passes through it, and it moves in all three planes.",
-            "ar": "مفصل AC مستوي زلالي بيسمح بانزلاق بسيط ودوران للوح الكتف، وبيتحمل حمل في الـ Cross-body adduction وفي آخر الرفع. مفصل SC هو التثبيت العظمي الحقيقي الوحيد للطرف العلوي بالجذع: كل حركة للوح الكتف أو الذراع بتعدي عليه، وبيتحرك في الثلاث محاور."
+            "ar": "مفصل AC مستوي زلالي يسمح بانزلاق بسيط ودوران للوح الكتف، ويتحمل الحمل في الـ Cross-body adduction وفي آخر الرفع. مفصل SC هو التثبيت العظمي الحقيقي الوحيد للطرف العلوي بالجذع: كل حركة للوح الكتف أو الذراع تمر عليه، ويتحرك في المحاور الثلاثة."
           },
           "tags": [
             "Acromioclavicular joint",
@@ -111,7 +111,7 @@
           },
           "body": {
             "en": "Suprascapular nerve (C5-C6) supplies Supraspinatus and Infraspinatus and passes the suprascapular notch, so it is the nerve to test when both weak with a normal deltoid. Axillary nerve (C5-C6) supplies Deltoid and Teres minor and runs round the surgical neck, so it is at risk in proximal humeral fractures and dislocations. Long thoracic nerve (C5-C7) supplies Serratus anterior; injury gives winging.",
-            "ar": "الـ Suprascapular nerve (C5-C6) بيغذي Supraspinatus و Infraspinatus وبيمر من Suprascapular notch، فلو الاتنين ضعيفين والدالية سليمة فكر فيه. الـ Axillary nerve (C5-C6) بيغذي Deltoid و Teres minor وبيلف حول Surgical neck، فبيتأثر في كسور وخلع أعلى العضد. الـ Long thoracic nerve (C5-C7) بيغذي Serratus anterior وإصابته بتعمل Winging."
+            "ar": "الـ Suprascapular nerve (C5-C6) يغذي Supraspinatus و Infraspinatus ويمر عبر Suprascapular notch، فإن كان كلاهما ضعيفًا والدالية سليمة ففكر فيه. الـ Axillary nerve (C5-C6) يغذي Deltoid و Teres minor ويلتف حول Surgical neck، فيتأثر في كسور وخلع أعلى العضد. الـ Long thoracic nerve (C5-C7) يغذي Serratus anterior وإصابته تُحدث Winging."
           },
           "tags": [
             "Suprascapular nerve",
@@ -144,7 +144,7 @@
           },
           "body": {
             "en": "Convex humeral head on concave glenoid: during abduction the head rolls superiorly and glides inferiorly; during external rotation it rolls posteriorly and glides anteriorly. Losing the glide turns a roll into a compression against the acromion. That is the mechanical reason mobilisation and cuff timing matter more than stretching alone.",
-            "ar": "رأس عضدي محدب على تجويف مقعر: في الإبعاد الرأس بيلف لفوق ويزحف لتحت، وفي External rotation بيلف للخلف ويزحف للأمام. لو الانزلاق ضاع اللف بيتحول لضغط على الأخرم. وده السبب الميكانيكي إن التوقيت العضلي والتحريك أهم من الشد لوحده."
+            "ar": "رأس عضدي محدب على تجويف مقعر: في الإبعاد يلف الرأس إلى أعلى ويزحف إلى أسفل، وفي External rotation يلف إلى الخلف ويزحف إلى الأمام. وإذا ضاع الانزلاق تحول اللف إلى ضغط على الأخرم. وهذا هو السبب الميكانيكي في أن التوقيت العضلي والتحريك أهم من الشد وحده."
           },
           "tags": [
             "Arthrokinematics",
@@ -159,7 +159,7 @@
           },
           "body": {
             "en": "Open chain the hand is free and the scapula provides the base: good for isolating a muscle. Closed chain the hand is fixed and force travels through the arm into the trunk: closer to pushing, crawling and wheelchair transfers, and it recruits the cuff and Serratus anterior together. Early rehab usually starts closed chain for control, then loads open chain for strength.",
-            "ar": "في الـ Open chain اليد حرة واللوح بيوفر القاعدة: مناسب لعزل عضلة. في الـ Closed chain اليد ثابتة والقوة بتعدي من الذراع للجذع: أقرب للدفع والزحف ونقل الكرسي، وبيجنّد الكفة والـ Serratus مع بعض. غالبًا التأهيل بيبدأ Closed chain للتحكم وبعدين Open chain للقوة."
+            "ar": "في الـ Open chain اليد حرة واللوح يوفر القاعدة: مناسب لعزل عضلة. في الـ Closed chain اليد ثابتة والقوة تمر من الذراع إلى الجذع: أقرب إلى الدفع والزحف ونقل الكرسي، ويجنّد الكفة والـ Serratus معًا. وغالبًا يبدأ التأهيل بـ Closed chain للتحكم ثم Open chain للقوة."
           },
           "tags": [
             "Closed chain",
@@ -222,7 +222,7 @@
           },
           "body": {
             "en": "Empty can (Jobe): arm at 90 abduction in the scapular plane, full internal rotation, thumb down, resist downward pressure; pain or weakness is positive. Drop arm: passively abduct to 90 and ask the patient to lower slowly; a sudden drop suggests a large full-thickness cuff tear. The drop arm is insensitive but, when clearly positive, it is strong evidence.",
-            "ar": "Empty can (Jobe): الذراع 90 إبعاد في مستوى اللوح و Internal rotation كامل والإبهام لتحت، قاوم الضغط لتحت؛ الألم أو الضعف موجب. Drop arm: ارفع الذراع سلبيًا لـ 90 واطلب من المريض ينزّلها ببطء؛ النزول المفاجئ بيشير لتمزق كامل كبير في الكفة. الـ Drop arm حساسيته قليلة لكن لما يكون موجب بوضوح فدليله قوي."
+            "ar": "Empty can (Jobe): الذراع في 90 إبعادًا في مستوى اللوح مع Internal rotation كامل والإبهام إلى أسفل، قاوم الضغط إلى أسفل؛ الألم أو الضعف موجب. Drop arm: ارفع الذراع سلبيًا إلى 90 واطلب من المريض أن ينزلها ببطء؛ النزول المفاجئ يشير إلى تمزق كامل كبير في الكفة. الـ Drop arm حساسيته قليلة، لكن دليله قوي عندما يكون موجبًا بوضوح."
           },
           "tags": [
             "Empty can",
@@ -415,7 +415,7 @@
           },
           "body": {
             "en": "The repair is weakest in the first weeks, so the sling and the passive-only rule protect it; active-assisted range follows, then active range, then resisted work, then sport-specific loading. Avoid lifting a load with the arm away from the body early, and avoid a sudden catch or a fall on the arm at any stage. Timelines vary by surgeon and by tear size, so follow the operating note.",
-            "ar": "الإصلاح بيكون أضعف ما يكون في الأسابيع الأولى، فالشالنج وقاعدة الـ Passive فقط بيحميوه؛ بعدها Active-assisted ثم Active ثم مقاومة ثم تحميل خاص بالرياضة. تجنّب رفع حمل والذراع بعيدة عن الجسم بدري، وتجنّب أي شد مفاجئ أو وقعة على الذراع في أي مرحلة. المواعيد بتختلف حسب الجراح وحجم التمزق، فاتبع تقرير العملية."
+            "ar": "الإصلاح يكون أضعف ما يكون في الأسابيع الأولى، فالشالنج وقاعدة الـ Passive فقط يحميانه؛ بعدها Active-assisted ثم Active ثم مقاومة ثم تحميل خاص بالرياضة. تجنّب رفع حمل والذراع بعيدة عن الجسم مبكرًا، وتجنّب أي شد مفاجئ أو سقوط على الذراع في أي مرحلة. وتختلف المواعيد حسب الجراح وحجم التمزق، فاتبع تقرير العملية."
           },
           "tags": [
             "Cuff repair",
@@ -441,11 +441,11 @@
         {
           "heading": {
             "en": "Return to overhead sport: what has to be true first",
-            "ar": "العودة للرياضة فوق الرأس: لازم إيه الأول"
+            "ar": "العودة للرياضة فوق الرأس: ما المطلوب أولًا"
           },
           "body": {
             "en": "Full pain-free range, especially external rotation at 90 abduction; cuff strength near the other side on a dynamometer; a scapula that upwardly rotates under load; and a throwing progression that has been completed without a drop in velocity or accuracy. Clearing on pain alone is how re-injury happens.",
-            "ar": "مدى كامل بدون ألم وخصوصًا External rotation عند 90 إبعاد؛ قوة كفة قريبة من الجانب التاني بالديناموميتر؛ لوح كتف بيعمل Upward rotation تحت الحمل؛ وتدرج رمي اتخلص من غير نقص في السرعة أو الدقة. الخلاص على أساس الألم بس هو طريق الإصابة التانية."
+            "ar": "مدى كامل بدون ألم وخصوصًا External rotation عند 90 إبعاد؛ قوة كفة قريبة من الجانب الآخر بالديناموميتر؛ لوح كتف يُحدث Upward rotation تحت الحمل؛ وتدرج رمي أُكمل من غير نقص في السرعة أو الدقة. والخلاص على أساس الألم وحده هو طريق الإصابة الثانية."
           },
           "tags": [
             "Return to sport",
@@ -490,7 +490,7 @@
           },
           "body": {
             "en": "Tibiofemoral, patellofemoral and the proximal tibiofibular joint. The tibiofemoral joint is a modified hinge: flexion and extension in the sagittal plane, with a small amount of rotation that increases as the knee flexes. Full extension is a close-packed, locked position where the femur rotates medially on the tibia (the screw-home mechanism).",
-            "ar": "Tibiofemoral و Patellofemoral و Proximal tibiofibular. الـ Tibiofemoral مفصل مفصلي معدل: ثني وبسط في المستوى السهمي مع دوران بسيط بيزيد مع الثني. البسط الكامل وضع Close-packed ومقفول وفيه دوران إنسي للفخذ على الظنبوب (Screw-home)."
+            "ar": "Tibiofemoral و Patellofemoral و Proximal tibiofibular. الـ Tibiofemoral مفصل مفصلي معدل: ثني وبسط في المستوى السهمي مع دوران بسيط يزيد مع الثني. البسط الكامل وضع Close-packed ومقفول، وفيه دوران إنسي للفخذ على الظنبوب (Screw-home)."
           },
           "tags": [
             "Tibiofemoral joint",
@@ -505,7 +505,7 @@
           },
           "body": {
             "en": "The menisci deepen the surface, spread load and protect the cartilage; the medial meniscus is less mobile and tears more often. The ACL stops anterior translation of the tibia and controls rotation; the PCL stops posterior translation; the MCL resists valgus and the LCL resists varus. The iliotibial band and the pes anserinus are the two structures most often blamed for medial and lateral pain.",
-            "ar": "الـ Menisci بتعمّق السطح وتوزع الحمل وتحمي الغضروف؛ الإنسي أقل حركة وبيتمزق أكتر. الـ ACL بيمنع انزلاق الظنبوب للأمام وبيتحكم في الدوران؛ الـ PCL بيمنع الانزياح للخلف؛ الـ MCL بيقاوم الـ Valgus والـ LCL بيقاوم الـ Varus. الـ ITB والـ Pes anserinus أكتر تركيبين بيتحملوا مسؤولية الألم الإنسي والوحشي."
+            "ar": "الـ Menisci تعمّق السطح وتوزع الحمل وتحمي الغضروف؛ والإنسي أقل حركة وأكثر تعرضًا للتمزق. الـ ACL يمنع انزلاق الظنبوب إلى الأمام ويتحكم في الدوران؛ والـ PCL يمنع الانزياح إلى الخلف؛ والـ MCL يقاوم الـ Valgus والـ LCL يقاوم الـ Varus. والـ ITB والـ Pes anserinus أكثر تركيبين يتحملان مسؤولية الألم الإنسي والوحشي."
           },
           "tags": [
             "Meniscus",
@@ -539,7 +539,7 @@
           },
           "body": {
             "en": "In open chain, terminal extension is accompanied by lateral rotation of the tibia; in closed chain the femur rotates medially. The joint surfaces glide in the opposite direction to the roll because the tibial plateau is concave. Losing the last degrees of extension changes the gait cycle and loads the patellofemoral joint, so it is the first range to chase after surgery.",
-            "ar": "في الـ Open chain آخر البسط بيصاحبه دوران خارجي للظنبوب؛ وفي الـ Closed chain الفخذ بيدور للداخل. أسطح المفصل بتزحف عكس اتجاه اللف لأن سطح الظنبوب مقعر. فقدان آخر درجات البسط بيغيّر دورة المشي ويحمّل مفصل الرضفة، فده أول مدى بنحاول نرجّعه بعد الجراحة."
+            "ar": "في الـ Open chain يصاحب آخر البسط دوران خارجي للظنبوب؛ وفي الـ Closed chain يدور الفخذ إلى الداخل. وتزحف أسطح المفصل عكس اتجاه اللف لأن سطح الظنبوب مقعر. وفقدان آخر درجات البسط يغيّر دورة المشي ويحمّل مفصل الرضفة، فهو أول مدى نسعى إلى استرجاعه بعد الجراحة."
           },
           "tags": [
             "Screw-home",
@@ -586,7 +586,7 @@
           },
           "body": {
             "en": "McMurray: knee flexed, one hand on the joint line, rotate the tibia and extend; a click with pain on the joint line is positive. Thessaly: patient stands on one leg with the knee flexed 20 degrees and rotates the body; joint-line pain or a locking sensation is positive. Both are more useful when the history includes a twist, delayed swelling and catching.",
-            "ar": "McMurray: الركبة مثنية، إيد على خط المفصل، لف الظنبوب وابسط؛ طقطعة مع ألم على خط المفصل موجبة. Thessaly: المريض واقف على رجل واحدة والركبة 20 درجة وبيلف جسمه؛ ألم على خط المفصل أو إحساس بالقفل موجب. الاتنين أنفع لما القصة فيها لَيّ وتورم متأخر وتعلّق."
+            "ar": "McMurray: الركبة مثنية، يد على خط المفصل، لف الظنبوب وابسط؛ طقطعة مع ألم على خط المفصل موجبة. Thessaly: المريض واقف على رجل واحدة والركبة في 20 درجة ويلف جسمه؛ ألم على خط المفصل أو إحساس بالقفل موجب. وكلاهما أنفع عندما تتضمن القصة لَيًّا وتورمًا متأخرًا وتعلّقًا."
           },
           "tags": [
             "McMurray test",
@@ -631,11 +631,11 @@
         {
           "heading": {
             "en": "Plain films and what to ask for",
-            "ar": "الأشعة العادية واطلب إيه"
+            "ar": "الأشعة العادية: ما المطلوب"
           },
           "body": {
             "en": "Weight-bearing AP, lateral and skyline views. Weight-bearing matters: joint-space narrowing disappears on a non-weight-bearing film. The skyline view shows patellar tilt and the trochlear shape. Add a long-leg alignment film when planning anything around the mechanical axis.",
-            "ar": "AP و Lateral و Skyline مع تحميل وزن. التحميل مهم: تضييق المسافة المفصلية بيختفي في صورة بدون حمل. الـ Skyline بيوضح ميل الرضفة وشكل التروكليا. ضيف صورة محاذاة للساق كاملة لو هتخطط لأي حاجة على المحور الميكانيكي."
+            "ar": "AP و Lateral و Skyline مع تحميل وزن. التحميل مهم: تضييق المسافة المفصلية يختفي في صورة بدون حمل. والـ Skyline يوضح ميل الرضفة وشكل التروكليا. وأضف صورة محاذاة للساق كاملة إن كنت تخطط لأي إجراء على المحور الميكانيكي."
           },
           "tags": [
             "Weight-bearing radiograph",
@@ -650,7 +650,7 @@
           },
           "body": {
             "en": "Read the report for a tear that reaches a surface (a grade 3 signal), the displacement of a fragment, and the condition of the cartilage. An ACL tear shows as a discontinuity with a fluid signal; a bone bruise on the lateral femoral condyle and the posterolateral tibia is the signature of a pivot-shift injury.",
-            "ar": "اقرا التقرير: تمزق واصل لسطح (Grade 3)، وإزاحة الجزء، وحالة الغضروف. تمزق الـ ACL بيظهر كقطع في الألياف مع إشارة سائل؛ الـ Bone bruise على اللقمة الفخذية الوحشية وخلف وحشي الظنبوب هو بصمة إصابة الـ Pivot shift."
+            "ar": "اقرأ التقرير: تمزق واصل إلى السطح (Grade 3)، وإزاحة الجزء، وحالة الغضروف. وتمزق الـ ACL يظهر كقطع في الألياف مع إشارة سائل؛ والـ Bone bruise على اللقمة الفخذية الوحشية وخلف وحشي الظنبوب هو بصمة إصابة الـ Pivot shift."
           },
           "tags": [
             "MRI",
@@ -683,7 +683,7 @@
           },
           "body": {
             "en": "Pain around or behind the patella, worse on stairs, squatting and sitting with the knee bent. It is a load problem: the joint is asked for more than it can take, from a sudden increase in running, weak hip control, or a rapid growth spurt. Imaging is usually normal, and the treatment is load management plus hip and quadriceps strengthening.",
-            "ar": "ألم حول أو خلف الرضفة، بيزيد على السلالم والسكوات والجلوس والركبة مثنية. المشكلة مشكلة حمل: المفصل بيتطلب منه أكتر من قدرته، بسبب زيادة مفاجئة في الجري أو ضعف تحكم الورك أو طفرة نمو سريعة. التصوير غالبًا طبيعي، والعلاج تنظيم الحمل وتقوية الورك والـ Quadriceps."
+            "ar": "ألم حول أو خلف الرضفة، يزيد على السلالم والسكوات والجلوس والركبة مثنية. المشكلة مشكلة حمل: يُطلب من المفصل أكثر من قدرته، بسبب زيادة مفاجئة في الجري أو ضعف تحكم الورك أو طفرة نمو سريعة. والتصوير غالبًا طبيعي، والعلاج تنظيم الحمل وتقوية الورك والـ Quadriceps."
           },
           "tags": [
             "Patellofemoral pain",
@@ -745,7 +745,7 @@
           },
           "body": {
             "en": "After a repair, avoid deep squatting and twisting under load while the tissue heals, keep full extension, and load the quadriceps early with straight-leg work. After a partial meniscectomy the aim is to restore normal walking and strength quickly, because the remaining cartilage now takes more load and the knee needs the muscle to protect it.",
-            "ar": "بعد الإصلاح تجنّب السكوات العميق واللف تحت الحمل أثناء الشفاء، حافظ على بسط كامل، وحمّل الـ Quadriceps بدري بشغل الذراع الممتدة. بعد الاستئصال الجزئي الهدف رجوع المشي والقوة بسرعة، لأن الغضروف الباقي بياخد حمل أكتر والركبة محتاجة العضلة تحميها."
+            "ar": "بعد الإصلاح تجنّب السكوات العميق واللف تحت الحمل أثناء الشفاء، وحافظ على بسط كامل، وحمّل الـ Quadriceps مبكرًا بعمل الذراع الممتدة. وبعد الاستئصال الجزئي الهدف رجوع المشي والقوة بسرعة، لأن الغضروف الباقي يأخذ حملًا أكبر والركبة تحتاج العضلة لتحميها."
           },
           "tags": [
             "Meniscus repair",
@@ -806,7 +806,7 @@
           },
           "body": {
             "en": "Gluteus medius abducts and holds the pelvis level in single support; when it fails the pelvis drops on the opposite side (Trendelenburg). Gluteus maximus extends the hip and drives push-off. Iliopsoas flexes and is the main hip flexor in walking. The deep external rotators stabilise the head in the socket, and the adductors contribute to frontal-plane control more than their name suggests.",
-            "ar": "الـ Gluteus medius بيعمل Abduction ويثبت الحوض في الوقوف على رجل واحدة؛ لما يضعف الحوض بينزل في الجانب التاني (Trendelenburg). الـ Gluteus maximus ببسط الورك وبدفع الجسم. الـ Iliopsoas بيثني وهو المُثنّي الأساسي في المشي. المُدوّرات الخارجية العميقة بتثبت الرأس في التجويف، والـ Adductors بتشارك في التحكم في المستوى الأمامي أكتر من اسمها."
+            "ar": "الـ Gluteus medius يُجري Abduction ويثبت الحوض في الوقوف على رجل واحدة؛ وعندما يضعف ينزل الحوض في الجانب الآخر (Trendelenburg). والـ Gluteus maximus يبسط الورك ويدفع الجسم. والـ Iliopsoas يثني وهو المُثنّي الأساسي في المشي. والمُدوّرات الخارجية العميقة تثبت الرأس في التجويف، والـ Adductors تشارك في التحكم في المستوى الأمامي أكثر مما يوحي اسمها."
           },
           "tags": [
             "Gluteus medius",
@@ -822,7 +822,7 @@
           },
           "body": {
             "en": "Femoral neck anteversion and acetabular version together decide how much internal rotation is available and how the hip loads in walking. Too much anteversion shows as toes-in posture and a big internal rotation range; too little shows as toes-out and limited internal rotation. Coxa vara and valga change the lever arm of the abductors, which changes the load on the joint.",
-            "ar": "الـ Femoral anteversion والـ Acetabular version مع بعض بيحددوا قد إيه Internal rotation متاح وإزاي الورك بيتحمّل في المشي. الزيادة بتظهر كـ Toes-in ومدى Internal rotation كبير؛ النقص كـ Toes-out ومدى قليل. الـ Coxa vara و valga بتغير ذراع الرافعة للمُبعّدات وده بيغير الحمل على المفصل."
+            "ar": "الـ Femoral anteversion والـ Acetabular version معًا يحددان مقدار Internal rotation المتاح وكيف يتحمل الورك في المشي. والزيادة تظهر كـ Toes-in ومدى Internal rotation كبير؛ والنقص كـ Toes-out ومدى قليل. والـ Coxa vara و valga تغيّر ذراع الرافعة للمُبعّدات، وهذا يغيّر الحمل على المفصل."
           },
           "tags": [
             "Anteversion",
@@ -850,7 +850,7 @@
         {
           "heading": {
             "en": "Capsular pattern and what it tells you",
-            "ar": "الـ Capsular pattern وبيقولك إيه"
+            "ar": "الـ Capsular pattern: ما الذي يدل عليه"
           },
           "body": {
             "en": "In the hip the capsular pattern is internal rotation most limited, then flexion, abduction and extension. When the limitation follows that order, think of the joint itself: osteoarthritis, capsulitis or an effusion. When one direction is limited out of proportion, think of a local structure: a labral tear with a painful impingement position, or a psoas problem with resisted flexion.",
@@ -902,7 +902,7 @@
           },
           "body": {
             "en": "Resisted straight-leg raise with the knee extended loads the iliopsoas and the anterior capsule; pain in the groin with weakness suggests a psoas problem. Resisted hip extension in prone tests Gluteus maximus. Compare sides: a painful weak side is more informative than pain alone, because pain alone is present in most hip pathology.",
-            "ar": "مقاومة رفع الساق المستقيمة بتحمّل الـ Iliopsoas والمحفظة الأمامية؛ ألم في الأربية مع ضعف يشير لمشكلة Psoas. مقاومة بسط الورك في البرون بيختبر Gluteus maximus. قارن الجانبين: جانب ضعيف ومؤلم أنفع من الألم لوحده، لأن الألم موجود في أغلب أمراض الورك."
+            "ar": "مقاومة رفع الساق المستقيمة تحمّل الـ Iliopsoas والمحفظة الأمامية؛ وألم في الأربية مع ضعف يشير إلى مشكلة Psoas. ومقاومة بسط الورك في البرون تختبر Gluteus maximus. قارن الجانبين: جانب ضعيف ومؤلم أنفع من الألم وحده، لأن الألم موجود في أغلب أمراض الورك."
           },
           "tags": [
             "Iliopsoas",
@@ -934,7 +934,7 @@
           },
           "body": {
             "en": "An MR arthrogram distends the capsule and shows labral tears better than a plain MRI. Read for labral tear, cartilage loss, and marrow signal in the femoral head or neck. A labral tear on imaging is common in people without symptoms, so it does not by itself explain the pain.",
-            "ar": "الـ MR arthrogram بيمد المحفظة وبيوضح تمزقات الـ Labrum أحسن من MRI عادي. اقرا التمزق وفقدان الغضروف وإشارة النخاع في الرأس أو العنق. تمزق الـ Labrum في التصوير شائع في ناس بدون أعراض، فمش بيفسر الألم لوحده."
+            "ar": "الـ MR arthrogram يمد المحفظة ويوضح تمزقات الـ Labrum أفضل من MRI عادي. اقرأ التمزق وفقدان الغضروف وإشارة النخاع في الرأس أو العنق. وتمزق الـ Labrum في التصوير شائع في أشخاص بدون أعراض، فلا يفسر الألم وحده."
           },
           "tags": [
             "MR arthrogram",
@@ -981,7 +981,7 @@
           },
           "body": {
             "en": "A cam or pincer shape brings the head-neck junction against the acetabular rim in deep flexion and internal rotation. The patient is usually young and active, with groin pain in a deep squat or when sitting low. The shape alone is common; the diagnosis needs the movement to reproduce the pain and a rehab trial before surgery is considered.",
-            "ar": "تشوه Cam أو Pincer بيقرّب وصلة الرأس بالعنق من حافة الحق في الثني العميق والـ Internal rotation. المريض عادة صغير ونشيط، بألم أربية في السكوات العميق أو الجلوس الواطي. الشكل لوحده شائع؛ التشخيص محتاج الحركة تعيد الألم وتجربة تأهيل قبل التفكير في الجراحة."
+            "ar": "تشوه Cam أو Pincer يقرّب وصلة الرأس بالعنق من حافة الحق في الثني العميق والـ Internal rotation. والمريض عادة صغير ونشيط، بألم أربية في السكوات العميق أو الجلوس المنخفض. والشكل وحده شائع؛ والتشخيص يحتاج أن تعيد الحركة الألم، وتجربة تأهيل قبل التفكير في الجراحة."
           },
           "tags": [
             "FAI",
@@ -1074,7 +1074,7 @@
           },
           "body": {
             "en": "A vertebral body, a disc between bodies, and a posterior arch with facets. The disc has a nucleus pulposus that carries compressive load and an annulus fibrosus whose layers resist shear and rotation. The facet joints take about a fifth of the compressive load and guide rotation; in extension they are loaded, in flexion they are unloaded.",
-            "ar": "جسم فقرة وقرص بين الأجسام وقوس خلفي فيه المفاصل الوجهية. القرص فيه Nucleus pulposus بيحمل الضغط و Annulus fibrosus طبقاته بتقاوم القص والدوران. المفاصل الوجهية بتحمل حوالي خُمس الضغط وبتوجّه الدوران؛ في البسط بتتحمل وفي الثني بتترخى."
+            "ar": "جسم فقرة وقرص بين الأجسام وقوس خلفي فيه المفاصل الوجهية. والقرص فيه Nucleus pulposus يحمل الضغط، و Annulus fibrosus طبقاته تقاوم القص والدوران. والمفاصل الوجهية تحمل نحو خُمس الضغط وتوجّه الدوران؛ فتحمل في البسط وتترخى في الثني."
           },
           "tags": [
             "Disc",
@@ -1106,7 +1106,7 @@
           },
           "body": {
             "en": "L4 crosses the knee and supplies Tibialis anterior (dorsiflexion); L5 supplies Extensor hallucis longus (great toe extension) and the dorsum of the foot; S1 supplies the gastrocnemius and soleus (plantarflexion) and the lateral border of the foot. Testing one myotome per level is faster and more reliable than testing every muscle.",
-            "ar": "L4 بيعمل الـ Knee jerk وبيغذي Tibialis anterior (Dorsiflexion)؛ L5 بيغذي Extensor hallucis longus (بسط الإصبع الكبير) وظاهر القدم؛ S1 بيغذي Gastrocnemius و Soleus (Plantarflexion) والحافة الوحشية للقدم. اختبار Myotome واحد لكل مستوى أسرع وأدق من اختبار كل عضلة."
+            "ar": "L4 يُحدث الـ Knee jerk ويغذي Tibialis anterior (Dorsiflexion)؛ و L5 يغذي Extensor hallucis longus (بسط الإصبع الكبير) وظاهر القدم؛ و S1 يغذي Gastrocnemius و Soleus (Plantarflexion) والحافة الوحشية للقدم. واختبار Myotome واحد لكل مستوى أسرع وأدق من اختبار كل عضلة."
           },
           "tags": [
             "Dermatome",
@@ -1171,7 +1171,7 @@
         {
           "heading": {
             "en": "Neuro exam that decides the plan",
-            "ar": "فحص عصبي بيحدد الخطة"
+            "ar": "فحص عصبي يحدد الخطة"
           },
           "body": {
             "en": "Test strength in one key muscle per level, sensation in the matching dermatome, and the reflex. A true radiculopathy has a matching pattern: L5 with weak great toe extension and dorsum numbness, S1 with a reduced ankle reflex and lateral foot numbness. Progressive weakness or a foot drop changes the urgency, not just the exercise.",
@@ -1239,7 +1239,7 @@
           },
           "body": {
             "en": "Bilateral leg heaviness and cramping on walking that eases on sitting or bending forward, with a wide-based gait and often normal pulses. The flexion preference is the clue: bending forward opens the canal. A shopping-trolley sign and a bicycle test separate it from vascular claudication.",
-            "ar": "تقل في الرجلين وتشنج مع المشي بيخف بالجلوس أو الميل للأمام، مع مشية عريضة ونبضات طبيعية غالبًا. تفضيل الثني هو المفتاح: الميل للأمام بيفتح القناة. إشارة عربة السوبر ماركت واختبار الدراجة بيفرقوه عن الـ Vascular claudication."
+            "ar": "تقل في الرجلين وتشنج مع المشي يخف بالجلوس أو الميل إلى الأمام، مع مشية عريضة ونبضات طبيعية غالبًا. وتفضيل الثني هو المفتاح: الميل إلى الأمام يفتح القناة. وإشارة عربة السوبر ماركت واختبار الدراجة يفرقانه عن الـ Vascular claudication."
           },
           "tags": [
             "Spinal stenosis",
@@ -1250,7 +1250,7 @@
         {
           "heading": {
             "en": "A flexion-sensitive and extension-sensitive spine",
-            "ar": "ضهر بيتحسن بالثني وضهر بيتحسن بالبسط"
+            "ar": "ظهر يتحسن بالثني وظهر يتحسن بالبسط"
           },
           "body": {
             "en": "Some patients are better bending forward and worse standing (extension-sensitive), others the opposite. Matching the exercise direction to the response is the practical part of the examination: repeated movements in the direction that reduces the leg pain, then building tolerance in the direction that was avoided.",
@@ -1307,7 +1307,7 @@
     "redFlags": [
       {
         "en": "Bilateral hand numbness with gait disturbance, or clumsiness: myelopathy, refer before any manipulation.",
-        "ar": "تنميل في الإيدين الاتنين مع اضطراب مشي أو عدم مهارة: Myelopathy، حوّل قبل أي معالجة يدوية."
+        "ar": "تنميل في اليدين كلتيهما مع اضطراب مشي أو عدم مهارة: Myelopathy، حوّل قبل أي معالجة يدوية."
       },
       {
         "en": "Drop attacks, visual disturbance, dysarthria or dysphagia with neck movement: vertebrobasilar insufficiency, stop and refer.",
@@ -1363,7 +1363,7 @@
           },
           "body": {
             "en": "C5 to T1 form the brachial plexus. C5 gives shoulder abduction and the biceps reflex; C6 gives elbow flexion and wrist extension with thumb sensation; C7 gives elbow extension and the triceps reflex; C8 and T1 give the hand. Knowing the myotome is faster than testing every muscle in the arm.",
-            "ar": "من C5 لـ T1 بتتكون الضفيرة العضدية. C5 بيدي إبعاد الكتف ومنعكس البايسبس؛ C6 ثني الكوع وبسط الرسغ وحس الإبهام؛ C7 بسط الكوع ومنعكس الترايسبس؛ C8 و T1 بيدوا اليد. معرفة الـ Myotome أسرع من اختبار كل عضلة في الذراع."
+            "ar": "من C5 إلى T1 تتكون الضفيرة العضدية. C5 يعطي إبعاد الكتف ومنعكس البايسبس؛ C6 ثني الكوع وبسط الرسغ وحس الإبهام؛ C7 بسط الكوع ومنعكس الترايسبس؛ C8 و T1 يعطيان اليد. ومعرفة الـ Myotome أسرع من اختبار كل عضلة في الذراع."
           },
           "tags": [
             "Brachial plexus",
@@ -1415,7 +1415,7 @@
           },
           "body": {
             "en": "Spurling: side bend and rotate the head toward the painful side and apply a gentle axial compression; reproduction of arm pain in the matching dermatome is positive and specific for radiculopathy. Distraction: gently lift the head; relief of arm pain supports the same diagnosis. Both are more useful together than either alone.",
-            "ar": "Spurling: ميل ودوران الرأس ناحية الجانب المؤلم مع ضغط محوري لطيف؛ إعادة ألم الذراع في الـ Dermatome المطابق موجب ونوعي للـ Radiculopathy. Distraction: ارفع الرأس بلطف؛ اختفاء ألم الذراع يدعم نفس التشخيص. الاتنين مع بعض أنفع من كل واحد لوحده."
+            "ar": "Spurling: ميل ودوران الرأس ناحية الجانب المؤلم مع ضغط محوري لطيف؛ وإعادة ألم الذراع في الـ Dermatome المطابق موجب ونوعي للـ Radiculopathy. Distraction: ارفع الرأس بلطف؛ واختفاء ألم الذراع يدعم نفس التشخيص. وكلاهما معًا أنفع من كل واحد بمفرده."
           },
           "tags": [
             "Spurling test",
@@ -1464,7 +1464,7 @@
           },
           "body": {
             "en": "A lateral, AP and open-mouth view for trauma and for alignment; flexion and extension views only when instability is a question. Degenerative change on a cervical film is common at the patient's age and does not by itself explain the pain, so the film is read with the examination.",
-            "ar": "Lateral و AP و Open-mouth للرضح والمحاذاة؛ وصور الثني والبسط لما يكون فيه سؤال عن عدم الثبات. التغيرات التنكسية في أشعة العنق شائعة في سن المريض ومش بتفسر الألم لوحدها، فالصورة بتتقرا مع الفحص."
+            "ar": "Lateral و AP و Open-mouth للرضح والمحاذاة؛ وصور الثني والبسط عند وجود سؤال عن عدم الثبات. والتغيرات التنكسية في أشعة العنق شائعة في سن المريض ولا تفسر الألم وحدها، فالصورة تُقرأ مع الفحص."
           },
           "tags": [
             "Radiograph",
@@ -1543,7 +1543,7 @@
           },
           "body": {
             "en": "Start with craniocervical flexion in supine for ten-second holds, five repetitions at each pressure step, twice a day. Then add upright positions, then load through the arms while the neck stays controlled. Endurance comes before strength in the neck, because the neck works all day at low load.",
-            "ar": "ابدأ بـ Craniocervical flexion نائم على الضهر بثبات عشر ثواني، خمس تكرارات عند كل درجة ضغط، مرتين يوميًا. بعدها ضيف أوضاع قائمة، وبعدها حمل من الذراعين والرقبة متحكمة. التحمل قبل القوة في الرقبة، لأن الرقبة بتشتغل اليوم كله بحمل خفيف."
+            "ar": "ابدأ بـ Craniocervical flexion مستلقيًا على الظهر بثبات عشر ثوانٍ، خمس تكرارات عند كل درجة ضغط، مرتين يوميًا. بعدها أضف أوضاعًا قائمة، ثم حملًا من الذراعين والرقبة متحكمة. والتحمل قبل القوة في الرقبة، لأن الرقبة تعمل اليوم كله بحمل خفيف."
           },
           "tags": [
             "Endurance",
@@ -1619,7 +1619,7 @@
           },
           "body": {
             "en": "The medial longitudinal arch is held by the plantar fascia, the spring ligament and Tibialis posterior. The windlass mechanism tightens the plantar fascia when the toes extend at push-off, raising the arch and stiffening the foot. A Tibialis posterior that fails gives a flat, abducted foot that loads the medial structures.",
-            "ar": "القوس الطولي الإنسي متماسك بالـ Plantar fascia والـ Spring ligament والـ Tibialis posterior. الـ Windlass mechanism بيشد الـ Plantar fascia لما الصوابع تتبسط في الدفع، فالقوس يعلو والقدم تتصلب. لو الـ Tibialis posterior ضعف، القدم بتفطح وتبعد للوحشي وبتتعب التراكيب الإنسية."
+            "ar": "القوس الطولي الإنسي متماسك بالـ Plantar fascia والـ Spring ligament والـ Tibialis posterior. والـ Windlass mechanism يشد الـ Plantar fascia عندما تنبسط الأصابع في الدفع، فيعلو القوس وتتصلب القدم. وإذا ضعف الـ Tibialis posterior تفطح القدم ومالت إلى الوحشي وأجهدت التراكيب الإنسية."
           },
           "tags": [
             "Plantar fascia",
@@ -1685,7 +1685,7 @@
           },
           "body": {
             "en": "Anterior drawer: knee flexed, stabilise the tibia and pull the calcaneus anteriorly; increased translation with a soft end point suggests the anterior talofibular ligament. Talar tilt: invert the talus while holding the tibia; increased tilt suggests the calcaneofibular ligament. Test both sides, because laxity is judged against the other ankle.",
-            "ar": "Anterior drawer: الركبة مثنية، ثبّت الظنبوب واسحب العقب للأمام؛ زيادة الانزياح مع نهاية طرية تشير للـ ATFL. Talar tilt: اقلب الـ Talus للداخل مع تثبيت الظنبوب؛ زيادة الميل تشير للـ Calcaneofibular. اختبر الجانبين، لأن الرخاوة بتتقاس بالنسبة للكاحل التاني."
+            "ar": "Anterior drawer: الركبة مثنية، ثبّت الظنبوب واسحب العقب للأمام؛ زيادة الانزياح مع نهاية طرية تشير للـ ATFL. Talar tilt: اقلب الـ Talus للداخل مع تثبيت الظنبوب؛ زيادة الميل تشير للـ Calcaneofibular. اختبر الجانبين، لأن الرخاوة تُقاس بالنسبة إلى الكاحل الآخر."
           },
           "tags": [
             "Anterior drawer",
@@ -1729,7 +1729,7 @@
         {
           "heading": {
             "en": "What to order and why",
-            "ar": "تطلب إيه وليه"
+            "ar": "ما المطلوب ولماذا"
           },
           "body": {
             "en": "Radiographs first when the Ottawa rules are positive: AP, lateral and mortise views. The mortise view is the one that shows the joint space clearly, because the fibula overlaps the tibia on a true AP. Stress views are for a syndesmotic or a medial injury when instability is a question.",
@@ -1795,7 +1795,7 @@
           },
           "body": {
             "en": "Sharp pain under the heel with the first steps in the morning, tenderness at the medial calcaneal tubercle, and pain that eases with walking then returns after rest. It is related to load on the plantar fascia and the calf; calf stretching and loading, plus a temporary change in standing load, work better than repeated injections.",
-            "ar": "ألم حاد تحت العقب مع أول خطوات الصباح، وألم بالجس على الحدبة الإنسية للعقب، وبيخف مع المشي وبيرجع بعد الراحة. مرتبط بالحمل على الـ Plantar fascia والسمانة؛ شد وتحميل السمانة مع تعديل مؤقت في حمل الوقوف أنفع من الحقن المتكرر."
+            "ar": "ألم حاد تحت العقب مع أول خطوات الصباح، وألم بالجس على الحدبة الإنسية للعقب، يخف مع المشي ويعود بعد الراحة. مرتبط بالحمل على الـ Plantar fascia والسمانة؛ وشد السمانة وتحميلها مع تعديل مؤقت في حمل الوقوف أنفع من الحقن المتكرر."
           },
           "tags": [
             "Plantar heel pain",
@@ -1812,7 +1812,7 @@
           },
           "body": {
             "en": "Stage one: control swelling, restore pain-free range, walk normally. Stage two: calf and peroneal strengthening, single-leg balance. Stage three: hopping, change of direction, sport-specific drills. Stage four: return to sport with a taped or braced ankle if the sport has a high re-injury risk. Skipping stage two is why the ankle rolls again.",
-            "ar": "المرحلة الأولى: تحكم في التورم ورجوع مدى بدون ألم ومشي طبيعي. التانية: تقوية السمانة والـ Peroneal وتوازن على رجل. التالتة: نط وتغيير اتجاه وتدريبات خاصة بالرياضة. الرابعة: عودة للرياضة مع شريط أو دعامة لو الرياضة عالية الخطر. تخطي المرحلة التانية هو سبب إن الكاحل بيلف تاني."
+            "ar": "المرحلة الأولى: تحكم في التورم ورجوع مدى بدون ألم ومشي طبيعي. الثانية: تقوية السمانة والـ Peroneal وتوازن على رجل واحدة. الثالثة: نط وتغيير اتجاه وتدريبات خاصة بالرياضة. الرابعة: عودة للرياضة مع شريط أو دعامة إن كانت عالية الخطر. وتخطي المرحلة الثانية هو سبب أن الكاحل يلتف مرة أخرى."
           },
           "tags": [
             "Ankle sprain",
@@ -2019,7 +2019,7 @@
         {
           "heading": {
             "en": "What imaging answers in neurology",
-            "ar": "التصوير بيجاوب على إيه في الأعصاب"
+            "ar": "التصوير: على ما يجيب في الأعصاب"
           },
           "body": {
             "en": "CT is the first scan in acute stroke because it excludes haemorrhage within minutes. MRI with diffusion-weighted imaging shows infarct within hours and is the test for suspected cord compression, demyelination and tumour. In multiple sclerosis the MRI carries the diagnosis when lesions are separated in time and space. Imaging never replaces the examination: it explains it.",

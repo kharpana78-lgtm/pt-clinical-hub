@@ -28,7 +28,7 @@
               "correct": false,
               "evidence": {
                 "en": "Night pain is common in many shoulder conditions and does not separate tear from tendinopathy.",
-                "ar": "الألم الليلي شائع في حالات كتف كثيرة ولا يفرق بين التمزق و Tendinopathy."
+                "ar": "الألم الليلي شائع في حالات كتف كثيرة، ولا يفرق بين التمزق و Tendinopathy."
               }
             },
             {
@@ -494,11 +494,11 @@
       "id": "case-knee-acl",
       "title": {
         "en": "Case 3: The knee that gave way on a pivot",
-        "ar": "الحالة 3: ركبة خذلته وهو بيلف"
+        "ar": "الحالة 3: ركبة خذلته أثناء اللف"
       },
       "summary": {
         "en": "A 22-year-old footballer planted his right foot to change direction, felt a pop and was on the ground within seconds. The knee swelled within three hours. Three days later he walks with a limp and says the knee \"gives\" when he turns.",
-        "ar": "لاعب كرة قدم 22 سنة غرز رجله اليمين وهو بيغير اتجاهه، حس بـ pop ووقع على الأرض في ثواني. الركبة ورمت في أقل من تلات ساعات. بعد تلات أيام بيمشي بيعرج وبيقول إن الركبة \"بتخونه\" لما بيلف."
+        "ar": "لاعب كرة قدم 22 عامًا غرز قدمه اليمنى وهو يغيّر اتجاهه، وأحس بـ pop ووقع على الأرض في ثوانٍ. ورمت الركبة في أقل من ثلاث ساعات. وبعد ثلاثة أيام يمشي بعرج ويقول إن الركبة \"بتخونه\" لما بيلف."
       },
       "steps": [
         {
@@ -506,7 +506,7 @@
           "kind": "history",
           "prompt": {
             "en": "Which history detail raises suspicion of an ACL rupture rather than a meniscal tear?",
-            "ar": "أي تفصيلة في التاريخ المرضي ترفع الشك في ACL rupture أكتر من Meniscal tear؟"
+            "ar": "أي تفصيلة في التاريخ المرضي ترفع الشك في ACL rupture أكثر من Meniscal tear؟"
           },
           "options": [
             {
@@ -518,7 +518,7 @@
               "correct": true,
               "evidence": {
                 "en": "A pop with a fast haemarthrosis and pivot instability is the classic acute ACL picture. The swelling is blood inside the joint, which fills quickly; a meniscal tear usually swells slowly over a day or more.",
-                "ar": "الـ pop مع haemarthrosis سريع وعدم ثبات عند اللف هو الصورة الكلاسيكية للـ acute ACL. الورم دم داخل المفصل وبيتجمّع بسرعة؛ الـ meniscal tear عادةً بيورم ببطء على مدار يوم أو أكتر."
+                "ar": "الـ pop مع haemarthrosis سريع وعدم ثبات عند اللف هو الصورة الكلاسيكية للـ acute ACL. الورم دم داخل المفصل ويتجمع بسرعة؛ والـ meniscal tear عادةً يتورم ببطء على مدار يوم أو أكثر."
               }
             },
             {
@@ -546,12 +546,12 @@
               "id": "d",
               "text": {
                 "en": "Pain only at the end of full flexion",
-                "ar": "ألم بس في آخر الثني الكامل"
+                "ar": "ألم فقط في آخر الثني الكامل"
               },
               "correct": false,
               "evidence": {
                 "en": "End-range pain is non-specific and appears in patellofemoral pain, fat-pad irritation and meniscal tears alike.",
-                "ar": "ألم آخر المدى غير نوعي وبيظهر في patellofemoral pain و fat-pad irritation و meniscal tears بنفس الدرجة."
+                "ar": "ألم آخر المدى غير نوعي ويظهر في patellofemoral pain و fat-pad irritation و meniscal tears بالدرجة نفسها."
               }
             }
           ]
@@ -561,7 +561,7 @@
           "kind": "tests",
           "prompt": {
             "en": "Which clinical test gives you the most information in this first visit?",
-            "ar": "أي اختبار في العيادة بيديك أكبر معلومة في أول زيارة؟"
+            "ar": "أي اختبار في العيادة يعطيك أكبر معلومة في أول زيارة؟"
           },
           "options": [
             {
@@ -582,7 +582,7 @@
               "correct": false,
               "evidence": {
                 "en": "It tests the same ligament but hamstring guarding and the effusion make it less reliable in the acute knee.",
-                "ar": "بيختبر نفس الرباط لكن الـ hamstring guarding والـ effusion بيقللوا دقته في الركبة الحادة."
+                "ar": "يختبر نفس الرباط، لكن الـ hamstring guarding والـ effusion يقللان دقته في الركبة الحادة."
               }
             },
             {
@@ -659,14 +659,14 @@
           "kind": "imaging",
           "prompt": {
             "en": "What imaging do you order, and when?",
-            "ar": "تطلب أنهي تصوير، وإمتى؟"
+            "ar": "ما التصوير المطلوب، ومتى؟"
           },
           "options": [
             {
               "id": "a",
               "text": {
                 "en": "Plain radiographs now to exclude a fracture, then MRI to confirm the ligament and look for meniscal and chondral damage",
-                "ar": "أشعة عادية دلوقتي لاستبعاد الكسر، وبعدين MRI لتأكيد الرباط والبحث عن إصابة meniscal و chondral"
+                "ar": "أشعة عادية الآن لاستبعاد الكسر، ثم MRI لتأكيد الرباط والبحث عن إصابة meniscal و chondral"
               },
               "correct": true,
               "evidence": "الأشعة رخيصة وتستبعد الكسر أو Segond avulsion؛ بعدها يوضح الـ MRI الرباط والإصابات المصاحبة التي تغيّر الخطة. وفي لاعب صغير يستحق الـ MRI قبل الـ reconstruction."
@@ -680,7 +680,7 @@
               "correct": false,
               "evidence": {
                 "en": "An MRI in the first days is readable but the haemarthrosis and pain make the examination difficult, and it delays nothing that cannot wait for a clinic appointment.",
-                "ar": "الـ MRI في أول أيام بيكون مقروء لكن الـ haemarthrosis والألم بيصعّبوا الفحص، ومش بيوفّر وقت في حاجة مستعجلة."
+                "ar": "الـ MRI في أول أيام يكون مقروءًا، لكن الـ haemarthrosis والألم يصعّبان الفحص، ولا يوفر وقتًا في أمر مستعجل."
               }
             },
             {
@@ -708,7 +708,7 @@
           "kind": "rehab",
           "prompt": {
             "en": "What is the first target of rehabilitation in the first two weeks?",
-            "ar": "إيه أول هدف في الـ rehabilitation في أول أسبوعين؟"
+            "ar": "ما أول هدف في الـ rehabilitation في أول أسبوعين؟"
           },
           "options": [
             {
@@ -720,7 +720,7 @@
               "correct": true,
               "evidence": {
                 "en": "Effusion inhibits the quadriceps, and lost extension is the deficit that is hardest to win back later. Both come before strength and before any running.",
-                "ar": "الـ effusion بيثبّط الـ quadriceps، وفقدان البسط هو النقص الأصعب في استرجاعه بعدين. الاتنين قبل القوة وقبل أي جري."
+                "ar": "الـ effusion يثبّط الـ quadriceps، وفقدان البسط هو النقص الأصعب في استرجاعه لاحقًا. والاثنان قبل القوة وقبل أي جري."
               }
             },
             {
@@ -744,14 +744,14 @@
               "correct": false,
               "evidence": {
                 "en": "Heavy open-chain work from deep flexion loads the graft and the patellofemoral joint early; it is introduced later and in a controlled range.",
-                "ar": "الشغل الـ open-chain التقيل من ثني عميق بيحمّل الـ graft والـ patellofemoral joint بدري؛ بيتأجل وبيبدأ بمدى محدد."
+                "ar": "الشغل الـ open-chain التقيل من ثني عميق يحمّل الـ graft والـ patellofemoral joint مبكرًا؛ يُؤجل ويبدأ بمدى محدد."
               }
             },
             {
               "id": "d",
               "text": {
                 "en": "Return to play when the knee is pain-free",
-                "ar": "العودة للملعب لما الركبة تبقى بدون ألم"
+                "ar": "العودة للملعب عندما تصبح الركبة بدون ألم"
               },
               "correct": false,
               "evidence": "خلوّها من الألم ليس معيارًا. العودة تحتاج مدى كاملًا وتماثل قوة وتماثل hop tests وفحص جاهزية نفسية، وغالبًا تسعة أشهر أو أكثر بعد الـ reconstruction."

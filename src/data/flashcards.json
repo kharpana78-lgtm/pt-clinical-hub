@@ -112,18 +112,18 @@
           },
           "back": {
             "en": "ACL integrity. Knee at 20-30 degrees of flexion, stabilise the femur, draw the tibia forward. A soft end point with increased translation is positive, and it is the most sensitive test for an ACL rupture.",
-            "ar": "سلامة الـ ACL. الركبة عند 20-30 درجة ثني، ثبّت الـ femur واسحب الـ tibia للأمام. نهاية طرية مع زيادة الإزاحة = إيجابي، وهو أكتر اختبار حساس للـ ACL rupture."
+            "ar": "سلامة الـ ACL. الركبة عند 20-30 درجة ثني، ثبّت الـ femur واسحب الـ tibia للأمام. نهاية طرية مع زيادة الإزاحة = إيجابي، وهو أكثر اختبار حساسية للـ ACL rupture."
           }
         },
         {
           "id": "kc2",
           "front": {
             "en": "What does the pivot shift test look like when positive?",
-            "ar": "الـ Pivot shift test شكله إيه لما يكون إيجابي؟"
+            "ar": "كيف يبدو الـ Pivot shift test عندما يكون إيجابيًا؟"
           },
           "back": {
             "en": "With the knee extended and the tibia internally rotated, valgus and flexion make the tibia subluxate forward; around 30 degrees it clunks back into place. Highly specific for ACL rupture.",
-            "ar": "والركبة مفرودة والـ tibia مدوّرة داخلياً، الـ valgus مع الثني بيخلّي الـ tibia تنزلق للأمام؛ عند حوالي 30 درجة بترجع مكانها بـ clunk. عالي الـ specificity للـ ACL rupture."
+            "ar": "والركبة مفرودة والـ tibia مدوّرة داخلياً، الـ valgus مع الثني يجعل الـ tibia تنزلق إلى الأمام؛ وعند نحو 30 درجة ترجع إلى مكانها بـ clunk. عالي الـ specificity للـ ACL rupture."
           }
         },
         {
@@ -131,18 +131,18 @@
           "front": "عن أي شيء يبحث الـ McMurray، وما الذي يعد إيجابيًا؟",
           "back": {
             "en": "A meniscal tear. Flex the knee fully, rotate the tibia and extend; a click or pain on the joint line is positive. External rotation loads the medial meniscus, internal rotation the lateral.",
-            "ar": "Meniscal tear. اثني الركبة بالكامل، دوّر الـ tibia وافرد؛ طقطقة أو ألم على خط المفصل = إيجابي. الدوران الخارجي بيحمّل الـ medial meniscus والداخلي الـ lateral."
+            "ar": "Meniscal tear. اثني الركبة بالكامل، وأدر الـ tibia وافرد؛ طقطقة أو ألم على خط المفصل = إيجابي. الدوران الخارجي يحمّل الـ medial meniscus والداخلي الـ lateral."
           }
         },
         {
           "id": "kc4",
           "front": {
             "en": "When is the Thessaly test used and what is a positive result?",
-            "ar": "إمتى بنستخدم Thessaly test وإيه النتيجة الإيجابية؟"
+            "ar": "متى نستخدم Thessaly test، وما النتيجة الإيجابية؟"
           },
           "back": {
             "en": "A meniscal screen. The patient stands on one leg and twists the body with the knee at 20 degrees of flexion. Pain or a click at the joint line is positive; it is cheap and quick but depends on the patient balancing.",
-            "ar": "فحص للـ meniscus. المريض واقف على رجل واحدة ويلف جسمه والركبة عند 20 درجة ثني. ألم أو طقطقة على خط المفصل = إيجابي؛ سريع ورخيص لكن بيعتمد على توازن المريض."
+            "ar": "فحص للـ meniscus. المريض واقف على رجل واحدة ويلف جسمه والركبة عند 20 درجة ثني. ألم أو طقطقة على خط المفصل = إيجابي؛ سريع ورخيص لكنه يعتمد على توازن المريض."
           }
         },
         {
@@ -160,18 +160,18 @@
           "id": "kc6",
           "front": {
             "en": "What is the posterior sag sign?",
-            "ar": "إيه هو الـ posterior sag sign؟"
+            "ar": "ما هو الـ posterior sag sign؟"
           },
           "back": {
             "en": "With the hip and knee flexed to 90 degrees and the leg supported, a PCL-deficient tibia drops backwards relative to the femur. It is the visual partner of the posterior drawer test.",
-            "ar": "والـ hip والـ knee عند 90 درجة والساق مسنودة، الـ tibia الناقص منه الـ PCL بيهبط للخلف بالنسبة للـ femur. هو الشكل المرئي للـ posterior drawer test."
+            "ar": "والـ hip والـ knee عند 90 درجة والساق مسنودة، الـ tibia الناقص منه الـ PCL يهبط إلى الخلف بالنسبة إلى الـ femur. هو الشكل المرئي للـ posterior drawer test."
           }
         },
         {
           "id": "kc7",
           "front": {
             "en": "What does the patellar apprehension test look for?",
-            "ar": "الـ Patellar apprehension test بيدوّر على إيه؟"
+            "ar": "ما الذي يستهدفه الـ Patellar apprehension test؟"
           },
           "back": "عدم ثبات الـ patella للخارج. والركبة مرتخية في ثني بسيط يدفع الفاحص الـ patella للخارج؛ فيتوتر المريض أو يمسك ساقه أو يقول إنه خائف من الخلع. والـ apprehension هو المعيار لا الألم وحده."
         },
@@ -180,44 +180,44 @@
           "front": "كيف تختبر وجود effusion في الركبة؟",
           "back": {
             "en": "Ballottement: empty the suprapatellar pouch with one hand and tap the patella down with the other; a floating tap means a moderate effusion. A bulge sign appears with smaller amounts.",
-            "ar": "Ballottement: افرّغ الـ suprapatellar pouch بإيد واضرب الـ patella لتحت بالتانية؛ نقرة عائمة معناها effusion متوسط. الـ bulge sign بيظهر مع كميات أقل."
+            "ar": "Ballottement: افرّغ الـ suprapatellar pouch بيد واحدة واضرب الـ patella إلى أسفل بالثانية؛ والنقرة العائمة تعني effusion متوسطًا. والـ bulge sign يظهر مع كميات أقل."
           }
         },
         {
           "id": "kc9",
           "front": {
             "en": "What does the sweep (bulge) test detect?",
-            "ar": "الـ Sweep test بيكشف إيه؟"
+            "ar": "ما الذي يكشفه الـ Sweep test؟"
           },
           "back": {
             "en": "A small effusion. Stroke the medial gutter upwards to push fluid laterally, then stroke the lateral side; a fluid wave returning to the medial side is positive.",
-            "ar": "Effusion صغير. امسح الجانب الإنسي لأعلى لدفع السائل للخارج، وبعدين امسح الجانب الخارجي؛ رجوع موجة السائل للإنسي = إيجابي."
+            "ar": "Effusion صغير. امسح الجانب الإنسي لأعلى لدفع السائل للخارج، ثم امسح الجانب الخارجي؛ رجوع موجة السائل للإنسي = إيجابي."
           }
         },
         {
           "id": "kc10",
           "front": {
             "en": "What does the Apley grind test assess?",
-            "ar": "الـ Apley grind test بيقيّم إيه؟"
+            "ar": "ما الذي يقيّمه الـ Apley grind test؟"
           },
           "back": {
             "en": "Meniscal pathology. Prone, knee flexed to 90 degrees: compression with rotation (grind) stresses the meniscus, distraction with rotation stresses the ligaments. Pain on compression points to the meniscus.",
-            "ar": " pathology الـ meniscus. على البطن والركبة عند 90 درجة: ضغط مع دوران (grind) بيحمّل الـ meniscus، والشد مع الدوران بيحمّل الأربطة. الألم مع الضغط بيوجّه للـ meniscus."
+            "ar": " pathology الـ meniscus. على البطن والركبة عند 90 درجة: ضغط مع دوران (grind) يحمّل الـ meniscus، والشد مع الدوران يحمّل الأربطة. والألم مع الضغط يوجّه إلى الـ meniscus."
           }
         },
         {
           "id": "kc11",
           "front": {
             "en": "What does a positive Clarke patellofemoral grind test mean?",
-            "ar": "الـ Clarke grind test الإيجابي معناه إيه؟"
+            "ar": "ما معنى الـ Clarke grind test الإيجابي؟"
           },
-          "back": "تهيج الـ patellofemoral. والركبة مفرودة يدفع الفاحص الـ patella للأسفل ويطلب انقباض quadriceps؛ وألم تحت الـ patella يجعل المريض يتوقف = إيجابي. اختبار استثارة لا تشخيص لوحده."
+          "back": "تهيج الـ patellofemoral. والركبة مفرودة يدفع الفاحص الـ patella للأسفل ويطلب انقباض quadriceps؛ وألم تحت الـ patella يجعل المريض يتوقف = إيجابي. اختبار استثارة لا تشخيص وحده."
         },
         {
           "id": "kc12",
           "front": {
             "en": "Which test screens the posterolateral corner?",
-            "ar": "أنهي اختبار بيفحص الـ posterolateral corner؟"
+            "ar": "أي اختبار يفحص الـ posterolateral corner؟"
           },
           "back": "Dial test: على البطن والركبتان عند 90 درجة، تدوران خارجيًا. وزيادة أكثر من 10 درجات عن الناحية الأخرى توحي بإصابة posterolateral corner أو مع الـ PCL؛ ويُختبر عند 30 درجة أيضًا للتفريق."
         }

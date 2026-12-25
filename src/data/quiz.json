@@ -272,7 +272,7 @@
           "id": "kq1",
           "stem": {
             "en": "A 19-year-old lands from a jump, feels a pop and swells within two hours. Which mechanism best fits an ACL rupture?",
-            "ar": "لاعب 19 سنة نزل من قفزة، حس بـ pop وورم في خلال ساعتين. أنهي ميكانيزم يناسب ACL rupture أكتر؟"
+            "ar": "لاعب 19 عامًا نزل من قفزة، وأحس بـ pop وورم خلال ساعتين. أي ميكانيزم يناسب ACL rupture أكثر؟"
           },
           "options": [
             {
@@ -300,7 +300,7 @@
               "id": "d",
               "text": {
                 "en": "A twisting injury with the knee flexed past 120 degrees",
-                "ar": "إصابة لف والركبة مثنية أكتر من 120 درجة"
+                "ar": "إصابة لف والركبة مثنية أكثر من 120 درجة"
               }
             }
           ],
@@ -350,7 +350,7 @@
           "id": "kq3",
           "stem": {
             "en": "A knee is locked in about 30 degrees of flexion and cannot be straightened. What is the most likely cause?",
-            "ar": "ركبة مقفولة عند حوالي 30 درجة ثني ومش قادرة تتفرد. إيه السبب الأرجح؟"
+            "ar": "ركبة مقفولة عند نحو 30 درجة ثني ولا تستطيع البسط الكامل. ما السبب الأرجح؟"
           },
           "options": [
             {
@@ -364,7 +364,7 @@
               "id": "b",
               "text": {
                 "en": "An ACL rupture alone",
-                "ar": "ACL rupture لوحده"
+                "ar": "ACL rupture وحده"
               }
             },
             {
@@ -389,14 +389,14 @@
           "id": "kq4",
           "stem": {
             "en": "Which finding supports patellofemoral pain rather than a meniscal tear?",
-            "ar": "أنهي نتيجة تدعم patellofemoral pain أكتر من meniscal tear؟"
+            "ar": "أي نتيجة تدعم patellofemoral pain أكثر من meniscal tear؟"
           },
           "options": [
             {
               "id": "a",
               "text": {
                 "en": "Pain on stairs and prolonged sitting, with a quiet joint and no effusion",
-                "ar": "ألم على السلالم والجلوس الطويل، مع مفصل هادي بدون effusion"
+                "ar": "ألم على السلالم والجلوس الطويل، مع مفصل هادئ بدون effusion"
               }
             },
             {
@@ -417,7 +417,7 @@
               "id": "d",
               "text": {
                 "en": "Pain reproduced only by a varus stress test",
-                "ar": "ألم بيتولد بس مع varus stress test"
+                "ar": "ألم يتولد فقط مع varus stress test"
               }
             }
           ],
@@ -428,7 +428,7 @@
           "id": "kq5",
           "stem": {
             "en": "A 16-year-old had a patella dislocate laterally and is now anxious about it happening again. Which test assesses the main stabiliser?",
-            "ar": "شاب 16 سنة حصل له خلع للـ patella للخارج وخايف يتكرر. أنهي اختبار بيقيّم المثبّت الأساسي؟"
+            "ar": "شاب 16 عامًا حدث له خلع للـ patella إلى الخارج ويخشى تكراره. أي اختبار يقيّم المثبّت الأساسي؟"
           },
           "options": [
             {
@@ -467,21 +467,21 @@
           "id": "kq6",
           "stem": {
             "en": "Which feature is least typical of knee osteoarthritis?",
-            "ar": "أنهي صفة أقل ما تكون نموذجية في خشونة الركبة؟"
+            "ar": "أي صفة أقل ما تكون نموذجية في خشونة الركبة؟"
           },
           "options": [
             {
               "id": "a",
               "text": {
                 "en": "Morning stiffness lasting more than an hour every day",
-                "ar": "Stiffness صباحي أكتر من ساعة كل يوم"
+                "ar": "Stiffness صباحي أكثر من ساعة كل يوم"
               }
             },
             {
               "id": "b",
               "text": {
                 "en": "Pain worse with walking and relieved by rest",
-                "ar": "ألم بيزيد مع المشي ويرتاح بالراحة"
+                "ar": "ألم يزيد مع المشي ويخف بالراحة"
               }
             },
             {
@@ -502,7 +502,7 @@
           "correctId": "a",
           "explanation": {
             "en": "Osteoarthritis stiffness is short, usually under 30 minutes. Morning stiffness over an hour, with swelling and warmth, points to an inflammatory arthritis and needs a different workup.",
-            "ar": "stiffness الخشونة قصير، عادةً أقل من 30 دقيقة. الـ stiffness الصباحي أكتر من ساعة مع ورم وسخونة بيوجّه لالتهاب مفاصل التهابي ومحتاج فحوصات مختلفة."
+            "ar": "stiffness الخشونة قصير، عادةً أقل من 30 دقيقة. والـ stiffness الصباحي أكثر من ساعة مع ورم وسخونة يوجّه إلى التهاب مفاصل التهابي ويحتاج فحوصات مختلفة."
           }
         },
         {
@@ -513,7 +513,7 @@
               "id": "a",
               "text": {
                 "en": "At 30 degrees the capsule and cruciates are slack, so the test isolates the MCL",
-                "ar": "عند 30 درجة الكبسولة والـ cruciates مرتخية، فالاختبار بيعزل الـ MCL"
+                "ar": "عند 30 درجة الكبسولة والـ cruciates مرتخية، فالاختبار يعزل الـ MCL"
               }
             },
             {
@@ -527,7 +527,7 @@
               "id": "c",
               "text": {
                 "en": "Because the patella blocks the test in extension",
-                "ar": "لأن الـ patella بيعوق الاختبار في البسط"
+                "ar": "لأن الـ patella يعوق الاختبار في البسط"
               }
             },
             {
@@ -691,7 +691,7 @@
               "id": "d",
               "text": {
                 "en": "Only below T12",
-                "ar": "تحت T12 بس"
+                "ar": "تحت T12 فقط"
               },
               "why": {
                 "en": "Wrong: below T12 the arms and breathing are spared.",
@@ -843,7 +843,7 @@
               "id": "b",
               "text": {
                 "en": "Intention tremor only",
-                "ar": "رعشة قصدية بس"
+                "ar": "رعشة قصدية فقط"
               },
               "why": {
                 "en": "Wrong: an intention tremor that worsens near the target points to the cerebellum.",
