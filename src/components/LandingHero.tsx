@@ -95,7 +95,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 px-5 pb-6 sm:px-8 lg:right-auto lg:w-[58.333%] lg:ps-[72px]">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 bg-gradient-to-t from-black via-black/75 to-transparent px-5 pb-6 pt-14 sm:px-8 lg:right-auto lg:w-[58.333%] lg:ps-[72px]">
         <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
           {SCENE_LAYERS.map((item) => (
             <button
@@ -113,7 +113,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
             </button>
           ))}
         </div>
-        <p className="mt-6 text-[12px] text-white/60">{copy.caption}</p>
+        <p className="mt-2 text-[13px] text-white/70">{copy.caption}</p>
       </div>
     </section>
   )
