@@ -33,6 +33,7 @@ Deno.serve(async (req: Request) => {
 
   const budget = Math.min(Number(payload.maxTokens) || 6000, 16000)
   const wantsJson = payload.json === true
+  const askedInArabic = /[\u0600-\u06FF]/.test(JSON.stringify(payload.messages ?? ''))
   const heavy = payload.heavy === true
 
   interface Provider {
@@ -159,6 +160,51 @@ Deno.serve(async (req: Request) => {
     }
   }
 
+  const ARABIC = /[\u0600-\u06FF]/g
+  const LATIN = /[A-Za-z]/g
+  const count = (text: string, re: RegExp) => (text.match(re) ?? []).length
+
+  /**
+   * A free model can return valid JSON that is still not usable: mangled
+   * mixed-script words, replacement characters, cut-off labels, or an answer in
+   * the wrong language. A broken pack is worse than a slow one, so that counts
+   * as a failed attempt and the next provider gets the turn.
+   */
+  const looksHealthy = (text: string, askedInArabic: boolean): boolean => {
+    if (text.includes('\uFFFD')) return false
+    // A word that fuses Arabic and Latin letters is corruption, not terminology.
+    if (/(?:[\u0600-\u06FF][A-Za-z]|[A-Za-z][\u0600-\u06FF])/.test(text)) return false
+    if (!wantsJson) return true
+    const body = stripFence(text)
+    let parsed: unknown
+    try {
+      parsed = JSON.parse(body.slice(body.indexOf('{'), body.lastIndexOf('}') + 1))
+    } catch {
+      return false
+    }
+    const strings: string[] = []
+    const walk = (value: unknown) => {
+      if (typeof value === 'string') strings.push(value)
+      else if (Array.isArray(value)) value.forEach(walk)
+      else if (value && typeof value === 'object') Object.values(value as Record<string, unknown>).forEach(walk)
+    }
+    walk(parsed)
+    if (!strings.length) return false
+    const joined = strings.join(' ')
+    // Cut-off output leaves brackets open inside a value.
+    if (count(joined, /\(/g) !== count(joined, /\)/g)) return false
+    if (count(joined, /\[/g) !== count(joined, /\]/g)) return false
+    // An Arabic answer that is mostly Latin is the wrong answer, not a style choice.
+    if (askedInArabic) {
+      const arabic = count(joined, ARABIC)
+      const latin = count(joined, LATIN)
+      if (arabic + latin > 40 && arabic / (arabic + latin) < 0.35) return false
+    }
+    // A value that stops on a lone letter after a space is a truncated label.
+    if (strings.some((value) => /[A-Za-z\u0600-\u06FF]$/.test(value) && /\s[A-Za-z\u0600-\u06FF]$/.test(value) && value.length > 12 && !/[.!?\u061F:؛]$/.test(value))) return false
+    return true
+  }
+
   const attempts: Array<{ provider: string; error: string }> = []
   for (const provider of providers) {
     // Heavy outputs retry the primary once before dropping to a fallback, so a
@@ -170,7 +216,7 @@ Deno.serve(async (req: Request) => {
         // An answer cut off or spent entirely on reasoning: one more try with room.
         result = await call(provider, 16000)
       }
-      if (result.ok && looksUsable(result.text)) {
+      if (result.ok && looksUsable(result.text) && looksHealthy(result.text, askedInArabic)) {
         return json({
           text: result.text,
           model: result.model,
@@ -180,7 +226,10 @@ Deno.serve(async (req: Request) => {
           attempts,
         })
       }
-      attempts.push({ provider: provider.name, error: result.ok ? 'unusable answer' : result.error })
+      attempts.push({
+        provider: provider.name,
+        error: result.ok ? (looksUsable(result.text) ? 'unusable answer (quality)' : 'unusable answer') : result.error,
+      })
     }
   }
 
