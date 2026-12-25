@@ -12,9 +12,11 @@
 /** Directives, in emission order. */
 export const CSP_DIRECTIVES = {
   'default-src': ["'none'"],
-  // No 'unsafe-inline', no 'unsafe-eval', no 'wasm-unsafe-eval', no data: scripts.
+  // No 'unsafe-inline', no 'unsafe-eval', no data: scripts. 'wasm-unsafe-eval'
+  // is required for the on-device OCR reader (Tesseract compiles its decoder to
+  // WebAssembly); it allows WebAssembly only, not JavaScript eval.
   // Vite emits external module scripts; index.html must contain no inline <script>.
-  'script-src': ["'self'"],
+  'script-src': ["'self'", "'wasm-unsafe-eval'"],
   // Inline event handlers (onclick=) and javascript: URLs are blocked outright.
   'script-src-attr': ["'none'"],
   // 'unsafe-inline' is required for style attributes set by the UI layer and by

@@ -59,7 +59,7 @@ export async function hashFile(file: File): Promise<string> {
 export interface OcrProgress {
   page: number
   total: number
-  phase: 'render' | 'read'
+  phase: 'init' | 'render' | 'read'
 }
 
 /**
@@ -83,6 +83,7 @@ export async function ocrPdf(
   pdfjs.GlobalWorkerOptions.workerSrc = URL.createObjectURL(blob)
   const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise
 
+  options.onProgress?.({ page: 0, total: doc.numPages, phase: 'init' })
   const { createWorker } = await import('tesseract.js')
   const base = new URL('ocr/', document.baseURI).href
   const worker = await createWorker(LANG, 1, {

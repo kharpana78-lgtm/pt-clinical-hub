@@ -195,6 +195,7 @@ export const S = {
   studyWorking: { en: 'Working...', ar: 'بيشتغل...' },
   studyScannedTitle: { en: 'This PDF is a scan', ar: 'الـ PDF ده صور مش نص' },
   studyScannedBody: { en: 'It can be read as images here on the device. It takes a while - progress shows per page - and the result is saved so the same file never runs twice.', ar: 'ينفع يتقرا كصور على الجهاز نفسه. بياخد وقت - فيه تقدّم لكل صفحة - والنتيجة بتتحفظ فمش بيتعمل تاني لنفس الملف.' },
+  studyScannedPreparing: { en: 'preparing the reader', ar: 'بيجهّز القارئ' },
   studyScannedStart: { en: 'Read it as images', ar: 'اقراها كصور' },
   studyScannedRunning: { en: 'Reading', ar: 'بيقرا' },
   studyScannedEmpty: { en: 'Nothing readable came out of that scan', ar: 'مطلعش نص مقروء من السكان ده' },

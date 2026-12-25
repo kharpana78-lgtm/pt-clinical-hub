@@ -81,7 +81,11 @@ export function StudyView() {
     try {
       const pages = await ocrPdf(scanned.file, {
         onProgress: (progress) =>
-          setProgress(`${progress.page}/${progress.total}${progress.phase === 'render' ? '' : ' · OCR'}`),
+          setProgress(
+            progress.phase === 'init'
+              ? t('studyScannedPreparing')
+              : `${progress.page}/${progress.total}${progress.phase === 'read' ? ' · OCR' : ''}`,
+          ),
       })
       const sections = sectionise(pages)
       if (!sections.length) throw new Error(t('studyScannedEmpty'))
