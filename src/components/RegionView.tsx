@@ -48,12 +48,16 @@ export function RegionView({ route, onNavigate }: Props) {
   const { t, lang, L } = useLang()
   const { setPageSources, openSources } = usePanel()
   const [flagsOpen, setFlagsOpen] = useState(true)
+  const [depth, setDepth] = useState<'quick' | 'deep'>('deep')
   const [guideOpen, setGuideOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const downloadRef = useRef<HTMLAnchorElement | null>(null)
 
   const region = regions.find((item) => item.id === route.region) ?? regions[0]
-  const blocks = region.tabs[route.tab] ?? []
+  const allBlocks = region.tabs[route.tab] ?? []
+  // Quick mode is a real switch, not a label: it shows the two lead sections of the
+  // tab and shortens each one, so a five-minute pass is possible before an exam.
+  const blocks = depth === 'quick' ? allBlocks.slice(0, 2) : allBlocks
   const hasAnyContent = Object.values(region.tabs).some((value) => (value?.length ?? 0) > 0)
 
   const sources = useMemo(() => regionSources(region, lang), [region, lang])
@@ -88,7 +92,10 @@ export function RegionView({ route, onNavigate }: Props) {
             <RegionGlyph region={region.id} className="h-6 w-6" />
           </span>
           <div>
-            <h1 className="text-[22px] font-semibold leading-8 tracking-tight text-ink">
+            <p className="mb-1 text-[13px] text-muted">
+              {t('appName')} / {t('tabAnatomy')} / <span className="text-inksoft">{L(region.name)}</span>
+            </p>
+            <h1 className="text-[32px] font-semibold leading-tight tracking-tight text-ink sm:text-[44px]">
               <LockedText text={sanitizeText(L(region.name))} />
             </h1>
             <p className="text-[12.5px] text-muted">
@@ -122,6 +129,34 @@ export function RegionView({ route, onNavigate }: Props) {
           </div>
         </div>
       ) : null}
+
+      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+        {(['quick', 'deep'] as const).map((mode) => (
+          <button
+            key={mode}
+            type="button"
+            onClick={() => setDepth(mode)}
+            className={
+              'h-[72px] flex-1 rounded-xl2 border px-4 text-start transition-colors ' +
+              (depth === mode ? 'border-accent bg-accentsoft' : 'border-line bg-surface hover:border-accent/60')
+            }
+          >
+            <span className="block text-[16px] font-medium text-ink">{t(mode === 'quick' ? 'depthQuick' : 'depthDeep')}</span>
+            <span className="block text-[13px] text-muted">{t(mode === 'quick' ? 'depthQuickNote' : 'depthDeepNote')}</span>
+          </button>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        onClick={() => onNavigate({ ...route, view: 'anatomy3d' })}
+        className="mt-2 flex h-14 w-full items-center justify-between rounded-xl2 bg-[#0a0b0d] px-4 text-white"
+      >
+        <span className="text-[14px]">
+          3D · {L(region.name)}
+        </span>
+        <span className="text-[13px] text-white/70">{t('openStage')}</span>
+      </button>
 
       <KeyFacts region={region} lang={lang} route={route} onNavigate={onNavigate} />
 
