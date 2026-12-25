@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseStudyJson, buildUserPrompt } from './study'
+import { CHUNK_CHARS, buildUserPrompt, chunkSectionText, mergeStudies, parseStudyJson } from './study'
 
 const sample = {
   summary: 'ملخص',
@@ -55,8 +55,64 @@ describe('buildUserPrompt', () => {
     expect(prompt).toContain('5 multiple-choice')
   })
 
-  it('truncates a very long section instead of sending all of it', () => {
-    const prompt = buildUserPrompt({ id: 's1', title: 'Long', text: 'x'.repeat(30000), pages: [1] }, 'L', 5)
-    expect(prompt.length).toBeLessThan(15000)
+  it('says which part of a long section it is sending', () => {
+    const prompt = buildUserPrompt(
+      { id: 's1', title: 'Long', text: 'x', pages: [1] },
+      'L',
+      5,
+      { index: 2, count: 3, text: 'part text' },
+    )
+    expect(prompt).toContain('part 2 of 3')
+    expect(prompt).toContain('part text')
+  })
+})
+
+describe('chunkSectionText', () => {
+  const sentence = 'The rotator cuff centres the humeral head during elevation. '
+
+  it('keeps a short section in one piece', () => {
+    expect(chunkSectionText('Short section text.')).toEqual(['Short section text.'])
+  })
+
+  it('splits a long section into parts no bigger than the limit', () => {
+    const text = sentence.repeat(400)
+    const chunks = chunkSectionText(text)
+    expect(chunks.length).toBeGreaterThan(1)
+    for (const chunk of chunks) expect(chunk.length).toBeLessThanOrEqual(CHUNK_CHARS)
+    expect(chunks.join(' ').replace(/\s+/g, ' ')).toBe(text.trim().replace(/\s+/g, ' '))
+  })
+
+  it('hard-splits one sentence that is longer than the limit', () => {
+    const chunks = chunkSectionText('x'.repeat(CHUNK_CHARS * 2 + 50))
+    expect(chunks.length).toBe(3)
+    for (const chunk of chunks) expect(chunk.length).toBeLessThanOrEqual(CHUNK_CHARS)
+  })
+})
+
+describe('mergeStudies', () => {
+  const section = { id: 's1', title: 'Rotator cuff', text: '', pages: [1] }
+  const part = (overrides: Partial<typeof sample> = {}) => ({ ...(sample as never), ...overrides }) as never
+
+  it('joins the packs of every part', () => {
+    const merged = mergeStudies(section, [
+      part(),
+      part({
+        summary: 'ملخص تاني',
+        keyPoints: ['نقطة', 'نقطة تانية'],
+        questions: [
+          { stem: 'Q2?', options: ['a', 'b'], answer: 0, whyRight: 'r', whyWrong: [] },
+        ],
+        mindMap: [{ label: 'root', children: ['b'] }],
+      }),
+    ])
+    expect(merged.summary).toContain('ملخص')
+    expect(merged.summary).toContain('ملخص تاني')
+    expect(merged.keyPoints).toEqual(['نقطة', 'نقطة تانية'])
+    expect(merged.questions).toHaveLength(2)
+    expect(merged.mindMap[0].children).toEqual(['a', 'b'])
+  })
+
+  it('refuses to return an empty pack', () => {
+    expect(() => mergeStudies(section, [])).toThrow(/nothing/)
   })
 })

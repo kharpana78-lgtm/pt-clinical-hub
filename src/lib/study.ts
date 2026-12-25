@@ -51,7 +51,8 @@ export interface StudyResult {
   usage: AiUsage
 }
 
-const MAX_SECTION_CHARS = 14000
+/** One model call never carries more than this much section text. */
+export const CHUNK_CHARS = 4000
 
 export const SYSTEM_PROMPT = `You are a physical therapy professor writing study material for a 5th-year PT student at Badr University in Cairo.
 
@@ -74,16 +75,89 @@ Answer with one JSON object and nothing else, no code fence, matching exactly th
   "spokenSummary": "60-90 second spoken summary in Egyptian Arabic for text-to-speech, no markdown, no lists"
 }`
 
-export function buildUserPrompt(section: PdfSection, lectureTitle: string, questionCount: number): string {
-  const text = section.text.length > MAX_SECTION_CHARS ? `${section.text.slice(0, MAX_SECTION_CHARS)}\n[...truncated]` : section.text
+export function buildUserPrompt(
+  section: PdfSection,
+  lectureTitle: string,
+  questionCount: number,
+  part: { index: number; count: number; text: string } = { index: 1, count: 1, text: section.text },
+): string {
+  const partNote =
+    part.count > 1
+      ? `This is part ${part.index} of ${part.count} of the section. Cover only what is in this part, and keep the pack compact: 3 questions, 5 key points, 3 practical points, 2 exam predictions, 1 table, 3 flashcards, 2 mind-map branches.`
+      : ''
   return `Lecture: ${lectureTitle}
 Section: ${section.title}
 Pages: ${section.pages.join(', ')}
+${partNote}
 
 Produce ${questionCount} multiple-choice questions with four options each.
 
 SECTION TEXT:
-${text}`
+${part.text}`
+}
+
+/**
+ * Splits a long section into parts a model can answer in one call.
+ *
+ * A forty-page lecture produces sections far bigger than one request should
+ * carry: the answer gets cut off, or the call runs long enough that the whole
+ * run dies. Splitting on sentence ends keeps each part coherent.
+ */
+export function chunkSectionText(text: string, maxChars = CHUNK_CHARS): string[] {
+  const clean = text.replace(/\r/g, '').trim()
+  if (clean.length <= maxChars) return clean ? [clean] : []
+  const sentences = clean.split(/(?<=[.!?])\s+|\n{2,}/)
+  const chunks: string[] = []
+  let current = ''
+  const push = () => {
+    if (current.trim()) chunks.push(current.trim())
+    current = ''
+  }
+  for (const sentence of sentences) {
+    const piece = sentence.trim()
+    if (!piece) continue
+    if (piece.length > maxChars) {
+      push()
+      for (let i = 0; i < piece.length; i += maxChars) chunks.push(piece.slice(i, i + maxChars))
+      continue
+    }
+    if ((current + ' ' + piece).trim().length > maxChars) push()
+    current = `${current} ${piece}`.trim()
+  }
+  push()
+  return chunks
+}
+
+/** Joins the packs of every part of a section into one study pack. */
+export function mergeStudies(section: PdfSection, parts: SectionStudy[]): SectionStudy {
+  const usable = parts.filter(Boolean)
+  if (!usable.length) throw new Error(`The model returned nothing for ${section.title}`)
+  const cap = <T,>(items: T[], limit: number) => items.slice(0, limit)
+  const mindMap: MindMapNode[] = []
+  for (const part of usable) {
+    for (const node of part.mindMap) {
+      const existing = mindMap.find((item) => item.label === node.label)
+      if (existing) existing.children = Array.from(new Set([...existing.children, ...node.children])).slice(0, 12)
+      else mindMap.push({ label: node.label, children: [...node.children] })
+    }
+  }
+  return {
+    summary: usable
+      .map((part) => part.summary)
+      .filter(Boolean)
+      .join('\n\n'),
+    keyPoints: cap(Array.from(new Set(usable.flatMap((part) => part.keyPoints))), 24),
+    practical: cap(Array.from(new Set(usable.flatMap((part) => part.practical))), 30),
+    questions: cap(usable.flatMap((part) => part.questions), 12),
+    examPrediction: cap(Array.from(new Set(usable.flatMap((part) => part.examPrediction))), 15),
+    tables: cap(usable.flatMap((part) => part.tables), 6),
+    flashcards: cap(usable.flatMap((part) => part.flashcards), 40),
+    mindMap: cap(mindMap, 12),
+    spokenSummary: usable
+      .map((part) => part.spokenSummary)
+      .filter(Boolean)
+      .join(' '),
+  }
 }
 
 function asString(value: unknown, fallback = ''): string {
@@ -171,20 +245,50 @@ export function parseStudyJson(raw: string): SectionStudy {
   }
 }
 
+export interface StudyProgress {
+  part: number
+  parts: number
+  retrying?: boolean
+}
+
 export async function studySection(
   section: PdfSection,
   lectureTitle: string,
-  options: { questionCount?: number; signal?: AbortSignal } = {},
+  options: {
+    questionCount?: number
+    signal?: AbortSignal
+    onProgress?: (progress: StudyProgress) => void
+  } = {},
 ): Promise<StudyResult> {
   if (!hasModel()) throw new Error('No model key saved on this device and no cloud proxy configured')
-  const reply = await aiChat(
-    [
-      { role: 'system', content: SYSTEM_PROMPT },
-      { role: 'user', content: buildUserPrompt(section, lectureTitle, options.questionCount ?? 6) },
-    ],
-    { maxTokens: 8000, signal: options.signal },
-  )
-  return { sectionId: section.id, title: section.title, study: parseStudyJson(reply.text), usage: reply.usage }
+  const chunks = chunkSectionText(section.text)
+  const parts: SectionStudy[] = []
+  let usage: AiUsage = { model: 'proxy' }
+  for (const [index, text] of chunks.entries()) {
+    const part = { index: index + 1, count: chunks.length, text }
+    options.onProgress?.({ part: part.index, parts: part.count })
+    const messages = [
+      { role: 'system' as const, content: SYSTEM_PROMPT },
+      { role: 'user' as const, content: buildUserPrompt(section, lectureTitle, options.questionCount ?? 6, part) },
+    ]
+    let attempt = 0
+    for (;;) {
+      try {
+        const reply = await aiChat(messages, { maxTokens: part.count > 1 ? 3500 : 6000, signal: options.signal })
+        usage = reply.usage
+        parts.push(parseStudyJson(reply.text))
+        break
+      } catch (error) {
+        attempt += 1
+        if (attempt >= 2 || options.signal?.aborted) {
+          const label = chunks.length > 1 ? ` (part ${part.index} of ${part.count})` : ''
+          throw new Error(`${error instanceof Error ? error.message : 'failed'}${label}`)
+        }
+        options.onProgress?.({ part: part.index, parts: part.count, retrying: true })
+      }
+    }
+  }
+  return { sectionId: section.id, title: section.title, study: mergeStudies(section, parts), usage }
 }
 
 const EXPLAIN_PROMPT = `You explain one line of a physical therapy lecture to a 5th-year PT student.

@@ -33,6 +33,7 @@ export function StudyView() {
   const [selected, setSelected] = useState<Record<string, boolean>>({})
   const [studies, setStudies] = useState<Record<string, SectionStudy>>({})
   const [busy, setBusy] = useState<string>('')
+  const [progress, setProgress] = useState<string>('')
   const [error, setError] = useState('')
   const [tab, setTab] = useState<Tab>('summary')
   const [openSection, setOpenSection] = useState<string>('')
@@ -105,21 +106,31 @@ export function StudyView() {
       setError(t('studyNoSection'))
       return
     }
-    for (const section of targets) {
+    const failed: string[] = []
+    for (const [position, section] of targets.entries()) {
       setBusy(section.id)
+      setProgress(`${position + 1}/${targets.length}`)
       try {
-        const result = await studySection(section as PdfSection, lecture.title)
+        const result = await studySection(section as PdfSection, lecture.title, {
+          onProgress: (step) => {
+            const parts = step.parts > 1 ? ` · ${step.part}/${step.parts}` : ''
+            const retry = step.retrying ? ` · ${t('studyRetrying')}` : ''
+            setProgress(`${position + 1}/${targets.length}${parts}${retry}`)
+          },
+        })
         setStudies((current) => {
           const next = { ...current, [section.id]: result.study }
           void persist({ ...lecture, studies: next })
           return next
         })
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'failed')
-        break
+        const reason = err instanceof Error ? err.message : 'failed'
+        failed.push(`${section.title}: ${reason}`)
       }
     }
     setBusy('')
+    setProgress('')
+    if (failed.length) setError(`${t('studySomeFailed')} ${failed.join(' · ')}`)
   }
 
   const currentStudy = lecture ? studies[openSection] : undefined
@@ -292,7 +303,7 @@ export function StudyView() {
             </ul>
             <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3">
               <PrimaryButton className="!min-h-0 !py-1.5 text-[12px]" onClick={generate} disabled={Boolean(busy)}>
-                <SparkIcon className="h-4 w-4" /> {busy ? t('studyWorking') : t('studyGenerate')}
+                <SparkIcon className="h-4 w-4" /> {busy ? `${t('studyWorking')} ${progress}`.trim() : t('studyGenerate')}
               </PrimaryButton>
             </div>
           </Card>
