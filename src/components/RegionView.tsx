@@ -3,6 +3,8 @@ import { useLang } from '../i18n/LanguageProvider'
 import { LockedText } from '../i18n/termLock'
 import regionsData from '../data/regions.json'
 import quizzesData from '../data/quiz.json'
+import contentMeta from '../data/meta.json'
+import keyFactsData from '../data/keyfacts.json'
 import type { Lang, RegionRecord, RegionTab } from '../types'
 import { REGION_TABS } from '../lib/router'
 import type { Route, View } from '../lib/router'
@@ -352,13 +354,15 @@ export function RegionView({ route, onNavigate }: Props) {
 function KeyFacts({ region, lang, route, onNavigate }: { region: RegionRecord; lang: Lang; route: Route; onNavigate: (route: Route) => void }) {
   const { t } = useLang()
   const facts = useMemo(() => {
-    const pick = (tab: RegionTab, count: number) =>
-      (region.tabs[tab] ?? []).slice(0, count).map((block) => block.heading[lang])
+    // Written by hand in src/data/keyfacts.json: a table row is read in five
+    // seconds and must not inherit the register of a paragraph.
+    const written = (keyFactsData as Record<string, Record<string, { en: string; ar: string }>>)[region.id]
+    const value = (key: string) => written?.[key]?.[lang] ?? ''
     const quiz = quizzesData.quizzes.find((item) => item.id === `${region.id}-basics`)
     const rows: Array<{ label: string; value: string }> = [
-      { label: t('keyFactsStructures'), value: pick('anatomy', 3).join(' · ') },
-      { label: t('keyFactsTests'), value: pick('tests', 3).join(' · ') },
-      { label: t('keyFactsRehab'), value: pick('rehab', 2).join(' · ') },
+      { label: t('keyFactsStructures'), value: value('structures') },
+      { label: t('keyFactsTests'), value: value('tests') },
+      { label: t('keyFactsRehab'), value: value('rehab') },
     ]
     return { rows: rows.filter((row) => row.value), quiz }
   }, [region, lang, t])
