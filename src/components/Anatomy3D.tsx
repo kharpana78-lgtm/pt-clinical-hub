@@ -408,9 +408,9 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             // of each region's structure extent; distances scale with its span.
             const VIEW: Record<string, { y: number; distance: number }> = {
               knee: { y: 0.42, distance: 0.8 },
-              shoulder: { y: 1.24, distance: 0.75 },
+              shoulder: { y: 1.26, distance: 1.05 },
               hip: { y: 0.68, distance: 1.15 },
-              lumbar: { y: 1.05, distance: 0.8 },
+              lumbar: { y: 1.06, distance: 1.1 },
               cervical: { y: 1.43, distance: 0.6 },
               // The ankle sits on the floor, so the frame is biased upward: the foot
               // stays fully in shot and the tibia carries the context above it.
