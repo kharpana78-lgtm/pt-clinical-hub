@@ -186,3 +186,21 @@ export async function studySection(
   )
   return { sectionId: section.id, title: section.title, study: parseStudyJson(reply.text), usage: reply.usage }
 }
+
+const EXPLAIN_PROMPT = `You explain one line of a physical therapy lecture to a 5th-year PT student.
+Answer in Egyptian colloquial Arabic, with every medical term left in English exactly as it appears.
+Explain what the line means, why it matters clinically, and how it is usually asked in an exam.
+Six lines maximum. No preamble, no markdown, no lists.`
+
+/** Instant explanation of a single line or slide fragment, with the section as context. */
+export async function explainLine(line: string, context: string): Promise<string> {
+  if (!readAiConfig()) throw new Error('No model key saved on this device')
+  const reply = await aiChat(
+    [
+      { role: 'system', content: EXPLAIN_PROMPT },
+      { role: 'user', content: `Section context (use only for grounding):\n${context.slice(0, 4000)}\n\nLine to explain:\n${line}` },
+    ],
+    { maxTokens: 600, temperature: 0.3 },
+  )
+  return reply.text.trim()
+}

@@ -191,6 +191,8 @@ export const S = {
   studyListen: { en: 'Listen', ar: 'اسمع' },
   studyExport: { en: 'Export', ar: 'تصدير' },
   studyNoPractical: { en: 'This section is not a practical technique.', ar: 'الجزء ده مش تقنية عملية.' },
+  studyExplain: { en: 'Explain', ar: 'اشرح' },
+  studyExplainPlaceholder: { en: 'Paste any line or slide sentence and explain it', ar: 'الصق أي سطر أو جملة من السلايد واشرحها' },
   syncReady: { en: 'Sync on - tap Sync now', ar: 'المزامنة جاهزة - اضغط زامن الآن' },
   syncOffTitle: { en: 'Saved on this device', ar: 'محفوظ على هذا الجهاز' },
   syncSetup: { en: 'Cloud sync', ar: 'المزامنة السحابية' },

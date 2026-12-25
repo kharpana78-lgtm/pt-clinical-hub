@@ -4,8 +4,9 @@ import { LockedText } from '../i18n/termLock'
 import sampleStudy from '../data/sample-study.json'
 import { AI_PRESETS, hasAiKey, readAiConfig, saveAiConfig } from '../lib/ai'
 import { extractPdf, type ExtractedLecture, type PdfSection } from '../lib/pdf'
-import { studySection, type SectionStudy } from '../lib/study'
+import { explainLine, studySection, type SectionStudy } from '../lib/study'
 import { getKV, setKV, saveItem, uid } from '../lib/storage'
+import { triggerDownload } from '../lib/download'
 import { Badge, Card, DownloadIcon, EmptyState, PrimaryButton, SecondaryButton, SectionHeading, SparkIcon, UploadIcon, cx, inputClass } from './ui'
 
 interface SavedLecture {
@@ -35,7 +36,11 @@ export function StudyView() {
   const [error, setError] = useState('')
   const [tab, setTab] = useState<Tab>('summary')
   const [openSection, setOpenSection] = useState<string>('')
+  const [line, setLine] = useState('')
+  const [explaining, setExplaining] = useState(false)
+  const [explanation, setExplanation] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
+  const anchorRef = useRef<HTMLAnchorElement>(null)
 
   useEffect(() => {
     void (async () => {
@@ -303,18 +308,46 @@ export function StudyView() {
                     <SecondaryButton
                       className="!min-h-0 !py-1 text-[11px]"
                       onClick={() => {
-                        const blob = new Blob([JSON.stringify(currentStudy, null, 2)], { type: 'application/json' })
-                        const url = URL.createObjectURL(blob)
-                        const link = document.createElement('a')
-                        link.href = url
-                        link.download = `${currentSection?.title ?? 'study'}.json`
-                        link.click()
-                        URL.revokeObjectURL(url)
+                        triggerDownload(anchorRef.current, `${currentSection?.title ?? 'study'}.json`, JSON.stringify(currentStudy, null, 2))
                       }}
                     >
                       <DownloadIcon className="h-3.5 w-3.5" /> {t('studyExport')}
                     </SecondaryButton>
                   </div>
+                </div>
+
+                <a ref={anchorRef} className="hidden" aria-hidden="true" />
+                <div className="mt-3 rounded-xl border border-line bg-panel p-2.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <input
+                      className={cx(inputClass, 'h-8 min-w-[220px] flex-1 text-[12.5px]')}
+                      placeholder={t('studyExplainPlaceholder')}
+                      value={line}
+                      onChange={(e) => setLine(e.target.value)}
+                    />
+                    <SecondaryButton
+                      className="!min-h-0 !py-1 text-[11px]"
+                      disabled={!line.trim() || explaining}
+                      onClick={async () => {
+                        setExplaining(true)
+                        setExplanation('')
+                        try {
+                          setExplanation(await explainLine(line, currentSection?.text ?? ''))
+                        } catch (err) {
+                          setExplanation(err instanceof Error ? err.message : 'failed')
+                        } finally {
+                          setExplaining(false)
+                        }
+                      }}
+                    >
+                      {explaining ? t('studyWorking') : t('studyExplain')}
+                    </SecondaryButton>
+                  </div>
+                  {explanation ? (
+                    <p className="mt-2 border-t border-line pt-2 text-[13px] leading-relaxed text-ink">
+                      <LockedText text={explanation} />
+                    </p>
+                  ) : null}
                 </div>
 
                 <div className="mt-3 flex flex-wrap gap-1.5">
