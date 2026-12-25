@@ -231,21 +231,35 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
         for (const group of Object.values(groups)) box.expandByObject(group)
         const size = box.getSize(new THREE.Vector3())
         const center = box.getCenter(new THREE.Vector3())
-        const fitDistance = Math.max(size.y, size.x) / (2 * Math.tan((camera.fov * Math.PI) / 360))
+        const lift = variant === 'hero' ? size.y * 0.02 : 0
+        let fitDistance = 1
         // The stage crops at the feet, never at the head: aim above centre and come
         // in closer, so the skull keeps a margin and the body runs past the bottom.
         // The hero shows the whole body: feet on the floor, a little air above the
         // skull. The crop is the stage's business, not the camera's.
-        const zoom = variant === 'hero' ? 1.02 : 1.15
-        const lift = variant === 'hero' ? size.y * 0.02 : 0
-        camera.position.set(center.x, center.y + lift, center.z + fitDistance * zoom)
-        camera.near = Math.max(0.01, fitDistance / 100)
-        camera.far = fitDistance * 10
-        camera.updateProjectionMatrix()
-        controls.target.set(center.x, center.y + lift, center.z)
-        controls.minDistance = fitDistance * 0.12
-        controls.maxDistance = fitDistance * 2.4
-        controls.update()
+        const margin = variant === 'hero' ? 1.04 : 1.14
+        // Fit both axes. The old fit used height alone, so on a narrow viewport
+        // (820 portrait) the body spilled past the sides and read as a close-up.
+        const frameAll = () => {
+          const vertical = (camera.fov * Math.PI) / 360
+          const aspect = Math.max(camera.aspect, 0.2)
+          const byHeight = size.y / 2 / Math.tan(vertical)
+          const byWidth = size.x / 2 / (Math.tan(vertical) * aspect)
+          fitDistance = Math.max(byHeight, byWidth) * margin
+          camera.position.set(center.x, center.y + lift, center.z + fitDistance)
+          camera.near = Math.max(0.01, fitDistance / 100)
+          camera.far = fitDistance * 10
+          camera.updateProjectionMatrix()
+          controls.target.set(center.x, center.y + lift, center.z)
+          controls.minDistance = fitDistance * 0.12
+          controls.maxDistance = fitDistance * 2.4
+          controls.update()
+        }
+        let userMoved = false
+        controls.addEventListener('start', () => {
+          userMoved = true
+        })
+        frameAll()
         setStatus('ready')
 
         const raycaster = new THREE.Raycaster()
@@ -358,17 +372,12 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             applyVisibility(visibleRef.current, null, side)
           },
           reset: () => {
-            camera.position.set(center.x, center.y, center.z + fitDistance * 1.15)
-            camera.near = Math.max(0.01, fitDistance / 100)
-            camera.far = fitDistance * 10
-            camera.updateProjectionMatrix()
-            controls.target.copy(center)
-            controls.minDistance = fitDistance * 0.12
-            controls.maxDistance = fitDistance * 2.4
-            controls.update()
+            userMoved = false
+            frameAll()
           },
           isolate: (id, wanted) => {
             const run = async () => {
+              userMoved = true
               if (wanted && !meshesById.has(id)) await ensureLayer(wanted)
               const meshes = meshesById.get(id) ?? []
               if (!meshes.length) return
@@ -388,17 +397,22 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             // and a stale matrix gives a box in the wrong units, which is how an
             // isolated muscle ended up as two specks in an empty room.
             scene.updateMatrixWorld(true)
+            // Frame everything that is actually on screen, not the id's own list:
+            // a sided structure is two meshes, and framing one of them cropped the
+            // other half out of shot.
             const bounds = new THREE.Box3()
-            for (const mesh of meshes) {
-              // Only what the reader can see: the median twin of a sided muscle
-              // is in this list but hidden, and its box stretched the frame wide.
-              if (!mesh.visible) continue
-              if (!mesh.geometry) continue
-              if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
-              const box = mesh.geometry.boundingBox?.clone()
-              if (!box) continue
-              box.applyMatrix4(mesh.matrixWorld)
-              bounds.union(box)
+            for (const item of LAYERS) {
+              const group = groups[item.id]
+              if (!group.visible) continue
+              group.traverse((child) => {
+                const mesh = child as import('three').Mesh
+                if (!mesh.isMesh || !mesh.visible || !mesh.geometry) return
+                if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
+                const box = mesh.geometry.boundingBox?.clone()
+                if (!box) return
+                box.applyMatrix4(mesh.matrixWorld)
+                bounds.union(box)
+              })
             }
             if (bounds.isEmpty()) return
             const size = bounds.getSize(new THREE.Vector3())
@@ -409,7 +423,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             // limb leave most of a sphere empty and the frame reads as too far.
             const halfHeight = Math.max(size.y / 2, 0.01)
             const halfWidth = Math.max(size.x / 2, 0.01) / Math.max(camera.aspect, 0.2)
-            const distance = (Math.max(halfHeight, halfWidth) / Math.tan(vertical)) * 1.08
+            const distance = (Math.max(halfHeight, halfWidth) / Math.tan(vertical)) * 1.12
             const sphere = { center: centre }
             const target = new THREE.Vector3(centre.x, centre.y, centre.z + distance)
             camera.near = Math.max(0.002, radius / 200)
@@ -435,6 +449,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             void run()
           },
           preset: (site) => {
+            userMoved = true
             // Hand-tuned views, one region at a time: the joint fills about 70% of
             // the frame height and sits a little above centre, because the control
             // row occupies the bottom. Distances are in metres on the standing body.
@@ -527,14 +542,8 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           },
           clearIsolation: () => {
             applyVisibility(visibleRef.current, null, sideRef.current)
-            camera.position.set(center.x, center.y, center.z + fitDistance * 1.15)
-            camera.near = Math.max(0.01, fitDistance / 100)
-            camera.far = fitDistance * 10
-            camera.updateProjectionMatrix()
-            controls.target.copy(center)
-            controls.minDistance = fitDistance * 0.12
-            controls.maxDistance = fitDistance * 2.4
-            controls.update()
+            userMoved = false
+            frameAll()
           },
         }
 
@@ -568,6 +577,9 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           camera.aspect = width / height
           camera.updateProjectionMatrix()
           renderer.setSize(width, height)
+          // A fresh stage must be whole-body at any width, and a rotation on an
+          // iPad should not leave the reader staring at a chest close-up.
+          if (!userMoved) frameAll()
         }
         const observer = new ResizeObserver(resize)
         observer.observe(host)
@@ -618,6 +630,21 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
     setIsolated(null)
     setSelection(null)
     setQuery('')
+    api.current?.clearIsolation()
+  }
+
+  // إعادة العرض must put the stage back to how it opened: nothing selected,
+  // nothing isolated, every layer at its default, whole body in frame.
+  const resetView = () => {
+    setIsolated(null)
+    setSelection(null)
+    setDetail(null)
+    setQuery('')
+    setSideFilter('both')
+    sideRef.current = 'both'
+    setVisible(DEFAULT_VISIBLE)
+    visibleRef.current = DEFAULT_VISIBLE
+    for (const layer of Object.keys(DEFAULT_VISIBLE) as Layer[]) api.current?.setLayer(layer, DEFAULT_VISIBLE[layer])
     api.current?.clearIsolation()
   }
 
@@ -785,7 +812,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           </button>
         ) : null}
         <div className="ms-auto flex items-center gap-2">
-          <SecondaryButton className="!min-h-0 !py-1 text-[11px]" onClick={() => api.current?.reset()}>
+          <SecondaryButton className="!min-h-0 !py-1 text-[11px]" onClick={resetView}>
             {t('threeDReset')}
           </SecondaryButton>
           {onClose ? (
