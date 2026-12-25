@@ -17,6 +17,7 @@ import { CaseView } from './components/CaseView'
 import { StudyView } from './components/StudyView'
 import { SourcesView } from './components/SourcesView'
 import { LandingHero } from './components/LandingHero'
+import { ProofStrip } from './components/ProofStrip'
 import { Anatomy3D } from './components/Anatomy3D'
 import { HomeView } from './components/HomeView'
 
@@ -96,7 +97,12 @@ function Shell() {
       case 'library':
         return <LibraryView />
       case 'home':
-        return <LandingHero onNavigate={navigate} />
+        return (
+          <>
+            <LandingHero onNavigate={navigate} />
+            <ProofStrip />
+          </>
+        )
       case 'study':
         return <StudyView />
       case 'sources':

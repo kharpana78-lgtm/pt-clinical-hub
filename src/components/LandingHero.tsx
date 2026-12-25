@@ -52,7 +52,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
         }
 
   return (
-    <section className="relative isolate flex h-full min-h-0 flex-col overflow-hidden bg-[#0a0b0d] text-white">
+    <section className="relative isolate flex min-h-[calc(100vh-64px)] flex-col overflow-hidden bg-[#0a0b0d] text-white">
       <div className="mx-auto grid min-h-0 w-full max-w-[1440px] flex-1 grid-cols-1 lg:grid-cols-12 lg:pe-[72px]">
         <div className="order-2 flex flex-col justify-center px-5 pb-8 pt-2 sm:px-8 lg:order-1 lg:col-span-5 lg:pb-24 lg:pt-0 lg:ps-0">
           <span className="mb-4 block h-[2px] w-10 bg-[#d14343]" aria-hidden="true" />
