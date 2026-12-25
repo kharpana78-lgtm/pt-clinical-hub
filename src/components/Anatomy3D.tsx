@@ -381,8 +381,8 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               if (wanted && !meshesById.has(id)) await ensureLayer(wanted)
               const meshes = meshesById.get(id) ?? []
               if (!meshes.length) return
-            const target = structureOf.get(meshes[0])
-            const layer = target?.layer ?? 'muscles'
+            const targetInfo = structureOf.get(meshes[0])
+            const layer = targetInfo?.layer ?? 'muscles'
             for (const item of LAYERS) {
               const group = groups[item.id]
               group.visible = item.id === layer
@@ -393,7 +393,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
                 // A sided structure can be indexed as two records that share a
                 // name, so matching the id alone isolated one half of the muscle.
                 const sameStructure = Boolean(
-                  info && (info.id === id || (target && info.name === target.name && info.layer === target.layer)),
+                  info && (info.id === id || Boolean(targetInfo && info.name === targetInfo.name && info.layer === targetInfo.layer)),
                 )
                 mesh.visible = sameStructure
               })
