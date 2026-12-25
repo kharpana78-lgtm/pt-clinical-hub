@@ -364,32 +364,41 @@ export async function studySection(
   }
   if (!hasModel()) throw new Error('No model key saved on this device and no cloud proxy configured')
   const chunks = chunkSectionText(section.text)
-  const answers: SectionStudy[] = new Array(chunks.length)
+  // A pack is structured output, so it is generated in small groups of sections
+  // rather than one long JSON object: a single big answer is what a slow model
+  // spends minutes on and then cuts off mid-object, and a truncated pack is
+  // worse than four small ones. mergeStudies joins the groups.
+  const GROUPS: StudyPart[][] = []
+  for (let index = 0; index < wanted.length; index += 2) GROUPS.push(wanted.slice(index, index + 2))
+  const tasks = chunks.flatMap((text, chunkIndex) =>
+    GROUPS.map((group) => ({ text, chunkIndex, group })),
+  )
+  const answers: SectionStudy[] = new Array(tasks.length)
   const done = { count: 0 }
   let usage: AiUsage = { model: 'proxy' }
-  const runPart = async (index: number) => {
-    const text = chunks[index]
-    const part = { index: index + 1, count: chunks.length, text }
+  const runTask = async (taskIndex: number) => {
+    const task = tasks[taskIndex]
+    const part = { index: taskIndex + 1, count: tasks.length, text: task.text }
     const messages = [
       { role: 'system' as const, content: SYSTEM_PROMPT },
       {
         role: 'user' as const,
-        content: buildUserPrompt(section, lectureTitle, options.questionCount ?? 6, part, wanted),
+        content: buildUserPrompt(section, lectureTitle, options.questionCount ?? 6, part, task.group),
       },
     ]
     let attempt = 0
-    let budget = part.count > 1 ? 6000 : 8000
+    let budget = 2500
     let prompt = messages[1].content
     for (;;) {
       try {
         const reply = await aiChat(
           [{ role: 'system', content: messages[0].content }, { role: 'user', content: prompt }],
-          { maxTokens: budget, signal: options.signal, json: true, heavy: part.count === 1 },
+          { maxTokens: budget, signal: options.signal, json: true },
         )
         usage = reply.usage
-        answers[index] = parseStudyJson(reply.text)
+        answers[taskIndex] = parseStudyJson(reply.text)
         done.count += 1
-        options.onProgress?.({ part: done.count, parts: part.count })
+        options.onProgress?.({ part: done.count, parts: tasks.length })
         const soFar = answers.filter(Boolean)
         if (soFar.length) {
           try {
@@ -402,19 +411,16 @@ export async function studySection(
       } catch (error) {
         attempt += 1
         const message = error instanceof Error ? error.message : 'failed'
-        // A cut-off answer and an empty answer are the same fault from the
-        // reader's side: the model ran out of room before it finished. Ask
-        // again with more room, and ask for less prose the second time.
         const truncated = /JSON|no text back|empty/i.test(message)
         if (attempt >= 3 || options.signal?.aborted) {
-          const label = chunks.length > 1 ? ` (part ${part.index} of ${part.count})` : ''
+          const label = tasks.length > 1 ? ` (part ${part.index} of ${part.count})` : ''
           throw new Error(`${message}${label}`)
         }
         if (truncated) {
-          budget = Math.min(budget * 2, 16000)
+          budget = Math.min(budget * 2, 6000)
           prompt = `${messages[1].content}\n\nReturn only the JSON object. No commentary, no reasoning, keep every field short.`
         }
-        options.onProgress?.({ part: done.count + 1, parts: part.count, retrying: true })
+        options.onProgress?.({ part: done.count + 1, parts: tasks.length, retrying: true })
       }
     }
   }
@@ -422,12 +428,12 @@ export async function studySection(
   // Two parts at a time: the wait is the model thinking, so overlapping two
   // calls roughly halves it without hammering the proxy.
   let next = 0
-  const workers = Array.from({ length: Math.min(2, chunks.length) }, async () => {
+  const workers = Array.from({ length: Math.min(2, tasks.length) }, async () => {
     for (;;) {
       const index = next
       next += 1
-      if (index >= chunks.length) return
-      await runPart(index)
+      if (index >= tasks.length) return
+      await runTask(index)
     }
   })
   await Promise.all(workers)

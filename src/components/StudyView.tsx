@@ -418,7 +418,12 @@ export function StudyView() {
           </Card>
 
           <div>
-            {!currentStudy ? (
+            {busy ? (
+              <Card className="p-4">
+                <p className="text-[12.5px] font-medium text-ink">{t('studyWorking')} {progress}</p>
+                <p className="mt-1 text-[11.5px] text-muted">{currentSection?.title}</p>
+              </Card>
+            ) : !currentStudy ? (
               <EmptyState title={t('studyEmptyTitle')} body={t('studyEmptyBody')} />
             ) : (
               <Card className="p-4">
