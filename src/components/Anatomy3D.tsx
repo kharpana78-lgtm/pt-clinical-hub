@@ -74,6 +74,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
     reset: () => void
     isolate: (id: string, layer?: Layer) => void
     clearIsolation: () => void
+    debug: () => Record<string, unknown>
   } | null>(null)
 
   useEffect(() => {
@@ -367,6 +368,21 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             }
             void run()
           },
+          debug: () => {
+            const groupsInfo: Record<string, number> = {}
+            let visible = 0
+            for (const layer of LAYERS) {
+              const group = groups[layer.id]
+              let shown = 0
+              group.traverse((child) => {
+                const mesh = child as import('three').Mesh
+                if (mesh.isMesh && mesh.visible) shown += 1
+              })
+              groupsInfo[layer.id] = shown
+              if (group.visible) visible += shown
+            }
+            return { groups: groupsInfo, visibleMeshes: visible, camera: camera.position.toArray().map((v) => Number(v.toFixed(2))) }
+          },
           clearIsolation: () => {
             applyVisibility(visibleRef.current, null, sideRef.current)
             camera.position.set(center.x, center.y, center.z + fitDistance * 1.15)
@@ -380,6 +396,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           },
         }
 
+        ;(window as unknown as { __anatomy?: unknown }).__anatomy = api.current
         // Rendering stops when the stage is off screen: on the landing the hero
         // canvas and the three depth panels would otherwise burn a GPU each while
         // the student reads something else.
