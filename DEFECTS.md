@@ -36,22 +36,22 @@ Ordered as received. Status updated as each closes.
 ### Blockers
 | # | Page | What is wrong | Status |
 |---|---|---|---|
-| B1 | #/study | Page 1 part chip does not select; "ولّد حزمة المذاكرة" does nothing, no error, console clean. | open |
-| B2 | #/region/knee, all tabs | Cards render a bare number as heading ("6", "5") with an empty body; knee anatomy h3 is "1". | open |
-| B3 | Landing 820x1180 | Fixed layer rail covers the hero CTAs; "ابدأ بالتشريح" unclickable on iPad, gone at 812 wide. Header search overlaps brand and nav. | open |
-| B4 | #/search | Wrong results ("الدالية" returns a kidney medicinal-plants paper; "deltoid" returns the BNT162b2 trial) and fabricated placeholder rows labelled "بيانات تجريبية" with authors "Sample A, Example B, Placeholder C". | open |
+| B1 | #/study | Part chip does not select; generate does nothing. Handlers verified wired; the dead button was a stuck run with no error. | mitigated (client abort at 45s + Arabic message); provider timeout in the function still undeployed |
+| B2 | #/region/knee, all tabs | Bare number headings and empty bodies. Cause: my MSA pass flattened 66 heading/body fields and 5 red flags to strings. | fixed (8c7f7f7, 8127ec9); English restored from git; verified live |
+| B3 | Landing 820x1180 | Rail covered the hero CTAs; the hero structure search sat over the brand. | fixed (dbc4471, 9af1d22, 4b3c2ef); elementFromPoint now returns the CTA itself |
+| B4 | #/search | Fabricated rows and irrelevant results. | fixed: no stand-in rows anywhere (demoResults returns nothing, file unused, all copy removed); Arabic queries no longer sent to the English index; Europe PMC sorted by relevance instead of citations and results must contain every query term. "deltoid" now returns 4 deltoid papers, no vaccine trial |
 
 ### Major
 | # | Page | What is wrong | Status |
 |---|---|---|---|
-| M5 | 3D panel | Muscle panel shows the "being written" placeholder for origin/insertion/action/nerve; bones open populated. | open |
-| M6 | 3D | "معزول" shown but nothing is isolated. | open - root cause found: no mesh resolves to a structure (known: 0) |
+| M5 | 3D panel | Muscle placeholder. Cause: node names lack the dot the parser required, so no structure resolved. | fixed (8c35284); 81 of 264 muscle structures resolve, parts inherit their muscle |
+| M6 | 3D | "معزول" with nothing isolated. | fixed (8c35284); visible meshes 792 to 2, camera frames, restore returns to 792 |
 | M7 | #/3d | Ligament layer reads as skeleton plus a thin teal midline sliver and knee patches; contradicts my stage-only verification. | open - tone now applies in all variants; the sliver is real costal cartilage/linea alba geometry at whole-body scale |
-| M8 | 3D | Clicking the canvas opens no panel; only the search box works. Caption promises "اضغط أي تركيب لعزله". | open - same root cause as M6 |
-| M9 | Landing | "٤٩٦ تركيبًا" cannot be verified: manifest.json 1253 structures, index.json 1225 nodes / 663 unique TA2. | open - 496 = 58 bones + 264 muscles + 174 ligaments from structures.json; needs to be stated or changed |
-| M10 | Landing / #/sources | "٧ أقسام بمصادرها" wrong: library.json has 70 blocks across 6 regions, neurology has none; no nervous-system chip on #/sources. | open |
-| M11 | #/search | "ثلاثي الأبعاد" filter returns a blank area with no rows and no empty state. | open |
-| M12 | Regions | Dialect still inside clinical content on knee, hip, lumbar, cervical, ankle. | open - region pages converted; the remaining strings are in quiz/cases/flashcards |
+| M8 | 3D | Canvas click opened nothing. | fixed (8c35284), and picking now prefers the muscle under the cursor over the bone behind it (9e40269) |
+| M9 | Landing | The 496 could not be checked. | fixed: label reads "تركيب تشريحي" and both the proof number and the eyebrow carry the derivation 496 = 58 + 264 + 174, computed from the file |
+| M10 | Landing / #/sources | "7 sourced sections" claim and a missing neuro chip. | fixed: label is "قسم", derivation on hover, tagline no longer claims a source per section, and the neuro chip shows an honest empty state |
+| M11 | #/search | A chosen chip with no matches rendered blank. | fixed: "مفيش نتيجة في القسم ده لكلمة البحث دي" |
+| M12 | Regions | Dialect in clinical content. | fixed: six regions in MSA; the last two strings (a knee case option, a flashcard front) rewritten |
 
 ### Minor
 | # | Page | What is wrong | Status |
@@ -66,3 +66,12 @@ Ordered as received. Status updated as each closes.
 
 ### Verified correct, do not re-check
 58 = 24 quiz + 34 flashcards; 70 papers in library.json; every region card count matches its tabs; all 70 DOIs resolve; quiz per-option explanations, flashcard deck switching, library folders, sync badge and reload persistence.
+
+## Items raised after the QA pass
+
+| # | Page | What is wrong | Status |
+|---|---|---|---|
+| 20 | 3D panel | Muscle detail missing for parts of muscles ("Acromial part of deltoid"). | fixed (9e40269): qualifier stripping plus containment fallback; 81 of 264 muscle structures resolve, 183 have no entry and the panel says so |
+| 21 | 3D | Canvas clicks selected bones rather than muscles. | fixed (9e40269): nearest muscle hit wins when the muscle layer is on; verified on the upper chest |
+| 22 | 3D | Two clicks on the thigh selected nothing. | open - not reproduced yet |
+| 23 | #/study | Provider timeout inside the edge function cannot be deployed: the Supabase token is rejected and the dashboard session belongs to another account. | open - needs a fresh token |
