@@ -334,9 +334,22 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           },
         }
 
+        // Rendering stops when the stage is off screen: on the landing the hero
+        // canvas and the three depth panels would otherwise burn a GPU each while
+        // the student reads something else.
+        let onScreen = true
+        const visibility = new IntersectionObserver(
+          (entries) => {
+            onScreen = entries.some((entry) => entry.isIntersecting)
+          },
+          { rootMargin: '120px' },
+        )
+        visibility.observe(host)
+
         let frame = 0
         const animate = () => {
           frame = requestAnimationFrame(animate)
+          if (!onScreen || document.hidden) return
           controls.update()
           renderer.render(scene, camera)
         }
