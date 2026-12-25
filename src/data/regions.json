@@ -1848,32 +1848,32 @@
   "sourced": true,
   "note": {
    "en": "A sourced reference built from open-access literature, not your professors' slides. Every block cites its source or is marked as our own summary.",
-   "ar": "مرجع مبني على أبحاث مفتوحة، مش سلايدات الدكاترة. كل جزء معاه مصدره أو مكتوب عليه إنه ملخص من إعدادنا."
+   "ar": "مرجع مبني على أبحاث مفتوحة الوصول، وليس على محاضرات الأساتذة. كل جزء مذكور مصدره، أو مكتوب عليه صراحة أنه ملخص من إعدادنا."
   },
   "redFlags": [
    {
     "en": "Sudden weakness, facial droop or speech loss: stroke until proven otherwise, and time the onset because treatment depends on it.",
-    "ar": "ضعف مفاجئ أو ميل في الوش أو فقد كلام: جلطة لحد ما يثبت العكس، وسجل وقت البداية لأن العلاج بيعتمد عليه."
+    "ar": "ضعف مفاجئ، أو انحراف في الوجه، أو فقدان القدرة على الكلام: اعتبرها جلطة دماغية حتى يثبت العكس، وسجّل وقت البداية لأن قرار العلاج يعتمد عليه."
    },
    {
     "en": "New back pain with saddle numbness, bladder retention or bilateral leg weakness: cauda equina, urgent referral the same day.",
-    "ar": "ألم ظهر جديد مع تنميل في منطقة السرج أو احتباس بول أو ضعف في الرجلين: ذيل الفرس، تحويل عاجل في نفس اليوم."
+    "ar": "ألم ظهر جديد مع خدر في منطقة السرج أو احتباس بول أو ضعف في الطرفين السفليين: اشتباه ذيل الفرس، وتحويل عاجل في اليوم نفسه."
    },
    {
     "en": "Pounding headache with sweating and high blood pressure in a spinal cord injury above T6: autonomic dysreflexia, find and remove the trigger now.",
-    "ar": "صداع شديد مع عرق وضغط عالي في إصابة حبل شوكي فوق T6: Autonomic dysreflexia، لازم تلاقي السبب وتشيله فورًا."
+    "ar": "صداع شديد مع تعرّق وارتفاع في ضغط الدم عند مصاب بإصابة حبل شوكي فوق T6: خلل المنعكسات اللاإرادي (Autonomic dysreflexia)، ابحث عن السبب وأزله فورًا."
    },
    {
     "en": "Falling vital capacity, breathlessness at rest or weak cough in Guillain-Barre or a high cord lesion: respiratory failure is coming, escalate.",
-    "ar": "نزول السعة الحيوية أو ضيق نفس في الراحة أو كحة ضعيفة في جيلان باري أو إصابة عالية: فشل تنفسي جاي، اتصعّد فورًا."
+    "ar": "انخفاض السعة الحيوية، أو ضيق نفس في الراحة، أو كحة ضعيفة عند مريض جيلان-باري أو إصابة شوكية عالية: فشل تنفسي وشيك، تصعيد فوري."
    },
    {
     "en": "First seizure, a seizure over five minutes, or repeated seizures without recovery: emergency, do not manage at home.",
-    "ar": "أول نوبة، أو نوبة أطول من خمس دقايق، أو نوبات متكررة من غير رجوع للوعي: طوارئ، متتعالجش في البيت."
+    "ar": "نوبة صرع أولى، أو نوبة تستمر أكثر من خمس دقائق، أو نوبات متكررة دون استعادة الوعي بينها: حالة طارئة، ولا تُدار في المنزل."
    },
    {
     "en": "Progressive weakness with muscle wasting and fasciculation, or a sensory level on the trunk: needs a neurologist, not more exercise.",
-    "ar": "ضعف متزايد مع ضمور وفاسيكوليشن، أو مستوى حسي على الجذع: محتاج طبيب أعصاب، مش تمرين أكتر."
+    "ar": "ضعف متزايد مع ضمور عضلي وارتجاف ليفي (Fasciculation)، أو وجود مستوى حسي على الجذع: تحويل إلى طبيب أعصاب، وليس مزيدًا من التمرين."
    }
   ],
   "tabs": {
