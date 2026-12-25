@@ -393,7 +393,12 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               groupsInfo[layer.id] = shown
               if (group.visible) visible += shown
             }
-            return { groups: groupsInfo, visibleMeshes: visible, known: meshesById.size, camera: camera.position.toArray().map((v) => Number(v.toFixed(2))) }
+            const samples: string[] = []
+            groups.bones.traverse((child) => {
+              const mesh = child as import('three').Mesh
+              if (mesh.isMesh && samples.length < 5) samples.push(`${mesh.name}|${mesh.parent?.name ?? ''}|${mesh.parent?.parent?.name ?? ''}`)
+            })
+            return { groups: groupsInfo, visibleMeshes: visible, known: meshesById.size, samples, camera: camera.position.toArray().map((v) => Number(v.toFixed(2))) }
           },
           clearIsolation: () => {
             applyVisibility(visibleRef.current, null, sideRef.current)
