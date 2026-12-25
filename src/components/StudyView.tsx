@@ -4,7 +4,7 @@ import { LockedText } from '../i18n/termLock'
 import sampleStudy from '../data/sample-study.json'
 
 import { extractPdf, type ExtractedLecture, type PdfSection } from '../lib/pdf'
-import { explainLine, studySection, type SectionStudy } from '../lib/study'
+import { ALL_STUDY_PARTS, explainLine, studySection, type SectionStudy, type StudyPart } from '../lib/study'
 import { getKV, setKV, saveItem, uid } from '../lib/storage'
 import { triggerDownload } from '../lib/download'
 import { Card, DownloadIcon, EmptyState, PrimaryButton, SecondaryButton, SectionHeading, SparkIcon, UploadIcon, cx, inputClass } from './ui'
@@ -19,6 +19,18 @@ interface SavedLecture {
 
 const STORE_KEY = 'study.lectures'
 
+const PART_LABELS: Array<{ id: StudyPart; key: string }> = [
+  { id: 'summary', key: 'studySummary' },
+  { id: 'points', key: 'studyKeyPoints' },
+  { id: 'practical', key: 'studyPractical' },
+  { id: 'questions', key: 'studyQuestions' },
+  { id: 'exam', key: 'studyExam' },
+  { id: 'tables', key: 'studyTables' },
+  { id: 'cards', key: 'studyCards' },
+  { id: 'map', key: 'studyMap' },
+  { id: 'spoken', key: 'studySpoken' },
+]
+
 const sample = sampleStudy as unknown as SectionStudy & { _meta?: { note?: string } }
 
 type Tab = 'summary' | 'points' | 'practical' | 'questions' | 'exam' | 'tables' | 'cards' | 'map' | 'spoken'
@@ -31,6 +43,7 @@ export function StudyView() {
   const [studies, setStudies] = useState<Record<string, SectionStudy>>({})
   const [busy, setBusy] = useState<string>('')
   const [progress, setProgress] = useState<string>('')
+  const [parts, setParts] = useState<StudyPart[]>(ALL_STUDY_PARTS)
   const [error, setError] = useState('')
   const [tab, setTab] = useState<Tab>('summary')
   const [openSection, setOpenSection] = useState<string>('')
@@ -109,6 +122,7 @@ export function StudyView() {
       setProgress(`${position + 1}/${targets.length}`)
       try {
         const result = await studySection(section as PdfSection, lecture.title, {
+          parts,
           onProgress: (step) => {
             const parts = step.parts > 1 ? ` · ${step.part}/${step.parts}` : ''
             const retry = step.retrying ? ` · ${t('studyRetrying')}` : ''
@@ -261,8 +275,48 @@ export function StudyView() {
                 )
               })}
             </ul>
-            <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3">
-              <PrimaryButton className="!min-h-0 !py-1.5 text-[12px]" onClick={generate} disabled={Boolean(busy)}>
+            <div className="mt-3 border-t border-line pt-3">
+              <p className="text-[11px] font-semibold text-muted">{t('studyPickOutputs')}</p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setParts(parts.length === ALL_STUDY_PARTS.length ? ['summary'] : ALL_STUDY_PARTS)}
+                  className={cx(
+                    'rounded-full border px-2 py-0.5 text-[11px]',
+                    parts.length === ALL_STUDY_PARTS.length
+                      ? 'border-accent bg-accentsoft text-accent'
+                      : 'border-line text-inksoft hover:border-accent',
+                  )}
+                >
+                  {t('studyEverything')}
+                </button>
+                {PART_LABELS.map((item) => {
+                  const on = parts.includes(item.id)
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() =>
+                        setParts((current) => {
+                          const next = current.includes(item.id)
+                            ? current.filter((id) => id !== item.id)
+                            : [...current, item.id]
+                          return next.length ? next : ['summary']
+                        })
+                      }
+                      className={cx(
+                        'rounded-full border px-2 py-0.5 text-[11px]',
+                        on && parts.length !== ALL_STUDY_PARTS.length
+                          ? 'border-accent bg-accentsoft text-accent'
+                          : 'border-line text-inksoft hover:border-accent',
+                      )}
+                    >
+                      {t(item.key as never)}
+                    </button>
+                  )
+                })}
+              </div>
+              <PrimaryButton className="mt-2 !min-h-0 !py-1.5 text-[12px]" onClick={generate} disabled={Boolean(busy)}>
                 <SparkIcon className="h-4 w-4" /> {busy ? `${t('studyWorking')} ${progress}`.trim() : t('studyGenerate')}
               </PrimaryButton>
             </div>

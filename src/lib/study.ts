@@ -80,17 +80,22 @@ export function buildUserPrompt(
   lectureTitle: string,
   questionCount: number,
   part: { index: number; count: number; text: string } = { index: 1, count: 1, text: section.text },
+  parts: StudyPart[] = ALL_STUDY_PARTS,
 ): string {
   const partNote =
     part.count > 1
       ? `This is part ${part.index} of ${part.count} of the section. Cover only what is in this part, and keep the pack compact: 3 questions, 5 key points, 3 practical points, 2 exam predictions, 1 table, 3 flashcards, 2 mind-map branches.`
       : ''
+  const wanted = parts.length && parts.length < ALL_STUDY_PARTS.length
+    ? `Fill only these keys, and leave the others out: ${parts.map((id) => PART_INSTRUCTION[id]).join(', ')}.`
+    : 'Fill every key in the JSON.'
   return `Lecture: ${lectureTitle}
 Section: ${section.title}
 Pages: ${section.pages.join(', ')}
 ${partNote}
+${wanted}
 
-Produce ${questionCount} multiple-choice questions with four options each.
+Produce ${questionCount} multiple-choice questions with four options each when questions are asked for.
 
 SECTION TEXT:
 ${part.text}`
@@ -245,6 +250,22 @@ export function parseStudyJson(raw: string): SectionStudy {
   }
 }
 
+export type StudyPart = 'summary' | 'points' | 'practical' | 'questions' | 'exam' | 'tables' | 'cards' | 'map' | 'spoken'
+
+export const ALL_STUDY_PARTS: StudyPart[] = ['summary', 'points', 'practical', 'questions', 'exam', 'tables', 'cards', 'map', 'spoken']
+
+const PART_INSTRUCTION: Record<StudyPart, string> = {
+  summary: 'summary',
+  points: 'keyPoints',
+  practical: 'practical',
+  questions: 'questions',
+  exam: 'examPrediction',
+  tables: 'tables',
+  cards: 'flashcards',
+  map: 'mindMap',
+  spoken: 'spokenSummary',
+}
+
 export interface StudyProgress {
   part: number
   parts: number
@@ -257,19 +278,25 @@ export async function studySection(
   options: {
     questionCount?: number
     signal?: AbortSignal
+    parts?: StudyPart[]
     onProgress?: (progress: StudyProgress) => void
   } = {},
 ): Promise<StudyResult> {
   if (!hasModel()) throw new Error('No model key saved on this device and no cloud proxy configured')
   const chunks = chunkSectionText(section.text)
-  const parts: SectionStudy[] = []
+  const wanted = options.parts && options.parts.length ? options.parts : ALL_STUDY_PARTS
+  const answers: SectionStudy[] = new Array(chunks.length)
+  const done = { count: 0 }
   let usage: AiUsage = { model: 'proxy' }
-  for (const [index, text] of chunks.entries()) {
+  const runPart = async (index: number) => {
+    const text = chunks[index]
     const part = { index: index + 1, count: chunks.length, text }
-    options.onProgress?.({ part: part.index, parts: part.count })
     const messages = [
       { role: 'system' as const, content: SYSTEM_PROMPT },
-      { role: 'user' as const, content: buildUserPrompt(section, lectureTitle, options.questionCount ?? 6, part) },
+      {
+        role: 'user' as const,
+        content: buildUserPrompt(section, lectureTitle, options.questionCount ?? 6, part, wanted),
+      },
     ]
     let attempt = 0
     let budget = part.count > 1 ? 6000 : 8000
@@ -281,7 +308,9 @@ export async function studySection(
           { maxTokens: budget, signal: options.signal },
         )
         usage = reply.usage
-        parts.push(parseStudyJson(reply.text))
+        answers[index] = parseStudyJson(reply.text)
+        done.count += 1
+        options.onProgress?.({ part: done.count, parts: part.count })
         break
       } catch (error) {
         attempt += 1
@@ -298,11 +327,24 @@ export async function studySection(
           budget = Math.min(budget * 2, 16000)
           prompt = `${messages[1].content}\n\nReturn only the JSON object. No commentary, no reasoning, keep every field short.`
         }
-        options.onProgress?.({ part: part.index, parts: part.count, retrying: true })
+        options.onProgress?.({ part: done.count + 1, parts: part.count, retrying: true })
       }
     }
   }
-  return { sectionId: section.id, title: section.title, study: mergeStudies(section, parts), usage }
+
+  // Two parts at a time: the wait is the model thinking, so overlapping two
+  // calls roughly halves it without hammering the proxy.
+  let next = 0
+  const workers = Array.from({ length: Math.min(2, chunks.length) }, async () => {
+    for (;;) {
+      const index = next
+      next += 1
+      if (index >= chunks.length) return
+      await runPart(index)
+    }
+  })
+  await Promise.all(workers)
+  return { sectionId: section.id, title: section.title, study: mergeStudies(section, answers.filter(Boolean)), usage }
 }
 
 const EXPLAIN_PROMPT = `You explain one line of a physical therapy lecture to a 5th-year PT student.
