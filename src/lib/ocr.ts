@@ -90,6 +90,8 @@ export async function ocrPdf(
     workerPath: `${base}worker.min.js`,
     corePath: base,
     langPath: `${base}lang`,
+    // The trained data we ship is uncompressed, so do not ask for .gz files.
+    gzip: false,
     cacheMethod: 'none',
   })
 
