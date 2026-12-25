@@ -125,9 +125,9 @@ function Shell() {
       />
       <SyncBanner />
       <div className="relative flex min-h-0 flex-1">
-        <LeftRail route={route} onNavigate={navigate} />
+        {route.view === 'home' ? null : <LeftRail route={route} onNavigate={navigate} />}
         <main className="min-h-0 min-w-0 flex-1 overflow-y-auto scroll-area">{view}</main>
-        <RightPanel route={route} onNavigate={navigate} />
+        {route.view === 'home' ? null : <RightPanel route={route} onNavigate={navigate} />}
       </div>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onNavigate={navigate} />
     </div>

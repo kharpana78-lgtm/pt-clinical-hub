@@ -47,8 +47,8 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
         }
 
   return (
-    <section className="relative isolate min-h-[calc(100vh-64px)] overflow-hidden bg-[#0a0b0d] text-white">
-      <div className="mx-auto grid h-[calc(100vh-64px)] w-full max-w-[1440px] grid-cols-1 lg:grid-cols-12">
+    <section className="relative isolate flex h-full min-h-0 flex-col overflow-hidden bg-[#0a0b0d] text-white">
+      <div className="mx-auto grid min-h-0 w-full max-w-[1440px] flex-1 grid-cols-1 lg:grid-cols-12">
         <div className="order-2 flex flex-col justify-center px-5 pb-8 pt-2 sm:px-8 lg:order-1 lg:col-span-5 lg:pb-16 lg:pt-0 lg:ps-12">
           <p className="text-[12px] uppercase tracking-[0.08em] text-white/60">{copy.eyebrow}</p>
           <h1 className="mt-4 text-[42px] font-medium leading-[1.15] tracking-tight sm:text-[52px] lg:text-[68px]">
@@ -84,8 +84,8 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 px-5 pb-5 sm:px-8 lg:ps-12">
-        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
+      <div className="relative z-10 flex shrink-0 flex-col gap-2 px-5 pb-5 pt-2 sm:px-8 lg:ps-12">
+        <div className="flex flex-wrap items-center gap-1.5">
           {SCENE_LAYERS.map((item) => (
             <button
               key={item}
