@@ -85,6 +85,7 @@ export function StudyView() {
     }
     await persist(created)
     setPending(null)
+    setSelected(Object.fromEntries(created.sections.map((section) => [section.id, true])))
     setOpenSection(created.sections[0]?.id ?? '')
     setStudies({})
     await saveItem({
@@ -99,7 +100,8 @@ export function StudyView() {
     if (!lecture) return
     setError('')
     const chosen = lecture.sections.filter((s) => selected[s.id])
-    for (const section of chosen) {
+    const targets = chosen.length ? chosen : lecture.sections.filter((s) => s.id === openSection)
+    for (const section of targets) {
       setBusy(section.id)
       try {
         const result = await studySection(section as PdfSection, lecture.title)
