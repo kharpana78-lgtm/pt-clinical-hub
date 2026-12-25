@@ -4,11 +4,11 @@ type Pair = { en: string; ar: string }
 
 export const S = {
   appName: { en: 'علاج مش طبيعي', ar: 'علاج مش طبيعي' },
-  appTagline: { en: 'Physical therapy, region by region', ar: 'ست مناطق، وكل حاجة لها مصدر' },
+  appTagline: { en: 'Physical therapy, region by region', ar: 'ست مناطق والجهاز العصبي، وكل حاجة لها مصدر' },
   homeHeadline: { en: 'Study a lecture, examine a joint, read the evidence.', ar: 'ذاكر محاضرة، افحص مفصل، واقرا الدليل.' },
   homeSub: {
-    en: 'A physical therapy hub built around six regions. Every region carries anatomy, biomechanics, special tests with how to perform them, imaging, pathology and rehab, each block tied to a source you can open.',
-    ar: 'مركز علاج طبيعي مبني على ست مناطق. كل منطقة فيها التشريح والبايوميكانيكس والاختبارات الخاصة بطريقة أدائها والتصوير والأمراض والتأهيل، وكل جزء مربوط بمصدر تقدر تفتحه.',
+    en: 'A physical therapy hub built around six regions and a full neurology section. Every region carries anatomy, biomechanics, special tests with how to perform them, imaging, pathology and rehab, and neurology adds the examination, the levels, the lesions and the red flags, each block tied to a source you can open.',
+    ar: 'مركز علاج طبيعي مبني على ست مناطق وقسم كامل للجهاز العصبي. كل منطقة فيها التشريح والبايوميكانيكس والاختبارات الخاصة بطريقة أدائها والتصوير والأمراض والتأهيل، والجهاز العصبي بيضيف الفحص والمستويات والإصابات وعلامات الخطر، وكل جزء مربوط بمصدر تقدر تفتحه.',
   },
   homeStudyTitle: { en: 'Study a lecture', ar: 'ذاكر محاضرة' },
   homeStudyBody: { en: 'Upload a lecture PDF and get a summary, questions with reasons, an exam prediction, tables, cards, a mind map and a spoken summary.', ar: 'ارفع محاضرة PDF وهات ملخص وأسئلة بأسبابها وتوقع امتحان وجداول وكروت وخريطة ذهنية وملخص صوتي.' },
