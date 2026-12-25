@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 export default tseslint.config(
   // src/backend is the optional backend module: it has its own strict
   // tsconfig (tsconfig.backend.json) and its own runtime test suite.
-  { ignores: ['dist', 'dist-single', 'node_modules', 'coverage', 'src/backend', 'src/security', 'src/server', 'functions', 'tests', '.test-build'] },
+  { ignores: ['dist', 'dist-single', 'node_modules', 'coverage', 'docs', 'site', 'public', 'src/backend', 'src/security', 'src/server', 'functions', 'tests', '.test-build'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

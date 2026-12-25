@@ -1,0 +1,223 @@
+{
+ "Deltoid": {
+  "origin": [
+   "Lateral third of the clavicle",
+   "Acromion",
+   "Spine of the scapula"
+  ],
+  "insertion": [
+   "Deltoid tuberosity of the humerus"
+  ],
+  "action": [
+   "Anterior part: flexion and internal rotation",
+   "Middle part: abduction to 90 degrees",
+   "Posterior part: extension and external rotation"
+  ],
+  "nerve": "Axillary nerve (C5, C6)"
+ },
+ "Supraspinatus": {
+  "origin": [
+   "Supraspinous fossa of the scapula"
+  ],
+  "insertion": [
+   "Superior facet of the greater tubercle of the humerus"
+  ],
+  "action": [
+   "Initiates the first 15 degrees of abduction",
+   "Compresses the humeral head into the glenoid"
+  ],
+  "nerve": "Suprascapular nerve (C5, C6)"
+ },
+ "Infraspinatus": {
+  "origin": [
+   "Infraspinous fossa of the scapula"
+  ],
+  "insertion": [
+   "Middle facet of the greater tubercle of the humerus"
+  ],
+  "action": [
+   "External rotation of the shoulder",
+   "Posterior stability of the glenohumeral joint"
+  ],
+  "nerve": "Suprascapular nerve (C5, C6)"
+ },
+ "Teres minor": {
+  "origin": [
+   "Upper two-thirds of the lateral border of the scapula"
+  ],
+  "insertion": [
+   "Inferior facet of the greater tubercle of the humerus"
+  ],
+  "action": [
+   "External rotation",
+   "Weak adduction"
+  ],
+  "nerve": "Axillary nerve (C5, C6)"
+ },
+ "Subscapularis": {
+  "origin": [
+   "Subscapular fossa"
+  ],
+  "insertion": [
+   "Lesser tubercle of the humerus"
+  ],
+  "action": [
+   "Internal rotation",
+   "Anterior stability of the glenohumeral joint"
+  ],
+  "nerve": "Upper and lower subscapular nerves (C5-C7)"
+ },
+ "Biceps brachii": {
+  "origin": [
+   "Long head: supraglenoid tubercle",
+   "Short head: coracoid process"
+  ],
+  "insertion": [
+   "Radial tuberosity and the bicipital aponeurosis"
+  ],
+  "action": [
+   "Elbow flexion",
+   "Supination",
+   "Weak shoulder flexion"
+  ],
+  "nerve": "Musculocutaneous nerve (C5, C6)"
+ },
+ "Triceps brachii": {
+  "origin": [
+   "Long head: infraglenoid tubercle",
+   "Lateral head: posterior humerus above the radial groove",
+   "Medial head: posterior humerus below the radial groove"
+  ],
+  "insertion": [
+   "Olecranon of the ulna"
+  ],
+  "action": [
+   "Elbow extension",
+   "Long head assists shoulder extension and adduction"
+  ],
+  "nerve": "Radial nerve (C6-C8)"
+ },
+ "Trapezius": {
+  "origin": [
+   "Occipital protuberance",
+   "Nuchal ligament",
+   "Spinous processes C7-T12"
+  ],
+  "insertion": [
+   "Lateral clavicle",
+   "Acromion",
+   "Spine of the scapula"
+  ],
+  "action": [
+   "Upper fibres elevate the scapula",
+   "Middle fibres retract",
+   "Lower fibres depress and upwardly rotate"
+  ],
+  "nerve": "Spinal accessory nerve (XI) with C3-C4 proprioception"
+ },
+ "Serratus anterior": {
+  "origin": [
+   "Lateral surfaces of ribs 1-8"
+  ],
+  "insertion": [
+   "Anterior medial border of the scapula"
+  ],
+  "action": [
+   "Protracts the scapula",
+   "Upwardly rotates and holds the medial border against the thorax"
+  ],
+  "nerve": "Long thoracic nerve (C5-C7)"
+ },
+ "Rhomboid major": {
+  "origin": [
+   "Spinous processes T2-T5"
+  ],
+  "insertion": [
+   "Medial border of the scapula below the spine"
+  ],
+  "action": [
+   "Retracts and downwardly rotates the scapula"
+  ],
+  "nerve": "Dorsal scapular nerve (C4, C5)"
+ },
+ "Rhomboid minor": {
+  "origin": [
+   "Spinous processes C7-T1"
+  ],
+  "insertion": [
+   "Medial border of the scapula at the root of the spine"
+  ],
+  "action": [
+   "Retracts and downwardly rotates the scapula"
+  ],
+  "nerve": "Dorsal scapular nerve (C4, C5)"
+ },
+ "Pectoralis major": {
+  "origin": [
+   "Clavicular head: medial clavicle",
+   "Sternal head: sternum and upper six costal cartilages"
+  ],
+  "insertion": [
+   "Lateral lip of the intertubercular groove of the humerus"
+  ],
+  "action": [
+   "Adduction and internal rotation",
+   "Clavicular head flexes the shoulder"
+  ],
+  "nerve": "Lateral and medial pectoral nerves (C5-T1)"
+ },
+ "Pectoralis minor": {
+  "origin": [
+   "Ribs 3-5 near their costal cartilages"
+  ],
+  "insertion": [
+   "Coracoid process of the scapula"
+  ],
+  "action": [
+   "Draws the scapula anteriorly and inferiorly",
+   "Accessory muscle of inspiration"
+  ],
+  "nerve": "Medial pectoral nerve (C8, T1)"
+ },
+ "Latissimus dorsi": {
+  "origin": [
+   "Spinous processes T7-L5",
+   "Thoracolumbar fascia",
+   "Iliac crest",
+   "Lower ribs"
+  ],
+  "insertion": [
+   "Floor of the intertubercular groove of the humerus"
+  ],
+  "action": [
+   "Extension, adduction and internal rotation of the shoulder"
+  ],
+  "nerve": "Thoracodorsal nerve (C6-C8)"
+ },
+ "Levator scapulae": {
+  "origin": [
+   "Transverse processes C1-C4"
+  ],
+  "insertion": [
+   "Superior medial border of the scapula"
+  ],
+  "action": [
+   "Elevates and downwardly rotates the scapula",
+   "Side-bends the neck"
+  ],
+  "nerve": "Dorsal scapular nerve (C5) and C3-C4 branches"
+ },
+ "Biceps": {
+  "origin": [
+   "Long head: supraglenoid tubercle",
+   "Short head: coracoid process"
+  ],
+  "insertion": [
+   "Radial tuberosity"
+  ],
+  "action": [
+   "Elbow flexion and supination"
+  ],
+  "nerve": "Musculocutaneous nerve (C5, C6)"
+ }
+}

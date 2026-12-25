@@ -1,0 +1,81 @@
+/**
+ * 3D anatomy: open meshes, open licence.
+ *
+ * Geometry: Z-Anatomy-derived glTF exports (bones, muscles, ligaments), one node
+ * per structure named `ta2-<TA2 id>.<side>`. Licence CC BY-SA 4.0, with the
+ * BodyParts3D and NIH 3D notices kept in public/anatomy/credits.json and shown
+ * in the viewer. Names come from Terminologia Anatomica 2.
+ */
+import names from '../data/anatomy-names.json'
+
+export type Layer = 'bones' | 'muscles' | 'ligaments'
+
+export interface StructureInfo {
+  id: string
+  side: 'left' | 'right' | 'median'
+  layer: Layer
+  name: string
+  latin: string
+}
+
+const NAMES = names as Record<string, { en: string; la: string }>
+
+export function parseNodeName(nodeName: string, layer: Layer): StructureInfo | null {
+  const match = /^ta2-(.+)\.(m|l|r)$/.exec(nodeName)
+  if (!match) return null
+  const id = match[1]
+  const side = match[2] === 'l' ? 'left' : match[2] === 'r' ? 'right' : 'median'
+  const entry = NAMES[id]
+  return {
+    id,
+    side,
+    layer,
+    name: entry?.en ?? `Structure ${id}`,
+    latin: entry?.la ?? '',
+  }
+}
+
+export function oppositeSide(side: StructureInfo['side']): StructureInfo['side'] {
+  if (side === 'left') return 'right'
+  if (side === 'right') return 'left'
+  return 'median'
+}
+
+export interface MuscleDetail {
+  origin: string[]
+  insertion: string[]
+  action: string[]
+  nerve: string
+}
+
+const NORMALISE = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/\bmuscle\b/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+let muscleTable: Record<string, MuscleDetail> | null = null
+
+export async function loadMuscleDetails(): Promise<Record<string, MuscleDetail>> {
+  if (muscleTable) return muscleTable
+  const module = await import('../data/muscles.json')
+  const raw = module.default as Record<string, MuscleDetail>
+  muscleTable = Object.fromEntries(Object.entries(raw).map(([key, value]) => [NORMALISE(key), value]))
+  return muscleTable
+}
+
+export function lookupMuscle(table: Record<string, MuscleDetail>, name: string): MuscleDetail | null {
+  return table[NORMALISE(name)] ?? null
+}
+
+export const ANATOMY_ATTRIBUTION = {
+  licence: 'CC BY-SA 4.0',
+  licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  sources: [
+    'Z-Anatomy, the libre 3D atlas of anatomy (Gauthier Kervyn, Marcin Zielinski), CC BY-SA 4.0. Models modified.',
+    'BodyParts3D, Database Center for Life Science, CC BY-SA 2.1 Japan. Models modified.',
+    'NIH 3D, Human Skeleton series by My Segmenter, CC BY 4.0. Meshes registered and modified.',
+  ],
+  names: 'Terminologia Anatomica 2',
+} as const

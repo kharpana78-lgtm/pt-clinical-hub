@@ -15,6 +15,7 @@ import { QuizView } from './components/QuizView'
 import { LibraryView } from './components/LibraryView'
 import { CaseView } from './components/CaseView'
 import { StudyView } from './components/StudyView'
+import { Anatomy3D } from './components/Anatomy3D'
 
 function initialTheme(): 'light' | 'dark' {
   try {
@@ -93,6 +94,12 @@ function Shell() {
         return <LibraryView />
       case 'study':
         return <StudyView />
+      case 'anatomy3d':
+        return (
+          <div className="h-full px-3 py-3">
+            <Anatomy3D />
+          </div>
+        )
       case 'case':
         return <CaseView route={route} onNavigate={navigate} />
       default:
