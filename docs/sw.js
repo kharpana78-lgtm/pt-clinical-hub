@@ -1,16 +1,24 @@
 /*
- * Offline shell for PT Clinical Hub.
+ * Offline shell for PT Clinical Hub, versioned per build.
  *
- * Navigation is network-first: when the device is online the newest document is
- * always what loads, so a deploy is picked up on the next open. The cached copy
- * is only used when the network fails, which is the offline case the cache
- * exists for. Icons and the manifest use stale-while-revalidate, where a stale
- * copy cannot hide a change to the app itself.
+ * The registration passes the build id in the query string (sw.js?v=<build>),
+ * so every deploy is a different worker: it installs beside the old one, takes
+ * over immediately (skipWaiting plus clients.claim), and its cache name carries
+ * the same build id, so activating it drops every cache from earlier builds.
  *
- * Everything else - Supabase, PubMed, Europe PMC, PEDro - goes straight to the
- * network and is never cached.
+ * Navigation is network-first and the network request is made with
+ * cache: 'no-store'. GitHub Pages lets a browser hold index.html for ten
+ * minutes, and a network-first fetch would otherwise be answered from that HTTP
+ * cache, which is how a deploy used to stay invisible. Bypassing it means the
+ * newest document is what loads whenever the device is online; the cached copy
+ * is only for the offline case the cache exists for.
+ *
+ * Icons and the manifest use stale-while-revalidate. Everything else - the
+ * hashed build assets, Supabase, PubMed, Europe PMC, PEDro - goes straight to
+ * the network and is never cached.
  */
-const CACHE = 'hub-shell-v2'
+const VERSION = new URL(self.location.href).searchParams.get('v') || 'dev'
+const CACHE = `hub-shell-${VERSION}`
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png']
 const SHELL_PATHS = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png']
 
@@ -18,8 +26,11 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
-      .catch(() => undefined)
+      .then((cache) =>
+        // cache: 'reload' keeps the HTTP cache from filling the shell with an
+        // index.html from before this deploy.
+        Promise.all(SHELL.map((path) => cache.add(new Request(path, { cache: 'reload' })).catch(() => undefined))),
+      )
       .then(() => self.skipWaiting()),
   )
 })
@@ -33,6 +44,10 @@ self.addEventListener('activate', (event) => {
   )
 })
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting()
+})
+
 self.addEventListener('fetch', (event) => {
   const request = event.request
   if (request.method !== 'GET') return
@@ -44,7 +59,7 @@ self.addEventListener('fetch', (event) => {
       (async () => {
         const cache = await caches.open(CACHE)
         try {
-          const response = await fetch(request)
+          const response = await fetch(request.url, { cache: 'no-store', credentials: 'same-origin' })
           if (response.ok) await cache.put('./index.html', response.clone())
           return response
         } catch {
