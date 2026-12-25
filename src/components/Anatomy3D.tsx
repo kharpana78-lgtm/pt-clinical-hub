@@ -390,6 +390,9 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             scene.updateMatrixWorld(true)
             const bounds = new THREE.Box3()
             for (const mesh of meshes) {
+              // Only what the reader can see: the median twin of a sided muscle
+              // is in this list but hidden, and its box stretched the frame wide.
+              if (!mesh.visible) continue
               if (!mesh.geometry) continue
               if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
               const box = mesh.geometry.boundingBox?.clone()
@@ -398,12 +401,17 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               bounds.union(box)
             }
             if (bounds.isEmpty()) return
-            const sphere = bounds.getBoundingSphere(new THREE.Sphere())
-            const radius = Math.max(sphere.radius, 0.01)
+            const size = bounds.getSize(new THREE.Vector3())
+            const centre = bounds.getCenter(new THREE.Vector3())
+            const radius = Math.max(size.length() / 2, 0.01)
             const vertical = (camera.fov * Math.PI) / 360
-            const horizontal = Math.atan(Math.tan(vertical) * camera.aspect)
-            const distance = (radius / Math.sin(Math.min(vertical, horizontal))) * 1.15
-            const target = new THREE.Vector3(sphere.center.x, sphere.center.y, sphere.center.z + distance)
+            // Fit the box, not a sphere around it: the tall thin shapes of a
+            // limb leave most of a sphere empty and the frame reads as too far.
+            const halfHeight = Math.max(size.y / 2, 0.01)
+            const halfWidth = Math.max(size.x / 2, 0.01) / Math.max(camera.aspect, 0.2)
+            const distance = (Math.max(halfHeight, halfWidth) / Math.tan(vertical)) * 1.08
+            const sphere = { center: centre }
+            const target = new THREE.Vector3(centre.x, centre.y, centre.z + distance)
             camera.near = Math.max(0.002, radius / 200)
             camera.far = Math.max(distance * 40, radius * 200)
             camera.updateProjectionMatrix()
