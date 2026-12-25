@@ -7,8 +7,8 @@
         "ar": "الحالة 1: رياضي فوق الرأس مع ألم ليلي"
       },
       "summary": {
-        "en": "A 52-year-old recreational swimmer with six weeks of lateral shoulder pain, night pain and weakness lifting a bag. Placeholder case for the prototype.",
-        "ar": "مريض 52 عاماً يسبح للترفيه، يشكو منذ ستة أسابيع من ألم جانبي في الكتف وألم ليلي وضعف عند رفع حقيبة. حالة تجريبية للنموذج."
+        "en": "A 52-year-old recreational swimmer with six weeks of lateral shoulder pain, night pain and weakness lifting a bag.",
+        "ar": "مريض 52 عاماً يسبح للترفيه، يشكو منذ ستة أسابيع من ألم جانبي في الكتف وألم ليلي وضعف عند رفع حقيبة."
       },
       "steps": [
         {
@@ -310,8 +310,8 @@
         "ar": "الحالة 2: ألم ركبة في مريض 60 عاماً"
       },
       "summary": {
-        "en": "Six months of medial knee pain, morning stiffness under 30 minutes, pain on stairs. Placeholder case for the prototype.",
-        "ar": "ستة أشهر من ألم داخلي في الركبة مع تيبس صباحي أقل من 30 دقيقة وألم عند صعود السلم. حالة تجريبية للنموذج."
+        "en": "Six months of medial knee pain, morning stiffness under 30 minutes, pain on stairs.",
+        "ar": "ستة أشهر من ألم داخلي في الركبة مع تيبس صباحي أقل من 30 دقيقة وألم عند صعود السلم."
       },
       "steps": [
         {

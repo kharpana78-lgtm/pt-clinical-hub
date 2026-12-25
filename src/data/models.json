@@ -4,8 +4,8 @@
     "title": { "en": "Glenohumeral joint and capsule", "ar": "المفصل الحقاني العضدي والمحفظة" },
     "region": "shoulder",
     "note": {
-      "en": "3D viewer placeholder. The model slot is wired so a WebGL viewer can drop in without changing the data layer.",
-      "ar": "مكان عارض ثلاثي الأبعاد. الواجهة مهيأة لإضافة عارض WebGL دون تغيير طبقة البيانات."
+      "en": "Open the 3D viewer, turn the bones layer on and the muscles off, and rotate the shoulder to see the head, glenoid and capsule from every side.",
+      "ar": "افتح التشريح الثلاثي الأبعاد، شغّل طبقة العظام واقفل العضلات، ولف الكتف عشان تشوف الرأس والحق والكبسولة من كل ناحية."
     }
   },
   {
@@ -13,8 +13,8 @@
     "title": { "en": "Rotator cuff attachments", "ar": "ارتباطات الكفة المدورة" },
     "region": "shoulder",
     "note": {
-      "en": "3D viewer placeholder. Intended to highlight the four tendon footprints.",
-      "ar": "مكان عارض ثلاثي الأبعاد. الهدف إبراز مواقع الأوتار الأربعة."
+      "en": "In the 3D viewer, isolate the muscles layer and tap each cuff muscle to read its origin, insertion, action and nerve against the bone it moves.",
+      "ar": "في التشريح الثلاثي الأبعاد، اعزل طبقة العضلات واضغط على كل عضلة من عضلات الكفة تقرا الـ origin والـ insertion والـ action والـ nerve قصاد العظمة اللي بتحركها."
     }
   },
   {
@@ -22,8 +22,8 @@
     "title": { "en": "Scapular planes of motion", "ar": "مستويات حركة اللوح" },
     "region": "shoulder",
     "note": {
-      "en": "3D viewer placeholder. Intended to animate upward rotation and posterior tilt.",
-      "ar": "مكان عارض ثلاثي الأبعاد. الهدف تحريك الدوران العلوي والإمالة الخلفية."
+      "en": "Trace the scapula in the 3D viewer while you read the scapulohumeral rhythm blocks, so upward rotation and posterior tilt have a shape to sit on.",
+      "ar": "تابع اللوح في التشريح الثلاثي الأبعاد وانت بتقرا أجزاء الـ scapulohumeral rhythm، عشان الدوران العلوي والإمالة الخلفية يبقى لهم شكل تشوفه."
     }
   }
 ]

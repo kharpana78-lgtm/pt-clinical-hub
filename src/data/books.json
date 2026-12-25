@@ -1,9 +1,12 @@
 [
   {
     "id": "book-shoulder-exam",
-    "title": { "en": "Shoulder examination sequence", "ar": "تسلسل فحص الكتف" },
-    "authors": "Sample chapter (placeholder)",
-    "year": "2022",
+    "title": {
+      "en": "Shoulder examination sequence",
+      "ar": "تسلسل فحص الكتف"
+    },
+    "authors": "PT Clinical Hub note",
+    "year": "",
     "region": "shoulder",
     "summary": {
       "en": "Observation, active ROM, passive ROM, resisted testing, then special tests. Special tests only refine a hypothesis built from the history.",
@@ -12,9 +15,12 @@
   },
   {
     "id": "book-rotator-cuff",
-    "title": { "en": "Rotator cuff loading progression", "ar": "تدرج تحميل الكفة المدورة" },
-    "authors": "Sample chapter (placeholder)",
-    "year": "2021",
+    "title": {
+      "en": "Rotator cuff loading progression",
+      "ar": "تدرج تحميل الكفة المدورة"
+    },
+    "authors": "PT Clinical Hub note",
+    "year": "",
     "region": "shoulder",
     "summary": {
       "en": "Isometric, then heavy slow resistance, then power. Pain monitored with a 0-10 NPRS and a 24-hour flare-up rule.",
@@ -23,9 +29,12 @@
   },
   {
     "id": "book-shoulder-imaging",
-    "title": { "en": "Reading a shoulder MRI report", "ar": "قراءة تقرير MRI للكتف" },
-    "authors": "Sample chapter (placeholder)",
-    "year": "2023",
+    "title": {
+      "en": "Reading a shoulder MRI report",
+      "ar": "قراءة تقرير MRI للكتف"
+    },
+    "authors": "PT Clinical Hub note",
+    "year": "",
     "region": "shoulder",
     "summary": {
       "en": "Tendon signal, tear thickness, retraction, muscle fatty infiltration, and Labrum. Correlate every finding with strength and irritability.",
@@ -34,9 +43,12 @@
   },
   {
     "id": "book-case-reasoning",
-    "title": { "en": "Clinical reasoning in shoulder pain", "ar": "الاستدلال السريري في ألم الكتف" },
-    "authors": "Sample chapter (placeholder)",
-    "year": "2020",
+    "title": {
+      "en": "Clinical reasoning in shoulder pain",
+      "ar": "الاستدلال السريري في ألم الكتف"
+    },
+    "authors": "PT Clinical Hub note",
+    "year": "",
     "region": "shoulder",
     "summary": {
       "en": "Irritability, stage of healing and psychosocial factors decide the plan more than the diagnostic label does.",
