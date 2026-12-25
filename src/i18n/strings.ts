@@ -4,7 +4,7 @@ type Pair = { en: string; ar: string }
 
 export const S = {
   appName: { en: 'علاج مش طبيعي', ar: 'علاج مش طبيعي' },
-  appTagline: { en: 'Physical therapy, region by region', ar: 'ست مناطق والجهاز العصبي، وكل حاجة لها مصدر' },
+  appTagline: { en: 'Physical therapy, region by region', ar: 'ست مناطق والجهاز العصبي، والمصدر مذكور مع كل بلوك' },
   homeHeadline: { en: 'Study a lecture, examine a joint, read the evidence.', ar: 'ذاكر محاضرة، افحص مفصل، واقرا الدليل.' },
   homeSub: {
     en: 'A physical therapy hub built around six regions and a full neurology section. Every region carries anatomy, biomechanics, special tests with how to perform them, imaging, pathology and rehab, and neurology adds the examination, the levels, the lesions and the red flags, each block tied to a source you can open.',
