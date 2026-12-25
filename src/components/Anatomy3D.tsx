@@ -165,6 +165,9 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             if (material && 'roughness' in material) {
               material.roughness = 0.85
               material.metalness = 0
+              // Bone is warm ivory, not white: on a black stage pure white reads as
+              // a plastic model, and the warmth is most of what sells the material.
+              if (variant === 'hero' && layer === 'bones') material.color = new THREE.Color(0xf2e8d5)
             }
           })
           groups[layer].add(gltf.scene)
@@ -192,8 +195,8 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
         const fitDistance = Math.max(size.y, size.x) / (2 * Math.tan((camera.fov * Math.PI) / 360))
         // The stage crops at the feet, never at the head: aim above centre and come
         // in closer, so the skull keeps a margin and the body runs past the bottom.
-        const zoom = variant === 'hero' ? 0.74 : 1.15
-        const lift = variant === 'hero' ? size.y * 0.1 : 0
+        const zoom = variant === 'hero' ? 0.62 : 1.15
+        const lift = variant === 'hero' ? size.y * 0.22 : 0
         camera.position.set(center.x, center.y + lift, center.z + fitDistance * zoom)
         camera.near = Math.max(0.01, fitDistance / 100)
         camera.far = fitDistance * 10

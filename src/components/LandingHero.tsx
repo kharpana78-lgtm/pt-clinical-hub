@@ -35,16 +35,16 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
   const copy =
     lang === 'ar'
       ? {
-          eyebrow: `${structures.toLocaleString('ar-EG')} تركيب · ${sources.toLocaleString('ar-EG')} مصدرًا مفتوحًا`,
-          headline: ['شوف الجسم.', 'افتح المرجع.', 'ذاكر الحالة.'],
+          eyebrow: `${structures.toLocaleString('ar-EG')} تركيبًا · ${sources.toLocaleString('ar-EG')} بحثًا مفتوحًا`,
+          headline: ['شوف الجسم', 'افتح المرجع', 'ذاكر الحالة.'],
           sub: 'تشريح 3D، مراجع مفتوحة بمصادرها، وحزم مذاكرة من محاضراتك — في منصة واحدة.',
           primary: 'ابدأ بالتشريح',
           secondary: 'شوف حزمة مذاكرة',
           caption: 'اسحب للدوران · اضغط أي تركيب لعزله',
         }
       : {
-          eyebrow: `${structures.toLocaleString('en')} structures · ${sources} open sources`,
-          headline: ['See the body.', 'Open the source.', 'Study the case.'],
+          eyebrow: `${structures.toLocaleString('en')} structures · ${sources} open papers`,
+          headline: ['See the body', 'Open the source', 'Study the case.'],
           sub: '3D anatomy, open references with their sources, and study packs from your own lectures, in one place.',
           primary: 'Start with anatomy',
           secondary: 'See a study pack',
@@ -53,10 +53,11 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
 
   return (
     <section className="relative isolate flex h-full min-h-0 flex-col overflow-hidden bg-[#0a0b0d] text-white">
-      <div className="mx-auto grid min-h-0 w-full max-w-[1440px] flex-1 grid-cols-1 lg:grid-cols-12">
-        <div className="order-2 flex flex-col justify-center px-5 pb-8 pt-2 sm:px-8 lg:order-1 lg:col-span-5 lg:pb-16 lg:pt-0 lg:ps-12">
+      <div className="mx-auto grid min-h-0 w-full max-w-[1440px] flex-1 grid-cols-1 lg:grid-cols-12 lg:pe-[72px]">
+        <div className="order-2 flex flex-col justify-center px-5 pb-8 pt-2 sm:px-8 lg:order-1 lg:col-span-5 lg:pb-24 lg:pt-0 lg:ps-0">
+          <span className="mb-4 block h-[2px] w-10 bg-[#d14343]" aria-hidden="true" />
           <p className="text-[12px] uppercase tracking-[0.08em] text-white/60">{copy.eyebrow}</p>
-          <h1 className="mt-4 text-[38px] font-medium leading-[1.28] tracking-tight sm:text-[48px] lg:text-[64px]">
+          <h1 className="mt-4 text-[36px] font-medium leading-[1.28] tracking-tight sm:text-[46px] lg:text-[60px]">
             {copy.headline.map((line) => (
               <span key={line} className="block">
                 {line}
@@ -85,7 +86,8 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
         <div className="order-1 relative min-h-[46vh] lg:order-2 lg:col-span-7 lg:min-h-0">
           <div className="absolute inset-0 overflow-hidden">
             {/* A floor glow so the figure is standing on something, not floating. */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-[radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.13),rgba(255,255,255,0.03)_45%,transparent_72%)]" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-[radial-gradient(ellipse_at_bottom,rgba(0,0,0,0.85),rgba(0,0,0,0.35)_45%,transparent_75%)]" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[26%] bg-[radial-gradient(ellipse_60%_40%_at_50%_100%,rgba(255,255,255,0.10),transparent_70%)]" />
             <div className="absolute inset-0">
               <Anatomy3D variant="hero" layerOverride={layer} />
             </div>
@@ -93,7 +95,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 px-5 pb-5 sm:px-8 lg:w-[58.333%] lg:ps-12">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 px-5 pb-6 sm:px-8 lg:right-auto lg:w-[58.333%] lg:ps-[72px]">
         <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
           {SCENE_LAYERS.map((item) => (
             <button
