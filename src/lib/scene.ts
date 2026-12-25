@@ -8,7 +8,7 @@
  */
 import type { Layer } from './anatomy'
 
-const KEY = 'scene.layer'
+const KEY = 'scene.layer.v2'
 
 export const SCENE_LAYERS: Layer[] = ['bones', 'muscles', 'ligaments', 'vessels', 'nerves']
 

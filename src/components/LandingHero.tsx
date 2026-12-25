@@ -5,6 +5,8 @@ import type { Layer } from '../lib/anatomy'
 import { useLang } from '../i18n/LanguageProvider'
 import type { Route } from '../lib/router'
 import { cx } from './ui'
+import library from '../data/library.json'
+import anatomyIndex from '../data/structures.json'
 
 const LABEL: Record<Layer, { en: string; ar: string }> = {
   bones: { en: 'Bone', ar: 'العظم' },
@@ -22,6 +24,9 @@ const LABEL: Record<Layer, { en: string; ar: string }> = {
 export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void }) {
   const { lang } = useLang()
   const [layer, setLayer] = useState<Layer>(() => readSceneLayer())
+  // Proof numbers come from the real data files, never typed in.
+  const structures = Array.isArray(anatomyIndex) ? anatomyIndex.length : 0
+  const sources = (library as { sources?: unknown[] }).sources?.length ?? 0
 
   useEffect(() => {
     writeSceneLayer(layer)
@@ -30,7 +35,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
   const copy =
     lang === 'ar'
       ? {
-          eyebrow: '٣٢٥ تركيب · ١٠ مصادر مفتوحة',
+          eyebrow: `${structures.toLocaleString('ar-EG')} تركيب · ${sources} مصادر مفتوحة`,
           headline: ['شوف الجسم.', 'افتح المرجع.', 'ذاكر الحالة.'],
           sub: 'تشريح 3D، مراجع مفتوحة بمصادرها، وحزم مذاكرة من محاضراتك — في منصة واحدة.',
           primary: 'ابدأ بالتشريح',
@@ -38,7 +43,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
           caption: 'اسحب للدوران · اضغط أي تركيب لعزله',
         }
       : {
-          eyebrow: '325 structures · 10 open sources',
+          eyebrow: `${structures.toLocaleString('en')} structures · ${sources} open sources`,
           headline: ['See the body.', 'Open the source.', 'Study the case.'],
           sub: '3D anatomy, open references with their sources, and study packs from your own lectures, in one place.',
           primary: 'Start with anatomy',
