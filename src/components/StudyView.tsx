@@ -2,12 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLang } from '../i18n/LanguageProvider'
 import { LockedText } from '../i18n/termLock'
 import sampleStudy from '../data/sample-study.json'
-import { AI_PRESETS, hasModel, saveAiConfig } from '../lib/ai'
+
 import { extractPdf, type ExtractedLecture, type PdfSection } from '../lib/pdf'
 import { explainLine, studySection, type SectionStudy } from '../lib/study'
 import { getKV, setKV, saveItem, uid } from '../lib/storage'
 import { triggerDownload } from '../lib/download'
-import { Badge, Card, DownloadIcon, EmptyState, PrimaryButton, SecondaryButton, SectionHeading, SparkIcon, UploadIcon, cx, inputClass } from './ui'
+import { Card, DownloadIcon, EmptyState, PrimaryButton, SecondaryButton, SectionHeading, SparkIcon, UploadIcon, cx, inputClass } from './ui'
 
 interface SavedLecture {
   id: string
@@ -25,9 +25,6 @@ type Tab = 'summary' | 'points' | 'practical' | 'questions' | 'exam' | 'tables' 
 
 export function StudyView() {
   const { t, lang } = useLang()
-  const [keyReady, setKeyReady] = useState(hasModel)
-  const [keyDraft, setKeyDraft] = useState('')
-  const [presetId, setPresetId] = useState<string>(AI_PRESETS[0].id)
   const [lecture, setLecture] = useState<SavedLecture | null>(null)
   const [pending, setPending] = useState<ExtractedLecture | null>(null)
   const [selected, setSelected] = useState<Record<string, boolean>>({})
@@ -166,65 +163,29 @@ export function StudyView() {
           <h1 className="text-[22px] font-semibold text-ink">{t('studyTitle')}</h1>
           <p className="mt-1 max-w-[60ch] text-[13px] text-muted">{t('studyIntro')}</p>
         </div>
-        {keyReady ? <Badge tone="ok">{t('studyKeyOn')}</Badge> : <Badge tone="neutral">{t('studyKeyOff')}</Badge>}
       </div>
 
-      <details className="mt-4 rounded-xl2 border border-line bg-surface px-4 py-3">
-        <summary className="cursor-pointer text-[12.5px] font-semibold text-inksoft">{t('studyKeyTitle')}</summary>
-        <div className="pt-2">
-          <p className="mt-1 max-w-[70ch] text-[13px] text-muted">{t('studyKeyBody')}</p>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <select className={cx(inputClass, 'h-9 w-auto')} value={presetId} onChange={(e) => setPresetId(e.target.value)}>
-              {AI_PRESETS.map((preset) => (
-                <option key={preset.id} value={preset.id}>
-                  {preset.label} · {preset.model}
-                </option>
-              ))}
-            </select>
-            <input
-              className={cx(inputClass, 'h-9 min-w-[260px] flex-1')}
-              placeholder={t('studyKeyPlaceholder')}
-              value={keyDraft}
-              onChange={(e) => setKeyDraft(e.target.value)}
-            />
-            <PrimaryButton
-              className="!min-h-0 !py-1.5 text-[12px]"
-              disabled={!keyDraft.trim()}
-              onClick={() => {
-                const preset = AI_PRESETS.find((p) => p.id === presetId) ?? AI_PRESETS[0]
-                saveAiConfig({ key: keyDraft, baseUrl: preset.baseUrl, model: preset.model })
-                setKeyReady(true)
-                setKeyDraft('')
-              }}
-            >
-              {t('studyKeySave')}
-            </PrimaryButton>
-          </div>
-          <p className="mt-2 text-[11px] text-muted">{t('studyKeyNote')}</p>
-          <div className="mt-4 border-t border-line pt-3">
-            <p className="text-[12px] text-muted">{t('studySampleNote')}</p>
-            <SecondaryButton
-              className="mt-2 !min-h-0 !py-1.5 text-[12px]"
-              onClick={() => {
-                setLecture({
-                  id: 'sample',
-                  title: t('studySampleTitle'),
-                  createdAt: Date.now(),
-                  sections: [{ id: 's1', title: t('studySampleSection'), text: '', pages: [1] }],
-                  studies: { s1: sample },
-                })
-                setStudies({ s1: sample })
-                setOpenSection('s1')
-              }}
-            >
-              {t('studySampleOpen')}
-            </SecondaryButton>
-          </div>
-        </div>
-      </details>
+      <Card className="mt-4 flex flex-wrap items-center justify-between gap-2 p-3">
+        <p className="text-[12px] text-muted">{t('studySampleNote')}</p>
+        <SecondaryButton
+          className="!min-h-0 !py-1.5 text-[12px]"
+          onClick={() => {
+            setLecture({
+              id: 'sample',
+              title: t('studySampleTitle'),
+              createdAt: Date.now(),
+              sections: [{ id: 's1', title: t('studySampleSection'), text: '', pages: [1] }],
+              studies: { s1: sample },
+            })
+            setStudies({ s1: sample })
+            setOpenSection('s1')
+          }}
+        >
+          {t('studySampleOpen')}
+        </SecondaryButton>
+      </Card>
 
-      {hasModel() ? (
-        <Card className="mt-4 p-4">
+      <Card className="mt-4 p-4">
           <div className="flex flex-wrap items-center gap-3">
             <input
               ref={fileRef}
@@ -243,8 +204,7 @@ export function StudyView() {
             <span className="text-[12px] text-muted">{t('studyUploadHint')}</span>
           </div>
           {error ? <p className="mt-2 text-[12px] text-bad">{error}</p> : null}
-        </Card>
-      ) : null}
+      </Card>
 
       {pending ? (
         <Card className="mt-4 p-4">
