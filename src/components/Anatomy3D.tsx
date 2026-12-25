@@ -272,8 +272,45 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           setLayer: (layer, on) => {
             const next = { ...visibleRef.current, [layer]: on }
             visibleRef.current = next
-            applyVisibility(next, null, sideRef.current)
-            if (on) void ensureLayer(layer)
+            // A 240ms cross-fade instead of a hard swap: the camera and the
+            // selection stay where they were, so the layer change reads as the
+            // same body undressing, not as a different scene loading.
+            const group = groups[layer]
+            const fade = (from: number, to: number, done?: () => void) => {
+              const started = performance.now()
+              const step = () => {
+                const t = Math.min(1, (performance.now() - started) / 240)
+                const value = from + (to - from) * t
+                group.traverse((child) => {
+                  const mesh = child as import('three').Mesh
+                  const material = mesh.material as import('three').MeshStandardMaterial
+                  if (!material || !('opacity' in material)) return
+                  material.transparent = value < 1
+                  material.opacity = value
+                })
+                if (t < 1) requestAnimationFrame(step)
+                else done?.()
+              }
+              step()
+            }
+            if (on) {
+              void ensureLayer(layer)
+              group.visible = true
+              applyVisibility(next, null, sideRef.current)
+              fade(0, 1)
+            } else {
+              fade(1, 0, () => {
+                applyVisibility(next, null, sideRef.current)
+                group.traverse((child) => {
+                  const mesh = child as import('three').Mesh
+                  const material = mesh.material as import('three').MeshStandardMaterial
+                  if (material && 'opacity' in material) {
+                    material.transparent = false
+                    material.opacity = 1
+                  }
+                })
+              })
+            }
           },
           setSide: (side) => {
             sideRef.current = side
