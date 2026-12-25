@@ -403,8 +403,18 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             // Hand-tuned views, one region at a time: the joint fills about 70% of
             // the frame height and sits a little above centre, because the control
             // row occupies the bottom. Distances are in metres on the standing body.
+            // Same rule for every region: the joint sits a little above centre with
+            // about a bone-length of context above and below. Targets are the bottom
+            // of each region's structure extent; distances scale with its span.
             const VIEW: Record<string, { y: number; distance: number }> = {
-              knee: { y: 0.47, distance: 0.8 },
+              knee: { y: 0.42, distance: 0.8 },
+              shoulder: { y: 1.24, distance: 0.75 },
+              hip: { y: 0.68, distance: 1.15 },
+              lumbar: { y: 1.05, distance: 0.8 },
+              cervical: { y: 1.43, distance: 0.6 },
+              // The ankle sits on the floor, so the frame is biased upward: the foot
+              // stays fully in shot and the tibia carries the context above it.
+              ankle: { y: 0.2, distance: 0.95 },
             }
             const tuned = VIEW[site]
             if (tuned) {
