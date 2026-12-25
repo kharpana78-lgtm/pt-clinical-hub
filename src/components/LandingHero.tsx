@@ -30,7 +30,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
   const copy =
     lang === 'ar'
       ? {
-          eyebrow: 'علاج مش طبيعي',
+          eyebrow: '٣٢٥ تركيب · ١٠ مصادر مفتوحة',
           headline: ['شوف الجسم.', 'افتح المرجع.', 'ذاكر الحالة.'],
           sub: 'تشريح 3D، مراجع مفتوحة بمصادرها، وحزم مذاكرة من محاضراتك — في منصة واحدة.',
           primary: 'ابدأ بالتشريح',
@@ -38,7 +38,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
           caption: 'اسحب للدوران · اضغط أي تركيب لعزله',
         }
       : {
-          eyebrow: 'Not a normal treatment',
+          eyebrow: '325 structures · 10 open sources',
           headline: ['See the body.', 'Open the source.', 'Study the case.'],
           sub: '3D anatomy, open references with their sources, and study packs from your own lectures, in one place.',
           primary: 'Start with anatomy',
@@ -51,14 +51,14 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
       <div className="mx-auto grid min-h-0 w-full max-w-[1440px] flex-1 grid-cols-1 lg:grid-cols-12">
         <div className="order-2 flex flex-col justify-center px-5 pb-8 pt-2 sm:px-8 lg:order-1 lg:col-span-5 lg:pb-16 lg:pt-0 lg:ps-12">
           <p className="text-[12px] uppercase tracking-[0.08em] text-white/60">{copy.eyebrow}</p>
-          <h1 className="mt-4 text-[42px] font-medium leading-[1.15] tracking-tight sm:text-[52px] lg:text-[68px]">
+          <h1 className="mt-4 text-[38px] font-medium leading-[1.28] tracking-tight sm:text-[48px] lg:text-[64px]">
             {copy.headline.map((line) => (
               <span key={line} className="block">
                 {line}
               </span>
             ))}
           </h1>
-          <p className="mt-5 max-w-[34ch] text-[17px] leading-7 text-white/70 sm:text-[19px]">{copy.sub}</p>
+          <p className="mt-5 max-w-[30ch] text-[17px] leading-8 text-white/70 sm:text-[19px]">{copy.sub}</p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <button
               type="button"
@@ -70,7 +70,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
             <button
               type="button"
               onClick={() => onNavigate({ view: 'study' } as Route)}
-              className="text-[16px] text-white/70 underline-offset-4 hover:text-white hover:underline"
+              className="text-[16px] text-white/80 underline-offset-4 hover:text-white hover:underline"
             >
               {copy.secondary}
             </button>
@@ -96,17 +96,17 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
               type="button"
               onClick={() => setLayer(item)}
               className={cx(
-                'h-9 rounded-full px-3.5 text-[13px] transition-colors',
+                'relative h-9 rounded-full px-3.5 text-[13px] transition-colors',
                 layer === item
-                  ? 'bg-white text-[#0a0b0d]'
-                  : 'border border-white/25 text-white/70 hover:border-white/50 hover:text-white',
+                  ? 'bg-white font-medium text-[#0a0b0d]'
+                  : 'border border-white/40 text-white/80 hover:border-white/70 hover:text-white',
               )}
             >
               {LABEL[item][lang]}
             </button>
           ))}
         </div>
-        <p className="text-[12px] text-white/50">{copy.caption}</p>
+        <p className="mt-6 text-[12px] text-white/60">{copy.caption}</p>
       </div>
     </section>
   )

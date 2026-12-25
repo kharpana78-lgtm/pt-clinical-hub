@@ -19,7 +19,7 @@ export function readSceneLayer(): Layer {
   } catch {
     /* storage can be blocked; the default is fine */
   }
-  return 'muscles'
+  return 'bones'
 }
 
 export function writeSceneLayer(layer: Layer): void {
