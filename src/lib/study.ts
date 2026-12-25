@@ -393,7 +393,7 @@ export async function studySection(
       try {
         const reply = await aiChat(
           [{ role: 'system', content: messages[0].content }, { role: 'user', content: prompt }],
-          { maxTokens: budget, signal: options.signal, json: true },
+          { maxTokens: budget, signal: options.signal },
         )
         usage = reply.usage
         answers[taskIndex] = parseStudyJson(reply.text)
