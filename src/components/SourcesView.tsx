@@ -24,7 +24,7 @@ interface Block {
 const DATA = library as { generated: string; licencePolicy: string; sources: Source[]; blocks: Block[] }
 const SOURCES = new Map(DATA.sources.map((source) => [source.id, source]))
 
-const REGION_ORDER = ['shoulder', 'knee', 'hip', 'lumbar', 'cervical', 'ankle'] as const
+const REGION_ORDER = ['shoulder', 'knee', 'hip', 'lumbar', 'cervical', 'ankle', 'neuro'] as const
 
 const REGION_LABEL: Record<string, { en: string; ar: string }> = {
   shoulder: { en: 'Shoulder', ar: 'الكتف' },
@@ -33,6 +33,7 @@ const REGION_LABEL: Record<string, { en: string; ar: string }> = {
   lumbar: { en: 'Lumbar', ar: 'الفقرات القطنية' },
   cervical: { en: 'Cervical', ar: 'الفقرات العنقية' },
   ankle: { en: 'Ankle', ar: 'الكاحل' },
+  neuro: { en: 'Nervous system', ar: 'الجهاز العصبي' },
 }
 
 /**
@@ -76,6 +77,15 @@ export function SourcesView() {
       </div>
 
       <div className="mt-3 space-y-3">
+        {blocks.length === 0 ? (
+          <Card className="p-4">
+            <p className="text-[12.5px] text-inksoft">
+              {lang === 'ar'
+                ? 'القسم ده لسه مفيش فيه بلوكات مسندة لمصدر مفتوح. المحتوى موجود في صفحة القسم، والمصادر المفتوحة بتتضاف له واحدة واحدة.'
+                : 'This section has no blocks with an open source attached yet. Its content lives on the section page, and open sources are added to it one at a time.'}
+            </p>
+          </Card>
+        ) : null}
         {blocks.map((block) => {
           const source = SOURCES.get(block.sourceId)
           if (!source) return null

@@ -25,7 +25,13 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
   const { lang } = useLang()
   const [layer, setLayer] = useState<Layer>(() => readSceneLayer())
   // Proof numbers come from the real data files, never typed in.
-  const structures = Array.isArray(anatomyIndex) ? anatomyIndex.length : 0
+  const structureRows = Array.isArray(anatomyIndex) ? (anatomyIndex as Array<{ layer: string }>) : []
+  const structures = structureRows.length
+  const layerCount = (layer: string) => structureRows.filter((row) => row.layer === layer).length
+  const derivation =
+    lang === 'ar'
+      ? `${structures} = ${layerCount('bones')} عظمًا + ${layerCount('muscles')} عضلة + ${layerCount('ligaments')} رباطًا`
+      : `${structures} = ${layerCount('bones')} bones + ${layerCount('muscles')} muscles + ${layerCount('ligaments')} ligaments`
   const sources = (library as { sources?: unknown[] }).sources?.length ?? 0
 
   useEffect(() => {
@@ -56,7 +62,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
       <div className="mx-auto grid min-h-0 w-full max-w-[1440px] flex-1 grid-cols-1 lg:grid-cols-12 lg:pe-[72px]">
         <div className="order-2 flex flex-col justify-center px-5 pb-8 pt-2 sm:px-8 lg:order-1 lg:col-span-5 lg:pb-24 lg:pt-0 lg:ps-0">
           <span className="mb-4 block h-[2px] w-10 bg-[#d14343]" aria-hidden="true" />
-          <p className="text-[12px] uppercase tracking-[0.08em] text-white/60">{copy.eyebrow}</p>
+          <p className="text-[12px] uppercase tracking-[0.08em] text-white/60"><span title={derivation}>{copy.eyebrow}</span></p>
           <h1 className="mt-4 text-[36px] font-medium leading-[1.28] tracking-tight sm:text-[46px] lg:text-[60px]">
             {copy.headline.map((line) => (
               <span key={line} className="block">
