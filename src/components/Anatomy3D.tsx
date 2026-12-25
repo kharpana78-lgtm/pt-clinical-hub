@@ -35,9 +35,14 @@ const DEFAULT_VISIBLE: Record<Layer, boolean> = {
 
 interface Props {
   onClose?: () => void
+  /** 'hero' renders the canvas alone, for the landing stage. */
+  variant?: 'stage' | 'hero'
+  /** A layer chosen elsewhere (the landing rail) to show in place. */
+  layerOverride?: Layer | null
+  onLayerApplied?: (layer: Layer) => void
 }
 
-export function Anatomy3D({ onClose }: Props) {
+export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, onLayerApplied }: Props) {
   const { lang, t } = useLang()
   const hostRef = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'failed'>('idle')
@@ -49,6 +54,18 @@ export function Anatomy3D({ onClose }: Props) {
   const [query, setQuery] = useState('')
   const [isolated, setIsolated] = useState<StructureRecord | null>(null)
   const visibleRef = useRef<Record<Layer, boolean>>(DEFAULT_VISIBLE)
+  const applied = useRef<Layer | null>(null)
+
+  useEffect(() => {
+    if (!layerOverride || status !== 'ready' || applied.current === layerOverride) return
+    applied.current = layerOverride
+    const next: Record<Layer, boolean> = { bones: false, muscles: false, ligaments: false, nerves: false, vessels: false }
+    next[layerOverride] = true
+    setVisible(next)
+    visibleRef.current = next
+    for (const layer of Object.keys(next) as Layer[]) api.current?.setLayer(layer, next[layer])
+    onLayerApplied?.(layerOverride)
+  }, [layerOverride, status, onLayerApplied])
   const sideRef = useRef<'both' | 'left' | 'right'>('both')
   const api = useRef<{
     setLayer: (layer: Layer, on: boolean) => void
@@ -363,6 +380,24 @@ export function Anatomy3D({ onClose }: Props) {
     const next = { ...visible, [layer]: !visible[layer] }
     setVisible(next)
     api.current?.setLayer(layer, next[layer])
+  }
+
+  if (variant === 'hero') {
+    return (
+      <div className="relative h-full w-full">
+        <div ref={hostRef} className="absolute inset-0" />
+        {status === 'loading' || status === 'idle' ? (
+          <div className="absolute inset-0 grid place-items-center text-[11px] tracking-wide text-white/40">
+            {t('threeDLoading')}
+          </div>
+        ) : null}
+        {status === 'failed' ? (
+          <div className="absolute inset-0 grid place-items-center px-6 text-center text-[11px] text-white/50">
+            {t('threeDFailed')}
+          </div>
+        ) : null}
+      </div>
+    )
   }
 
   return (
