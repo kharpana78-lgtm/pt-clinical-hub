@@ -23,7 +23,9 @@ export interface StructureInfo {
 const NAMES = names as Record<string, { en: string; la: string }>
 
 export function parseNodeName(nodeName: string, layer: Layer): StructureInfo | null {
-  const match = /^ta2-(.+)\.(m|l|r)$/.exec(nodeName)
+  // The mesh set names nodes both "ta2-504.r" and "ta2-504r"; accept either,
+  // because requiring the dot left every structure in the scene unidentified.
+  const match = /^ta2-(.+?)\.?(m|l|r)$/.exec(nodeName)
   if (!match) return null
   const id = match[1]
   const side = match[2] === 'l' ? 'left' : match[2] === 'r' ? 'right' : 'median'
