@@ -4,7 +4,7 @@ import { LockedText } from '../i18n/termLock'
 import type { SearchResult, SourceItem, SummaryMode } from '../types'
 import type { Chip, Route, View } from '../lib/router'
 import { CHIPS } from '../lib/router'
-import { demoResults, rankByQuery, searchLiterature, type SearchResponse } from '../lib/search-client'
+import { searchLiterature, type SearchResponse } from '../lib/search-client'
 import { summarize } from '../lib/summarize'
 import { useOnline } from '../lib/online'
 import { usePanel } from '../lib/panel'
@@ -129,6 +129,16 @@ export function SearchView({ route, onNavigate }: Props) {
     }
     let cancelled = false
     setLoading(true)
+    // The literature index is English. Sending it an Arabic phrase returns
+    // unrelated papers, so an Arabic query searches the site's own content and
+    // leaves the paper list empty rather than showing a wrong match.
+    const latinQuery = /[A-Za-z]/.test(trimmed)
+    if (!latinQuery) {
+      setResponse({ status: 'ok', query: trimmed, results: [] } as SearchResponse)
+      setCached(null)
+      setLoading(false)
+      return
+    }
     const timer = window.setTimeout(() => {
       searchLiterature(trimmed, { online })
         .then(async (result) => {
@@ -164,11 +174,12 @@ export function SearchView({ route, onNavigate }: Props) {
   const usingCache = response?.status === 'demo' && cached !== null && cached.results.length > 0
   const noLiveMatches =
     (response?.status === 'ok' || response?.status === 'partial') && response.results.length === 0
+  // No stand-in rows. A query that finds nothing shows nothing, because a made-up
+  // citation on a clinical site is worse than an empty result.
   const articles: SearchResult[] = useMemo(() => {
     if (usingCache && cached) return cached.results
-    if (noLiveMatches) return rankByQuery(demoResults(), query)
     return response?.results ?? []
-  }, [usingCache, cached, noLiveMatches, response, query])
+  }, [usingCache, cached, response])
 
   const sources = useMemo<SourceItem[]>(
     () =>
