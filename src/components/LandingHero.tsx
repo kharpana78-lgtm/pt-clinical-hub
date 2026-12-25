@@ -84,7 +84,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
         </div>
 
         <div className="order-1 relative min-h-[46vh] lg:order-2 lg:col-span-7 lg:min-h-0">
-          <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute inset-x-0 top-0 bottom-[76px] overflow-hidden">
             {/* A floor glow so the figure is standing on something, not floating. */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-[radial-gradient(ellipse_at_bottom,rgba(0,0,0,0.85),rgba(0,0,0,0.35)_45%,transparent_75%)]" />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[26%] bg-[radial-gradient(ellipse_60%_40%_at_50%_100%,rgba(255,255,255,0.10),transparent_70%)]" />
@@ -95,7 +95,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 bg-gradient-to-t from-black via-black/75 to-transparent px-5 pb-6 pt-14 sm:px-8 lg:right-auto lg:w-[58.333%] lg:ps-[72px]">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 bg-[#0a0b0d] px-5 pb-4 pt-3 sm:px-8 lg:right-auto lg:w-[58.333%] lg:ps-[72px]">
         <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
           {SCENE_LAYERS.map((item) => (
             <button
