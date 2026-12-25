@@ -517,7 +517,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           </div>
         ) : null}
         {status === 'ready' ? (
-          <div className="absolute start-2 top-2 z-20 w-[220px] max-w-[70%]">
+          <div className="absolute start-2 top-2 z-20 hidden w-[220px] max-w-[70%] lg:block">
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
