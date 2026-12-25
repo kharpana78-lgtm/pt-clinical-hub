@@ -113,7 +113,7 @@ export function RegionView({ route, onNavigate }: Props) {
                 onClick={() => setDepth(mode)}
                 className={
                   depth === mode
-                    ? 'rounded-md bg-accent px-2 py-1 font-semibold text-accentink'
+                    ? 'rounded-md bg-ink px-2 py-1 font-semibold text-white'
                     : 'rounded-md px-2 py-1 text-muted hover:text-ink'
                 }
               >
@@ -149,18 +149,12 @@ export function RegionView({ route, onNavigate }: Props) {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {region.sourced ? <Badge tone="neutral">{t('sourcedReference')}</Badge> : null}
           {region.placeholder ? (
             <Badge tone="warn">
               <InfoIcon className="h-3.5 w-3.5" />
               {t('placeholderBadge')}
             </Badge>
           ) : null}
-          <SecondaryButton onClick={() => setGuideOpen(true)}>{t('studyGuide')}</SecondaryButton>
-          <SecondaryButton onClick={() => openSources()}>
-            <LockIcon className="h-3.5 w-3.5" />
-            {t('viewSources')}
-          </SecondaryButton>
         </div>
       </div>
 
@@ -182,11 +176,17 @@ export function RegionView({ route, onNavigate }: Props) {
             onClick={() => setDepth(mode)}
             className={
               'h-[72px] flex-1 rounded-xl2 border px-4 text-start transition-colors ' +
-              (depth === mode ? 'border-accent bg-accentsoft' : 'border-line bg-surface hover:border-accent/60')
+              (depth === mode
+                ? 'border-ink bg-ink text-white'
+                : 'border-line bg-bg text-inksoft hover:border-ink/40')
             }
           >
-            <span className="block text-[16px] font-medium text-ink">{t(mode === 'quick' ? 'depthQuick' : 'depthDeep')}</span>
-            <span className="block text-[13px] text-muted">{t(mode === 'quick' ? 'depthQuickNote' : 'depthDeepNote')}</span>
+            <span className={'block text-[16px] font-medium ' + (depth === mode ? 'text-white' : 'text-ink')}>
+              {t(mode === 'quick' ? 'depthQuick' : 'depthDeep')}
+            </span>
+            <span className={'block text-[13px] ' + (depth === mode ? 'text-white/70' : 'text-muted')}>
+              {t(mode === 'quick' ? 'depthQuickNote' : 'depthDeepNote')}
+            </span>
           </button>
         ))}
       </div>
@@ -201,6 +201,17 @@ export function RegionView({ route, onNavigate }: Props) {
         </span>
         <span className="text-[13px] text-white/70">{t('openStage')}</span>
       </button>
+
+      <div className="mt-3 flex flex-wrap items-center gap-3 text-[12.5px]">
+        <button type="button" onClick={() => setGuideOpen(true)} className="text-accent underline-offset-4 hover:underline">
+          {t('studyGuide')}
+        </button>
+        <span className="text-line">·</span>
+        <button type="button" onClick={() => openSources()} className="text-accent underline-offset-4 hover:underline">
+          {t('viewSources')}
+        </button>
+        {region.sourced ? <span className="text-muted">· {t('sourcedReference')}</span> : null}
+      </div>
 
       <KeyFacts region={region} lang={lang} route={route} onNavigate={onNavigate} />
 
