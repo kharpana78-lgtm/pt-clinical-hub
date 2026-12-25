@@ -178,7 +178,6 @@ export function RegionView({ route, onNavigate }: Props) {
             <h3 className="text-[14px] font-semibold text-ink">{t('testTableTitle')}</h3>
             <div className="flex items-center gap-2">
               <span className="text-[10.5px] text-muted">{t('testTableCaption')}</span>
-              <Badge tone="warn">{t('placeholderBadge')}</Badge>
             </div>
           </div>
           <div className="overflow-x-auto scroll-area">
@@ -242,7 +241,6 @@ export function RegionView({ route, onNavigate }: Props) {
                     <LockedText text={sanitizeText(L(block.heading))} />
                     {block.sourceId ? <CitationChip sources={sources} sourceId={block.sourceId} /> : null}
                   </h3>
-                  <Badge tone="warn">{t('placeholderBadge')}</Badge>
                 </div>
                 <p className="mt-2 text-[13px] leading-7 text-inksoft">
                   <LockedText text={sanitizeText(L(block.body))} />
