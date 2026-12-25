@@ -113,6 +113,21 @@ export function Anatomy3D({ onClose }: Props) {
           return
         }
         groups.ligaments.visible = false
+
+        // Frame the whole body once, so nothing is cropped at the feet or the head.
+        const box = new THREE.Box3()
+        for (const group of Object.values(groups)) box.expandByObject(group)
+        const size = box.getSize(new THREE.Vector3())
+        const center = box.getCenter(new THREE.Vector3())
+        const fitDistance = Math.max(size.y, size.x) / (2 * Math.tan((camera.fov * Math.PI) / 360))
+        camera.position.set(center.x, center.y, center.z + fitDistance * 1.15)
+        camera.near = Math.max(0.01, fitDistance / 100)
+        camera.far = fitDistance * 10
+        camera.updateProjectionMatrix()
+        controls.target.copy(center)
+        controls.minDistance = fitDistance * 0.12
+        controls.maxDistance = fitDistance * 2.4
+        controls.update()
         setStatus('ready')
 
         const raycaster = new THREE.Raycaster()
@@ -177,8 +192,8 @@ export function Anatomy3D({ onClose }: Props) {
             applyVisibility(visibleRef.current, null, side)
           },
           reset: () => {
-            camera.position.set(0, 1.15, 2.6)
-            controls.target.set(0, 1.0, 0)
+            camera.position.set(center.x, center.y, center.z + fitDistance * 1.15)
+            controls.target.copy(center)
             controls.update()
           },
         }
@@ -342,10 +357,12 @@ export function Anatomy3D({ onClose }: Props) {
 
       <p className="border-t border-line px-3 py-1.5 text-[10.5px] leading-4 text-muted">
         {t('threeDAttribution')}{' '}
-        <a className="underline" href={ANATOMY_ATTRIBUTION.licenceUrl} target="_blank" rel="noreferrer">
-          {ANATOMY_ATTRIBUTION.licence}
-        </a>{' '}
-        · {ANATOMY_ATTRIBUTION.sources[0]}
+        <span dir="ltr" className="inline-block">
+          Z-Anatomy · BodyParts3D ·{' '}
+          <a className="underline" href={ANATOMY_ATTRIBUTION.licenceUrl} target="_blank" rel="noreferrer">
+            {ANATOMY_ATTRIBUTION.licence}
+          </a>
+        </span>
       </p>
     </div>
   )
