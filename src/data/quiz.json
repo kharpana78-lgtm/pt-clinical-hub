@@ -617,7 +617,7 @@
      "id": "n1",
      "stem": {
       "en": "A patient has increased tone, brisk knee jerk and an extensor plantar response. What kind of lesion is this?",
-      "ar": "مريض عنده زيادة توتر، منعكس ركبة مبالغ فيه، واستجابة أخمصية باسطة. ده إصابة نوعها إيه؟"
+      "ar": "مريض لديه زيادة في التوتر، ومنعكس ركبة مبالغ فيه، واستجابة أخمصية باسطة. ما نوع هذه الإصابة؟"
      },
      "options": [
       {
@@ -652,21 +652,21 @@
      "correctId": "a",
      "explanation": {
       "en": "Spasticity, hyperreflexia and an extensor plantar are the upper motor neurone set. Lower motor neurone lesions give flaccid tone, reduced reflexes and wasting.",
-      "ar": "التشنج وزيادة المنعكسات وBabinski الباسط هي مجموعة العصبون العلوي. إصابة العصبون السفلي بتدي توتر مرتخي ومنعكسات ضعيفة وضمور."
+      "ar": "التشنج وزيادة المنعكسات واستجابة Babinski الباسطة هي مجموعة العصبون الحركي العلوي، أما إصابة العصبون الحركي السفلي فتُنتج توترًا مرتخيًا ومنعكسات ضعيفة وضمورًا."
      }
     },
     {
      "id": "n2",
      "stem": {
       "en": "Which level must be watched for breathing after a cervical injury?",
-      "ar": "أنهي مستوى لازم نراقب عنده التنفس بعد إصابة عنقية؟"
+      "ar": "أي مستوى يجب مراقبة التنفس عنده بعد إصابة عنقية؟"
      },
      "options": [
       {
        "id": "a",
        "text": {
         "en": "Above C4, because the diaphragm is driven from C3-C5",
-        "ar": "فوق C4، لأن الحجاب بيتغذى من C3-C5"
+        "ar": "فوق C4، لأن الحجاب الحاجز يتغذى من C3-C5"
        }
       },
       {
@@ -694,14 +694,14 @@
      "correctId": "a",
      "explanation": {
       "en": "The phrenic nerve arises from C3-C5, so a lesion above C4 threatens ventilation and needs respiratory monitoring.",
-      "ar": "العصب الحجابي بيطلع من C3-C5، فأي إصابة فوق C4 بتهدد التهوية ومحتاجة متابعة تنفسية."
+      "ar": "ينشأ العصب الحجابي من C3-C5، لذا تهدد أي إصابة فوق C4 التهوية وتستوجب متابعة تنفسية."
      }
     },
     {
      "id": "n3",
      "stem": {
       "en": "A patient cannot dorsiflex or evert the foot and the dorsum is numb. Which nerve?",
-      "ar": "مريض مش قادر يبسط ولا يقلب ظهر القدم وظهر القدم مخدّر. أنهي عصب؟"
+      "ar": "مريض لا يستطيع بسط ظهر القدم ولا قلبها، وظهر القدم مخدّر. أي عصب؟"
      },
      "options": [
       {
@@ -736,56 +736,56 @@
      "correctId": "a",
      "explanation": {
       "en": "Dorsiflexion, eversion and sensation over the dorsum are all common peroneal territory; the nerve is compressed where it crosses the fibular neck.",
-      "ar": "البسط والقلب والإحساس على الظهر كلهم منطقة العصب الشظوي المشترك، والعصب بيتضغط عند مروره على رقبة الشظية."
+      "ar": "البسط والقلب والإحساس على ظهر القدم كلها منطقة العصب الشظوي المشترك، وينضغط العصب عند مروره على عنق الشظية."
      }
     },
     {
      "id": "n4",
      "stem": {
       "en": "Sweating, pounding headache and a blood pressure of 180/100 in a T6 complete injury. First action?",
-      "ar": "عرق وصداع شديد وضغط 180/100 في إصابة كاملة عند T6. أول تصرف؟"
+      "ar": "تعرّق وصداع شديد وضغط 180/100 في إصابة كاملة عند T6. ما أول تصرف؟"
      },
      "options": [
       {
        "id": "a",
        "text": {
         "en": "Sit him up and look for the trigger",
-        "ar": "نقعّده وندوّر على السبب"
+        "ar": "أجلسه وابحث عن السبب"
        }
       },
       {
        "id": "b",
        "text": {
         "en": "Lay him flat and give fluids",
-        "ar": "نرقده ونديله سوائل"
+        "ar": "أرقده وأعطه سوائل"
        }
       },
       {
        "id": "c",
        "text": {
         "en": "Continue the transfer",
-        "ar": "نكمل النقل"
+        "ar": "أكمل النقل"
        }
       },
       {
        "id": "d",
        "text": {
         "en": "Give a hot drink",
-        "ar": "نديله مشروب سخن"
+        "ar": "أعطه مشروبًا ساخنًا"
        }
       }
      ],
      "correctId": "a",
      "explanation": {
       "en": "This is autonomic dysreflexia. Sitting up reduces the pressure while the cause (bladder, bowel, skin, clothing) is found and removed.",
-      "ar": "دي Autonomic dysreflexia. القعود بيقلل الضغط لحد ما السبب (مثانة، أمعاء، جلد، هدوم) يتلاقى ويتشال."
+      "ar": "هذا خلل المنعكسات اللاإرادي. والجلوس يخفض الضغط ريثما يُحدَّد السبب (مثانة، أمعاء، جلد، ملابس) ويُزال."
      }
     },
     {
      "id": "n5",
      "stem": {
       "en": "Which finding is most typical of Parkinson's disease?",
-      "ar": "أنهي علامة أكتر شيوعًا في باركنسون؟"
+      "ar": "أي علامة هي الأكثر شيوعًا في باركنسون؟"
      },
      "options": [
       {
@@ -820,14 +820,14 @@
      "correctId": "a",
      "explanation": {
       "en": "Rest tremor, bradykinesia and rigidity are the cardinal set; intention tremor belongs to cerebellar disease and a sensory level to cord lesions.",
-      "ar": "الرعشة في الراحة وبطء الحركة والتصلب هي المجموعة الأساسية؛ الرعشة القصدية للمخيخ والمستوى الحسي لإصابات الحبل."
+      "ar": "الرعشة وقت الراحة وبطء الحركة والتصلب هي المجموعة الأساسية؛ فالرعشة القصدية للمخيخ، والمستوى الحسي لإصابات الحبل الشوكي."
      }
     },
     {
      "id": "n6",
      "stem": {
       "en": "A patient with MS says symptoms worsen in a hot shower and settle on cooling. What is it?",
-      "ar": "مريضة تصلب متعدد بتقول الأعراض بتزيد في الدش السخن وتهدى بالتبريد. ده إيه؟"
+      "ar": "مريضة بتصلب متعدد تذكر أن الأعراض تزداد في الحمام الساخن وتتحسن بالتبريد. ما هذا؟"
      },
      "options": [
       {
@@ -862,14 +862,14 @@
      "correctId": "a",
      "explanation": {
       "en": "Heat-sensitive symptoms that recover on cooling are Uhthoff. A relapse lasts more than 24 hours and does not resolve with cooling.",
-      "ar": "الأعراض الحساسة للحرارة اللي بترجع بالتبريد هي Uhthoff. الانتكاسة بتستمر أكتر من 24 ساعة ومش بتهدى بالتبريد."
+      "ar": "الأعراض المرتبطة بالحرارة والتي تتحسن بالتبريد هي ظاهرة Uhthoff، أما الانتكاسة فتستمر أكثر من 24 ساعة ولا تتحسن بالتبريد."
      }
     },
     {
      "id": "n7",
      "stem": {
       "en": "In Guillain-Barre, which measure detects deterioration earliest?",
-      "ar": "في جيلان باري، أنهي قياس بيكشف التدهور أبكر؟"
+      "ar": "في جيلان-باري، أي قياس يكشف التدهور أبكر؟"
      },
      "options": [
       {
@@ -904,14 +904,14 @@
      "correctId": "a",
      "explanation": {
       "en": "Vital capacity falls before the patient feels breathless, so serial measurement is what catches the danger.",
-      "ar": "السعة الحيوية بتنزل قبل ما المريض يحس بضيق النفس، فالقياس المتكرر هو اللي بيمسك الخطر."
+      "ar": "تنخفض السعة الحيوية قبل أن يشعر المريض بضيق النفس، فالقياس المتكرر هو ما يلتقط الخطر."
      }
     },
     {
      "id": "n8",
      "stem": {
       "en": "Duchenne muscular dystrophy: which exercise approach fits?",
-      "ar": "ضمور دوشين العضلي: أنهي أسلوب تمرين مناسب؟"
+      "ar": "ضمور دوشين العضلي: أي أسلوب تمرين مناسب؟"
      },
      "options": [
       {
@@ -946,91 +946,91 @@
      "correctId": "a",
      "explanation": {
       "en": "High-resistance work damages fragile dystrophic muscle; submaximal regular activity preserves function and range.",
-      "ar": "المقاومة العالية بتضر العضلة الهشة؛ النشاط المنتظم تحت الأقصى بيحافظ على الوظيفة والمدى."
+      "ar": "المقاومة العالية تُضرّ العضلة الهشة، أما النشاط المنتظم تحت الأقصى فيحافظ على الوظيفة والمدى."
      }
     },
     {
      "id": "n9",
      "stem": {
       "en": "During a generalised seizure, what do you do?",
-      "ar": "أثناء نوبة صرع عامة، بتعمل إيه؟"
+      "ar": "أثناء نوبة صرع عامة، ماذا تفعل؟"
      },
      "options": [
       {
        "id": "a",
        "text": {
         "en": "Protect the head, do not restrain, time it",
-        "ar": "نحمي الرأس، منثبتش المريض، ونحسب الوقت"
+        "ar": "حماية الرأس، وعدم تقييد المريض، وحساب المدة"
        }
       },
       {
        "id": "b",
        "text": {
         "en": "Hold the limbs down",
-        "ar": "نثبت الأطراف"
+        "ar": "تثبيت الأطراف"
        }
       },
       {
        "id": "c",
        "text": {
         "en": "Put something in the mouth",
-        "ar": "نحط حاجة في الفم"
+        "ar": "وضع شيء في الفم"
        }
       },
       {
        "id": "d",
        "text": {
         "en": "Give water",
-        "ar": "نديله مياه"
+        "ar": "إعطاؤه ماء"
        }
       }
      ],
      "correctId": "a",
      "explanation": {
       "en": "Protect the head, remove danger, do not restrain and never put anything in the mouth. Time it, and escalate past five minutes or repeated seizures without recovery.",
-      "ar": "احمي الرأس، شيل المخاطر، متثبتش ومتحطش حاجة في الفم. احسب الوقت واصعّد لو زادت عن خمس دقايق أو تكررت من غير رجوع للوعي."
+      "ar": "احمِ الرأس، وأزل المخاطر، ولا تقيّد المريض ولا تضع شيئًا في فمه. واحسب المدة واصعّد إذا تجاوزت خمس دقائق أو تكررت دون استعادة الوعي."
      }
     },
     {
      "id": "n10",
      "stem": {
       "en": "New back pain with saddle numbness and bladder retention. What is the priority?",
-      "ar": "ألم ظهر جديد مع تنميل سرجي واحتباس بول. الأولوية إيه؟"
+      "ar": "ألم ظهر جديد مع خدر في منطقة السرج واحتباس بول. ما الأولوية؟"
      },
      "options": [
       {
        "id": "a",
        "text": {
         "en": "Same-day urgent referral for suspected cauda equina",
-        "ar": "تحويل عاجل نفس اليوم لشك ذيل الفرس"
+        "ar": "تحويل عاجل في اليوم نفسه للاشتباه في ذيل الفرس"
        }
       },
       {
        "id": "b",
        "text": {
         "en": "Two weeks of traction",
-        "ar": "أسبوعين شد"
+        "ar": "أسبوعان من الشد"
        }
       },
       {
        "id": "c",
        "text": {
         "en": "Core exercises at home",
-        "ar": "تمارين كور في البيت"
+        "ar": "تمارين عضلات الجذع في المنزل"
        }
       },
       {
        "id": "d",
        "text": {
         "en": "Reassure and review in a month",
-        "ar": "طمّنه وراجعه بعد شهر"
+        "ar": "طمأنته ومراجعته بعد شهر"
        }
       }
      ],
      "correctId": "a",
      "explanation": {
       "en": "Saddle anaesthesia with retention is cauda equina until imaging proves otherwise, and delay risks permanent bladder and sexual dysfunction.",
-      "ar": "تنميل السرج مع احتباس البول ذيل فرس لحد ما التصوير يثبت العكس، والتأخير بيخاطر بوظيفة مثانة وجنس دائمة."
+      "ar": "خدر منطقة السرج مع احتباس البول يعني ذيل الفرس حتى يثبت التصوير العكس، والتأخير يعرّض لوظيفة المثانة والوظيفة الجنسية الدائمة للخطر."
      }
     }
    ]

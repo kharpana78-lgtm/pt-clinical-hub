@@ -801,7 +801,7 @@
    },
    "summary": {
     "en": "A 62-year-old man with left middle cerebral artery stroke, day three. He sits with the right arm hanging and complains of shoulder pain when the nurse moves him.",
-    "ar": "رجل 62 سنة بجلطة في الشريان الأوسط الأيسر، اليوم الثالث. قاعد والذراع اليمين مرتخية وبيشتكي من ألم في الكتف لما الممرضة تحركه."
+    "ar": "رجل في الثانية والستين، أصيب بجلطة في الشريان المخي الأوسط الأيسر، وهو في اليوم الثالث. يجلس وذراعه اليمنى مرتخية، ويشكو من ألم في الكتف عند تحريكه من قِبَل التمريض."
    },
    "steps": [
     {
@@ -809,43 +809,43 @@
      "kind": "assessment",
      "prompt": {
       "en": "What is the first thing to correct before any arm exercise?",
-      "ar": "إيه أول حاجة تتصحح قبل أي تمرين للذراع؟"
+      "ar": "ما أول ما يجب تصحيحه قبل أي تمرين للذراع؟"
      },
      "options": [
       {
        "id": "a",
        "text": {
         "en": "Support the hemiplegic arm and check for subluxation",
-        "ar": "نسند الذراع المشلولة ونفحص وجود انخلاع جزئي"
+        "ar": "سند الذراع المشلولة وفحص وجود انخلاع جزئي في الكتف"
        },
        "correct": true,
        "evidence": {
         "en": "An unsupported hemiplegic shoulder pulls on the capsule and the brachial plexus; pain and subluxation follow, and both block later training.",
-        "ar": "الكتف المشلول من غير سند بيشد المحفظة والضفيرة العضدية، فبييجي ألم وانخلاع جزئي، والاتنين بيوقفوا التدريب بعدين."
+        "ar": "الكتف المشلول دون سند يشد المحفظة والضفيرة العضدية، فينتج ألم وانخلاع جزئي، وكلاهما يعوق التدريب لاحقًا."
        }
       },
       {
        "id": "b",
        "text": {
         "en": "Start resisted biceps work straight away",
-        "ar": "نبدأ مقاومة على البايسبس فورًا"
+        "ar": "البدء بمقاومة على العضلة ذات الرأسين فورًا"
        },
        "correct": false,
        "evidence": {
         "en": "Resistance on a flaccid arm with no scapular control trains compensation and increases pain.",
-        "ar": "المقاومة على ذراع مرتخية من غير تحكم في اللوح بتدرّب التعويض وتزود الألم."
+        "ar": "المقاومة على ذراع مرتخية دون تحكم في لوح الكتف تدرّب التعويض وتزيد الألم."
        }
       },
       {
        "id": "c",
        "text": {
         "en": "Test full passive range through pain",
-        "ar": "نختبر المدى السلبي الكامل رغم الألم"
+        "ar": "اختبار المدى السلبي الكامل رغم الألم"
        },
        "correct": false,
        "evidence": {
         "en": "Forcing range into pain in the flaccid phase injures the shoulder and teaches the patient to guard.",
-        "ar": "الدخول بالمدى للألم في المرحلة المرتخية بيأذي الكتف وبيعلّم المريض الحذر الزايد."
+        "ar": "بلوغ المدى حتى الألم في المرحلة المرتخية يؤذي الكتف ويعلّم المريض حذرًا مفرطًا."
        }
       }
      ]
@@ -855,43 +855,43 @@
      "kind": "plan",
      "prompt": {
       "en": "Which plan fits day three best?",
-      "ar": "أنهي خطة تناسب اليوم الثالث أكتر؟"
+      "ar": "أي خطة تناسب اليوم الثالث أكثر؟"
      },
      "options": [
       {
        "id": "a",
        "text": {
         "en": "Sit out of bed, supported arm, task practice with the affected side, measure sitting balance",
-        "ar": "يقعد برة السرير، ذراع مسنودة، تدريب مهام بالناحية المصابة، وقياس توازن القعود"
+        "ar": "الجلوس خارج السرير مع سند الذراع، وتدريب على مهام بالناحية المصابة، وقياس توازن الجلوس"
        },
        "correct": true,
        "evidence": {
         "en": "Early task-specific practice with a protected shoulder is what the evidence supports in the first days.",
-        "ar": "التدريب المبكر على مهام مع حماية الكتف هو اللي بتدعمه الأدلة في الأيام الأولى."
+        "ar": "التدريب المبكر على مهام محددة مع حماية الكتف هو ما تدعمه الأدلة في الأيام الأولى."
        }
       },
       {
        "id": "b",
        "text": {
         "en": "Bed rest until tone returns",
-        "ar": "راحة في السرير لحد ما التوتر يرجع"
+        "ar": "الراحة في السرير حتى عودة التوتر"
        },
        "correct": false,
        "evidence": {
         "en": "Waiting costs the window when neuroplastic change is easiest.",
-        "ar": "الانتظار بيضيع الفترة اللي التغيير العصبي فيها أسهل."
+        "ar": "الانتظار يُضيّع الفترة التي تكون فيها اللدونة العصبية أسهل."
        }
       },
       {
        "id": "c",
        "text": {
         "en": "Only passive movements by the family",
-        "ar": "حركات سلبية بس من الأهل"
+        "ar": "حركات سلبية فقط من الأهل"
        },
        "correct": false,
        "evidence": {
         "en": "Passive work alone does not build the task practice that drives recovery.",
-        "ar": "الشغل السلبي لوحده مش بيبني تدريب المهام اللي بيحرك الشفاء."
+        "ar": "العمل السلبي وحده لا يبني تدريب المهام الذي يحرك الشفاء."
        }
       }
      ]
@@ -906,7 +906,7 @@
    },
    "summary": {
     "en": "A 71-year-old with Parkinson's freezes in doorways and has fallen twice in the last month, both times while turning.",
-    "ar": "مريض 71 سنة بباركنسون بيتجمد عند الأبواب ووقع مرتين الشهر اللي فات، الاتنين وقت اللف."
+    "ar": "مريض في الحادية والسبعين بمرض باركنسون، يتجمد عند الأبواب، وسقط مرتين الشهر الماضي، في المرتين أثناء الالتفات."
    },
    "steps": [
     {
@@ -914,7 +914,7 @@
      "kind": "assessment",
      "prompt": {
       "en": "What do you assess first?",
-      "ar": "تقيّم إيه الأول؟"
+      "ar": "ما الذي تقيّمه أولًا؟"
      },
      "options": [
       {
@@ -926,7 +926,7 @@
        "correct": true,
        "evidence": {
         "en": "Both falls happened turning, so turning and the pull test are the highest-yield measures.",
-        "ar": "الوقعتين حصلوا وقت اللف، فاللف واختبار السحب أعلى فايدة في القياس."
+        "ar": "حدث السقوطان أثناء الالتفات، فالالتفات واختبار السحب أعلى المقياسين فائدة."
        }
       },
       {
@@ -938,7 +938,7 @@
        "correct": false,
        "evidence": {
         "en": "Grip does not explain freezing or falls in Parkinson's.",
-        "ar": "القبضة مش بتفسر التجمّد ولا السقوط في باركنسون."
+        "ar": "قوة القبضة لا تفسّر التجمّد ولا السقوط في باركنسون."
        }
       },
       {
@@ -950,7 +950,7 @@
        "correct": false,
        "evidence": {
         "en": "Useful background, but not what the history points at.",
-        "ar": "مفيد كخلفية، بس مش اللي التاريخ بيشير له."
+        "ar": "مفيد كخلفية، لكنه ليس ما يشير إليه التاريخ المرضي."
        }
       }
      ]
@@ -960,43 +960,43 @@
      "kind": "plan",
      "prompt": {
       "en": "Which intervention targets the freezing?",
-      "ar": "أنهي تدخل بيستهدف التجمّد؟"
+      "ar": "أي تدخل يستهدف التجمّد؟"
      },
      "options": [
       {
        "id": "a",
        "text": {
         "en": "External cues and large-step practice through the doorway",
-        "ar": "إشارات خارجية وتدريب خطوة كبيرة من الباب"
+        "ar": "إشارات خارجية وتدريب على خطوة كبيرة عبر الباب"
        },
        "correct": true,
        "evidence": {
         "en": "Cueing and big-step practice reduce freezing and are supported by gait-focused trials.",
-        "ar": "الإشارات وتدريب الخطوة الكبيرة بيقللوا التجمّد ومدعومين بأبحاث المشي."
+        "ar": "الإشارات وتدريب الخطوة الكبيرة يقللان التجمّد، وهما مدعومان بأبحاث المشي."
        }
       },
       {
        "id": "b",
        "text": {
         "en": "Fast walking on a treadmill without cues",
-        "ar": "مشي سريع على تريد ميل من غير إشارات"
+        "ar": "مشي سريع على مشاية كهربائية دون إشارات"
        },
        "correct": false,
        "evidence": {
         "en": "Speed without a strategy increases freezing and fall risk in this picture.",
-        "ar": "السرعة من غير استراتيجية بتزود التجمّد وخطر السقوط في الصورة دي."
+        "ar": "السرعة دون استراتيجية تزيد التجمّد وخطر السقوط في هذه الصورة."
        }
       },
       {
        "id": "c",
        "text": {
         "en": "Strengthen only the arms",
-        "ar": "تقوية الذراعين بس"
+        "ar": "تقوية الذراعين فقط"
        },
        "correct": false,
        "evidence": {
         "en": "Does not address the problem that causes the falls.",
-        "ar": "مش بيعالج المشكلة اللي بتسبب السقوط."
+        "ar": "لا يعالج المشكلة المسببة للسقوط."
        }
       }
      ]
@@ -1011,7 +1011,7 @@
    },
    "summary": {
     "en": "A man with a complete T6 injury becomes sweaty with a pounding headache during a transfer. Blood pressure is 178/104, his usual is 110/70.",
-    "ar": "مريض بإصابة كاملة عند T6 بيطلع عرق وصداع شديد أثناء النقل. الضغط 178/104 والمعتاد 110/70."
+    "ar": "مريض بإصابة كاملة عند المستوى T6، تعرّق وصداع شديد أثناء النقل. ضغط الدم 178/104، والمعتاد 110/70."
    },
    "steps": [
     {
@@ -1019,43 +1019,43 @@
      "kind": "redflag",
      "prompt": {
       "en": "What is happening?",
-      "ar": "بيحصل إيه؟"
+      "ar": "ما الذي يحدث؟"
      },
      "options": [
       {
        "id": "a",
        "text": {
         "en": "Autonomic dysreflexia: sit him up and find the trigger",
-        "ar": "Autonomic dysreflexia: اقعد المريض ودوّر على السبب"
+        "ar": "خلل المنعكسات اللاإرادي: أجلس المريض وابحث عن السبب"
        },
        "correct": true,
        "evidence": {
         "en": "Above T6 a noxious stimulus below the lesion causes vasoconstriction and a hypertensive crisis. Sitting up lowers pressure while the cause is found (bladder, bowel, skin, tight clothing).",
-        "ar": "فوق T6 أي منبه مؤلم تحت الإصابة بيعمل انقباض أوعية وأزمة ضغط. القعود بيقلل الضغط لحد ما نلاقي السبب (مثانة، أمعاء، جلد، هدوم ضيقة)."
+        "ar": "فوق T6 يُحدث أي منبّه مؤلم تحت مستوى الإصابة انقباضًا وعائيًا وأزمة ارتفاع في ضغط الدم. والجلوس يخفض الضغط ريثما يُحدَّد السبب (مثانة، أمعاء، جلد، ملابس ضيقة)."
        }
       },
       {
        "id": "b",
        "text": {
         "en": "A panic attack, reassure and continue",
-        "ar": "نوبة هلع، طمّنه وكمّل"
+        "ar": "نوبة هلع: طمئنه وأكمل"
        },
        "correct": false,
        "evidence": {
         "en": "Treating this as anxiety misses a hypertensive emergency.",
-        "ar": "التعامل معاها كقلق بيضيع أزمة ضغط حقيقية."
+        "ar": "التعامل معها كقلق يُضيّع أزمة ارتفاع ضغط حقيقية."
        }
       },
       {
        "id": "c",
        "text": {
         "en": "Give a hot drink and rest",
-        "ar": "اديله مشروب سخن واستريح"
+        "ar": "أعطه مشروبًا ساخنًا واسترح"
        },
        "correct": false,
        "evidence": {
         "en": "Heat and delay both worsen it.",
-        "ar": "الحرارة والتأخير بيزودوا المشكلة."
+        "ar": "الحرارة والتأخير يزيدان المشكلة."
        }
       }
      ]
@@ -1066,11 +1066,11 @@
    "id": "case-neuro-footdrop",
    "title": {
     "en": "Case 4: The foot that slaps the floor",
-    "ar": "الحالة 4: القدم اللي بتخبط في الأرض"
+    "ar": "الحالة 4: القدم التي تصفع الأرض"
    },
    "summary": {
     "en": "Three weeks after a knee operation a patient drags the right foot. He cannot dorsiflex or evert it, and the top of the foot is numb.",
-    "ar": "بعد تلات أسابيع من عملية ركبة، المريض بيجرّ قدمه اليمين. مش قادر يبسط ولا يقلب ظهر القدم، وظهر القدم مخدّر."
+    "ar": "بعد ثلاثة أسابيع من جراحة في الركبة، أصبح المريض يجرّ قدمه اليمنى: لا يستطيع بسط ظهر القدم ولا قلبها، وظهر القدم مخدّر."
    },
    "steps": [
     {
@@ -1078,19 +1078,19 @@
      "kind": "assessment",
      "prompt": {
       "en": "Which nerve is involved?",
-      "ar": "أنهي عصب مصاب؟"
+      "ar": "أي عصب مصاب؟"
      },
      "options": [
       {
        "id": "a",
        "text": {
         "en": "Common peroneal nerve at the fibular neck",
-        "ar": "العصب الشظوي المشترك عند رقبة الشظية"
+        "ar": "العصب الشظوي المشترك عند عنق الشظية"
        },
        "correct": true,
        "evidence": {
         "en": "Foot drop with loss of eversion and numbness over the dorsum fits the common peroneal nerve, which is vulnerable where it winds round the fibular neck.",
-        "ar": "القدم الساقطة مع فقد القلب وتنميل ظهر القدم تناسب العصب الشظوي المشترك، وهو معرض للإصابة عند التفافه حول رقبة الشظية."
+        "ar": "القدم الساقطة مع فقدان القلب وتنميل ظهر القدم تناسب إصابة العصب الشظوي المشترك، وهو معرّض للإصابة عند التفافه حول عنق الشظية."
        }
       },
       {
@@ -1102,7 +1102,7 @@
        "correct": false,
        "evidence": {
         "en": "A tibial lesion affects plantarflexion and the sole, not dorsiflexion.",
-        "ar": "إصابة الظنبوبي بتأثر أخمص القدم والباطن، مش البسط."
+        "ar": "إصابة العصب الظنبوبي تؤثر في ثني أخمص القدم وباطنها، لا في بسطها."
        }
       },
       {
@@ -1114,7 +1114,7 @@
        "correct": false,
        "evidence": {
         "en": "A femoral lesion gives quadriceps weakness and loss of the knee jerk.",
-        "ar": "إصابة الفخذي بتدي ضعف Quadriceps وفقد منعكس الركبة."
+        "ar": "إصابة العصب الفخذي تسبب ضعف العضلة رباعية الرؤوس وفقدان منعكس الركبة."
        }
       }
      ]
@@ -1124,43 +1124,43 @@
      "kind": "plan",
      "prompt": {
       "en": "What protects the ankle while it recovers?",
-      "ar": "إيه اللي بيحمي الكاحل لحد ما يرجع؟"
+      "ar": "ما الذي يحمي الكاحل حتى الشفاء؟"
      },
      "options": [
       {
        "id": "a",
        "text": {
         "en": "Ankle-foot orthosis, range work, sensory retraining, and skin checks",
-        "ar": "دعامة كاحل وقدم، شغل مدى، إعادة تدريب إحساس، وفحص الجلد"
+        "ar": "دعامة كاحل وقدم، والحفاظ على المدى، وإعادة تدريب الإحساس، وفحص الجلد"
        },
        "correct": true,
        "evidence": {
         "en": "The splint prevents equinus and falls, range keeps the joint usable, and numb skin must be checked before it is injured.",
-        "ar": "الدعامة بتمنع التسمك والسقوط، والمدى بيحفظ المفصل صالح، والجلد المخدّر لازم يتفحص قبل ما يتأذي."
+        "ar": "الدعامة تمنع التسمك والسقوط، والمدى يحفظ المفصل صالحًا، والجلد المخدّر يجب فحصه قبل أن يتأذى."
        }
       },
       {
        "id": "b",
        "text": {
         "en": "Stretch the calf hard every day and walk barefoot",
-        "ar": "شد السمانة بقوة كل يوم وامشي حافي"
+        "ar": "شد عضلة السمانة بقوة يوميًا والمشي حافيًا"
        },
        "correct": false,
        "evidence": {
         "en": "Barefoot walking with a drop foot invites falls and skin injury.",
-        "ar": "المشي حافي مع قدم ساقطة بيعرّض للسقوط وإصابة الجلد."
+        "ar": "المشي حافيًا مع قدم ساقطة يعرّض للسقوط وإصابة الجلد."
        }
       },
       {
        "id": "c",
        "text": {
         "en": "Rest the leg completely for six weeks",
-        "ar": "راحة تامة للساق ست أسابيع"
+        "ar": "راحة تامة للساق مدة ستة أسابيع"
        },
        "correct": false,
        "evidence": {
         "en": "Rest loses range and strength that the recovery needs.",
-        "ar": "الراحة بتضيع مدى وقوة الشفاء محتاجهم."
+        "ar": "الراحة تُضيع المدى والقوة التي يحتاجهما الشفاء."
        }
       }
      ]
@@ -1171,11 +1171,11 @@
    "id": "case-neuro-gbs",
    "title": {
     "en": "Case 5: Weakness that climbs",
-    "ar": "الحالة 5: ضعف بيطلع لفوق"
+    "ar": "الحالة 5: ضعف يصعد تدريجيًا"
    },
    "summary": {
     "en": "Two weeks after diarrhoea a 34-year-old has symmetrical leg weakness, absent ankle reflexes and tingling in both feet. Today he says he feels fine but his voice is quieter.",
-    "ar": "بعد أسبوعين من إسهال، مريض 34 سنة عنده ضعف متماثل في الرجلين، منعكسات كاحل غايبة، وتنميل في القدمين. النهاردة بيقول إنه كويس بس صوته بقى أهدى."
+    "ar": "بعد أسبوعين من نوبة إسهال، مريض في الرابعة والثلاثين لديه ضعف متماثل في الطرفين السفليين، مع غياب منعكسات الكاحل، وتنميل في القدمين. يقول اليوم إنه بخير، لكن صوته أصبح أهدأ."
    },
    "steps": [
     {
@@ -1183,19 +1183,19 @@
      "kind": "redflag",
      "prompt": {
       "en": "What must be measured now, before anything else?",
-      "ar": "إيه اللي لازم يتقاس دلوقتي قبل أي حاجة؟"
+      "ar": "ما الذي يجب قياسه الآن قبل أي شيء؟"
      },
      "options": [
       {
        "id": "a",
        "text": {
         "en": "Vital capacity and bulbar signs",
-        "ar": "السعة الحيوية وعلامات الأعصاب البصلية"
+        "ar": "السعة الحيوية وعلامات إصابة الأعصاب البصلية"
        },
        "correct": true,
        "evidence": {
         "en": "In Guillain-Barre respiratory failure comes before the patient feels breathless, and a quieter voice suggests bulbar involvement. Vital capacity decides escalation.",
-        "ar": "في جيلان باري الفشل التنفسي بييجي قبل ما المريض يحس بضيق النفس، وصوت أهدى بيشير لمشاركة بصلية. السعة الحيوية هي اللي بتحدد التصعيد."
+        "ar": "في جيلان-باري يأتي الفشل التنفسي قبل أن يشعر المريض بضيق النفس، وصوت أهدأ يشير إلى مشاركة بصلية. والسعة الحيوية هي التي تحدد قرار التصعيد."
        }
       },
       {
@@ -1207,19 +1207,19 @@
        "correct": false,
        "evidence": {
         "en": "Grip does not detect the danger that kills in this disease.",
-        "ar": "القبضة مش بتكشف الخطر القاتل في المرض ده."
+        "ar": "قوة القبضة لا تكشف الخطر القاتل في هذا المرض."
        }
       },
       {
        "id": "c",
        "text": {
         "en": "A six-minute walk test",
-        "ar": "اختبار مشي ست دقايق"
+        "ar": "اختبار المشي ست دقائق"
        },
        "correct": false,
        "evidence": {
         "en": "Exertion testing is unsafe when respiratory reserve is falling.",
-        "ar": "اختبار مجهود غير آمن واحتياطي التنفس بينزل."
+        "ar": "اختبار المجهود غير آمن حين ينخفض الاحتياطي التنفسي."
        }
       }
      ]
@@ -1234,7 +1234,7 @@
    },
    "summary": {
     "en": "A woman with relapsing-remitting MS reports that her leg weakness and blurred vision worsen after a hot shower and settle within an hour of cooling.",
-    "ar": "مريضة تصلب متعدد انتكاسي هدأة بتقول إن ضعف الرجل وتشوش الرؤية بيزيدوا بعد دش سخن ويهدوا في خلال ساعة من التبريد."
+    "ar": "مريضة بتصلب متعدد انتكاسي هدأة، تذكر أن ضعف الطرف السفلي وتشوش الرؤية يزدادان بعد حمام ساخن، ويهدأان في غضون ساعة من التبريد."
    },
    "steps": [
     {
@@ -1242,43 +1242,43 @@
      "kind": "assessment",
      "prompt": {
       "en": "How do you read this?",
-      "ar": "تفسرها إزاي؟"
+      "ar": "كيف تفسّر هذا؟"
      },
      "options": [
       {
        "id": "a",
        "text": {
         "en": "Uhthoff phenomenon, not a relapse: adjust the exercise environment",
-        "ar": "ظاهرة Uhthoff مش انتكاسة: نظّم بيئة التمرين"
+        "ar": "ظاهرة Uhthoff وليست انتكاسة: اضبط بيئة التمرين"
        },
        "correct": true,
        "evidence": {
         "en": "Heat-sensitive symptoms that recover on cooling are Uhthoff. They still guide training: cool room, shorter sets, cooling before and after.",
-        "ar": "الأعراض الحساسة للحرارة اللي بترجع بالتبريد هي Uhthoff. وبرضه بتوجّه التدريب: مكان بارد، مجموعات أقصر، وتبريد قبل وبعد."
+        "ar": "الأعراض المرتبطة بالحرارة والتي تتحسن بالتبريد هي ظاهرة Uhthoff، وهي مع ذلك توجّه التدريب: مكان بارد، ومجموعات أقصر، وتبريد قبل التمرين وبعده."
        }
       },
       {
        "id": "b",
        "text": {
         "en": "Stop all exercise permanently",
-        "ar": "نوقف كل رياضة بشكل دائم"
+        "ar": "إيقاف كل رياضة بشكل دائم"
        },
        "correct": false,
        "evidence": {
         "en": "Stopping costs strength, endurance and function that exercise protects.",
-        "ar": "التوقف بيضيع قوة وتحمل ووظيفة الرياضة بتحميها."
+        "ar": "التوقف يُضيع قوةً وتحملًا ووظيفة تحميها الرياضة."
        }
       },
       {
        "id": "c",
        "text": {
         "en": "Increase training intensity to push through",
-        "ar": "نزود الشدة عشان نتخطى الموضوع"
+        "ar": "زيادة شدة التمرين لتجاوز الأعراض"
        },
        "correct": false,
        "evidence": {
         "en": "Pushing through heat worsens symptoms and fatigue.",
-        "ar": "الدفع مع الحرارة بيزود الأعراض والإجهاد."
+        "ar": "الاستمرار رغم الحرارة يزيد الأعراض والإجهاد."
        }
       }
      ]
