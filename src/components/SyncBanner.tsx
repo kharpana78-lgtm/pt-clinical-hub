@@ -13,10 +13,26 @@ export function SyncBanner() {
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    void readStatus().then((next) => {
-      setStatus(next)
-      if (next.hasCode) void readSyncCode().then(setCode)
-    })
+    let cancelled = false
+    void (async () => {
+      const initial = await readStatus()
+      // Cloud save is the promise, so a device with none of its own gets a code
+      // and a first sync without being asked to set anything up.
+      if (initial.configured && !initial.hasCode) {
+        await ensureSyncCode()
+        const synced = await syncNow()
+        if (cancelled) return
+        setStatus(synced)
+        void readSyncCode().then(setCode)
+        return
+      }
+      if (cancelled) return
+      setStatus(initial)
+      if (initial.hasCode) void readSyncCode().then(setCode)
+    })()
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   if (!status) return null
