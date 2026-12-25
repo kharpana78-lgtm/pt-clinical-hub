@@ -23,7 +23,7 @@ Deno.serve(async (req: Request) => {
   const key = Deno.env.get('ARENA_API_KEY') ?? ''
   if (!key) return json({ error: 'ARENA_API_KEY is not set on this function' }, 500)
 
-  let payload: { messages?: unknown; maxTokens?: number; temperature?: number; model?: string }
+  let payload: { messages?: unknown; maxTokens?: number; temperature?: number; model?: string; json?: boolean; heavy?: boolean }
   try {
     payload = await req.json()
   } catch {
@@ -33,66 +33,117 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'messages is required' }, 400)
   }
 
-  const ask = async (maxTokens: number) =>
-    fetch('https://api.arena.ai/v1/chat/completions', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: payload.model || 'arena-auto',
-        messages: payload.messages,
-        temperature: payload.temperature ?? 0.2,
-        max_tokens: Math.min(maxTokens, 16000),
-      }),
-    })
-
   const budget = Math.min(Number(payload.maxTokens) || 6000, 16000)
-  let upstream = await ask(budget)
-  let text = await upstream.text()
-  if (!upstream.ok) return json({ error: `upstream ${upstream.status}`, detail: text.slice(0, 400) }, 502)
+  const wantsJson = payload.json === true
+  const heavy = payload.heavy === true
 
-  type Choice = {
-    finish_reason?: string
-    message?: { content?: string | Array<{ text?: string }>; reasoning_content?: string }
+  interface Provider {
+    name: string
+    url: string
+    key: string
+    model: string
   }
-  let parsed: { choices?: Choice[]; model?: string; usage?: Record<string, unknown> }
-  try {
-    parsed = JSON.parse(text)
-  } catch {
-    return json({ error: 'upstream returned non-JSON', detail: text.slice(0, 200) }, 502)
-  }
-  let choice = parsed.choices?.[0]
-  const read = (c: typeof choice) => {
-    const raw = c?.message?.content
-    const joined = Array.isArray(raw) ? raw.map((part) => part?.text ?? '').join('') : (raw ?? '')
-    return joined.trim() ? joined : (c?.message?.reasoning_content ?? '')
-  }
-  let content = read(choice)
 
-  // Some routed models spend the whole budget on reasoning and return no text
-  // with finish_reason "length". Ask once more with room to answer.
-  if (!content.trim() && choice?.finish_reason === 'length' && budget < 16000) {
-    upstream = await ask(Math.min(budget * 2, 16000))
-    text = await upstream.text()
-    if (upstream.ok) {
-      try {
-        parsed = JSON.parse(text)
-        choice = parsed.choices?.[0]
-        content = read(choice)
-      } catch {
-        /* keep the first answer's error below */
-      }
+  const providers: Provider[] = []
+  const arenaKey = Deno.env.get('ARENA_API_KEY') ?? ''
+  if (arenaKey) {
+    providers.push({ name: 'arena', url: 'https://api.arena.ai/v1/chat/completions', key: arenaKey, model: payload.model || 'arena-auto' })
+    // The same provider with a different route: used when the first route fails.
+    providers.push({ name: 'arena-alt', url: 'https://api.arena.ai/v1/chat/completions', key: arenaKey, model: payload.model || 'arena-auto' })
+  }
+  const openRouterKey = Deno.env.get('OPENROUTER_API_KEY') ?? ''
+  if (openRouterKey) {
+    providers.push({
+      name: 'openrouter',
+      url: 'https://openrouter.ai/api/v1/chat/completions',
+      key: openRouterKey,
+      model: payload.model?.startsWith('openrouter/') ? payload.model.slice('openrouter/'.length) : 'deepseek/deepseek-chat-v3.1:free',
+    })
+  }
+  if (!providers.length) return json({ error: 'no model provider is configured on this function' }, 500)
+
+  const stripFence = (value: string) => value.replace(/```(?:json)?/gi, '').trim()
+
+  /** A free model that returns broken JSON is a failure, not an answer. */
+  const looksUsable = (text: string): boolean => {
+    if (!text.trim()) return false
+    if (!wantsJson) return true
+    const body = stripFence(text)
+    const start = body.indexOf('{')
+    const end = body.lastIndexOf('}')
+    if (start === -1 || end <= start) return false
+    try {
+      JSON.parse(body.slice(start, end + 1))
+      return true
+    } catch {
+      return false
     }
   }
 
-  if (!content.trim()) {
-    return json(
-      {
-        error: 'the model sent no text back',
-        detail: `finish=${choice?.finish_reason ?? 'none'} usage=${JSON.stringify(parsed.usage ?? {}).slice(0, 160)}`,
-      },
-      502,
-    )
+  const call = async (provider: Provider, maxTokens: number) => {
+    let response: Response
+    try {
+      response = await fetch(provider.url, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${provider.key}`,
+          'Content-Type': 'application/json',
+          ...(provider.name === 'openrouter' ? { 'HTTP-Referer': 'https://kharpana78-lgtm.github.io/pt-clinical-hub/', 'X-Title': 'PT Clinical Hub' } : {}),
+        },
+        body: JSON.stringify({
+          model: provider.model,
+          messages: payload.messages,
+          temperature: payload.temperature ?? 0.2,
+          max_tokens: Math.min(maxTokens, 16000),
+        }),
+      })
+    } catch (error) {
+      // A dead host or a dropped connection is a provider failure, never a crash.
+      return { ok: false as const, error: `${provider.name} unreachable`, detail: String(error).slice(0, 200) }
+    }
+    const raw = await response.text()
+    if (!response.ok) return { ok: false as const, error: `${provider.name} ${response.status}`, detail: raw.slice(0, 300) }
+    try {
+      const parsed = JSON.parse(raw) as {
+        choices?: Array<{ finish_reason?: string; message?: { content?: string | Array<{ text?: string }>; reasoning_content?: string } }>
+        model?: string
+        usage?: Record<string, unknown>
+      }
+      const choice = parsed.choices?.[0]
+      const content = choice?.message?.content
+      const joined = Array.isArray(content) ? content.map((part) => part?.text ?? '').join('') : (content ?? '')
+      const text = joined.trim() ? joined : (choice?.message?.reasoning_content ?? '')
+      return { ok: true as const, text, model: parsed.model ?? provider.model, usage: parsed.usage ?? {}, finish: choice?.finish_reason }
+    } catch {
+      return { ok: false as const, error: `${provider.name} returned non-JSON`, detail: raw.slice(0, 200) }
+    }
   }
 
+  const attempts: Array<{ provider: string; error: string }> = []
+  for (const provider of providers) {
+    // Heavy outputs retry the primary once before dropping to a fallback, so a
+    // momentary hiccup does not quietly cost question quality.
+    const tries = heavy && provider === providers[0] ? 2 : 1
+    for (let attempt = 0; attempt < tries; attempt += 1) {
+      let result = await call(provider, budget)
+      if (result.ok && !looksUsable(result.text) && budget < 16000) {
+        // An answer cut off or spent entirely on reasoning: one more try with room.
+        result = await call(provider, 16000)
+      }
+      if (result.ok && looksUsable(result.text)) {
+        return json({
+          text: result.text,
+          model: result.model,
+          provider: provider.name,
+          usage: result.usage,
+          fellBack: provider !== providers[0],
+          attempts,
+        })
+      }
+      attempts.push({ provider: provider.name, error: result.ok ? 'unusable answer' : result.error })
+    }
+  }
+
+  return json({ error: 'every model provider failed', attempts }, 502)
   return json({ text: content, model: parsed.model ?? 'arena-auto', usage: parsed.usage ?? {} })
 })

@@ -77,7 +77,7 @@ export const hasAiKey = hasModel
 /** Calls the Supabase function that holds the project's own model key. */
 async function proxyChat(
   messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
-  options: { maxTokens?: number; temperature?: number; signal?: AbortSignal },
+  options: { maxTokens?: number; temperature?: number; signal?: AbortSignal; json?: boolean; heavy?: boolean },
 ): Promise<AiReply> {
   const response = await fetch(`${supabaseUrl}/functions/v1/ai`, {
     method: 'POST',
@@ -90,12 +90,14 @@ async function proxyChat(
       messages,
       maxTokens: options.maxTokens ?? 4000,
       temperature: options.temperature ?? 0.2,
+      json: options.json === true,
+      heavy: options.heavy === true,
     }),
     signal: options.signal,
   })
 
   const body = (await response.json().catch(() => null)) as
-    | { text?: string; model?: string; usage?: AiUsage; error?: string; detail?: string }
+    | { text?: string; model?: string; provider?: string; usage?: AiUsage; error?: string; detail?: string }
     | null
 
   if (!response.ok || !body || body.error) {
@@ -103,13 +105,13 @@ async function proxyChat(
     throw new Error(body?.detail ? `${reason}: ${body.detail}` : reason)
   }
   if (!body.text?.trim()) throw new Error('The model returned an empty answer')
-  return { text: body.text, usage: body.usage ?? { model: body.model ?? 'proxy' } }
+  return { text: body.text, usage: body.usage ?? { model: body.model ?? body.provider ?? 'proxy' } }
 }
 
 /** One chat completion. Throws with the provider's own message on failure. */
 export async function aiChat(
   messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
-  options: { maxTokens?: number; temperature?: number; signal?: AbortSignal } = {},
+  options: { maxTokens?: number; temperature?: number; signal?: AbortSignal; json?: boolean; heavy?: boolean } = {},
 ): Promise<AiReply> {
   const config = readAiConfig()
   if (!config) {
