@@ -15,6 +15,7 @@ import { QuizView } from './components/QuizView'
 import { LibraryView } from './components/LibraryView'
 import { CaseView } from './components/CaseView'
 import { StudyView } from './components/StudyView'
+import { SourcesView } from './components/SourcesView'
 import { Anatomy3D } from './components/Anatomy3D'
 import { HomeView } from './components/HomeView'
 
@@ -97,6 +98,8 @@ function Shell() {
         return <HomeView onNavigate={navigate} />
       case 'study':
         return <StudyView />
+      case 'sources':
+        return <SourcesView />
       case 'anatomy3d':
         return (
           <div className="h-full px-3 py-3">

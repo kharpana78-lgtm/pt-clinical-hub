@@ -152,6 +152,12 @@ export const S = {
   never: { en: 'never', ar: 'أبداً' },
   syncError: { en: 'Sync failed', ar: 'فشلت المزامنة' },
   syncOffline: { en: 'No connection to the cloud - everything is still saved on this device.', ar: 'مفيش اتصال بالسحابة - كل حاجة محفوظة على الجهاز.' },
+  sourcesNav: { en: 'Open references', ar: 'مراجع مفتوحة' },
+  sourcesTitle: { en: 'Open references', ar: 'المراجع المفتوحة' },
+  sourcesIntro: { en: 'Peer-reviewed work from sources whose licence allows reuse, with the licence and the original link on every block. The words are the authors, not ours.', ar: 'أبحاث محكّمة من مصادر رخصتها بتسمح بإعادة الاستخدام، وكل جزء معاه رخصته ولينك الأصل. الكلام لكاتبه مش لينا.' },
+  sourcesAll: { en: 'All regions', ar: 'كل المناطق' },
+  sourcesRegion: { en: 'Region', ar: 'المنطقة' },
+  sourcesPolicy: { en: 'Only CC BY and CC BY-SA sources are included. NonCommercial texts such as the Oregon State and OpenStax anatomy books are deliberately left out, because this site may be sold.', ar: 'بندخل مصادر CC BY و CC BY-SA بس. النصوص اللي فيها NonCommercial زي كتب Oregon State و OpenStax متسابة برّا بقصد، لأن الموقع ممكن يتاخد بفلوس.' },
   studyNav: { en: 'Study a lecture', ar: 'ذاكر محاضرة' },
   studyTitle: { en: 'Study a lecture', ar: 'ذاكر محاضرة' },
   studyIntro: {
