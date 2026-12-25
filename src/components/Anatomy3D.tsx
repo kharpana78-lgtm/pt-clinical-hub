@@ -383,19 +383,46 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
                 mesh.visible = Boolean(info && info.id === id)
               })
             }
+            // Frame what is left on screen. World matrices are refreshed first:
+            // a mesh that was just made visible can still carry a stale matrix,
+            // and a stale matrix gives a box in the wrong units, which is how an
+            // isolated muscle ended up as two specks in an empty room.
+            scene.updateMatrixWorld(true)
             const bounds = new THREE.Box3()
-            for (const mesh of meshes) bounds.expandByObject(mesh)
+            for (const mesh of meshes) {
+              if (!mesh.geometry) continue
+              if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
+              const box = mesh.geometry.boundingBox?.clone()
+              if (!box) continue
+              box.applyMatrix4(mesh.matrixWorld)
+              bounds.union(box)
+            }
+            if (bounds.isEmpty()) return
             const sphere = bounds.getBoundingSphere(new THREE.Sphere())
             const radius = Math.max(sphere.radius, 0.01)
-            const distance = (radius / Math.sin((camera.fov * Math.PI) / 360)) * 1.7
-            camera.position.set(sphere.center.x, sphere.center.y, sphere.center.z + distance)
-            camera.near = Math.max(0.004, radius / 60)
-            camera.far = Math.max(distance * 20, radius * 60)
+            const vertical = (camera.fov * Math.PI) / 360
+            const horizontal = Math.atan(Math.tan(vertical) * camera.aspect)
+            const distance = (radius / Math.sin(Math.min(vertical, horizontal))) * 1.15
+            const target = new THREE.Vector3(sphere.center.x, sphere.center.y, sphere.center.z + distance)
+            camera.near = Math.max(0.002, radius / 200)
+            camera.far = Math.max(distance * 40, radius * 200)
             camera.updateProjectionMatrix()
-            controls.target.copy(sphere.center)
-              controls.minDistance = radius * 0.8
-              controls.maxDistance = radius * 40
+            controls.minDistance = radius * 0.35
+            controls.maxDistance = Math.max(radius * 60, fitDistance * 2.4)
+            // A short glide instead of a jump: the structure stays oriented in the
+            // reader's head while the camera closes on it.
+            const fromPos = camera.position.clone()
+            const fromTarget = controls.target.clone()
+            const started = performance.now()
+            const glide = () => {
+              const p = Math.min(1, (performance.now() - started) / 420)
+              const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2
+              camera.position.lerpVectors(fromPos, target, e)
+              controls.target.lerpVectors(fromTarget, sphere.center, e)
               controls.update()
+              if (p < 1) requestAnimationFrame(glide)
+            }
+            glide()
             }
             void run()
           },
@@ -415,7 +442,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               shoulder: { y: 1.32, distance: 0.55 },
               hip: { y: 0.68, distance: 1.15 },
               lumbar: { y: 1.06, distance: 1.15, az: 180 },
-              cervical: { y: 1.47, distance: 0.42, az: 110 },
+              cervical: { y: 1.32, distance: 0.70, az: 180 },
               // The ankle sits on the floor, so the frame is biased upward: the foot
               // stays fully in shot and the tibia carries the context above it.
               ankle: { y: 0.2, distance: 0.95 },

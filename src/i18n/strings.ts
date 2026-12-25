@@ -252,7 +252,7 @@ export const S = {
   threeDNerve: { en: 'Nerve', ar: 'العصب' },
   threeDNoDetail: { en: 'Origin, insertion, action and nerve for this muscle are being written.', ar: 'بيانات Origin و Insertion و Action و Nerve لهذه العضلة قيد الإعداد.' },
   threeDSideNote: { en: 'Other side:', ar: 'الجانب الآخر:' },
-  threeDSearch: { en: 'Find a structure', ar: 'دوّر على تركيب' },
+  threeDSearch: { en: 'Find a structure', ar: 'ابحث عن تركيب' },
   threeDSearchHint: { en: 'Muscle, bone or ligament, in English, Latin or Arabic', ar: 'عضلة أو عظمة أو رباط، بالعربي أو الإنجليزي أو اللاتيني' },
   threeDNoMatch: { en: 'Nothing in the model matches that name yet.', ar: 'لا يوجد تركيب بهذا الاسم في الموديل حتى الآن.' },
   threeDRegion: { en: 'Region', ar: 'المنطقة' },

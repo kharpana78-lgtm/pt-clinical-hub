@@ -21,6 +21,29 @@ interface Props {
  * full 3D view, so a click behaves the same wherever it happens. A field we do
  * not have is said out loud rather than left as a blank row.
  */
+const LAYER_NAME: Record<string, { en: string; ar: string }> = {
+  bones: { en: 'Bones', ar: 'العظام' },
+  muscles: { en: 'Muscles', ar: 'العضلات' },
+  ligaments: { en: 'Ligaments', ar: 'الأربطة' },
+  nerves: { en: 'Nerves', ar: 'الأعصاب' },
+  vessels: { en: 'Vessels', ar: 'الأوعية' },
+}
+
+const SIDE_NAME: Record<string, { en: string; ar: string }> = {
+  left: { en: 'Left', ar: 'أيسر' },
+  right: { en: 'Right', ar: 'يمين' },
+  median: { en: 'Median', ar: 'وسط' },
+  both: { en: 'Both', ar: 'الجانبان' },
+}
+
+function layerName(layer: string, lang: 'ar' | 'en') {
+  return LAYER_NAME[layer]?.[lang] ?? layer
+}
+
+function sideName(side: string, lang: 'ar' | 'en') {
+  return SIDE_NAME[side]?.[lang] ?? side
+}
+
 export function StructureDetail({ info, record, detail, isolated, tone = 'light', onIsolate, onShowAll, onClose }: Props) {
   const { lang, t } = useLang()
   const dark = tone === 'dark'
@@ -47,7 +70,7 @@ export function StructureDetail({ info, record, detail, isolated, tone = 'light'
           {info.latin ? <p className={`mt-1 text-[11px] italic leading-4 ${muted}`} dir="ltr">{info.latin}</p> : null}
         </div>
         <div className="flex shrink-0 items-center gap-1 pt-0.5">
-          <Badge tone="neutral">{info.side}</Badge>
+          <Badge tone="neutral">{sideName(info.side, lang)}</Badge>
           {onClose ? (
             <button type="button" onClick={onClose} className={`text-[15px] leading-none ${muted}`} aria-label={t('threeDClose')}>
               ×
@@ -62,7 +85,7 @@ export function StructureDetail({ info, record, detail, isolated, tone = 'light'
             {t('threeDRegion')}: {regionLabel(record.region, lang)}
           </span>
           <span>·</span>
-          <span>{record.layer}</span>
+          <span>{layerName(record.layer, lang)}</span>
           {isolated ? <span className="ms-auto font-semibold text-accent">{t('threeDIsolated')}</span> : null}
         </div>
       ) : null}
