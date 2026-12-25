@@ -2,6 +2,7 @@ import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import type { SearchResult } from '../types'
 import { validateImportBundle } from './import-schema'
 import { randomHex } from './random'
+import type { SyncRecord } from './merge'
 
 export interface Folder {
   id: string
@@ -295,6 +296,8 @@ export async function saveItem(item: Omit<SavedItem, 'id' | 'createdAt'> & { id?
 export async function deleteSaved(id: string): Promise<void> {
   const backend = await getBackend()
   await backend.delete('saved', id)
+  const now = Date.now()
+  await backend.put('kv', { key: `tomb:saved:${id}`, value: now, updatedAt: now })
   notify()
 }
 
@@ -313,6 +316,8 @@ export async function upsertNote(note: Note): Promise<void> {
 export async function deleteNote(id: string): Promise<void> {
   const backend = await getBackend()
   await backend.delete('notes', id)
+  const now = Date.now()
+  await backend.put('kv', { key: `tomb:notes:${id}`, value: now, updatedAt: now })
   notify()
 }
 
@@ -433,5 +438,68 @@ export async function seedIfEmpty(): Promise<void> {
   } satisfies Note)
 
   await backend.put('kv', { key: 'seeded', value: true, updatedAt: now } satisfies KVRecord)
+  notify()
+}
+
+
+/* ------------------------------------------------------------------ sync */
+
+const TOMB_PREFIX = 'tomb:'
+
+/** Every local record in the shape the sync layer moves around. */
+export async function snapshotRecords(): Promise<SyncRecord[]> {
+  const backend = await getBackend()
+  const [folders, saved, notes, kv] = await Promise.all([
+    backend.getAll('folders') as Promise<Folder[]>,
+    backend.getAll('saved') as Promise<SavedItem[]>,
+    backend.getAll('notes') as Promise<Note[]>,
+    backend.getAll('kv') as Promise<KVRecord[]>,
+  ])
+
+  const records: SyncRecord[] = []
+  for (const folder of folders) {
+    records.push({ id: `folders:${folder.id}`, kind: 'folders', updatedAt: folder.createdAt, payload: folder })
+  }
+  for (const item of saved) {
+    records.push({ id: `saved:${item.id}`, kind: 'saved', updatedAt: item.createdAt, payload: item })
+  }
+  for (const note of notes) {
+    records.push({ id: `notes:${note.id}`, kind: 'notes', updatedAt: note.updatedAt, payload: note })
+  }
+  for (const record of kv) {
+    if (record.key.startsWith(TOMB_PREFIX)) {
+      const [, kind, ...rest] = record.key.split(':')
+      records.push({
+        id: `${kind}:${rest.join(':')}`,
+        kind: kind as SyncRecord['kind'],
+        updatedAt: Number(record.value) || record.updatedAt,
+        deleted: true,
+        payload: null,
+      })
+      continue
+    }
+    if (record.key === 'search.cache') continue
+    records.push({ id: `kv:${record.key}`, kind: 'kv', updatedAt: record.updatedAt, payload: record })
+  }
+  return records
+}
+
+/** Apply records pulled from the cloud. Tombstones delete; everything else upserts. */
+export async function applySyncRecords(records: SyncRecord[]): Promise<void> {
+  const backend = await getBackend()
+  for (const record of records) {
+    const localId = record.id.slice(record.id.indexOf(':') + 1)
+    if (record.deleted) {
+      if (record.kind !== 'kv') await backend.delete(record.kind, localId)
+      else await backend.delete('kv', localId)
+      await backend.put('kv', { key: `${TOMB_PREFIX}${record.id}`, value: record.updatedAt, updatedAt: record.updatedAt })
+      continue
+    }
+    if (record.kind === 'kv') {
+      await backend.put('kv', record.payload as KVRecord)
+      continue
+    }
+    await backend.put(record.kind, record.payload)
+  }
   notify()
 }

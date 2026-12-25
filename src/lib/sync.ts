@@ -1,113 +1,152 @@
 import { isSupabaseConfigured, restRequest, TABLES } from './supabase'
-import { getKV, listFolders, listNotes, listSaved, setKV } from './storage'
+import { applySyncRecords, getKV, setKV, snapshotRecords } from './storage'
+import { mergeRecords, type SyncRecord } from './merge'
 import { randomHex } from './random'
 
 export type SyncState = 'local-only' | 'idle' | 'syncing' | 'done' | 'error'
 
 export interface SyncStatus {
   configured: boolean
+  hasCode: boolean
   state: SyncState
   lastSync: string | null
+  pushed: number
+  pulled: number
   message?: string
 }
 
-/** Stable anonymous device id used as the row owner until auth is added. */
-export async function deviceId(): Promise<string> {
-  let id = await getKV<string>('device.id', '')
-  if (!id) {
-    id = `device-${Date.now().toString(36)}${randomHex(4)}`
-    await setKV('device.id', id)
-  }
-  return id
+const CODE_KEY = 'sync.code'
+const LAST_KEY = 'sync.last'
+const CODE_LENGTH = 32
+const ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'
+
+/** A copyable secret: ~150 bits from the browser's CSPRNG, no lookalike characters. */
+export function generateSyncCode(): string {
+  const bytes = new Uint8Array(CODE_LENGTH)
+  crypto.getRandomValues(bytes)
+  let out = ''
+  for (let i = 0; i < CODE_LENGTH; i += 1) out += ALPHABET[bytes[i] % ALPHABET.length]
+  return out.replace(/(.{4})(?=.)/g, '$1-')
+}
+
+export function normalizeCode(code: string): string {
+  return code.trim().toLowerCase().replace(/[^a-z0-9]/g, '')
+}
+
+/** Only the hash is ever sent, and the row policy compares it with the header. */
+export async function hashCode(code: string): Promise<string> {
+  const normalized = normalizeCode(code)
+  const data = new TextEncoder().encode(`pt-hub-sync:${normalized}`)
+  const digest = await crypto.subtle.digest('SHA-256', data)
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+}
+
+export async function readSyncCode(): Promise<string> {
+  return getKV<string>(CODE_KEY, '')
+}
+
+export async function ensureSyncCode(): Promise<string> {
+  const existing = await readSyncCode()
+  if (existing) return existing
+  const created = generateSyncCode()
+  await setKV(CODE_KEY, created)
+  return created
+}
+
+export async function setSyncCode(code: string): Promise<string> {
+  const normalized = normalizeCode(code)
+  await setKV(CODE_KEY, normalized)
+  return normalized
 }
 
 export async function readStatus(): Promise<SyncStatus> {
-  const lastSync = await getKV<string | null>('sync.last', null)
+  const [lastSync, code] = await Promise.all([getKV<string | null>(LAST_KEY, null), readSyncCode()])
+  const configured = isSupabaseConfigured
   return {
-    configured: isSupabaseConfigured,
-    state: isSupabaseConfigured ? 'idle' : 'local-only',
+    configured,
+    hasCode: Boolean(code),
+    state: configured ? 'idle' : 'local-only',
     lastSync,
+    pushed: 0,
+    pulled: 0,
   }
 }
 
-/** Push library, notes and a history row to Supabase. Never throws. */
-export async function pushAll(): Promise<SyncStatus> {
-  const lastSync = await getKV<string | null>('sync.last', null)
-  if (!isSupabaseConfigured) return { configured: false, state: 'local-only', lastSync }
+interface RemoteRow {
+  id: string
+  kind: SyncRecord['kind']
+  deleted: boolean
+  payload: unknown
+  updated_at: string
+}
 
-  try {
-    const [folders, saved, notes, device] = await Promise.all([listFolders(), listSaved(), listNotes(), deviceId()])
-    const now = new Date().toISOString()
+function toRecord(row: RemoteRow): SyncRecord {
+  return {
+    id: row.id,
+    kind: row.kind,
+    updatedAt: Date.parse(row.updated_at) || 0,
+    deleted: row.deleted,
+    payload: row.payload,
+  }
+}
 
-    if (saved.length) {
-      await restRequest(TABLES.library, {
-        method: 'POST',
-        prefer: 'resolution=merge-duplicates,return=minimal',
-        body: saved.map((item) => ({
-          id: item.id,
-          device_id: device,
-          folder_id: item.folderId,
-          title: item.title,
-          source: item.source,
-          year: item.year ?? null,
-          url: item.url ?? null,
-          kind: item.kind,
-          created_at: new Date(item.createdAt).toISOString(),
-          updated_at: now,
-        })),
-      })
-    }
+async function pull(key: string): Promise<SyncRecord[]> {
+  const response = await restRequest(TABLES.sync, {
+    method: 'GET',
+    query: '?select=id,kind,deleted,payload,updated_at&limit=5000',
+    syncKey: key,
+  })
+  const rows = (await response.json()) as RemoteRow[]
+  return rows.map(toRecord)
+}
 
-    if (notes.length) {
-      await restRequest(TABLES.notes, {
-        method: 'POST',
-        prefer: 'resolution=merge-duplicates,return=minimal',
-        body: notes.map((note) => ({
-          id: note.id,
-          device_id: device,
-          title: note.title,
-          body: note.body,
-          updated_at: new Date(note.updatedAt).toISOString(),
-        })),
-      })
-    }
-
-    await restRequest(TABLES.history, {
+async function push(key: string, records: SyncRecord[]): Promise<void> {
+  if (!records.length) return
+  const rows = records.map((record) => ({
+    id: record.id,
+    kind: record.kind,
+    deleted: Boolean(record.deleted),
+    payload: record.deleted ? null : record.payload,
+    updated_at: new Date(record.updatedAt || Date.now()).toISOString(),
+    sync_key: key,
+  }))
+  for (let i = 0; i < rows.length; i += 200) {
+    await restRequest(TABLES.sync, {
       method: 'POST',
-      prefer: 'return=minimal',
-      body: {
-        device_id: device,
-        kind: 'sync',
-        payload: { folders: folders.length, items: saved.length, notes: notes.length },
-      },
+      query: '?on_conflict=id',
+      prefer: 'resolution=merge-duplicates,return=minimal',
+      body: rows.slice(i, i + 200),
+      syncKey: key,
     })
-
-    await setKV('sync.last', now)
-    return { configured: true, state: 'done', lastSync: now }
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error)
-    return { configured: true, state: 'error', lastSync, message }
   }
 }
 
-/** Pull this device's notes back from Supabase. */
-export async function pullAll(): Promise<SyncStatus> {
-  const lastSync = await getKV<string | null>('sync.last', null)
-  if (!isSupabaseConfigured) return { configured: false, state: 'local-only', lastSync }
+/** Two-way sync. Never throws: the caller shows the message. */
+export async function syncNow(): Promise<SyncStatus> {
+  const status = await readStatus()
+  if (!status.configured) return { ...status, state: 'local-only' }
+  const code = await readSyncCode()
+  if (!code) return { ...status, state: 'idle', message: 'no-sync-code' }
 
+  const key = await hashCode(code)
   try {
-    const device = await deviceId()
-    const response = await restRequest(TABLES.notes, {
-      method: 'GET',
-      query: `?device_id=eq.${encodeURIComponent(device)}&select=id`,
-    })
-    const rows: unknown = await response.json()
-    const stamp = new Date().toISOString()
-    await setKV('sync.last', stamp)
-    const count = Array.isArray(rows) ? rows.length : 0
-    return { configured: true, state: 'done', lastSync: stamp, message: `${count} remote notes found` }
+    const local = await snapshotRecords()
+    const remote = await pull(key)
+    const { toLocal, toRemote } = mergeRecords(local, remote)
+    if (toLocal.length) await applySyncRecords(toLocal)
+    if (toRemote.length) await push(key, toRemote)
+    const now = new Date().toISOString()
+    await setKV(LAST_KEY, now)
+    return { ...status, state: 'done', lastSync: now, pushed: toRemote.length, pulled: toLocal.length }
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error)
-    return { configured: true, state: 'error', lastSync, message }
+    return {
+      ...status,
+      state: 'error',
+      message: error instanceof Error ? error.message : 'sync failed',
+    }
   }
 }
+
+export { randomHex }
