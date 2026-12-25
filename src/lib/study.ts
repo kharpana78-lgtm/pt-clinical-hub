@@ -266,10 +266,81 @@ const PART_INSTRUCTION: Record<StudyPart, string> = {
   spoken: 'spokenSummary',
 }
 
+
+/** Bump when the prompt changes, so old answers are not reused. */
+const PROMPT_VERSION = 'v1'
+const CACHE_KEY = 'study.packCache.v1'
+const CACHE_LIMIT = 60
+
+interface CacheEntry {
+  key: string
+  study: SectionStudy
+  at: number
+}
+
+/**
+ * The text a cache key is built from: lowercased, whitespace collapsed, page
+ * numbers and repeated running headers dropped. Renaming the PDF, re-saving it
+ * or exporting it again leaves this unchanged, so the same lecture never costs
+ * a second model call.
+ */
+export function normaliseSectionText(text: string): string {
+  const lines = text
+    .toLowerCase()
+    .split(/\n+/)
+    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .filter((line) => line && !/^\d{1,4}$/.test(line))
+  const counts = new Map<string, number>()
+  for (const line of lines) counts.set(line, (counts.get(line) ?? 0) + 1)
+  return lines.filter((line) => (counts.get(line) ?? 0) < 3).join(' ')
+}
+
+async function hashText(value: string): Promise<string> {
+  const bytes = new TextEncoder().encode(value)
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return Array.from(new Uint8Array(digest))
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('')
+}
+
+export async function sectionCacheKey(
+  section: PdfSection,
+  parts: StudyPart[],
+  questionCount: number,
+): Promise<string> {
+  return hashText([PROMPT_VERSION, [...parts].sort().join(','), String(questionCount), normaliseSectionText(section.text)].join('|'))
+}
+
+function readCache(): CacheEntry[] {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY)
+    const parsed = raw ? (JSON.parse(raw) as CacheEntry[]) : []
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+export function readCachedStudy(key: string): SectionStudy | null {
+  const hit = readCache().find((entry) => entry.key === key)
+  return hit ? hit.study : null
+}
+
+function writeCachedStudy(key: string, study: SectionStudy): void {
+  try {
+    const rest = readCache().filter((entry) => entry.key !== key)
+    const next = [{ key, study, at: Date.now() }, ...rest].slice(0, CACHE_LIMIT)
+    localStorage.setItem(CACHE_KEY, JSON.stringify(next))
+  } catch {
+    /* storage full or disabled: generating again is the fallback */
+  }
+}
+
 export interface StudyProgress {
   part: number
   parts: number
   retrying?: boolean
+  cached?: boolean
 }
 
 export async function studySection(
@@ -282,9 +353,15 @@ export async function studySection(
     onProgress?: (progress: StudyProgress) => void
   } = {},
 ): Promise<StudyResult> {
+  const wanted = options.parts && options.parts.length ? options.parts : ALL_STUDY_PARTS
+  const cacheKey = await sectionCacheKey(section, wanted, options.questionCount ?? 6)
+  const cached = readCachedStudy(cacheKey)
+  if (cached) {
+    options.onProgress?.({ part: 1, parts: 1, cached: true })
+    return { sectionId: section.id, title: section.title, study: cached, usage: { model: 'cache' } }
+  }
   if (!hasModel()) throw new Error('No model key saved on this device and no cloud proxy configured')
   const chunks = chunkSectionText(section.text)
-  const wanted = options.parts && options.parts.length ? options.parts : ALL_STUDY_PARTS
   const answers: SectionStudy[] = new Array(chunks.length)
   const done = { count: 0 }
   let usage: AiUsage = { model: 'proxy' }
@@ -344,7 +421,9 @@ export async function studySection(
     }
   })
   await Promise.all(workers)
-  return { sectionId: section.id, title: section.title, study: mergeStudies(section, answers.filter(Boolean)), usage }
+  const study = mergeStudies(section, answers.filter(Boolean))
+  writeCachedStudy(cacheKey, study)
+  return { sectionId: section.id, title: section.title, study, usage }
 }
 
 const EXPLAIN_PROMPT = `You explain one line of a physical therapy lecture to a 5th-year PT student.

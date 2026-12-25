@@ -41,3 +41,12 @@ describe('searchStructures', () => {
     expect(regionLabel('knee', 'ar')).toBe('الركبة')
   })
 })
+
+describe('section cache key', () => {
+  it('ignores the file name, page numbers and repeated running headers', async () => {
+    const { normaliseSectionText } = await import('./study')
+    const a = 'Rotator cuff\nPage 3\nThe cuff centres the head.\n12\n'
+    const b = 'ROTATOR CUFF   \nPage 3\nThe cuff centres the head.\n\n'
+    expect(normaliseSectionText(a)).toBe(normaliseSectionText(b))
+  })
+})

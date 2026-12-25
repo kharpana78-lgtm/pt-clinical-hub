@@ -8,8 +8,9 @@
  */
 import names from '../data/anatomy-names.json'
 import structures from '../data/structures.json'
+import vesselNerves from '../data/vessels-nerves.json'
 
-export type Layer = 'bones' | 'muscles' | 'ligaments'
+export type Layer = 'bones' | 'muscles' | 'ligaments' | 'nerves' | 'vessels'
 
 export interface StructureInfo {
   id: string
@@ -105,9 +106,17 @@ export interface StructureRecord {
   region: string
   site: string
   y: number
+  side?: 'left' | 'right' | ''
+  kind?: string
 }
 
-const STRUCTURES = structures as StructureRecord[]
+const BONE_MUSCLE = structures as StructureRecord[]
+const VESSELS_NERVES = (vesselNerves as Array<Omit<StructureRecord, 'la' | 'ar'>>).map((row) => ({
+  ...row,
+  la: '',
+  ar: '',
+}))
+const STRUCTURES: StructureRecord[] = [...BONE_MUSCLE, ...VESSELS_NERVES]
 
 export const REGION_LABELS: Record<string, { en: string; ar: string }> = {
   ankle: { en: 'Ankle and foot', ar: 'الكاحل والقدم' },
@@ -183,4 +192,21 @@ const BY_ID = new Map(STRUCTURES.map((structure) => [structure.id, structure]))
 
 export function structureById(id: string): StructureRecord | null {
   return BY_ID.get(id) ?? null
+}
+
+/** Node names in the nerve and vessel files carry their identity in extras. */
+export function parseExtraNode(
+  name: string,
+  extras: { id?: string; name?: string } | undefined,
+  layer: Layer,
+): StructureInfo | null {
+  if (!extras?.id) return null
+  const side: StructureInfo['side'] = name.endsWith('.l') ? 'left' : name.endsWith('.r') ? 'right' : 'median'
+  return {
+    id: extras.id,
+    side,
+    layer,
+    name: (extras.name ?? name).replace(/\.(l|r)$/, ''),
+    latin: '',
+  }
 }

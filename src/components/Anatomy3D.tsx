@@ -5,6 +5,7 @@ import {
   loadMuscleDetails,
   lookupMuscle,
   oppositeSide,
+  parseExtraNode,
   parseNodeName,
   regionLabel,
   searchStructures,
@@ -16,11 +17,21 @@ import {
 } from '../lib/anatomy'
 import { Badge, SecondaryButton, cx } from './ui'
 
-const LAYERS: Array<{ id: Layer; en: string; ar: string; file: string }> = [
+const LAYERS: Array<{ id: Layer; en: string; ar: string; file: string; lazy?: boolean }> = [
   { id: 'bones', en: 'Bones', ar: 'العظام', file: 'anatomy/bones.glb' },
   { id: 'muscles', en: 'Muscles', ar: 'العضلات', file: 'anatomy/muscles.glb' },
   { id: 'ligaments', en: 'Ligaments', ar: 'الأربطة', file: 'anatomy/ligaments.glb' },
+  { id: 'nerves', en: 'Nerves', ar: 'الأعصاب', file: 'anatomy/nerves.glb', lazy: true },
+  { id: 'vessels', en: 'Vessels', ar: 'الأوعية', file: 'anatomy/vessels.glb', lazy: true },
 ]
+
+const DEFAULT_VISIBLE: Record<Layer, boolean> = {
+  bones: true,
+  muscles: true,
+  ligaments: false,
+  nerves: false,
+  vessels: false,
+}
 
 interface Props {
   onClose?: () => void
@@ -31,19 +42,19 @@ export function Anatomy3D({ onClose }: Props) {
   const hostRef = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'failed'>('idle')
   const [error, setError] = useState('')
-  const [visible, setVisible] = useState<Record<Layer, boolean>>({ bones: true, muscles: true, ligaments: false })
+  const [visible, setVisible] = useState<Record<Layer, boolean>>(DEFAULT_VISIBLE)
   const [selection, setSelection] = useState<StructureInfo | null>(null)
   const [detail, setDetail] = useState<MuscleDetail | null>(null)
   const [sideFilter, setSideFilter] = useState<'both' | 'left' | 'right'>('both')
   const [query, setQuery] = useState('')
   const [isolated, setIsolated] = useState<StructureRecord | null>(null)
-  const visibleRef = useRef<Record<Layer, boolean>>({ bones: true, muscles: true, ligaments: false })
+  const visibleRef = useRef<Record<Layer, boolean>>(DEFAULT_VISIBLE)
   const sideRef = useRef<'both' | 'left' | 'right'>('both')
   const api = useRef<{
     setLayer: (layer: Layer, on: boolean) => void
     setSide: (side: 'both' | 'left' | 'right') => void
     reset: () => void
-    isolate: (id: string) => void
+    isolate: (id: string, layer?: Layer) => void
     clearIsolation: () => void
   } | null>(null)
 
@@ -88,22 +99,33 @@ export function Anatomy3D({ onClose }: Props) {
 
         const loader = new GLTFLoader()
         loader.setMeshoptDecoder(MeshoptDecoder)
+        const { DRACOLoader } = await import('three/examples/jsm/loaders/DRACOLoader.js')
+        const draco = new DRACOLoader()
+        draco.setDecoderPath(new URL('draco/', document.baseURI).href)
+        loader.setDRACOLoader(draco)
         const groups: Record<Layer, import('three').Group> = {
           bones: new THREE.Group(),
           muscles: new THREE.Group(),
           ligaments: new THREE.Group(),
+          nerves: new THREE.Group(),
+          vessels: new THREE.Group(),
         }
         for (const group of Object.values(groups)) scene.add(group)
 
         const structureOf = new WeakMap<object, StructureInfo>()
         const meshesById = new Map<string, import('three').Mesh[]>()
+        const loaded: Record<string, boolean> = {}
         const loadLayer = async (layer: Layer, file: string) => {
+          if (loaded[layer]) return
+          loaded[layer] = true
           const url = new URL(file, document.baseURI).href
           const gltf = await loader.loadAsync(url)
           gltf.scene.traverse((child) => {
             const mesh = child as import('three').Mesh
             if (!mesh.isMesh) return
-            const info = parseNodeName(mesh.name, layer)
+            const info =
+              parseNodeName(mesh.name, layer) ??
+              parseExtraNode(mesh.name, (mesh.userData ?? {}) as { id?: string; name?: string }, layer)
             if (info) {
               structureOf.set(mesh, info)
               const list = meshesById.get(info.id) ?? []
@@ -121,7 +143,14 @@ export function Anatomy3D({ onClose }: Props) {
           groups[layer].add(gltf.scene)
         }
 
-        await Promise.all(LAYERS.map((layer) => loadLayer(layer.id, layer.file)))
+        // Bones, muscles and ligaments on first paint. Nerves and vessels are
+        // 6-9 MB each and load the first time someone asks for them.
+        await Promise.all(LAYERS.filter((layer) => !layer.lazy).map((layer) => loadLayer(layer.id, layer.file)))
+        const ensureLayer = async (layer: Layer) => {
+          const entry = LAYERS.find((item) => item.id === layer)
+          if (!entry) return
+          await loadLayer(entry.id, entry.file)
+        }
         if (disposed) {
           renderer.dispose()
           return
@@ -200,6 +229,7 @@ export function Anatomy3D({ onClose }: Props) {
             const next = { ...visibleRef.current, [layer]: on }
             visibleRef.current = next
             applyVisibility(next, null, sideRef.current)
+            if (on) void ensureLayer(layer)
           },
           setSide: (side) => {
             sideRef.current = side
@@ -215,9 +245,11 @@ export function Anatomy3D({ onClose }: Props) {
             controls.maxDistance = fitDistance * 2.4
             controls.update()
           },
-          isolate: (id) => {
-            const meshes = meshesById.get(id) ?? []
-            if (!meshes.length) return
+          isolate: (id, wanted) => {
+            const run = async () => {
+              if (wanted && !meshesById.has(id)) await ensureLayer(wanted)
+              const meshes = meshesById.get(id) ?? []
+              if (!meshes.length) return
             const layer = structureOf.get(meshes[0])?.layer ?? 'muscles'
             for (const item of LAYERS) {
               const group = groups[item.id]
@@ -239,9 +271,11 @@ export function Anatomy3D({ onClose }: Props) {
             camera.far = Math.max(distance * 20, radius * 60)
             camera.updateProjectionMatrix()
             controls.target.copy(sphere.center)
-            controls.minDistance = radius * 0.8
-            controls.maxDistance = radius * 40
-            controls.update()
+              controls.minDistance = radius * 0.8
+              controls.maxDistance = radius * 40
+              controls.update()
+            }
+            void run()
           },
           clearIsolation: () => {
             applyVisibility(visibleRef.current, null, sideRef.current)
@@ -314,7 +348,7 @@ export function Anatomy3D({ onClose }: Props) {
   const pick = (record: StructureRecord) => {
     setIsolated(record)
     setSelection({ id: record.id, side: 'median', layer: record.layer, name: record.en, latin: record.la })
-    api.current?.isolate(record.id)
+    api.current?.isolate(record.id, record.layer)
     setQuery('')
   }
 
