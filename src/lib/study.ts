@@ -5,7 +5,7 @@
  * style the student asked for: explanation in Egyptian Arabic, every medical
  * term left in English, nothing invented beyond the section text.
  */
-import { aiChat, readAiConfig, type AiUsage } from './ai'
+import { aiChat, hasModel, type AiUsage } from './ai'
 import type { PdfSection } from './pdf'
 
 export interface StudyQuestion {
@@ -176,7 +176,7 @@ export async function studySection(
   lectureTitle: string,
   options: { questionCount?: number; signal?: AbortSignal } = {},
 ): Promise<StudyResult> {
-  if (!readAiConfig()) throw new Error('No model key saved on this device')
+  if (!hasModel()) throw new Error('No model key saved on this device and no cloud proxy configured')
   const reply = await aiChat(
     [
       { role: 'system', content: SYSTEM_PROMPT },
@@ -194,7 +194,7 @@ Six lines maximum. No preamble, no markdown, no lists.`
 
 /** Instant explanation of a single line or slide fragment, with the section as context. */
 export async function explainLine(line: string, context: string): Promise<string> {
-  if (!readAiConfig()) throw new Error('No model key saved on this device')
+  if (!hasModel()) throw new Error('No model key saved on this device and no cloud proxy configured')
   const reply = await aiChat(
     [
       { role: 'system', content: EXPLAIN_PROMPT },

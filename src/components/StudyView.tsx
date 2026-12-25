@@ -101,6 +101,10 @@ export function StudyView() {
     setError('')
     const chosen = lecture.sections.filter((s) => selected[s.id])
     const targets = chosen.length ? chosen : lecture.sections.filter((s) => s.id === openSection)
+    if (!targets.length) {
+      setError(t('studyNoSection'))
+      return
+    }
     for (const section of targets) {
       setBusy(section.id)
       try {
