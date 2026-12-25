@@ -24,7 +24,14 @@ export interface ExtractedLecture {
 
 const HEADING_MAX_CHARS = 90
 
+function median(values: number[]): number {
+  if (!values.length) return 10
+  const sorted = [...values].sort((a, b) => a - b)
+  return sorted[Math.floor(sorted.length / 2)]
+}
+
 function looksLikeHeading(line: string): boolean {
+  if (line.startsWith('# ')) return true
   const trimmed = line.trim()
   if (!trimmed || trimmed.length > HEADING_MAX_CHARS) return false
   if (/[.:;]$/.test(trimmed)) return false
@@ -53,7 +60,7 @@ export function sectionise(pages: PdfPage[]): PdfSection[] {
     for (const line of lines) {
       if (looksLikeHeading(line)) {
         flush()
-        current = { id: `s${sections.length + 1}`, title: line.trim(), text: '', pages: [page.page] }
+        current = { id: `s${sections.length + 1}`, title: line.replace(/^#\s*/, '').trim(), text: '', pages: [page.page] }
         continue
       }
       if (!current) {
@@ -88,10 +95,37 @@ export async function extractPdf(file: File): Promise<ExtractedLecture> {
   for (let i = 1; i <= doc.numPages; i += 1) {
     const page = await doc.getPage(i)
     const content = await page.getTextContent()
-    const text = content.items
-      .map((item) => ('str' in item ? item.str : ''))
-      .join(' ')
-      .replace(/\s{2,}/g, ' ')
+    // Rebuild lines from the text geometry: pdf.js gives items in reading order
+    // but with no line breaks, and section detection needs the line structure.
+    interface Piece { str: string; x: number; y: number; size: number }
+    const pieces: Piece[] = []
+    for (const item of content.items) {
+      if (!('str' in item) || !item.str.trim()) continue
+      pieces.push({ str: item.str, x: item.transform[4], y: item.transform[5], size: Math.abs(item.transform[3]) || item.height || 10 })
+    }
+    const rows = new Map<number, Piece[]>()
+    for (const piece of pieces) {
+      const key = Math.round(piece.y / 3) * 3
+      const row = rows.get(key) ?? []
+      row.push(piece)
+      rows.set(key, row)
+    }
+    const lines = [...rows.entries()]
+      .sort((a, b) => b[0] - a[0])
+      .map(([, row]) => {
+        row.sort((a, b) => a.x - b.x)
+        return row.map((piece) => piece.str).join(' ').replace(/\s{2,}/g, ' ').trim()
+      })
+      .filter(Boolean)
+    // A line set larger than the body text is a heading candidate.
+    const bodySize = median(pieces.map((piece) => piece.size))
+    const text = lines
+      .map((line, index) => {
+        const row = [...rows.entries()].sort((a, b) => b[0] - a[0])[index]?.[1] ?? []
+        const lineSize = row.length ? Math.max(...row.map((piece) => piece.size)) : bodySize
+        return lineSize > bodySize * 1.12 ? `# ${line}` : line
+      })
+      .join('\n')
     pages.push({ page: i, text })
   }
   return { pageCount: doc.numPages, pages, sections: sectionise(pages) }
