@@ -79,6 +79,10 @@ async function proxyChat(
   messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
   options: { maxTokens?: number; temperature?: number; signal?: AbortSignal; json?: boolean; heavy?: boolean },
 ): Promise<AiReply> {
+  // A stalled upstream must not become a silent wait. The proxy holds its own
+  // timeout per provider; this is the backstop for the whole call.
+  const timeout = AbortSignal.timeout(options.heavy ? 60000 : 45000)
+  const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout
   const response = await fetch(`${supabaseUrl}/functions/v1/ai`, {
     method: 'POST',
     headers: {
@@ -93,7 +97,7 @@ async function proxyChat(
       json: options.json === true,
       heavy: options.heavy === true,
     }),
-    signal: options.signal,
+    signal,
   })
 
   const body = (await response.json().catch(() => null)) as

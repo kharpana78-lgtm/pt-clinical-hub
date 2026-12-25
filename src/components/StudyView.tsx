@@ -175,7 +175,9 @@ export function StudyView() {
           return next
         })
       } catch (err) {
-        const reason = err instanceof Error ? err.message : 'failed'
+        const raw = err instanceof Error ? err.message : 'failed'
+        const timedOut = /abort|timeout|timed out/i.test(raw)
+        const reason = timedOut ? t('studyTimeout') : raw
         failed.push(`${section.title}: ${reason}`)
       }
     }

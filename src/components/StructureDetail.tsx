@@ -44,9 +44,9 @@ export function StructureDetail({ info, record, detail, isolated, tone = 'light'
         <div className="min-w-0">
           <p className="text-[13.5px] font-semibold">{lang === 'ar' && arabicName ? arabicName : info.name}</p>
           {lang === 'ar' && arabicName ? <p className="text-[11px]" dir="ltr">{info.name}</p> : null}
-          {info.latin ? <p className={`text-[11px] italic ${muted}`}>{info.latin}</p> : null}
+          {info.latin ? <p className={`mt-1 text-[11px] italic leading-4 ${muted}`} dir="ltr">{info.latin}</p> : null}
         </div>
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1 pt-0.5">
           <Badge tone="neutral">{info.side}</Badge>
           {onClose ? (
             <button type="button" onClick={onClose} className={`text-[15px] leading-none ${muted}`} aria-label={t('threeDClose')}>
@@ -57,7 +57,7 @@ export function StructureDetail({ info, record, detail, isolated, tone = 'light'
       </div>
 
       {record ? (
-        <div className={`mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border px-2 py-1.5 text-[11px] ${dark ? 'border-white/10' : 'border-line'} ${muted}`}>
+        <div className={`mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border px-2 py-1.5 text-[11px] ${dark ? 'border-white/10' : 'border-line'} ${muted}`}>
           <span>
             {t('threeDRegion')}: {regionLabel(record.region, lang)}
           </span>

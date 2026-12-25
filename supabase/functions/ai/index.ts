@@ -159,10 +159,16 @@ Deno.serve(async (req: Request) => {
     }
   }
 
+  // A provider that accepts the request and then never answers is the failure we
+  // actually hit: the browser sat on "retrying" for minutes with nothing to show.
+  // Cap every attempt so a stalled upstream becomes a fast failure and the next
+  // provider gets the turn.
+  const CALL_TIMEOUT_MS = 25_000
   const call = async (provider: Provider, maxTokens: number) => {
     let response: Response
     try {
       response = await fetch(provider.url, {
+        signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
         method: 'POST',
         headers: {
           Authorization: `Bearer ${provider.key}`,
@@ -180,7 +186,8 @@ Deno.serve(async (req: Request) => {
       })
     } catch (error) {
       // A dead host or a dropped connection is a provider failure, never a crash.
-      return { ok: false as const, error: `${provider.name} unreachable`, detail: String(error).slice(0, 200) }
+      const timedOut = String(error).includes('abort') || String(error).includes('timeout')
+      return { ok: false as const, error: timedOut ? `${provider.name} timed out` : `${provider.name} unreachable`, detail: String(error).slice(0, 200) }
     }
     const raw = await response.text()
     if (!response.ok) return { ok: false as const, error: `${provider.name} ${response.status}`, detail: raw.slice(0, 300) }
