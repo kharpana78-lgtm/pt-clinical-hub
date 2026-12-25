@@ -5,6 +5,8 @@
  * browser's localStorage, and never built into the bundle. Any OpenAI-compatible
  * endpoint works - Arena by default, Gemini or OpenAI by changing the base URL.
  */
+import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from './supabase'
+
 export interface AiConfig {
   baseUrl: string
   model: string
@@ -65,8 +67,43 @@ export function clearAiConfig(): void {
   }
 }
 
-export function hasAiKey(): boolean {
-  return readAiConfig() !== null
+/** True when either the student's own key or the project proxy can answer. */
+export function hasModel(): boolean {
+  return readAiConfig() !== null || isSupabaseConfigured
+}
+
+export const hasAiKey = hasModel
+
+/** Calls the Supabase function that holds the project's own model key. */
+async function proxyChat(
+  messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
+  options: { maxTokens?: number; temperature?: number; signal?: AbortSignal },
+): Promise<AiReply> {
+  const response = await fetch(`${supabaseUrl}/functions/v1/ai`, {
+    method: 'POST',
+    headers: {
+      apikey: supabaseAnonKey,
+      Authorization: `Bearer ${supabaseAnonKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      messages,
+      maxTokens: options.maxTokens ?? 4000,
+      temperature: options.temperature ?? 0.2,
+    }),
+    signal: options.signal,
+  })
+
+  const body = (await response.json().catch(() => null)) as
+    | { text?: string; model?: string; usage?: AiUsage; error?: string; detail?: string }
+    | null
+
+  if (!response.ok || !body || body.error) {
+    const reason = body?.error ?? `model proxy failed (HTTP ${response.status})`
+    throw new Error(body?.detail ? `${reason}: ${body.detail}` : reason)
+  }
+  if (!body.text?.trim()) throw new Error('The model returned an empty answer')
+  return { text: body.text, usage: body.usage ?? { model: body.model ?? 'proxy' } }
 }
 
 /** One chat completion. Throws with the provider's own message on failure. */
@@ -75,7 +112,10 @@ export async function aiChat(
   options: { maxTokens?: number; temperature?: number; signal?: AbortSignal } = {},
 ): Promise<AiReply> {
   const config = readAiConfig()
-  if (!config) throw new Error('No model key saved on this device')
+  if (!config) {
+    if (isSupabaseConfigured) return proxyChat(messages, options)
+    throw new Error('No model key saved on this device and no cloud proxy configured')
+  }
 
   const response = await fetch(`${config.baseUrl}/chat/completions`, {
     method: 'POST',

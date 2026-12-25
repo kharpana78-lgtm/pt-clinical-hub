@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLang } from '../i18n/LanguageProvider'
 import { LockedText } from '../i18n/termLock'
 import sampleStudy from '../data/sample-study.json'
-import { AI_PRESETS, hasAiKey, saveAiConfig } from '../lib/ai'
+import { AI_PRESETS, hasModel, saveAiConfig } from '../lib/ai'
 import { extractPdf, type ExtractedLecture, type PdfSection } from '../lib/pdf'
 import { explainLine, studySection, type SectionStudy } from '../lib/study'
 import { getKV, setKV, saveItem, uid } from '../lib/storage'
@@ -25,7 +25,7 @@ type Tab = 'summary' | 'points' | 'practical' | 'questions' | 'exam' | 'tables' 
 
 export function StudyView() {
   const { t, lang } = useLang()
-  const [keyReady, setKeyReady] = useState(hasAiKey)
+  const [keyReady, setKeyReady] = useState(hasModel)
   const [keyDraft, setKeyDraft] = useState('')
   const [presetId, setPresetId] = useState<string>(AI_PRESETS[0].id)
   const [lecture, setLecture] = useState<SavedLecture | null>(null)
@@ -151,12 +151,12 @@ export function StudyView() {
           <h1 className="text-[22px] font-semibold text-ink">{t('studyTitle')}</h1>
           <p className="mt-1 max-w-[60ch] text-[13px] text-muted">{t('studyIntro')}</p>
         </div>
-        {keyReady ? <Badge tone="ok">{t('studyKeyOn')}</Badge> : <Badge tone="warn">{t('studyKeyOff')}</Badge>}
+        {keyReady ? <Badge tone="ok">{t('studyKeyOn')}</Badge> : <Badge tone="neutral">{t('studyKeyOff')}</Badge>}
       </div>
 
-      {!keyReady ? (
-        <Card className="mt-4 p-4">
-          <SectionHeading title={t('studyKeyTitle')} />
+      <details className="mt-4 rounded-xl2 border border-line bg-surface px-4 py-3">
+        <summary className="cursor-pointer text-[12.5px] font-semibold text-inksoft">{t('studyKeyTitle')}</summary>
+        <div className="pt-2">
           <p className="mt-1 max-w-[70ch] text-[13px] text-muted">{t('studyKeyBody')}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <select className={cx(inputClass, 'h-9 w-auto')} value={presetId} onChange={(e) => setPresetId(e.target.value)}>
@@ -205,10 +205,10 @@ export function StudyView() {
               {t('studySampleOpen')}
             </SecondaryButton>
           </div>
-        </Card>
-      ) : null}
+        </div>
+      </details>
 
-      {keyReady ? (
+      {hasModel() ? (
         <Card className="mt-4 p-4">
           <div className="flex flex-wrap items-center gap-3">
             <input
