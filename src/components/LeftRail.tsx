@@ -89,7 +89,7 @@ export function LeftRail({ route, onNavigate }: Props) {
         )}
       >
         <span className={cx('shrink-0', active ? 'text-accent' : 'text-muted')}>{icon}</span>
-        <span className="truncate">{label}</span>
+        <span className="min-w-0 leading-4">{label}</span>
       </button>
     )
   }
@@ -114,7 +114,7 @@ export function LeftRail({ route, onNavigate }: Props) {
                 <span className={cx('shrink-0', active ? 'text-accent' : 'text-muted')}>
                   <RegionGlyph region={region.id} />
                 </span>
-                <span className="truncate">{L(region.name)}</span>
+                <span className="min-w-0 leading-4">{L(region.name)}</span>
                 {region.placeholder ? (
                   <span className="ms-auto h-1.5 w-1.5 shrink-0 rounded-full bg-warn" title={t('placeholderBadge')} />
                 ) : null}
