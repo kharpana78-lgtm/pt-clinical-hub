@@ -18,6 +18,7 @@ import { StudyView } from './components/StudyView'
 import { SourcesView } from './components/SourcesView'
 import { LandingHero } from './components/LandingHero'
 import { ProofStrip } from './components/ProofStrip'
+import { DepthSection } from './components/DepthSection'
 import { Anatomy3D } from './components/Anatomy3D'
 import { HomeView } from './components/HomeView'
 
@@ -101,6 +102,7 @@ function Shell() {
           <>
             <LandingHero onNavigate={navigate} />
             <ProofStrip />
+            <DepthSection />
           </>
         )
       case 'study':
