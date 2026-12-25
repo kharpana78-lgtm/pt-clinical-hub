@@ -404,7 +404,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             // the frame height and sits a little above centre, because the control
             // row occupies the bottom. Distances are in metres on the standing body.
             const VIEW: Record<string, { y: number; distance: number }> = {
-              knee: { y: 0.44, distance: 0.5 },
+              knee: { y: 0.47, distance: 0.8 },
             }
             const tuned = VIEW[site]
             if (tuned) {
