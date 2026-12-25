@@ -81,7 +81,7 @@ export function SourcesView() {
           <Card className="p-4">
             <p className="text-[12.5px] text-inksoft">
               {lang === 'ar'
-                ? 'القسم ده لسه مفيش فيه بلوكات مسندة لمصدر مفتوح. المحتوى موجود في صفحة القسم، والمصادر المفتوحة بتتضاف له واحدة واحدة.'
+                ? 'هذا القسم لا يحتوي بعد على مقاطع مسندة إلى مصدر مفتوح. والمحتوى موجود في صفحة القسم، وتُضاف المصادر المفتوحة إليه واحدًا واحدًا.'
                 : 'This section has no blocks with an open source attached yet. Its content lives on the section page, and open sources are added to it one at a time.'}
             </p>
           </Card>

@@ -54,7 +54,7 @@ export function DepthSection() {
         ))}
       </div>
       <p className="mx-auto mt-6 max-w-[1180px] px-6 text-center text-[13px] text-white/60 lg:px-[72px]">
-        {lang === 'ar' ? 'كل طبقة تنفصل لوحدها.' : 'Every layer isolates on its own.'}
+        {lang === 'ar' ? 'كل طبقة تنفصل وحدها.' : 'Every layer isolates on its own.'}
       </p>
     </section>
   )
