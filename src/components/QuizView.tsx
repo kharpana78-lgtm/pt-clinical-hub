@@ -12,7 +12,8 @@ const quizzes = quizData.quizzes as Quiz[]
 
 export function QuizView() {
   const { t, L } = useLang()
-  const quiz = quizzes[0]
+  const [quizIndex, setQuizIndex] = useState(0)
+  const quiz = quizzes[quizIndex] ?? quizzes[0]
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [checked, setChecked] = useState<Record<string, boolean>>({})
   const [index, setIndex] = useState(0)
@@ -50,6 +51,15 @@ export function QuizView() {
     setFinished(false)
   }
 
+  const pickQuiz = (next: number) => {
+    if (next === quizIndex) return
+    setQuizIndex(next)
+    setAnswers({})
+    setChecked({})
+    setIndex(0)
+    setFinished(false)
+  }
+
   return (
     <div className="mx-auto w-full max-w-[820px] px-4 py-5 sm:px-6">
       <SectionHeading
@@ -61,6 +71,25 @@ export function QuizView() {
           </Badge>
         }
       />
+
+      <div className="mt-3 flex flex-wrap gap-2">
+        {quizzes.map((item, position) => (
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => pickQuiz(position)}
+            className={cx(
+              'rounded-full border px-3 py-1 text-[12px] transition-colors',
+              position === quizIndex
+                ? 'border-accent bg-accentsoft text-accent'
+                : 'border-line bg-surface text-inksoft hover:border-accent',
+            )}
+          >
+            {L(item.title)}
+            <span className="ms-1.5 text-[10.5px] text-muted">{item.questions.length}</span>
+          </button>
+        ))}
+      </div>
 
       {finished ? (
         <Card className="mt-4 p-5">
