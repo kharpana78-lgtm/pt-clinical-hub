@@ -3,8 +3,23 @@ import type { Lang } from '../types'
 type Pair = { en: string; ar: string }
 
 export const S = {
-  appName: { en: 'PT Clinical Hub', ar: 'مركز العلاج الطبيعي' },
-  appTagline: { en: 'Evidence, anatomy and cases at the point of care', ar: 'الأدلة والتشريح والحالات عند نقطة الرعاية' },
+  appName: { en: 'علاج مش طبيعي', ar: 'علاج مش طبيعي' },
+  appTagline: { en: 'Physical therapy, region by region', ar: 'ست مناطق، وكل حاجة لها مصدر' },
+  homeHeadline: { en: 'Study a lecture, examine a joint, read the evidence.', ar: 'ذاكر محاضرة، افحص مفصل، واقرا الدليل.' },
+  homeSub: {
+    en: 'A physical therapy hub built around six regions. Every region carries anatomy, biomechanics, special tests with how to perform them, imaging, pathology and rehab, each block tied to a source you can open.',
+    ar: 'مركز علاج طبيعي مبني على ست مناطق. كل منطقة فيها التشريح والبايوميكانيكس والاختبارات الخاصة بطريقة أدائها والتصوير والأمراض والتأهيل، وكل جزء مربوط بمصدر تقدر تفتحه.',
+  },
+  homeStudyTitle: { en: 'Study a lecture', ar: 'ذاكر محاضرة' },
+  homeStudyBody: { en: 'Upload a lecture PDF and get a summary, questions with reasons, an exam prediction, tables, cards, a mind map and a spoken summary.', ar: 'ارفع محاضرة PDF وهات ملخص وأسئلة بأسبابها وتوقع امتحان وجداول وكروت وخريطة ذهنية وملخص صوتي.' },
+  homeThreeDTitle: { en: '3D anatomy', ar: 'تشريح ثلاثي الأبعاد' },
+  homeThreeDBody: { en: 'Rotate real open-licence meshes, switch bones, muscles and ligaments, and tap a structure to read its origin, insertion, action and nerve.', ar: 'دوّر مجسمات حقيقية مفتوحة الرخصة، بدّل العظام والعضلات والأربطة، واضغط على أي جزء تقرا Origin و Insertion و Action و Nerve.' },
+  homeEvidenceTitle: { en: 'Search the evidence', ar: 'ابحث في الأدلة' },
+  homeEvidenceBody: { en: 'Europe PMC and PubMed in one search, with summaries you choose the mode of, and a personal library that survives a reload.', ar: 'Europe PMC و PubMed في بحث واحد، بملخصات تختار نوعها، ومكتبة شخصية بتفضل بعد إعادة التحميل.' },
+  homeFoot: {
+    en: 'Built for one student. Content is compiled from open textbooks and live evidence searches; it is study material, not a substitute for your department protocol or a clinical decision on a real patient.',
+    ar: 'مبني لطالب واحد. المحتوى مجمّع من كتب مفتوحة وبحوث أدلة حية؛ ده محتوى للمذاكرة، مش بديل عن بروتوكول قسمك أو قرار سريري على مريض حقيقي.',
+  },
   searchPlaceholder: { en: 'Search tests, evidence, cases, your library', ar: 'ابحث في الاختبارات والأدلة والحالات ومكتبتك' },
   searchButton: { en: 'Search', ar: 'بحث' },
   chipAll: { en: 'All', ar: 'الكل' },

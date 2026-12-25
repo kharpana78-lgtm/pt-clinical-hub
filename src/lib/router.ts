@@ -1,7 +1,7 @@
 import type { RegionId, RegionTab } from '../types'
 
 export type Chip = 'all' | 'research' | 'books' | '3d' | 'cases' | 'library'
-export type View = 'region' | 'search' | 'flashcards' | 'quiz' | 'library' | 'case' | 'study' | 'anatomy3d'
+export type View = 'home' | 'region' | 'search' | 'flashcards' | 'quiz' | 'library' | 'case' | 'study' | 'anatomy3d'
 
 export interface Route {
   view: View
@@ -17,7 +17,7 @@ export const REGION_TABS: RegionTab[] = ['anatomy', 'physio', 'tests', 'imaging'
 export const CHIPS: Chip[] = ['all', 'research', 'books', '3d', 'cases', 'library']
 
 export const DEFAULT_ROUTE: Route = {
-  view: 'region',
+  view: 'home',
   region: 'shoulder',
   tab: 'anatomy',
   q: '',
@@ -39,7 +39,9 @@ export function parseRoute(hash: string): Route {
     })(),
   }
   const [view, a, b] = parts
-  if (view === 'search') route.view = 'search'
+  if (!view) route.view = 'home'
+  else if (view === 'home') route.view = 'home'
+  else if (view === 'search') route.view = 'search'
   else if (view === 'flashcards') route.view = 'flashcards'
   else if (view === 'quiz') route.view = 'quiz'
   else if (view === 'library') route.view = 'library'
@@ -75,6 +77,8 @@ export function routeToHash(route: Route): string {
       return '#/study'
     case 'anatomy3d':
       return '#/3d'
+    case 'home':
+      return '#/home'
     case 'case':
       return route.caseId ? `#/case/${route.caseId}` : '#/case'
     default:

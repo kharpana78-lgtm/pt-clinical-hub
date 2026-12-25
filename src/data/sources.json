@@ -1,62 +1,152 @@
 [
-  {
-    "id": "src-physiopedia-exam",
-    "title": { "en": "Shoulder Examination", "ar": "فحص الكتف" },
-    "publisher": "Physiopedia",
-    "year": "2024",
-    "kind": "reference",
-    "url": "https://www.physio-pedia.com/Shoulder_Examination",
-    "note": {
-      "en": "Open reference page used to shape the examination sequence. Verify against the live page before teaching.",
-      "ar": "صفحة مرجعية مفتوحة استُخدمت لبناء تسلسل الفحص. تحقق من الصفحة المباشرة قبل التعليم."
-    }
+ {
+  "id": "src-openstax-joints",
+  "title": {
+   "en": "Anatomy and Physiology 2e - Joints",
+   "ar": "تشريح وفسيولوجيا - المفاصل"
   },
-  {
-    "id": "src-physiopedia-cuff",
-    "title": { "en": "Rotator Cuff", "ar": "الكفة المدورة" },
-    "publisher": "Physiopedia",
-    "year": "2024",
-    "kind": "reference",
-    "url": "https://www.physio-pedia.com/Rotator_Cuff",
-    "note": {
-      "en": "Anatomy and loading reference. Placeholder for a reviewed chapter in the production build.",
-      "ar": "مرجع للتشريح والتحميل. بديل عن فصل مُراجَع في نسخة الإنتاج."
-    }
-  },
-  {
-    "id": "src-pubmed-neer",
-    "title": { "en": "Neer test diagnostic accuracy (PubMed search)", "ar": "دقة Neer test التشخيصية (بحث PubMed)" },
-    "publisher": "PubMed",
-    "year": "2024",
-    "kind": "database",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Neer+test+diagnostic+accuracy",
-    "note": {
-      "en": "Live PubMed search used for the test table. Sensitivity and specificity figures are placeholders until the reviewed table is loaded.",
-      "ar": "بحث PubMed مباشر استُخدم لجدول الاختبارات. قيم الحساسية والنوعية مؤقتة حتى تحميل الجدول المُراجَع."
-    }
-  },
-  {
-    "id": "src-epmc-cuff",
-    "title": { "en": "Rotator cuff rehabilitation (Europe PMC search)", "ar": "تأهيل الكفة المدورة (بحث Europe PMC)" },
-    "publisher": "Europe PMC",
-    "year": "2024",
-    "kind": "database",
-    "url": "https://europepmc.org/search?query=rotator%20cuff%20rehabilitation",
-    "note": {
-      "en": "Search entry point for the rehab protocol blocks.",
-      "ar": "نقطة بداية البحث لعناصر بروتوكول التأهيل."
-    }
-  },
-  {
-    "id": "src-pedro-shoulder",
-    "title": { "en": "PEDro: shoulder trials", "ar": "PEDro: تجارب الكتف" },
-    "publisher": "PEDro",
-    "year": "2024",
-    "kind": "database",
-    "url": "https://search.pedro.org.au/search-results?search=shoulder",
-    "note": {
-      "en": "Physiotherapy evidence database. No public API, so it is linked rather than queried.",
-      "ar": "قاعدة أدلة العلاج الطبيعي. لا توفر واجهة برمجية عامة، لذا تُربط ولا تُستعلم."
-    }
+  "publisher": "OpenStax (open textbook, CC BY 4.0)",
+  "year": "2024",
+  "kind": "textbook",
+  "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-1-classification-of-joints",
+  "note": {
+   "en": "Joint classification, synovial joint structure and joint stability factors.",
+   "ar": "تصنيف المفاصل وتركيب المفصل الزلالي وعوامل ثباته."
   }
+ },
+ {
+  "id": "src-openstax-synovial",
+  "title": {
+   "en": "Anatomy and Physiology 2e - Synovial joints",
+   "ar": "تشريح وفسيولوجيا - المفاصل الزلالية"
+  },
+  "publisher": "OpenStax (open textbook, CC BY 4.0)",
+  "year": "2024",
+  "kind": "textbook",
+  "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints",
+  "note": {
+   "en": "Types of synovial joints, their axes and the movements each allows.",
+   "ar": "أنواع المفاصل الزلالية ومحاورها والحركات المتاحة في كل نوع."
+  }
+ },
+ {
+  "id": "src-openstax-movements",
+  "title": {
+   "en": "Anatomy and Physiology 2e - Types of body movements",
+   "ar": "تشريح وفسيولوجيا - أنواع حركة الجسم"
+  },
+  "publisher": "OpenStax (open textbook, CC BY 4.0)",
+  "year": "2024",
+  "kind": "textbook",
+  "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements",
+  "note": {
+   "en": "Flexion, extension, abduction, rotation and the special movements, defined anatomically.",
+   "ar": "الثني والبسط والإبعاد والدوران والحركات الخاصة بتعريف تشريحي."
+  }
+ },
+ {
+  "id": "src-openstax-upper-limb",
+  "title": {
+   "en": "Anatomy and Physiology 2e - Muscles of the pectoral girdle and upper limbs",
+   "ar": "تشريح وفسيولوجيا - عضلات الحزام الصدري والطرف العلوي"
+  },
+  "publisher": "OpenStax (open textbook, CC BY 4.0)",
+  "year": "2024",
+  "kind": "textbook",
+  "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+  "note": {
+   "en": "Origin, insertion, action and innervation of the shoulder and arm muscles.",
+   "ar": "Origin و Insertion و Action و Nerve لعضلات الكتف والعضد."
+  }
+ },
+ {
+  "id": "src-openstax-lower-limb",
+  "title": {
+   "en": "Anatomy and Physiology 2e - Muscles of the pelvic girdle and lower limbs",
+   "ar": "تشريح وفسيولوجيا - عضلات الحزام الحوضي والطرف السفلي"
+  },
+  "publisher": "OpenStax (open textbook, CC BY 4.0)",
+  "year": "2024",
+  "kind": "textbook",
+  "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+  "note": {
+   "en": "Origin, insertion, action and innervation of the hip, thigh and leg muscles.",
+   "ar": "Origin و Insertion و Action و Nerve لعضلات الحوض والفخذ والساق."
+  }
+ },
+ {
+  "id": "src-openstax-muscle-tissue",
+  "title": {
+   "en": "Anatomy and Physiology 2e - Skeletal muscle",
+   "ar": "تشريح وفسيولوجيا - العضلة الهيكلية"
+  },
+  "publisher": "OpenStax (open textbook, CC BY 4.0)",
+  "year": "2024",
+  "kind": "textbook",
+  "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle",
+  "note": {
+   "en": "Muscle architecture, fibre types, contraction and the length-tension relationship.",
+   "ar": "بنية العضلة وأنواع الألياف والانقباض وعلاقة الطول بالشد."
+  }
+ },
+ {
+  "id": "src-pubmed-shoulder-tests",
+  "title": {
+   "en": "Evidence search: shoulder special tests accuracy",
+   "ar": "بحث في الأدلة: دقة اختبارات الكتف"
+  },
+  "publisher": "PubMed (NLM)",
+  "year": "live",
+  "kind": "evidence",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/?term=rotator+cuff+special+tests+diagnostic+accuracy+meta-analysis",
+  "note": {
+   "en": "A live PubMed search for diagnostic-accuracy studies and meta-analyses of shoulder tests. Open it for the current numbers.",
+   "ar": "بحث حي في PubMed عن دراسات دقة التشخيص والتحليلات التجميعية لاختبارات الكتف. افتحه لأحدث الأرقام."
+  }
+ },
+ {
+  "id": "src-pubmed-knee-tests",
+  "title": {
+   "en": "Evidence search: knee special tests accuracy",
+   "ar": "بحث في الأدلة: دقة اختبارات الركبة"
+  },
+  "publisher": "PubMed (NLM)",
+  "year": "live",
+  "kind": "evidence",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/?term=knee+special+tests+diagnostic+accuracy+meta-analysis",
+  "note": {
+   "en": "Live PubMed search for knee test accuracy studies.",
+   "ar": "بحث حي في PubMed عن دقة اختبارات الركبة."
+  }
+ },
+ {
+  "id": "src-pubmed-acl-rehab",
+  "title": {
+   "en": "Evidence search: ACL rehabilitation and return to sport",
+   "ar": "بحث في الأدلة: تأهيل ACL والعودة للرياضة"
+  },
+  "publisher": "PubMed (NLM)",
+  "year": "live",
+  "kind": "evidence",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/?term=anterior+cruciate+ligament+rehabilitation+return+to+sport+systematic+review",
+  "note": {
+   "en": "Live PubMed search for ACL rehabilitation and return-to-sport criteria.",
+   "ar": "بحث حي في PubMed عن تأهيل ACL ومعايير العودة للرياضة."
+  }
+ },
+ {
+  "id": "src-pubmed-shoulder-pain",
+  "title": {
+   "en": "Evidence search: rotator cuff related shoulder pain",
+   "ar": "بحث في الأدلة: ألم الكتف المرتبط بالكفة"
+  },
+  "publisher": "PubMed (NLM)",
+  "year": "live",
+  "kind": "evidence",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/?term=rotator+cuff+related+shoulder+pain+exercise+loading+programme",
+  "note": {
+   "en": "Live PubMed search for loading programmes in rotator cuff related shoulder pain.",
+   "ar": "بحث حي في PubMed عن برامج التحميل في ألم الكتف المرتبط بالكفة."
+  }
+ }
 ]

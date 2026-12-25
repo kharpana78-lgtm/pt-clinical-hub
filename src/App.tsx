@@ -16,6 +16,7 @@ import { LibraryView } from './components/LibraryView'
 import { CaseView } from './components/CaseView'
 import { StudyView } from './components/StudyView'
 import { Anatomy3D } from './components/Anatomy3D'
+import { HomeView } from './components/HomeView'
 
 function initialTheme(): 'light' | 'dark' {
   try {
@@ -92,6 +93,8 @@ function Shell() {
         return <QuizView />
       case 'library':
         return <LibraryView />
+      case 'home':
+        return <HomeView onNavigate={navigate} />
       case 'study':
         return <StudyView />
       case 'anatomy3d':

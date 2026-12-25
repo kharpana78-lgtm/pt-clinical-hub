@@ -1,7 +1,9 @@
 import type { Lang, RegionRecord, SourceItem, SourceRecord } from '../types'
 import sourcesData from '../data/sources.json'
+import regionsData from '../data/regions.json'
 
 const catalog = sourcesData as SourceRecord[]
+const catalogRegions = regionsData as RegionRecord[]
 
 export function sourceById(id: string, lang: Lang): SourceItem | null {
   const record = catalog.find((entry) => entry.id === id)
@@ -35,3 +37,7 @@ export function citationIndex(sources: SourceItem[], sourceId: string): number {
   const index = sources.findIndex((source) => source.id === sourceId)
   return index >= 0 ? index + 1 : 0
 }
+
+
+/** The region catalogue, for pages that list them without a current region. */
+export const regions = catalogRegions
