@@ -45,8 +45,19 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
       }
     >
       {overlay ? (
-        <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-4">
+        <div className="flex h-16 items-center gap-6 px-5 sm:px-8 lg:pe-[72px] lg:ps-[72px]">
           <span className="text-[15px] font-semibold tracking-tight text-white">{t('appName')}</span>
+          <nav className="hidden items-center gap-6 text-[15px] text-white/70 md:flex">
+            <button type="button" onClick={() => onNavigate({ view: 'region', region: 'knee', tab: 'anatomy' })} className="hover:text-white">
+              {t('tabAnatomy')}
+            </button>
+            <button type="button" onClick={() => onNavigate({ view: 'sources' })} className="hover:text-white">
+              {t('sourcesNav')}
+            </button>
+            <button type="button" onClick={() => onNavigate({ view: 'case', caseId: 'case-neuro-stroke' })} className="hover:text-white">
+              {t('caseBank')}
+            </button>
+          </nav>
           <div className="ms-auto flex items-center gap-1 rounded-lg border border-white/20 p-0.5 text-[12px]">
             {(['en', 'ar'] as const).map((code) => (
               <button
