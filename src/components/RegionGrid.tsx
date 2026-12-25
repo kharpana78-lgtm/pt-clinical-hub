@@ -25,13 +25,23 @@ export function RegionGrid({ onNavigate }: { onNavigate: (route: Route) => void 
                 key={region.id}
                 type="button"
                 onClick={() => onNavigate({ ...({} as Route), view: 'region', region: region.id, tab: 'anatomy' })}
-                className="group relative flex h-[172px] flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#0d0f12] p-6 text-start transition-colors hover:border-white/35"
+                className="group relative flex h-[196px] flex-col justify-end overflow-hidden rounded-2xl border border-white/12 bg-[#0d0f12] p-5 text-start transition-colors hover:border-white/35"
               >
-                <span className="block text-[17px] font-medium">{region.name[lang]}</span>
-                <span className="mt-1 block text-[13px] text-white/55">
+                {/* A real frame of this region in the stage, captured from the same
+                    scene and layer state the stage opens with. No stand-in images. */}
+                <img
+                  src={`${import.meta.env.BASE_URL}renders/${region.id}.jpg`}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-60 transition duration-500 group-hover:scale-[1.04] group-hover:opacity-80"
+                />
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0b0d] via-[#0a0b0d]/75 to-[#0a0b0d]/10" />
+                <span className="relative block text-[17px] font-medium">{region.name[lang]}</span>
+                <span className="relative mt-1 block text-[13px] text-white/60">
                   {sections} {lang === 'ar' ? 'قسمًا' : 'sections'} · {region.redFlags.length} {lang === 'ar' ? 'علامة خطر' : 'red flags'}
                 </span>
-                <span className="text-[13px] text-white/40 transition-colors group-hover:text-white/80">
+                <span className="relative mt-2 text-[13px] text-white/45 transition-colors group-hover:text-white/85">
                   {lang === 'ar' ? 'افتح' : 'Open'} <span className="inline-block transition-transform group-hover:-translate-x-1">←</span>
                 </span>
               </button>
