@@ -1,3 +1,4 @@
+import { useLang } from '../i18n/LanguageProvider'
 import { usePanel } from '../lib/panel'
 import { citationIndex } from '../lib/sources'
 import type { SourceItem } from '../types'
@@ -8,6 +9,7 @@ import type { SourceItem } from '../types'
  */
 export function CitationChip({ sources, sourceId, label }: { sources: SourceItem[]; sourceId: string; label?: string }) {
   const { openSource } = usePanel()
+  const { lang } = useLang()
   const index = citationIndex(sources, sourceId)
   if (!index) return null
   const source = sources[index - 1]
@@ -17,9 +19,9 @@ export function CitationChip({ sources, sourceId, label }: { sources: SourceItem
       onClick={() => openSource(sourceId)}
       title={source?.title ?? 'Source'}
       aria-label={`Source ${index}: ${source?.title ?? ''}`}
-      className="mx-0.5 inline-flex h-[17px] min-w-[17px] translate-y-[-1px] items-center justify-center rounded-full border border-accent bg-accentsoft px-1 align-middle text-[10px] font-bold leading-none text-accent hover:bg-accent hover:text-accentink"
+      className="mx-1 inline-flex h-[17px] min-w-[17px] translate-y-[-1px] items-center justify-center rounded-full border border-accent bg-accentsoft px-1 align-middle text-[10px] font-bold leading-none text-accent hover:bg-accent hover:text-accentink"
     >
-      {label ?? index}
+      {label ?? (lang === 'ar' ? String(index).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]) : index)}
     </button>
   )
 }
