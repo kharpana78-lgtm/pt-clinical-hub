@@ -257,8 +257,10 @@ export function RegionView({ route, onNavigate }: Props) {
                         className="rounded-full border border-line px-2 py-0.5 text-accent underline decoration-dotted"
                         title={`${source.title} · ${source.licence}`}
                       >
-                        <bdi dir="ltr">{sanitizeText(source.journal || source.title)}</bdi>
-                        {source.year ? ` ${sanitizeText(source.year)}` : ''} · {sanitizeText(source.licence)}
+                        <bdi dir="ltr">
+                          {sanitizeText(source.journal || source.title)}
+                          {source.year ? ` ${sanitizeText(source.year)}` : ''} · {sanitizeText(source.licence)}
+                        </bdi>
                       </a>
                     ))}
                   </div>
