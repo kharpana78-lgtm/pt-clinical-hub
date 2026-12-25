@@ -30,7 +30,28 @@ export function regionSources(region: RegionRecord, lang: Lang): SourceItem[] {
   for (const row of region.testTable ?? []) {
     if (row.sourceId && !ids.includes(row.sourceId)) ids.push(row.sourceId)
   }
-  return ids.map((id) => sourceById(id, lang)).filter((item): item is SourceItem => item !== null)
+  const items = ids.map((id) => sourceById(id, lang)).filter((item): item is SourceItem => item !== null)
+  // Blocks can carry their own citation (open-access papers). Those belong in the
+  // page's source list too, not only on the block.
+  const seen = new Set(items.map((item) => item.url))
+  for (const blocks of Object.values(region.tabs)) {
+    for (const block of blocks ?? []) {
+      for (const source of block.sources ?? []) {
+        if (seen.has(source.url)) continue
+        seen.add(source.url)
+        items.push({
+          id: source.url,
+          title: source.title,
+          publisher: source.journal || '',
+          year: source.year || '',
+          url: source.url,
+          note: source.licence,
+          kind: 'paper',
+        })
+      }
+    }
+  }
+  return items
 }
 
 export function citationIndex(sources: SourceItem[], sourceId: string): number {
