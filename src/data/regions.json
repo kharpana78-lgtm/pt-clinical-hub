@@ -959,14 +959,8 @@
         "en": "Saddle anaesthesia, new bladder or bowel dysfunction, or bilateral leg weakness: cauda equina syndrome, emergency referral the same day.",
         "ar": "تنميل في منطقة السرج أو خلل جديد في المثانة أو الأمعاء أو ضعف في الرجلين: Cauda equina، تحويل طارئ في نفس اليوم."
       },
-      {
-        "en": "Fever, IV drug use, recent infection or immunosuppression with new back pain: infection until proven otherwise.",
-        "ar": "حرارة أو تعاطي ورقيات بالحقن أو عدوى حديثة أو نقص مناعة مع ألم ضهر جديد: عدوى لحد ما يثبت العكس."
-      },
-      {
-        "en": "History of cancer, unexplained weight loss, night pain that does not change with position: image and refer.",
-        "ar": "تاريخ سرطان أو نزول وزن غير مبرر أو ألم ليلي مش بيتغير بالوضع: صوّر وحوّل."
-      },
+      "حرارة أو تعاطي ورقيات بالحقن أو عدوى حديثة أو نقص مناعة مع ألم ظهر جديد: عدوى إلى أن يثبت العكس.",
+      "تاريخ سرطان أو نزول وزن غير مبرر أو ألم ليلي لا يتغير بالوضع: صوّر وحوّل.",
       {
         "en": "Progressive neurological deficit, or a fall with osteoporosis and sudden severe pain: fracture or cord compromise.",
         "ar": "عجز عصبي متزايد، أو وقعة مع هشاشة وألم شديد مفاجئ: كسر أو تأثر الحبل."
@@ -995,10 +989,7 @@
             "en": "Muscles and the neutral zone",
             "ar": "العضلات والمنطقة المحايدة"
           },
-          "body": {
-            "en": "Multifidus and the deep abdominal wall (transversus abdominis, internal oblique, diaphragm, pelvic floor) control segmental stiffness, while the large movers (erector spinae, rectus abdominis, external oblique) produce torque. The neutral zone is the small range around neutral where passive structures give little support; control there is what protects the spine in daily bending and lifting.",
-            "ar": "الـ Multifidus وجدار البطن العميق (Transversus abdominis و Internal oblique والحجاب وقاع الحوض) بيتحكموا في صلابة القطعة، بينما المحركات الكبيرة (Erector spinae و Rectus abdominis و External oblique) بتنتج عزم. الـ Neutral zone مدى صغير حول الوضع المحايد فيه دعم سلبي قليل؛ التحكم فيه هو اللي بيحمي الضهر في الثني والرفع اليومي."
-          },
+          "body": "يتحكم الـ Multifidus وجدار البطن العميق (Transversus abdominis و Internal oblique والحجاب وقاع الحوض) في صلابة القطعة، بينما تنتج المحركات الكبيرة (Erector spinae و Rectus abdominis و External oblique) العزم. والـ Neutral zone مدى صغير حول الوضع المحايد فيه دعم سلبي قليل؛ والتحكم فيه هو ما يحمي الظهر في الثني والرفع اليومي.",
           "tags": [
             "Multifidus",
             "Transversus abdominis",
@@ -1031,10 +1022,7 @@
             "en": "Flexion, extension and the load path",
             "ar": "الثني والبسط ومسار الحمل"
           },
-          "body": {
-            "en": "Flexion increases the compressive load on the anterior disc and stretches the posterior structures; extension shifts load to the facets and the pars. Daily bending with a light load is not dangerous, but repeated end-range flexion with rotation is the combination that loads the annulus most. That is why lifting technique matters more than the weight alone.",
-            "ar": "الثني بيزيد الضغط على القرص الأمامي وبيشد التراكيب الخلفية؛ البسط بينقل الحمل للمفاصل الوجهية والـ Pars. الثني اليومي بحمل خفيف مش خطر، لكن الثني المتكرر لآخر المدى مع الدوران هو اللي بيحمّل الـ Annulus أكتر. عشان كده طريقة الرفع أهم من الوزن لوحده."
-          },
+          "body": "يزيد الثني الضغط على القرص الأمامي ويشد التراكيب الخلفية؛ وينقل البسط الحمل إلى المفاصل الوجهية والـ Pars. والثني اليومي بحمل خفيف ليس خطرًا، لكن الثني المتكرر إلى آخر المدى مع الدوران هو ما يحمّل الـ Annulus أكثر. لذلك تكون طريقة الرفع أهم من الوزن وحده.",
           "tags": [
             "Flexion",
             "Compression",
@@ -1043,14 +1031,8 @@
           "sourceId": "src-openstax-muscle-tissue"
         },
         {
-          "heading": {
-            "en": "Why most back pain is not a disc problem",
-            "ar": "ليش أغلب ألم الضهر مش مشكلة قرص"
-          },
-          "body": {
-            "en": "Most episodes are non-specific: no single structure explains the pain, imaging findings are common in people without pain, and the course is favourable. That changes the treatment: reassurance, staying active, and graded return to what the person needs to do beat rest and imaging. A disc herniation with a matching radiculopathy is the minority.",
-            "ar": "أغلب الحالات Non-specific: مفيش تركيب واحد بيفسر الألم، ونتائج التصوير شائعة في ناس بدون ألم، والمسار بيتحسن. ده بيغيّر العلاج: الطمأنة والحركة والتدرج في الرجوع للحياة أهم من الراحة والتصوير. الـ Disc herniation مع Radiculopathy مطابقة هو الأقلية."
-          },
+          "heading": "لماذا أكثر ألم الظهر ليس مشكلة قرص",
+          "body": "أغلب الحالات Non-specific: لا يوجد تركيب واحد يفسر الألم، ونتائج التصوير شائعة في أناس بلا ألم، والمسار يتحسن. وهذا يغيّر العلاج: الطمأنة والحركة والتدرج في العودة إلى الحياة أهم من الراحة والتصوير. والـ Disc herniation مع Radiculopathy مطابقة هو الأقلية.",
           "tags": [
             "Non-specific low back pain",
             "Reassurance"
@@ -1064,10 +1046,7 @@
             "en": "Straight leg raise and Slump",
             "ar": "Straight leg raise و Slump"
           },
-          "body": {
-            "en": "SLR: supine, lift the straight leg with the knee extended; reproduction of leg pain below the knee between roughly 30 and 70 degrees suggests a lower lumbar root or sciatic nerve mechanosensitivity. Slump: seated, flexed spine, extend the knee and dorsiflex the ankle, then release the neck; the same leg pain that changes with neck extension is positive. Both are neurodynamic tests, not proof of a disc.",
-            "ar": "SLR: نائم على الضهر، ارفع الساق مستقيمة؛ إعادة ألم في الرجل تحت الركبة بين 30 و70 درجة تقريبًا يشير لجذر قطني سفلي أو حساسية ميكانيكية للعصب الوركي. Slump: جالس، ثني الجذع، ابسط الركبة واعمل Dorsiflexion، وبعدها حرّر الرقبة؛ نفس ألم الرجل اللي بيتغير ببسط الرقبة موجب. الاتنين اختبارات ديناميكية عصبية مش إثبات قرص."
-          },
+          "body": "SLR: المريض مستلقٍ على الظهر، ارفع الساق مستقيمة؛ إعادة ألم في الرجل تحت الركبة بين 30 و70 درجة تقريبًا تشير إلى جذر قطني سفلي أو حساسية ميكانيكية للعصب الوركي. Slump: جالسًا، ثني الجذع، ابسط الركبة واعمل Dorsiflexion، ثم حرّر الرقبة؛ ونفس ألم الرجل الذي يتغير ببسط الرقبة موجب. والاثنان اختباران ديناميكيان عصبيان لا إثبات قرص.",
           "tags": [
             "Straight leg raise",
             "Slump test",
@@ -1080,10 +1059,7 @@
             "en": "Neuro exam that decides the plan",
             "ar": "فحص عصبي بيحدد الخطة"
           },
-          "body": {
-            "en": "Test strength in one key muscle per level, sensation in the matching dermatome, and the reflex. A true radiculopathy has a matching pattern: L5 with weak great toe extension and dorsum numbness, S1 with a reduced ankle reflex and lateral foot numbness. Progressive weakness or a foot drop changes the urgency, not just the exercise.",
-            "ar": "اختبر قوة عضلة مفتاحية لكل مستوى، والإحساس في الـ Dermatome المطابق، والمنعكس. الـ Radiculopathy الحقيقية نمطها متطابق: L5 بضعف بسط الإصبع الكبير وتنميل ظهر القدم، S1 بضعف منعكس الكاحل وتنميل الحافة الوحشية. الضعف المتزايد أو الـ Foot drop بيغير الاستعجال مش التمرين بس."
-          },
+          "body": "اختبر قوة عضلة مفتاحية لكل مستوى، والإحساس في الـ Dermatome المطابق، والمنعكس. والـ Radiculopathy الحقيقية نمطها متطابق: L5 بضعف بسط الإصبع الكبير وتنميل ظهر القدم، وS1 بضعف منعكس الكاحل وتنميل الحافة الوحشية. والضعف المتزايد أو الـ Foot drop يغيّر الاستعجال لا التمرين فقط.",
           "tags": [
             "Neurological examination",
             "Foot drop"
@@ -1093,14 +1069,8 @@
       ],
       "imaging": [
         {
-          "heading": {
-            "en": "When to image",
-            "ar": "امتى تصوّر"
-          },
-          "body": {
-            "en": "Image when there is a red flag, a progressive deficit, or a planned procedure: not for a first episode of non-specific pain. Early imaging in ordinary back pain finds findings that worry the patient without changing the outcome, and it increases the chance of treatment that does not help.",
-            "ar": "صوّر عند وجود Red flag أو عجز متزايد أو إجراء مخطط: مش لأول حلقة ألم غير محدد. التصوير المبكر في ألم الضهر العادي بيلاقي حاجات بتقلق المريض بدون ما تغيّر النتيجة، وبيزيد احتمال علاج مش بيفيد."
-          },
+          "heading": "متى تصوّر",
+          "body": "صوّر عند وجود Red flag أو عجز متزايد أو إجراء مخطط: لا لأول حلقة ألم غير محدد. فالتصوير المبكر في ألم الظهر العادي يجد أشياء تقلق المريض دون أن تغيّر النتيجة، ويزيد احتمال علاج لا يفيد.",
           "tags": [
             "Imaging referral",
             "Red flags"
@@ -1108,14 +1078,8 @@
           "sourceId": "src-pubmed-knee-tests"
         },
         {
-          "heading": {
-            "en": "Reading a lumbar MRI report",
-            "ar": "تقرا تقرير MRI للقطنيات إزاي"
-          },
-          "body": {
-            "en": "Look for the level, the direction of the herniation (posterolateral is the one that meets a root), whether it is contained, the canal diameter, and the facet and disc degeneration. Then compare it with the examination: a bulge that does not match the dermatome is a finding, not the diagnosis.",
-            "ar": "بص على المستوى واتجاه الفتق (خلفي وحشي هو اللي بيقابل الجذر)، وهل هو محتجز، وقطر القناة، وتنكس المفاصل الوجهية والقرص. وبعدين قارنه بالفحص: بروز مش متطابق مع الـ Dermatome نتيجة مش تشخيص."
-          },
+          "heading": "كيف تقرأ تقرير MRI للقطنيات",
+          "body": "انظر إلى المستوى واتجاه الفتق (الخلفي الوحشي هو الذي يقابل الجذر)، وهل هو محتجز، وقطر القناة، وتنكس المفاصل الوجهية والقرص. ثم قارنه بالفحص: بروز غير مطابق مع الـ Dermatome نتيجة لا تشخيص.",
           "tags": [
             "MRI",
             "Disc herniation"
@@ -1129,10 +1093,7 @@
             "en": "Lumbar radiculopathy",
             "ar": "الـ Radiculopathy القطنية"
           },
-          "body": {
-            "en": "Leg pain that follows a dermatome and is worse than the back pain, with a matching myotome or reflex change. Most improve over weeks with activity and graded loading; the ones that do not, or that have progressive weakness, need a surgical opinion. Rest in bed for days is worse than staying gently active.",
-            "ar": "ألم في الرجل بيتبع Dermatome وأشد من ألم الضهر، مع تغير مطابق في Myotome أو منعكس. أغلبها بيتحسن في أسابيع بالحركة والتحميل التدريجي؛ اللي مش بيتحسن أو فيه ضعف متزايد محتاج رأي جراحي. الراحة في السرير لأيام أسوأ من النشاط اللطيف."
-          },
+          "body": "ألم في الرجل يتبع Dermatome وأشد من ألم الظهر، مع تغير مطابق في Myotome أو منعكس. أغلبها يتحسن في أسابيع بالحركة والتحميل التدريجي؛ وما لا يتحسن أو فيه ضعف متزايد يحتاج رأيًا جراحيًا. والراحة في السرير لأيام أسوأ من النشاط اللطيف.",
           "tags": [
             "Radiculopathy",
             "Disc herniation"
@@ -1159,10 +1120,7 @@
             "en": "A flexion-sensitive and extension-sensitive spine",
             "ar": "ضهر بيتحسن بالثني وضهر بيتحسن بالبسط"
           },
-          "body": {
-            "en": "Some patients are better bending forward and worse standing (extension-sensitive), others the opposite. Matching the exercise direction to the response is the practical part of the examination: repeated movements in the direction that reduces the leg pain, then building tolerance in the direction that was avoided.",
-            "ar": "فيه مرضى بيبقوا أحسن بالثني وأسوأ بالوقوف (Extension-sensitive)، وفيه العكس. مطابقة اتجاه التمرين للاستجابة هي الجزء العملي من الفحص: حركات متكررة في الاتجاه اللي بيقلل ألم الرجل، وبعدها بناء تحمل في الاتجاه اللي كان بيتجنبه."
-          },
+          "body": "هناك مرضى يتحسنون بالثني ويسوءون بالوقوف (Extension-sensitive)، وهناك العكس. ومطابقة اتجاه التمرين للاستجابة هي الجزء العملي من الفحص: حركات متكررة في الاتجاه الذي يقلل ألم الرجل، ثم بناء تحمل في الاتجاه الذي كان يتجنبه.",
           "tags": [
             "Directional preference",
             "Repeated movements"
@@ -1176,10 +1134,7 @@
             "en": "The first two weeks",
             "ar": "أول أسبوعين"
           },
-          "body": {
-            "en": "Reassure, keep walking, avoid bed rest, and set a small daily target the patient can hit: a short walk, getting up from a chair ten times, a few minutes of the movement that eases the leg. The aim in the first two weeks is confidence and function, not a perfect exercise.",
-            "ar": "طمّن، حافظ على المشي، تجنّب راحة السرير، وحدد هدف يومي صغير المريض يقدر يعمله: مشية قصيرة، أو القيام من الكرسي عشر مرات، أو دقايق من الحركة اللي بترخّي الرجل. الهدف في أول أسبوعين الثقة والوظيفة مش التمرين المثالي."
-          },
+          "body": "طمئن، وحافظ على المشي، وتجنّب راحة السرير، وحدد هدفًا يوميًا صغيرًا يستطيع المريض إنجازه: مشية قصيرة، أو القيام من الكرسي عشر مرات، أو دقائق من الحركة التي ترخي الرجل. والهدف في أول أسبوعين الثقة والوظيفة لا التمرين المثالي.",
           "tags": [
             "Activity",
             "Graded exposure"
@@ -1191,10 +1146,7 @@
             "en": "Building capacity back",
             "ar": "بناء القدرة من جديد"
           },
-          "body": {
-            "en": "Add hip hinge practice, deadlift pattern with a light load, carries, and single-leg work. Progress load and range rather than adding exercises. For a patient whose work needs lifting, the last stage is that exact lift, practised with the load they meet at work.",
-            "ar": "ضيف تدريب Hip hinge، ونمط الـ Deadlift بحمل خفيف، والـ Carries، والشغل على رجل واحدة. قدّم الحمل والمدى بدل ما تضيف تمارين. لمريض شغله فيه رفع، آخر مرحلة هي نفس الرفع اللي بيحتاجه في الشغل بنفس الحمل."
-          },
+          "body": "أضف تدريب Hip hinge، ونمط الـ Deadlift بحمل خفيف، والـ Carries، والعمل على رجل واحدة. وقدّم الحمل والمدى بدل أن تضيف تمارين. ولمريض شغله فيه رفع، تكون المرحلة الأخيرة هي الرفع نفسه الذي يحتاجه في الشغل بالحمل نفسه.",
           "tags": [
             "Hip hinge",
             "Return to work"
