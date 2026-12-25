@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLang } from '../i18n/LanguageProvider'
 import { LockedText } from '../i18n/termLock'
 import regionsData from '../data/regions.json'
-import type { RegionRecord, RegionTab } from '../types'
+import quizzesData from '../data/quiz.json'
+import type { Lang, RegionRecord, RegionTab } from '../types'
 import { REGION_TABS } from '../lib/router'
 import type { Route, View } from '../lib/router'
 import type { StringKey } from '../i18n/strings'
@@ -119,6 +120,8 @@ export function RegionView({ route, onNavigate }: Props) {
           </div>
         </div>
       ) : null}
+
+      <KeyFacts region={region} lang={lang} route={route} onNavigate={onNavigate} />
 
       {region.redFlags.length ? (
         <div className="mt-3 rounded-xl2 border border-bad/40 bg-badsoft">
@@ -342,5 +345,48 @@ export function RegionView({ route, onNavigate }: Props) {
         </div>
       ) : null}
     </div>
+  )
+}
+
+/** The first thing on the page: what this region is, in one table. */
+function KeyFacts({ region, lang, route, onNavigate }: { region: RegionRecord; lang: Lang; route: Route; onNavigate: (route: Route) => void }) {
+  const { t } = useLang()
+  const facts = useMemo(() => {
+    const pick = (tab: RegionTab, count: number) =>
+      (region.tabs[tab] ?? []).slice(0, count).map((block) => block.heading[lang])
+    const quiz = quizzesData.quizzes.find((item) => item.id === `${region.id}-basics`)
+    const rows: Array<{ label: string; value: string }> = [
+      { label: t('keyFactsStructures'), value: pick('anatomy', 3).join(' · ') },
+      { label: t('keyFactsTests'), value: pick('tests', 3).join(' · ') },
+      { label: t('keyFactsRehab'), value: pick('rehab', 2).join(' · ') },
+    ]
+    return { rows: rows.filter((row) => row.value), quiz }
+  }, [region, lang, t])
+
+  return (
+    <Card className="mt-3 p-3.5">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <p className="text-[12.5px] font-semibold text-ink">{t('keyFactsTitle')}</p>
+        {facts.quiz ? (
+          <button
+            type="button"
+            onClick={() => onNavigate({ ...route, view: 'quiz' })}
+            className="rounded-full border border-accent bg-accentsoft px-2.5 py-1 text-[11.5px] font-medium text-accent"
+          >
+            {t('keyFactsQuiz')} · {facts.quiz.questions.length}
+          </button>
+        ) : null}
+      </div>
+      <dl className="mt-2 divide-y divide-line">
+        {facts.rows.map((row) => (
+          <div key={row.label} className="flex gap-3 py-1.5">
+            <dt className="w-[104px] shrink-0 text-[11px] text-muted">{row.label}</dt>
+            <dd className="min-w-0 flex-1 text-[11.5px] leading-5 text-inksoft">
+              <LockedText text={sanitizeText(row.value)} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Card>
   )
 }
