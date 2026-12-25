@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLang } from '../i18n/LanguageProvider'
 import {
   ANATOMY_ATTRIBUTION,
@@ -6,9 +6,13 @@ import {
   lookupMuscle,
   oppositeSide,
   parseNodeName,
+  regionLabel,
+  searchStructures,
+  structureById,
   type Layer,
   type MuscleDetail,
   type StructureInfo,
+  type StructureRecord,
 } from '../lib/anatomy'
 import { Badge, SecondaryButton, cx } from './ui'
 
@@ -31,12 +35,16 @@ export function Anatomy3D({ onClose }: Props) {
   const [selection, setSelection] = useState<StructureInfo | null>(null)
   const [detail, setDetail] = useState<MuscleDetail | null>(null)
   const [sideFilter, setSideFilter] = useState<'both' | 'left' | 'right'>('both')
+  const [query, setQuery] = useState('')
+  const [isolated, setIsolated] = useState<StructureRecord | null>(null)
   const visibleRef = useRef<Record<Layer, boolean>>({ bones: true, muscles: true, ligaments: false })
   const sideRef = useRef<'both' | 'left' | 'right'>('both')
   const api = useRef<{
     setLayer: (layer: Layer, on: boolean) => void
     setSide: (side: 'both' | 'left' | 'right') => void
     reset: () => void
+    isolate: (id: string) => void
+    clearIsolation: () => void
   } | null>(null)
 
   useEffect(() => {
@@ -88,6 +96,7 @@ export function Anatomy3D({ onClose }: Props) {
         for (const group of Object.values(groups)) scene.add(group)
 
         const structureOf = new WeakMap<object, StructureInfo>()
+        const meshesById = new Map<string, import('three').Mesh[]>()
         const loadLayer = async (layer: Layer, file: string) => {
           const url = new URL(file, document.baseURI).href
           const gltf = await loader.loadAsync(url)
@@ -95,7 +104,12 @@ export function Anatomy3D({ onClose }: Props) {
             const mesh = child as import('three').Mesh
             if (!mesh.isMesh) return
             const info = parseNodeName(mesh.name, layer)
-            if (info) structureOf.set(mesh, info)
+            if (info) {
+              structureOf.set(mesh, info)
+              const list = meshesById.get(info.id) ?? []
+              list.push(mesh)
+              meshesById.set(info.id, list)
+            }
             mesh.castShadow = false
             mesh.receiveShadow = false
             const material = mesh.material as import('three').MeshStandardMaterial
@@ -193,7 +207,51 @@ export function Anatomy3D({ onClose }: Props) {
           },
           reset: () => {
             camera.position.set(center.x, center.y, center.z + fitDistance * 1.15)
+            camera.near = Math.max(0.01, fitDistance / 100)
+            camera.far = fitDistance * 10
+            camera.updateProjectionMatrix()
             controls.target.copy(center)
+            controls.minDistance = fitDistance * 0.12
+            controls.maxDistance = fitDistance * 2.4
+            controls.update()
+          },
+          isolate: (id) => {
+            const meshes = meshesById.get(id) ?? []
+            if (!meshes.length) return
+            const layer = structureOf.get(meshes[0])?.layer ?? 'muscles'
+            for (const item of LAYERS) {
+              const group = groups[item.id]
+              group.visible = item.id === layer
+              group.traverse((child) => {
+                const mesh = child as import('three').Mesh
+                if (!mesh.isMesh) return
+                const info = structureOf.get(mesh)
+                mesh.visible = Boolean(info && info.id === id)
+              })
+            }
+            const bounds = new THREE.Box3()
+            for (const mesh of meshes) bounds.expandByObject(mesh)
+            const sphere = bounds.getBoundingSphere(new THREE.Sphere())
+            const radius = Math.max(sphere.radius, 0.01)
+            const distance = (radius / Math.sin((camera.fov * Math.PI) / 360)) * 1.7
+            camera.position.set(sphere.center.x, sphere.center.y, sphere.center.z + distance)
+            camera.near = Math.max(0.004, radius / 60)
+            camera.far = Math.max(distance * 20, radius * 60)
+            camera.updateProjectionMatrix()
+            controls.target.copy(sphere.center)
+            controls.minDistance = radius * 0.8
+            controls.maxDistance = radius * 40
+            controls.update()
+          },
+          clearIsolation: () => {
+            applyVisibility(visibleRef.current, null, sideRef.current)
+            camera.position.set(center.x, center.y, center.z + fitDistance * 1.15)
+            camera.near = Math.max(0.01, fitDistance / 100)
+            camera.far = fitDistance * 10
+            camera.updateProjectionMatrix()
+            controls.target.copy(center)
+            controls.minDistance = fitDistance * 0.12
+            controls.maxDistance = fitDistance * 2.4
             controls.update()
           },
         }
@@ -251,6 +309,22 @@ export function Anatomy3D({ onClose }: Props) {
     })
   }, [selection])
 
+  const results = useMemo(() => (query.trim().length >= 2 ? searchStructures(query, 8) : []), [query])
+
+  const pick = (record: StructureRecord) => {
+    setIsolated(record)
+    setSelection({ id: record.id, side: 'median', layer: record.layer, name: record.en, latin: record.la })
+    api.current?.isolate(record.id)
+    setQuery('')
+  }
+
+  const showAll = () => {
+    setIsolated(null)
+    setSelection(null)
+    setQuery('')
+    api.current?.clearIsolation()
+  }
+
   const toggleLayer = (layer: Layer) => {
     const next = { ...visible, [layer]: !visible[layer] }
     setVisible(next)
@@ -291,6 +365,53 @@ export function Anatomy3D({ onClose }: Props) {
             {side === 'both' ? t('threeDBoth') : side === 'left' ? t('threeDLeft') : t('threeDRight')}
           </button>
         ))}
+        <div className="relative">
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={t('threeDSearchHint')}
+            aria-label={t('threeDSearch')}
+            className="h-7 w-[190px] rounded-full border border-line bg-surface px-3 text-[11.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none sm:w-[230px]"
+          />
+          {query.trim().length >= 2 ? (
+            <div className="absolute start-0 top-8 z-20 max-h-[300px] w-[320px] overflow-auto rounded-xl border border-line bg-surface shadow-lg">
+              {results.length ? (
+                results.map((record) => (
+                  <button
+                    key={record.id}
+                    type="button"
+                    onClick={() => pick(record)}
+                    className="flex w-full items-start gap-2 border-b border-line/60 px-3 py-1.5 text-start last:border-b-0 hover:bg-panel"
+                  >
+                    <span className="min-w-0">
+                      <span className="block truncate text-[12.5px] text-ink">
+                        {lang === 'ar' && record.ar ? record.ar : record.en}
+                      </span>
+                      <span className="block truncate text-[10.5px] text-muted" dir="ltr">
+                        {record.en}
+                        {record.la ? ` · ${record.la}` : ''}
+                      </span>
+                    </span>
+                    <span className="ms-auto shrink-0 text-[10px] text-muted">
+                      {lang === 'ar' ? LAYERS.find((item) => item.id === record.layer)?.ar : LAYERS.find((item) => item.id === record.layer)?.en}
+                    </span>
+                  </button>
+                ))
+              ) : (
+                <p className="px-3 py-2 text-[11.5px] text-muted">{t('threeDNoMatch')}</p>
+              )}
+            </div>
+          ) : null}
+        </div>
+        {isolated ? (
+          <button
+            type="button"
+            onClick={showAll}
+            className="rounded-full border border-accent bg-accentsoft px-2.5 py-1 text-[11.5px] font-medium text-accent"
+          >
+            {t('threeDShowAll')}
+          </button>
+        ) : null}
         <div className="ms-auto flex items-center gap-2">
           <SecondaryButton className="!min-h-0 !py-1 text-[11px]" onClick={() => api.current?.reset()}>
             {t('threeDReset')}
@@ -326,6 +447,28 @@ export function Anatomy3D({ onClose }: Props) {
               </div>
               <Badge tone="neutral">{selection.side}</Badge>
             </div>
+            {(() => {
+              const record = isolated ?? structureById(selection.id)
+              if (!record) return null
+              return (
+                <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-line px-2 py-1.5">
+                  <span className="text-[11px] text-muted">
+                    {t('threeDRegion')}: {regionLabel(record.region, lang)}
+                  </span>
+                  {record.site ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        window.location.hash = `#/region/${record.site}/anatomy`
+                      }}
+                      className="ms-auto text-[11px] text-accent underline"
+                    >
+                      {t('threeDOpenRegion')}
+                    </button>
+                  ) : null}
+                </div>
+              )
+            })()}
             {detail ? (
               <dl className="mt-2 space-y-1.5">
                 <div>
