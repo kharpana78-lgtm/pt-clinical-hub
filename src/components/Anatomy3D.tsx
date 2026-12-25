@@ -412,7 +412,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             // every other region reads from the front.
             const VIEW: Record<string, { y: number; distance: number; az?: number }> = {
               knee: { y: 0.42, distance: 0.8 },
-              shoulder: { y: 1.33, distance: 1.45 },
+              shoulder: { y: 1.33, distance: 1.25 },
               hip: { y: 0.68, distance: 1.15 },
               lumbar: { y: 1.06, distance: 1.15, az: 180 },
               cervical: { y: 1.45, distance: 0.75 },
