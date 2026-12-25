@@ -104,6 +104,8 @@ export interface Deck {
 export interface QuizOption {
   id: string
   text: LocalizedText
+  /** Why this option is right or wrong, shown after the answer is checked. */
+  why?: LocalizedText
 }
 
 export interface QuizQuestion {

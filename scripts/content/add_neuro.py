@@ -924,6 +924,72 @@ FLASHCARDS = {
 }
 
 
+# One line per option: why that option is right, or why it is wrong. A bank that
+# only explains the correct answer leaves the student guessing about the rest.
+WHY = {
+    "n1": {
+        "a": {"en": "Correct: spasticity, hyperreflexia and an extensor plantar are the upper motor neurone set.", "ar": "صحيح: التشنج وزيادة المنعكسات واستجابة أخمصية باسطة هي مجموعة العصبون الحركي العلوي."},
+        "b": {"en": "Wrong: a lower motor neurone lesion gives flaccid tone, reduced reflexes and wasting.", "ar": "خطأ: إصابة العصبون الحركي السفلي تعطي توترًا مرتخيًا ومنعكسات ضعيفة وضمورًا."},
+        "c": {"en": "Wrong: muscle disease gives proximal weakness with normal tone, reflexes and sensation.", "ar": "خطأ: مرض العضلات يعطي ضعفًا قريبًا مع سلامة التوتر والمنعكسات والإحساس."},
+        "d": {"en": "Wrong: a sensory nerve lesion changes sensation only, not tone or the plantar response.", "ar": "خطأ: إصابة العصب الحسي تغيّر الإحساس فقط، لا التوتر ولا الاستجابة الأخمصية."},
+    },
+    "n2": {
+        "a": {"en": "Correct: the phrenic nerve comes from C3-C5, so a lesion above C4 threatens ventilation.", "ar": "صحيح: العصب الحجابي من C3-C5، فأي إصابة فوق C4 تهدد التهوية."},
+        "b": {"en": "Wrong: above L1 spares the diaphragm, though it costs the trunk and legs.", "ar": "خطأ: فوق L1 لا تمس الحجاب الحاجز، وإن كانت تضحي بالجذع والطرفين."},
+        "c": {"en": "Wrong: S1 affects the ankle and the plantar flexors, not breathing.", "ar": "خطأ: S1 يخص الكاحل وباسطات أخمص القدم، لا التنفس."},
+        "d": {"en": "Wrong: below T12 the arms and breathing are spared.", "ar": "خطأ: تحت T12 تكون الذراعان والتنفس سليمين."},
+    },
+    "n3": {
+        "a": {"en": "Correct: dorsiflexion, eversion and the dorsum of the foot are common peroneal territory.", "ar": "صحيح: البسط والقلب وظهر القدم هي منطقة العصب الشظوي المشترك."},
+        "b": {"en": "Wrong: the tibial nerve supplies plantarflexion and the sole.", "ar": "خطأ: العصب الظنبوبي يغذي ثني أخمص القدم وباطنها."},
+        "c": {"en": "Wrong: the sural nerve is sensory only, over the lateral foot.", "ar": "خطأ: العصب السمعي حسي فقط، على الجانب الوحشي للقدم."},
+        "d": {"en": "Wrong: the obturator nerve supplies the adductors of the hip.", "ar": "خطأ: العصب السدادي يغذي مقربات الورك."},
+    },
+    "n4": {
+        "a": {"en": "Correct: sitting up lowers the pressure while the trigger is found and removed.", "ar": "صحيح: الجلوس يخفض الضغط ريثما يُحدَّد السبب ويُزال."},
+        "b": {"en": "Wrong: lying flat raises the pressure further in autonomic dysreflexia.", "ar": "خطأ: الاستلقاء يرفع الضغط أكثر في خلل المنعكسات اللاإرادي."},
+        "c": {"en": "Wrong: carrying on lets a hypertensive crisis build.", "ar": "خطأ: الاستمرار يترك أزمة ارتفاع ضغط تتفاقم."},
+        "d": {"en": "Wrong: heat and swallowing add to the problem instead of removing it.", "ar": "خطأ: الحرارة والبلع يزيدان المشكلة بدل حلها."},
+    },
+    "n5": {
+        "a": {"en": "Correct: rest tremor, bradykinesia and rigidity are the cardinal set.", "ar": "صحيح: الرعشة وقت الراحة وبطء الحركة والتصلب هي المجموعة الأساسية."},
+        "b": {"en": "Wrong: an intention tremor that worsens near the target points to the cerebellum.", "ar": "خطأ: الرعشة القصدية التي تسوء قرب الهدف تشير إلى المخيخ."},
+        "c": {"en": "Wrong: vibration loss is a sensory pathway finding, not a Parkinson feature.", "ar": "خطأ: فقد الإحساس بالاهتزاز علامة في المسار الحسي، وليست من باركنسون."},
+        "d": {"en": "Wrong: a sensory level on the trunk points to a spinal cord lesion.", "ar": "خطأ: المستوى الحسي على الجذع يشير إلى إصابة في الحبل الشوكي."},
+    },
+    "n6": {
+        "a": {"en": "Correct: heat-sensitive symptoms that recover on cooling are Uhthoff phenomenon.", "ar": "صحيح: الأعراض المرتبطة بالحرارة والتي تتحسن بالتبريد هي ظاهرة Uhthoff."},
+        "b": {"en": "Wrong: a relapse lasts more than 24 hours and does not settle with cooling.", "ar": "خطأ: الانتكاسة تستمر أكثر من 24 ساعة ولا تتحسن بالتبريد."},
+        "c": {"en": "Wrong: nothing here describes a seizure.", "ar": "خطأ: الوصف لا يتضمن نوبة صرع."},
+        "d": {"en": "Wrong: dysreflexia belongs to spinal cord injury above T6.", "ar": "خطأ: خلل المنعكسات اللاإرادي يخص إصابة الحبل فوق T6."},
+    },
+    "n7": {
+        "a": {"en": "Correct: vital capacity falls before the patient feels breathless.", "ar": "صحيح: السعة الحيوية تنخفض قبل أن يشعر المريض بضيق النفس."},
+        "b": {"en": "Wrong: grip strength tracks the limbs, not the breathing that kills.", "ar": "خطأ: قوة القبضة تتابع الأطراف لا التنفس الذي يقتل."},
+        "c": {"en": "Wrong: pain matters but does not predict respiratory failure.", "ar": "خطأ: الألم مهم لكنه لا يتنبأ بالفشل التنفسي."},
+        "d": {"en": "Wrong: walking speed is not measurable once the patient is deteriorating.", "ar": "خطأ: سرعة المشي لا تُقاس عند تدهور المريض."},
+    },
+    "n8": {
+        "a": {"en": "Correct: submaximal regular work preserves function without damaging fragile muscle.", "ar": "صحيح: العمل المنتظم تحت الأقصى يحافظ على الوظيفة دون إضرار العضلة الهشة."},
+        "b": {"en": "Wrong: heavy eccentric loading injures dystrophic muscle.", "ar": "خطأ: الأحمال الغريبة العالية تؤذي العضلة المصابة بالضمور."},
+        "c": {"en": "Wrong: complete rest accelerates contracture and weakness.", "ar": "خطأ: الراحة التامة تعجّل التقلص والضعف."},
+        "d": {"en": "Wrong: sprint intervals are high intensity by definition.", "ar": "خطأ: جري المسافات القصيرة عالي الشدة بطبيعته."},
+    },
+    "n9": {
+        "a": {"en": "Correct: protect the head, do not restrain, and time the seizure.", "ar": "صحيح: حماية الرأس وعدم التقييد وحساب مدة النوبة."},
+        "b": {"en": "Wrong: restraint causes injury to the patient and to you.", "ar": "خطأ: التقييد يسبب إصابة للمريض ولك."},
+        "c": {"en": "Wrong: anything in the mouth risks broken teeth and a blocked airway.", "ar": "خطأ: أي شيء في الفم يعرّض لكسر الأسنان وانسداد المسلك الهوائي."},
+        "d": {"en": "Wrong: nothing goes in the mouth during a seizure, including water.", "ar": "خطأ: لا شيء يدخل الفم أثناء النوبة، ولا الماء."},
+    },
+    "n10": {
+        "a": {"en": "Correct: saddle anaesthesia with retention is cauda equina until imaging says otherwise.", "ar": "صحيح: خدر السرج مع احتباس البول يعني ذيل الفرس حتى يثبت التصوير العكس."},
+        "b": {"en": "Wrong: traction delays the referral that protects bladder and sexual function.", "ar": "خطأ: الشد يؤخر التحويل الذي يحمي المثانة والوظيفة الجنسية."},
+        "c": {"en": "Wrong: exercise does not treat a compressed cauda equina.", "ar": "خطأ: التمرين لا يعالج انضغاط ذيل الفرس."},
+        "d": {"en": "Wrong: a month of waiting risks permanent deficit.", "ar": "خطأ: انتظار شهر يعرّض لعجز دائم."},
+    },
+}
+
+
 def main() -> None:
     regions_path = DATA / "regions.json"
     regions = json.loads(regions_path.read_text(encoding="utf8"))
@@ -934,6 +1000,12 @@ def main() -> None:
     cases = json.loads(cases_path.read_text(encoding="utf8"))
     cases["cases"] = [item for item in cases["cases"] if not item["id"].startswith("case-neuro-")] + CASES
     cases_path.write_text(json.dumps(cases, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+
+    for question in QUIZ["questions"]:
+        for option in question["options"]:
+            note = WHY.get(question["id"], {}).get(option["id"])
+            if note:
+                option["why"] = note
 
     quiz_path = DATA / "quiz.json"
     quiz = json.loads(quiz_path.read_text(encoding="utf8"))

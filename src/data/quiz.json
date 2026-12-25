@@ -625,6 +625,10 @@
        "text": {
         "en": "Upper motor neurone",
         "ar": "عصبون حركي علوي"
+       },
+       "why": {
+        "en": "Correct: spasticity, hyperreflexia and an extensor plantar are the upper motor neurone set.",
+        "ar": "صحيح: التشنج وزيادة المنعكسات واستجابة أخمصية باسطة هي مجموعة العصبون الحركي العلوي."
        }
       },
       {
@@ -632,6 +636,10 @@
        "text": {
         "en": "Lower motor neurone",
         "ar": "عصبون حركي سفلي"
+       },
+       "why": {
+        "en": "Wrong: a lower motor neurone lesion gives flaccid tone, reduced reflexes and wasting.",
+        "ar": "خطأ: إصابة العصبون الحركي السفلي تعطي توترًا مرتخيًا ومنعكسات ضعيفة وضمورًا."
        }
       },
       {
@@ -639,6 +647,10 @@
        "text": {
         "en": "Muscle disease",
         "ar": "مرض عضلي"
+       },
+       "why": {
+        "en": "Wrong: muscle disease gives proximal weakness with normal tone, reflexes and sensation.",
+        "ar": "خطأ: مرض العضلات يعطي ضعفًا قريبًا مع سلامة التوتر والمنعكسات والإحساس."
        }
       },
       {
@@ -646,6 +658,10 @@
        "text": {
         "en": "Peripheral sensory nerve",
         "ar": "عصب حسي طرفي"
+       },
+       "why": {
+        "en": "Wrong: a sensory nerve lesion changes sensation only, not tone or the plantar response.",
+        "ar": "خطأ: إصابة العصب الحسي تغيّر الإحساس فقط، لا التوتر ولا الاستجابة الأخمصية."
        }
       }
      ],
@@ -667,6 +683,10 @@
        "text": {
         "en": "Above C4, because the diaphragm is driven from C3-C5",
         "ar": "فوق C4، لأن الحجاب الحاجز يتغذى من C3-C5"
+       },
+       "why": {
+        "en": "Correct: the phrenic nerve comes from C3-C5, so a lesion above C4 threatens ventilation.",
+        "ar": "صحيح: العصب الحجابي من C3-C5، فأي إصابة فوق C4 تهدد التهوية."
        }
       },
       {
@@ -674,6 +694,10 @@
        "text": {
         "en": "Above L1",
         "ar": "فوق L1"
+       },
+       "why": {
+        "en": "Wrong: above L1 spares the diaphragm, though it costs the trunk and legs.",
+        "ar": "خطأ: فوق L1 لا تمس الحجاب الحاجز، وإن كانت تضحي بالجذع والطرفين."
        }
       },
       {
@@ -681,6 +705,10 @@
        "text": {
         "en": "At S1",
         "ar": "عند S1"
+       },
+       "why": {
+        "en": "Wrong: S1 affects the ankle and the plantar flexors, not breathing.",
+        "ar": "خطأ: S1 يخص الكاحل وباسطات أخمص القدم، لا التنفس."
        }
       },
       {
@@ -688,6 +716,10 @@
        "text": {
         "en": "Only below T12",
         "ar": "تحت T12 بس"
+       },
+       "why": {
+        "en": "Wrong: below T12 the arms and breathing are spared.",
+        "ar": "خطأ: تحت T12 تكون الذراعان والتنفس سليمين."
        }
       }
      ],
@@ -709,6 +741,10 @@
        "text": {
         "en": "Common peroneal",
         "ar": "الشظوي المشترك"
+       },
+       "why": {
+        "en": "Correct: dorsiflexion, eversion and the dorsum of the foot are common peroneal territory.",
+        "ar": "صحيح: البسط والقلب وظهر القدم هي منطقة العصب الشظوي المشترك."
        }
       },
       {
@@ -716,6 +752,10 @@
        "text": {
         "en": "Tibial",
         "ar": "الظنبوبي"
+       },
+       "why": {
+        "en": "Wrong: the tibial nerve supplies plantarflexion and the sole.",
+        "ar": "خطأ: العصب الظنبوبي يغذي ثني أخمص القدم وباطنها."
        }
       },
       {
@@ -723,6 +763,10 @@
        "text": {
         "en": "Sural",
         "ar": "السمعي (Sural)"
+       },
+       "why": {
+        "en": "Wrong: the sural nerve is sensory only, over the lateral foot.",
+        "ar": "خطأ: العصب السمعي حسي فقط، على الجانب الوحشي للقدم."
        }
       },
       {
@@ -730,6 +774,10 @@
        "text": {
         "en": "Obturator",
         "ar": "السدادي"
+       },
+       "why": {
+        "en": "Wrong: the obturator nerve supplies the adductors of the hip.",
+        "ar": "خطأ: العصب السدادي يغذي مقربات الورك."
        }
       }
      ],
@@ -751,6 +799,10 @@
        "text": {
         "en": "Sit him up and look for the trigger",
         "ar": "أجلسه وابحث عن السبب"
+       },
+       "why": {
+        "en": "Correct: sitting up lowers the pressure while the trigger is found and removed.",
+        "ar": "صحيح: الجلوس يخفض الضغط ريثما يُحدَّد السبب ويُزال."
        }
       },
       {
@@ -758,6 +810,10 @@
        "text": {
         "en": "Lay him flat and give fluids",
         "ar": "أرقده وأعطه سوائل"
+       },
+       "why": {
+        "en": "Wrong: lying flat raises the pressure further in autonomic dysreflexia.",
+        "ar": "خطأ: الاستلقاء يرفع الضغط أكثر في خلل المنعكسات اللاإرادي."
        }
       },
       {
@@ -765,6 +821,10 @@
        "text": {
         "en": "Continue the transfer",
         "ar": "أكمل النقل"
+       },
+       "why": {
+        "en": "Wrong: carrying on lets a hypertensive crisis build.",
+        "ar": "خطأ: الاستمرار يترك أزمة ارتفاع ضغط تتفاقم."
        }
       },
       {
@@ -772,6 +832,10 @@
        "text": {
         "en": "Give a hot drink",
         "ar": "أعطه مشروبًا ساخنًا"
+       },
+       "why": {
+        "en": "Wrong: heat and swallowing add to the problem instead of removing it.",
+        "ar": "خطأ: الحرارة والبلع يزيدان المشكلة بدل حلها."
        }
       }
      ],
@@ -793,6 +857,10 @@
        "text": {
         "en": "Rest tremor with bradykinesia and rigidity",
         "ar": "رعشة في الراحة مع بطء حركة وتصلب"
+       },
+       "why": {
+        "en": "Correct: rest tremor, bradykinesia and rigidity are the cardinal set.",
+        "ar": "صحيح: الرعشة وقت الراحة وبطء الحركة والتصلب هي المجموعة الأساسية."
        }
       },
       {
@@ -800,6 +868,10 @@
        "text": {
         "en": "Intention tremor only",
         "ar": "رعشة قصدية بس"
+       },
+       "why": {
+        "en": "Wrong: an intention tremor that worsens near the target points to the cerebellum.",
+        "ar": "خطأ: الرعشة القصدية التي تسوء قرب الهدف تشير إلى المخيخ."
        }
       },
       {
@@ -807,6 +879,10 @@
        "text": {
         "en": "Loss of vibration sense",
         "ar": "فقد الإحساس بالاهتزاز"
+       },
+       "why": {
+        "en": "Wrong: vibration loss is a sensory pathway finding, not a Parkinson feature.",
+        "ar": "خطأ: فقد الإحساس بالاهتزاز علامة في المسار الحسي، وليست من باركنسون."
        }
       },
       {
@@ -814,6 +890,10 @@
        "text": {
         "en": "A sensory level on the trunk",
         "ar": "مستوى حسي على الجذع"
+       },
+       "why": {
+        "en": "Wrong: a sensory level on the trunk points to a spinal cord lesion.",
+        "ar": "خطأ: المستوى الحسي على الجذع يشير إلى إصابة في الحبل الشوكي."
        }
       }
      ],
@@ -835,6 +915,10 @@
        "text": {
         "en": "Uhthoff phenomenon",
         "ar": "ظاهرة Uhthoff"
+       },
+       "why": {
+        "en": "Correct: heat-sensitive symptoms that recover on cooling are Uhthoff phenomenon.",
+        "ar": "صحيح: الأعراض المرتبطة بالحرارة والتي تتحسن بالتبريد هي ظاهرة Uhthoff."
        }
       },
       {
@@ -842,6 +926,10 @@
        "text": {
         "en": "A new relapse",
         "ar": "انتكاسة جديدة"
+       },
+       "why": {
+        "en": "Wrong: a relapse lasts more than 24 hours and does not settle with cooling.",
+        "ar": "خطأ: الانتكاسة تستمر أكثر من 24 ساعة ولا تتحسن بالتبريد."
        }
       },
       {
@@ -849,6 +937,10 @@
        "text": {
         "en": "A seizure",
         "ar": "نوبة صرع"
+       },
+       "why": {
+        "en": "Wrong: nothing here describes a seizure.",
+        "ar": "خطأ: الوصف لا يتضمن نوبة صرع."
        }
       },
       {
@@ -856,6 +948,10 @@
        "text": {
         "en": "Autonomic dysreflexia",
         "ar": "Autonomic dysreflexia"
+       },
+       "why": {
+        "en": "Wrong: dysreflexia belongs to spinal cord injury above T6.",
+        "ar": "خطأ: خلل المنعكسات اللاإرادي يخص إصابة الحبل فوق T6."
        }
       }
      ],
@@ -877,6 +973,10 @@
        "text": {
         "en": "Vital capacity",
         "ar": "السعة الحيوية"
+       },
+       "why": {
+        "en": "Correct: vital capacity falls before the patient feels breathless.",
+        "ar": "صحيح: السعة الحيوية تنخفض قبل أن يشعر المريض بضيق النفس."
        }
       },
       {
@@ -884,6 +984,10 @@
        "text": {
         "en": "Grip strength",
         "ar": "قوة القبضة"
+       },
+       "why": {
+        "en": "Wrong: grip strength tracks the limbs, not the breathing that kills.",
+        "ar": "خطأ: قوة القبضة تتابع الأطراف لا التنفس الذي يقتل."
        }
       },
       {
@@ -891,6 +995,10 @@
        "text": {
         "en": "Pain score",
         "ar": "درجة الألم"
+       },
+       "why": {
+        "en": "Wrong: pain matters but does not predict respiratory failure.",
+        "ar": "خطأ: الألم مهم لكنه لا يتنبأ بالفشل التنفسي."
        }
       },
       {
@@ -898,6 +1006,10 @@
        "text": {
         "en": "Walking speed",
         "ar": "سرعة المشي"
+       },
+       "why": {
+        "en": "Wrong: walking speed is not measurable once the patient is deteriorating.",
+        "ar": "خطأ: سرعة المشي لا تُقاس عند تدهور المريض."
        }
       }
      ],
@@ -919,6 +1031,10 @@
        "text": {
         "en": "Submaximal, consistent work with contracture prevention",
         "ar": "شغل تحت الأقصى بانتظام مع منع التقلصات"
+       },
+       "why": {
+        "en": "Correct: submaximal regular work preserves function without damaging fragile muscle.",
+        "ar": "صحيح: العمل المنتظم تحت الأقصى يحافظ على الوظيفة دون إضرار العضلة الهشة."
        }
       },
       {
@@ -926,6 +1042,10 @@
        "text": {
         "en": "Heavy eccentric loading",
         "ar": "أحمال عالية غريبة (Eccentric)"
+       },
+       "why": {
+        "en": "Wrong: heavy eccentric loading injures dystrophic muscle.",
+        "ar": "خطأ: الأحمال الغريبة العالية تؤذي العضلة المصابة بالضمور."
        }
       },
       {
@@ -933,6 +1053,10 @@
        "text": {
         "en": "Complete rest",
         "ar": "راحة تامة"
+       },
+       "why": {
+        "en": "Wrong: complete rest accelerates contracture and weakness.",
+        "ar": "خطأ: الراحة التامة تعجّل التقلص والضعف."
        }
       },
       {
@@ -940,6 +1064,10 @@
        "text": {
         "en": "Sprint intervals daily",
         "ar": "جري سريع يوميًا"
+       },
+       "why": {
+        "en": "Wrong: sprint intervals are high intensity by definition.",
+        "ar": "خطأ: جري المسافات القصيرة عالي الشدة بطبيعته."
        }
       }
      ],
@@ -961,6 +1089,10 @@
        "text": {
         "en": "Protect the head, do not restrain, time it",
         "ar": "حماية الرأس، وعدم تقييد المريض، وحساب المدة"
+       },
+       "why": {
+        "en": "Correct: protect the head, do not restrain, and time the seizure.",
+        "ar": "صحيح: حماية الرأس وعدم التقييد وحساب مدة النوبة."
        }
       },
       {
@@ -968,6 +1100,10 @@
        "text": {
         "en": "Hold the limbs down",
         "ar": "تثبيت الأطراف"
+       },
+       "why": {
+        "en": "Wrong: restraint causes injury to the patient and to you.",
+        "ar": "خطأ: التقييد يسبب إصابة للمريض ولك."
        }
       },
       {
@@ -975,6 +1111,10 @@
        "text": {
         "en": "Put something in the mouth",
         "ar": "وضع شيء في الفم"
+       },
+       "why": {
+        "en": "Wrong: anything in the mouth risks broken teeth and a blocked airway.",
+        "ar": "خطأ: أي شيء في الفم يعرّض لكسر الأسنان وانسداد المسلك الهوائي."
        }
       },
       {
@@ -982,6 +1122,10 @@
        "text": {
         "en": "Give water",
         "ar": "إعطاؤه ماء"
+       },
+       "why": {
+        "en": "Wrong: nothing goes in the mouth during a seizure, including water.",
+        "ar": "خطأ: لا شيء يدخل الفم أثناء النوبة، ولا الماء."
        }
       }
      ],
@@ -1003,6 +1147,10 @@
        "text": {
         "en": "Same-day urgent referral for suspected cauda equina",
         "ar": "تحويل عاجل في اليوم نفسه للاشتباه في ذيل الفرس"
+       },
+       "why": {
+        "en": "Correct: saddle anaesthesia with retention is cauda equina until imaging says otherwise.",
+        "ar": "صحيح: خدر السرج مع احتباس البول يعني ذيل الفرس حتى يثبت التصوير العكس."
        }
       },
       {
@@ -1010,6 +1158,10 @@
        "text": {
         "en": "Two weeks of traction",
         "ar": "أسبوعان من الشد"
+       },
+       "why": {
+        "en": "Wrong: traction delays the referral that protects bladder and sexual function.",
+        "ar": "خطأ: الشد يؤخر التحويل الذي يحمي المثانة والوظيفة الجنسية."
        }
       },
       {
@@ -1017,6 +1169,10 @@
        "text": {
         "en": "Core exercises at home",
         "ar": "تمارين عضلات الجذع في المنزل"
+       },
+       "why": {
+        "en": "Wrong: exercise does not treat a compressed cauda equina.",
+        "ar": "خطأ: التمرين لا يعالج انضغاط ذيل الفرس."
        }
       },
       {
@@ -1024,6 +1180,10 @@
        "text": {
         "en": "Reassure and review in a month",
         "ar": "طمأنته ومراجعته بعد شهر"
+       },
+       "why": {
+        "en": "Wrong: a month of waiting risks permanent deficit.",
+        "ar": "خطأ: انتظار شهر يعرّض لعجز دائم."
        }
       }
      ],

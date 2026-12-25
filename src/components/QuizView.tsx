@@ -155,6 +155,11 @@ export function QuizView() {
                   </span>
                   <span>
                     <LockedText text={sanitizeText(L(option.text))} />
+                    {isChecked && option.why ? (
+                      <span className={cx('mt-1 block text-[11px] leading-5', isCorrect ? 'text-ok' : 'text-bad/90')}>
+                        <LockedText text={sanitizeText(L(option.why))} />
+                      </span>
+                    ) : null}
                   </span>
                 </button>
               )
