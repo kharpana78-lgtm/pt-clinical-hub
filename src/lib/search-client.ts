@@ -164,7 +164,7 @@ export async function fetchEuropePmc(
   fetchImpl: typeof fetch,
   timeoutMs: number,
 ): Promise<SearchResult[]> {
-  const url = `${EUROPE_PMC}?query=${encodeURIComponent(query)}&format=json&pageSize=${limit}&resultType=core&sort=CITED%20desc`
+  const url = `${EUROPE_PMC}?query=${encodeURIComponent(query)}&format=json&pageSize=${limit}&resultType=core&sort=RELEVANCE`
   const response = await fetchWithTimeout(url, fetchImpl, timeoutMs)
   if (!response.ok) throw new Error(`Europe PMC ${response.status}`)
   return parseEuropePmcResponse(await response.json(), limit)
@@ -231,7 +231,21 @@ export async function searchLiterature(query: string, deps: SearchDeps = {}): Pr
     return { status: 'demo', results: rankByQuery(demoResults(), trimmed), reason: 'unreachable' }
   }
 
-  const results = mergeResults(groups)
+  const merged = mergeResults(groups)
+  // A search for "deltoid" must not answer with a vaccine trial. Keep only the
+  // records whose title or abstract actually contains every query term, and if
+  // that leaves nothing, return nothing rather than a famous irrelevant paper.
+  const terms = trimmed
+    .toLowerCase()
+    .split(/\s+/)
+    .map((term) => term.replace(/[^a-z0-9-]/g, ''))
+    .filter((term) => term.length > 2)
+  const results = terms.length
+    ? merged.filter((item) => {
+        const haystack = `${item.title ?? ''} ${item.abstract ?? ''}`.toLowerCase()
+        return terms.every((term) => haystack.includes(term))
+      })
+    : merged
   if (failed.length === 0) return { status: 'ok', results, sources }
   return { status: 'partial', results, sources, failed }
 }
