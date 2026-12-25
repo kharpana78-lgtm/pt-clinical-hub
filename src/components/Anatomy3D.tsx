@@ -395,7 +395,11 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
                 const sameStructure = Boolean(
                   info && (info.id === id || Boolean(targetInfo && info.name === targetInfo.name && info.layer === targetInfo.layer)),
                 )
-                mesh.visible = sameStructure
+                // A negative-determinant world matrix is a mirrored copy: its
+                // winding is flipped, it never draws, and framing around it pushed
+                // the real mesh off centre. Keep it out of the picture entirely.
+                const mirrored = mesh.matrixWorld.determinant() < 0
+                mesh.visible = sameStructure && !mirrored
               })
             }
             // Frame what is left on screen. World matrices are refreshed first:
@@ -413,6 +417,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               group.traverse((child) => {
                 const mesh = child as import('three').Mesh
                 if (!mesh.isMesh || !mesh.visible || !mesh.geometry) return
+                if (mesh.matrixWorld.determinant() < 0) return
                 if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
                 const box = mesh.geometry.boundingBox?.clone()
                 if (!box) return
@@ -429,9 +434,17 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             // limb leave most of a sphere empty and the frame reads as too far.
             const halfHeight = Math.max(size.y / 2, 0.01)
             const halfWidth = Math.max(size.x / 2, 0.01) / Math.max(camera.aspect, 0.2)
-            const distance = (Math.max(halfHeight, halfWidth) / Math.tan(vertical)) * 1.12
+            // The detail panel covers ~320px of the canvas on the start side, so
+            // framing the full width parks the structure behind it or against the
+            // far edge. Frame the free area and shift the view off centre.
+            const canvasWidth = hostRef.current?.clientWidth ?? 1000
+            const panelFraction = Math.min(0.38, 320 / Math.max(canvasWidth, 1))
+            const freeFraction = 1 - panelFraction
+            const distance = (Math.max(halfHeight, halfWidth / freeFraction) / Math.tan(vertical)) * 1.12
+            const visibleHalfWidth = Math.tan(vertical) * distance * Math.max(camera.aspect, 0.2)
+            const shift = (panelFraction / 2) * visibleHalfWidth
             const sphere = { center: centre }
-            const target = new THREE.Vector3(centre.x, centre.y, centre.z + distance)
+            const target = new THREE.Vector3(centre.x - shift, centre.y, centre.z + distance)
             camera.near = Math.max(0.002, radius / 200)
             camera.far = Math.max(distance * 40, radius * 200)
             camera.updateProjectionMatrix()
@@ -446,7 +459,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               const p = Math.min(1, (performance.now() - started) / 420)
               const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2
               camera.position.lerpVectors(fromPos, target, e)
-              controls.target.lerpVectors(fromTarget, sphere.center, e)
+              controls.target.lerpVectors(fromTarget, new THREE.Vector3(sphere.center.x - shift, sphere.center.y, sphere.center.z), e)
               controls.update()
               if (p < 1) requestAnimationFrame(glide)
             }
@@ -675,7 +688,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           </div>
         ) : null}
         {status === 'ready' ? (
-          <div className="absolute start-2 top-2 z-20 hidden w-[220px] max-w-[70%] lg:block">
+          <div className="absolute inset-x-0 bottom-20 z-30 mx-auto w-[min(320px,84%)]">
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
