@@ -464,7 +464,10 @@
     },
     "placeholder": false,
     "redFlags": [
-      "ركبة مقفولة لا تستطيع الفرد الكامل، أو مفصل ساخن متورم: تقييم عاجل؛ فالعدوى والتمزق المنزاح للـ Meniscus هما ما لا يصح تفويته.",
+      {
+        "en": "Locked knee that cannot fully extend, or a hot swollen joint: urgent assessment, infection and a displaced meniscal tear are the two you cannot miss.",
+        "ar": "ركبة مقفولة لا تستطيع الفرد الكامل، أو مفصل ساخن متورم: تقييم عاجل؛ فالعدوى والتمزق المنزاح للـ Meniscus هما ما لا يصح تفويته."
+      },
       {
         "en": "Inability to weight bear after trauma, or a knee that gives way with a loud pop and swells within hours: suspect fracture or an acute ligament rupture.",
         "ar": "عدم القدرة على تحميل الوزن بعد رضح، أو ركبة بتخون مع صوت طقطعة وتورم في ساعات: شك في كسر أو تمزق رباط حاد."
@@ -761,7 +764,10 @@
     },
     "placeholder": false,
     "redFlags": [
-      "ألم مع تحميل الوزن بعد رضح في مسنّ، أو رجل أقصر ومدورة للخارج: كسر إلى أن يقول التصوير غير ذلك.",
+      {
+        "en": "Weight bearing pain after a fall in an older adult, or a shortened externally rotated leg: fracture until imaging says otherwise.",
+        "ar": "ألم مع تحميل الوزن بعد رضح في مسنّ، أو رجل أقصر ومدورة للخارج: كسر إلى أن يقول التصوير غير ذلك."
+      },
       {
         "en": "Groin pain with fever, or inability to bear weight at all: infection or an occult fracture.",
         "ar": "ألم في الأربية مع حرارة أو عدم قدرة على تحميل الوزن نهائيًا: عدوى أو كسر خفي."
@@ -770,7 +776,10 @@
         "en": "Night pain with weight loss, or a history of cancer: image before treating as muscular.",
         "ar": "ألم ليلي مع نزول وزن أو تاريخ سرطان: صوّر قبل ما تعالجه كعضلي."
       },
-      "ألم شديد مفاجئ مع عدم قدرة جديدة على المشي في طفل أو مراهق: تحويل عاجل إلى جراحة الورك لا شد عضلي."
+      {
+        "en": "Sudden severe pain with a new inability to walk in a child or adolescent: urgent referral for hip pathology, not a muscle strain.",
+        "ar": "ألم شديد مفاجئ مع عدم قدرة جديدة على المشي في طفل أو مراهق: تحويل عاجل إلى جراحة الورك لا شد عضلي."
+      }
     ],
     "tabs": {
       "anatomy": [
@@ -1043,8 +1052,14 @@
         "en": "Saddle anaesthesia, new bladder or bowel dysfunction, or bilateral leg weakness: cauda equina syndrome, emergency referral the same day.",
         "ar": "تنميل في منطقة السرج أو خلل جديد في المثانة أو الأمعاء أو ضعف في الرجلين: Cauda equina، تحويل طارئ في نفس اليوم."
       },
-      "حرارة أو تعاطي ورقيات بالحقن أو عدوى حديثة أو نقص مناعة مع ألم ظهر جديد: عدوى إلى أن يثبت العكس.",
-      "تاريخ سرطان أو نزول وزن غير مبرر أو ألم ليلي لا يتغير بالوضع: صوّر وحوّل.",
+      {
+        "en": "Fever, IV drug use, recent infection or immunosuppression with new back pain: infection until proven otherwise.",
+        "ar": "حرارة أو تعاطي ورقيات بالحقن أو عدوى حديثة أو نقص مناعة مع ألم ظهر جديد: عدوى إلى أن يثبت العكس."
+      },
+      {
+        "en": "History of cancer, unexplained weight loss, night pain that does not change with position: image and refer.",
+        "ar": "تاريخ سرطان أو نزول وزن غير مبرر أو ألم ليلي لا يتغير بالوضع: صوّر وحوّل."
+      },
       {
         "en": "Progressive neurological deficit, or a fall with osteoporosis and sudden severe pain: fracture or cord compromise.",
         "ar": "عجز عصبي متزايد، أو وقعة مع هشاشة وألم شديد مفاجئ: كسر أو تأثر الحبل."
