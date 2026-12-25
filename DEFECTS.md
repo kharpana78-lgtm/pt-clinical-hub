@@ -59,7 +59,7 @@ Ordered as received. Status updated as each closes.
 | 13 | Site | Mixed numeral systems: landing Arabic-Indic, region pages Latin, Latin digits inside Arabic headings. | open |
 | 14 | Header | Search placeholder clipped vertically. | open |
 | 15 | Right rail | Labels truncated at desktop. | fixed (d82b4e0): labels wrap; zero clipped labels measured |
-| 16 | 3D / regions | 3D control row wraps "إعادة العرض" onto its own line; region pages show the quick/full toggle twice. | open |
+| 16 | 3D / regions | Duplicate quick/full control on region pages; 3D row wrapping. | region half fixed (1931513): the bar now appears only when the body depth pair leaves the screen, verified at pair top 301/101 (bar absent) and -300 (bar present). 3D row wrapping still open |
 | 17 | #/region/neuro/tests | Empty h3. | fixed (data repair): two headings, none empty |
 | 18 | Header | Shows "⌘K" on an iPad-targeted site. | open |
 | 19 | 3D search | Suggestions duplicated the label. | fixed (a3284fd) |
