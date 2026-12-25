@@ -152,9 +152,21 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           gltf.scene.traverse((child) => {
             const mesh = child as import('three').Mesh
             if (!mesh.isMesh) return
+            // GLTFLoader keeps the TA2 name on the node, not always on the mesh
+            // itself, so a mesh named "Mesh_0" inside a node "ta2-504.r" carries no
+            // identity of its own. Walk up to the nearest named ancestor before
+            // giving up: without this, nothing in the scene is selectable and
+            // isolation has nothing to isolate.
+            let nodeName = mesh.name
+            let cursor: import('three').Object3D | null = mesh
+            while (cursor && !/^ta2-/.test(nodeName)) {
+              nodeName = cursor.name ?? ''
+              cursor = cursor.parent
+            }
+            if (!nodeName) nodeName = mesh.name
             const info =
-              parseNodeName(mesh.name, layer) ??
-              parseExtraNode(mesh.name, (mesh.userData ?? {}) as { id?: string; name?: string }, layer)
+              parseNodeName(nodeName, layer) ??
+              parseExtraNode(nodeName, (mesh.userData ?? {}) as { id?: string; name?: string }, layer)
             if (info) {
               structureOf.set(mesh, info)
               const list = meshesById.get(info.id) ?? []
@@ -381,7 +393,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               groupsInfo[layer.id] = shown
               if (group.visible) visible += shown
             }
-            return { groups: groupsInfo, visibleMeshes: visible, camera: camera.position.toArray().map((v) => Number(v.toFixed(2))) }
+            return { groups: groupsInfo, visibleMeshes: visible, known: structureOf.size, camera: camera.position.toArray().map((v) => Number(v.toFixed(2))) }
           },
           clearIsolation: () => {
             applyVisibility(visibleRef.current, null, sideRef.current)
