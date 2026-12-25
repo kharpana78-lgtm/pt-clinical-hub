@@ -89,8 +89,8 @@ export function RegionView({ route, onNavigate }: Props) {
               <LockedText text={sanitizeText(L(region.name))} />
             </h1>
             <p className="text-[12.5px] text-muted">
-              {region.placeholder ? t('placeholderBadge') : t('emptyRegionTitle')} · {t('sections')}: {blocks.length} ·{' '}
-              {sources.length} {t('sources').toLowerCase()}
+              {region.placeholder ? `${t('placeholderBadge')} · ` : ''}
+              {t('sections')}: {blocks.length} · {sources.length} {t('sources').toLowerCase()}
             </p>
           </div>
         </div>
