@@ -406,19 +406,28 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             // Same rule for every region: the joint sits a little above centre with
             // about a bone-length of context above and below. Targets are the bottom
             // of each region's structure extent; distances scale with its span.
-            const VIEW: Record<string, { y: number; distance: number }> = {
+            // az is the orbit around the vertical axis in degrees: 0 is the front
+            // view, 180 looks at the back. The lumbar spine and the erector spinae
+            // sit behind the abdominal wall, so that region is framed from behind;
+            // every other region reads from the front.
+            const VIEW: Record<string, { y: number; distance: number; az?: number }> = {
               knee: { y: 0.42, distance: 0.8 },
-              shoulder: { y: 1.26, distance: 1.05 },
+              shoulder: { y: 1.33, distance: 1.45 },
               hip: { y: 0.68, distance: 1.15 },
-              lumbar: { y: 1.06, distance: 1.1 },
-              cervical: { y: 1.43, distance: 0.6 },
+              lumbar: { y: 1.06, distance: 1.15, az: 180 },
+              cervical: { y: 1.45, distance: 0.75 },
               // The ankle sits on the floor, so the frame is biased upward: the foot
               // stays fully in shot and the tibia carries the context above it.
               ankle: { y: 0.2, distance: 0.95 },
             }
             const tuned = VIEW[site]
             if (tuned) {
-              camera.position.set(0, tuned.y, tuned.distance)
+              const az = ((tuned.az ?? 0) * Math.PI) / 180
+              camera.position.set(
+                Math.sin(az) * tuned.distance,
+                tuned.y,
+                Math.cos(az) * tuned.distance,
+              )
               camera.near = 0.01
               camera.far = 20
               camera.updateProjectionMatrix()
