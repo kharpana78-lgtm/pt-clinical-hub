@@ -25,14 +25,14 @@ export function RegionGrid({ onNavigate }: { onNavigate: (route: Route) => void 
                 key={region.id}
                 type="button"
                 onClick={() => onNavigate({ ...({} as Route), view: 'region', region: region.id, tab: 'anatomy' })}
-                className="group relative aspect-square overflow-hidden rounded-2xl border border-white/12 bg-[#0d0f12] p-6 text-start transition-colors hover:border-white/35"
+                className="group relative flex h-[172px] flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-[#0d0f12] p-6 text-start transition-colors hover:border-white/35"
               >
                 <span className="block text-[17px] font-medium">{region.name[lang]}</span>
                 <span className="mt-1 block text-[13px] text-white/55">
                   {sections} {lang === 'ar' ? 'قسمًا' : 'sections'} · {region.redFlags.length} {lang === 'ar' ? 'علامة خطر' : 'red flags'}
                 </span>
-                <span className="absolute bottom-6 end-6 text-[13px] text-white/40 transition-transform duration-200 group-hover:-translate-x-1">
-                  {lang === 'ar' ? 'افتح ←' : 'Open →'}
+                <span className="text-[13px] text-white/40 transition-colors group-hover:text-white/80">
+                  {lang === 'ar' ? 'افتح' : 'Open'} <span className="inline-block transition-transform group-hover:-translate-x-1">←</span>
                 </span>
               </button>
             )
