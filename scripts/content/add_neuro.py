@@ -846,6 +846,84 @@ QUIZ = {
 }
 
 
+FLASHCARDS = {
+    "id": "neuro-essentials",
+    "title": {"en": "Neurology essentials", "ar": "أساسيات الجهاز العصبي"},
+    "cards": [
+        {
+            "id": "nc1",
+            "front": {"en": "Which findings separate an upper from a lower motor neurone lesion?", "ar": "ما العلامات التي تفرّق إصابة العصبون الحركي العلوي عن السفلي؟"},
+            "back": {"en": "Upper: increased tone, hyperreflexia, extensor plantar (Babinski), no early wasting. Lower: flaccid tone, reduced reflexes, wasting, fasciculation.", "ar": "العلوي: زيادة التوتر، ومنعكسات مبالغ فيها، واستجابة أخمصية باسطة (Babinski)، دون ضمور مبكر. السفلي: توتر مرتخٍ، ومنعكسات ضعيفة، وضمور، وارتجاف ليفي."},
+        },
+        {
+            "id": "nc2",
+            "front": {"en": "Which levels drive the diaphragm, and which injury threatens breathing?", "ar": "أي مستويات تغذي الحجاب الحاجز، وأي إصابة تهدد التنفس؟"},
+            "back": {"en": "C3-C5. Any lesion above C4 threatens ventilation and needs respiratory monitoring.", "ar": "من C3 إلى C5. وأي إصابة فوق C4 تهدد التهوية وتستوجب متابعة تنفسية."},
+        },
+        {
+            "id": "nc3",
+            "front": {"en": "Muscle actions by level: C5, C6, C7, L4, L5, S1", "ar": "وظائف العضلات حسب المستوى: C5 وC6 وC7 وL4 وL5 وS1"},
+            "back": {"en": "C5 deltoid and biceps, C6 wrist extension, C7 triceps, L4 knee extension, L5 ankle dorsiflexion, S1 plantarflexion.", "ar": "C5 الدالية وذات الرأسين، C6 بسط الرسغ، C7 ثلاثية الرؤوس، L4 بسط الركبة، L5 بسط ظهر القدم، S1 ثني أخمص القدم."},
+        },
+        {
+            "id": "nc4",
+            "front": {"en": "Foot drop with loss of eversion: which nerve, and where is it compressed?", "ar": "قدم ساقطة مع فقدان القلب: أي عصب، وأين ينضغط؟"},
+            "back": {"en": "Common peroneal nerve at the fibular neck, with sensory loss over the dorsum of the foot.", "ar": "العصب الشظوي المشترك عند عنق الشظية، مع فقدان الإحساس على ظهر القدم."},
+        },
+        {
+            "id": "nc5",
+            "front": {"en": "Hand signs of median and ulnar lesions", "ar": "علامات إصابة العصب المتوسط والزندي في اليد"},
+            "back": {"en": "Median: thenar wasting, loss of thumb abduction, ape hand. Ulnar: claw hand, weak little-finger abduction, numbness of the little finger.", "ar": "المتوسط: ضمور راندة الإبهام، وفقدان إبعاد الإبهام، ويد القرد. الزندي: يد مخلبية، وضعف إبعاد الخنصر، وتنميل الخنصر."},
+        },
+        {
+            "id": "nc6",
+            "front": {"en": "First hours of a suspected stroke: what decides treatment?", "ar": "أول ساعات اشتباه الجلطة: ما الذي يحدد العلاج؟"},
+            "back": {"en": "Time of onset and a CT that excludes haemorrhage. Thrombolysis and thrombectomy windows are counted from the last known well time.", "ar": "وقت البداية وأشعة مقطعية تستبعد النزيف، ونوافذ إذابة الجلطة والاستخراج تُحسب من آخر وقت معروف فيه المريض بخير."},
+        },
+        {
+            "id": "nc7",
+            "front": {"en": "Cardinal signs of Parkinson's disease", "ar": "العلامات الأساسية لمرض باركنسون"},
+            "back": {"en": "Bradykinesia, rigidity, rest tremor, loss of postural reflexes, with freezing at doorways and turns.", "ar": "بطء الحركة، والتصلب، والرعشة وقت الراحة، وفقدان منعكسات الوضع، مع التجمّد عند الأبواب والالتفات."},
+        },
+        {
+            "id": "nc8",
+            "front": {"en": "Uhthoff phenomenon versus a relapse in MS", "ar": "ظاهرة Uhthoff مقابل الانتكاسة في التصلب المتعدد"},
+            "back": {"en": "Uhthoff: heat-sensitive worsening that recovers on cooling within about an hour. A relapse lasts more than 24 hours and does not settle with cooling.", "ar": "Uhthoff: تدهور مرتبط بالحرارة يتحسن بالتبريد في غضون ساعة تقريبًا. والانتكاسة تستمر أكثر من 24 ساعة ولا تتحسن بالتبريد."},
+        },
+        {
+            "id": "nc9",
+            "front": {"en": "Autonomic dysreflexia: level, signs, first action", "ar": "خلل المنعكسات اللاإرادي: المستوى والعلامات وأول تصرف"},
+            "back": {"en": "Above T6. Pounding headache, sweating and high blood pressure from bladder, bowel, skin or tight clothing. Sit the patient up and remove the trigger.", "ar": "فوق T6. صداع شديد وتعرّق وارتفاع ضغط، ومصدره المثانة أو الأمعاء أو الجلد أو ملابس ضيقة. أجلس المريض وأزل السبب."},
+        },
+        {
+            "id": "nc10",
+            "front": {"en": "Seddon's grades of nerve injury", "ar": "تصنيف Seddon لإصابات الأعصاب"},
+            "back": {"en": "Neurapraxia recovers in weeks with the nerve intact, axonotmesis regrows about 1 mm a day, neurotmesis needs surgery.", "ar": "Neurapraxia يشفى في أسابيع مع سلامة العصب، وAxonotmesis ينمو بمعدل ملليمتر يوميًا، وNeurotmesis يحتاج جراحة."},
+        },
+        {
+            "id": "nc11",
+            "front": {"en": "Guillain-Barre: what do you measure, and how often?", "ar": "جيلان-باري: ما الذي تقيسه، وبأي تكرار؟"},
+            "back": {"en": "Vital capacity, serially: it falls before the patient feels breathless. Watch swallowing and voice too.", "ar": "السعة الحيوية بشكل متكرر، فهي تنخفض قبل أن يشعر المريض بضيق النفس. وراقب البلع والصوت أيضًا."},
+        },
+        {
+            "id": "nc12",
+            "front": {"en": "Exercise in Duchenne muscular dystrophy", "ar": "التمرين في ضمور دوشين العضلي"},
+            "back": {"en": "Submaximal, consistent work with contracture prevention. High-resistance work damages fragile muscle.", "ar": "عمل تحت الأقصى بانتظام مع منع التقلصات، فالمقاومة العالية تُضرّ العضلة الهشة."},
+        },
+        {
+            "id": "nc13",
+            "front": {"en": "Cauda equina red flags", "ar": "علامات خطر ذيل الفرس"},
+            "back": {"en": "Saddle anaesthesia, bladder retention or incontinence, bilateral leg weakness and new back pain: same-day urgent referral.", "ar": "خدر منطقة السرج، واحتباس أو سلس البول، وضعف الطرفين السفليين، وألم ظهر جديد: تحويل عاجل في اليوم نفسه."},
+        },
+        {
+            "id": "nc14",
+            "front": {"en": "Modified Ashworth scale: what does it measure?", "ar": "مقياس Modified Ashworth: ماذا يقيس؟"},
+            "back": {"en": "Resistance felt during passive movement, scored 0 to 4, as a measure of spasticity. It does not measure function.", "ar": "المقاومة المحسوسة أثناء الحركة السلبية، بدرجة من 0 إلى 4، كمقياس للتشنج. وهو لا يقيس الوظيفة."},
+        },
+    ],
+}
+
+
 def main() -> None:
     regions_path = DATA / "regions.json"
     regions = json.loads(regions_path.read_text(encoding="utf8"))
@@ -861,6 +939,11 @@ def main() -> None:
     quiz = json.loads(quiz_path.read_text(encoding="utf8"))
     quiz["quizzes"] = [item for item in quiz["quizzes"] if item["id"] != QUIZ["id"]] + [QUIZ]
     quiz_path.write_text(json.dumps(quiz, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+
+    cards_path = DATA / "flashcards.json"
+    cards = json.loads(cards_path.read_text(encoding="utf8"))
+    cards["decks"] = [deck for deck in cards["decks"] if deck["id"] != FLASHCARDS["id"]] + [FLASHCARDS]
+    cards_path.write_text(json.dumps(cards, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
 
     blocks = sum(len(v) for v in TABS.values())
     print(f"neuro: {blocks} blocks, {len(CASES)} cases, {len(QUIZ['questions'])} questions, {len(RED_FLAGS)} red flags")
