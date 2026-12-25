@@ -176,14 +176,14 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
                 if (layer === 'muscles') material.color = new THREE.Color(0xb46a5c)
                 if (layer === 'vessels') material.color = new THREE.Color(0xc2564f)
                 if (layer === 'nerves') material.color = new THREE.Color(0xd8c07a)
-                // Ligaments ship almost the same ivory as bone, so with the bones
-                // on they read as bone and the layer looks empty. A cool, paler
-                // tone keeps them distinct inside the joint.
-                if (layer === 'ligaments') {
-                  material.color = new THREE.Color(0x8fb8cc)
-                  material.emissive = new THREE.Color(0x0d1a22)
-                  material.roughness = 0.55
-                }
+              }
+              // Ligaments ship almost the same ivory as bone, so on the stage they
+              // read as bone and the layer looks empty. A cool tone, in every
+              // variant, keeps them distinct inside the joint.
+              if (layer === 'ligaments') {
+                material.color = new THREE.Color(0x8fb8cc)
+                material.emissive = new THREE.Color(0x101c24)
+                material.roughness = 0.5
               }
             }
           })
