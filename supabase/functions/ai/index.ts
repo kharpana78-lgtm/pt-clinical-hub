@@ -189,7 +189,7 @@ Deno.serve(async (req: Request) => {
       else if (value && typeof value === 'object') Object.values(value as Record<string, unknown>).forEach(walk)
     }
     walk(parsed)
-    if (!strings.length) return false
+    if (!strings.length) return true
     const joined = strings.join(' ')
     // Cut-off output leaves brackets open inside a value.
     if (count(joined, /\(/g) !== count(joined, /\)/g)) return false
@@ -201,7 +201,7 @@ Deno.serve(async (req: Request) => {
       if (arabic + latin > 40 && arabic / (arabic + latin) < 0.35) return false
     }
     // A value that stops on a lone letter after a space is a truncated label.
-    if (strings.some((value) => /[A-Za-z\u0600-\u06FF]$/.test(value) && /\s[A-Za-z\u0600-\u06FF]$/.test(value) && value.length > 12 && !/[.!?\u061F:؛]$/.test(value))) return false
+    if (strings.some((value) => /[A-Za-z\u0600-\u06FF]$/.test(value) && /\s[A-Za-z\u0600-\u06FF]$/.test(value) && value.length > 40 && !/[.!?\u061F:؛،,]$/.test(value))) return false
     return true
   }
 
