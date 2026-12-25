@@ -114,7 +114,7 @@ function Shell() {
       case 'anatomy3d':
         return (
           <div className="h-full px-3 py-3">
-            <Anatomy3D />
+            <Anatomy3D regionSite={route.region ?? null} />
           </div>
         )
       case 'case':

@@ -40,10 +40,12 @@ interface Props {
   variant?: 'stage' | 'hero'
   /** A layer chosen elsewhere (the landing rail) to show in place. */
   layerOverride?: Layer | null
+  /** Frame this region when the stage opens, so the 3D view starts where the reader came from. */
+  regionSite?: string | null
   onLayerApplied?: (layer: Layer) => void
 }
 
-export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, onLayerApplied }: Props) {
+export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, onLayerApplied, regionSite = null }: Props) {
   const { lang, t } = useLang()
   const hostRef = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'failed'>('idle')
@@ -67,6 +69,12 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
     for (const layer of Object.keys(next) as Layer[]) api.current?.setLayer(layer, next[layer])
     onLayerApplied?.(layerOverride)
   }, [layerOverride, status, onLayerApplied])
+  const presetApplied = useRef<string | null>(null)
+  useEffect(() => {
+    if (status !== 'ready' || !regionSite || presetApplied.current === regionSite) return
+    presetApplied.current = regionSite
+    window.setTimeout(() => api.current?.preset(regionSite), 120)
+  }, [regionSite, status])
   const sideRef = useRef<'both' | 'left' | 'right'>('both')
   const api = useRef<{
     setLayer: (layer: Layer, on: boolean) => void
@@ -74,6 +82,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
     reset: () => void
     isolate: (id: string, layer?: Layer) => void
     clearIsolation: () => void
+    preset: (site: string) => number
     debug: () => Record<string, unknown>
   } | null>(null)
 
@@ -389,6 +398,40 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               controls.update()
             }
             void run()
+          },
+          preset: (site) => {
+            // Frame one region: everything whose structure record sits in that
+            // site, across the layers that are on. This is what gives a region a
+            // real view instead of the whole body from the front.
+            const box = new THREE.Box3()
+            let counted = 0
+            for (const layer of LAYERS) {
+              const group = groups[layer.id]
+              if (!group.visible) continue
+              group.traverse((child) => {
+                const mesh = child as import('three').Mesh
+                if (!mesh.isMesh || !mesh.visible) return
+                const info = structureOf.get(mesh)
+                if (!info) return
+                const record = structureById(info.id)
+                if (!record || (record.site !== site && record.region !== site)) return
+                box.expandByObject(mesh)
+                counted += 1
+              })
+            }
+            if (!counted) return 0
+            const sphere = box.getBoundingSphere(new THREE.Sphere())
+            const radius = Math.max(sphere.radius, 0.02)
+            const distance = (radius / Math.sin((camera.fov * Math.PI) / 360)) * 1.25
+            camera.position.set(sphere.center.x, sphere.center.y, sphere.center.z + distance)
+            camera.near = Math.max(0.004, radius / 60)
+            camera.far = Math.max(distance * 20, radius * 60)
+            camera.updateProjectionMatrix()
+            controls.target.copy(sphere.center)
+            controls.minDistance = radius * 0.6
+            controls.maxDistance = radius * 12
+            controls.update()
+            return counted
           },
           debug: () => {
             const groupsInfo: Record<string, number> = {}
