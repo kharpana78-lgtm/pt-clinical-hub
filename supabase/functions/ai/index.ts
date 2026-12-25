@@ -40,21 +40,36 @@ Deno.serve(async (req: Request) => {
       model: payload.model || 'arena-auto',
       messages: payload.messages,
       temperature: payload.temperature ?? 0.2,
-      max_tokens: Math.min(Number(payload.maxTokens) || 4000, 8000),
+      max_tokens: Math.min(Number(payload.maxTokens) || 6000, 8000),
     }),
   })
 
   const text = await upstream.text()
   if (!upstream.ok) return json({ error: `upstream ${upstream.status}`, detail: text.slice(0, 400) }, 502)
 
-  let parsed: { choices?: Array<{ message?: { content?: string } }>; model?: string; usage?: Record<string, number> }
+  type Choice = {
+    finish_reason?: string
+    message?: { content?: string | Array<{ text?: string }>; reasoning_content?: string }
+  }
+  let parsed: { choices?: Choice[]; model?: string; usage?: Record<string, unknown> }
   try {
     parsed = JSON.parse(text)
   } catch {
     return json({ error: 'upstream returned non-JSON', detail: text.slice(0, 200) }, 502)
   }
-  const content = parsed.choices?.[0]?.message?.content ?? ''
-  if (!content.trim()) return json({ error: 'empty answer from the model' }, 502)
+  const choice = parsed.choices?.[0]
+  const raw = choice?.message?.content
+  const joined = Array.isArray(raw) ? raw.map((part) => part?.text ?? '').join('') : (raw ?? '')
+  const content = joined.trim() ? joined : (choice?.message?.reasoning_content ?? '')
+  if (!content.trim()) {
+    return json(
+      {
+        error: 'the model sent no text back',
+        detail: `finish=${choice?.finish_reason ?? 'none'} usage=${JSON.stringify(parsed.usage ?? {}).slice(0, 160)}`,
+      },
+      502,
+    )
+  }
 
   return json({ text: content, model: parsed.model ?? 'arena-auto', usage: parsed.usage ?? {} })
 })

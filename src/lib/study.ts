@@ -182,7 +182,7 @@ export async function studySection(
       { role: 'system', content: SYSTEM_PROMPT },
       { role: 'user', content: buildUserPrompt(section, lectureTitle, options.questionCount ?? 6) },
     ],
-    { maxTokens: 4000, signal: options.signal },
+    { maxTokens: 8000, signal: options.signal },
   )
   return { sectionId: section.id, title: section.title, study: parseStudyJson(reply.text), usage: reply.usage }
 }
