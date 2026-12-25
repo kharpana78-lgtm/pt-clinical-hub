@@ -274,7 +274,7 @@ export async function studySection(
     let attempt = 0
     for (;;) {
       try {
-        const reply = await aiChat(messages, { maxTokens: part.count > 1 ? 3500 : 6000, signal: options.signal })
+        const reply = await aiChat(messages, { maxTokens: part.count > 1 ? 6000 : 8000, signal: options.signal })
         usage = reply.usage
         parts.push(parseStudyJson(reply.text))
         break

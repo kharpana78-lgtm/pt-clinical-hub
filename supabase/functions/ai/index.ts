@@ -33,18 +33,21 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'messages is required' }, 400)
   }
 
-  const upstream = await fetch('https://api.arena.ai/v1/chat/completions', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model: payload.model || 'arena-auto',
-      messages: payload.messages,
-      temperature: payload.temperature ?? 0.2,
-      max_tokens: Math.min(Number(payload.maxTokens) || 6000, 8000),
-    }),
-  })
+  const ask = async (maxTokens: number) =>
+    fetch('https://api.arena.ai/v1/chat/completions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: payload.model || 'arena-auto',
+        messages: payload.messages,
+        temperature: payload.temperature ?? 0.2,
+        max_tokens: Math.min(maxTokens, 16000),
+      }),
+    })
 
-  const text = await upstream.text()
+  const budget = Math.min(Number(payload.maxTokens) || 6000, 16000)
+  let upstream = await ask(budget)
+  let text = await upstream.text()
   if (!upstream.ok) return json({ error: `upstream ${upstream.status}`, detail: text.slice(0, 400) }, 502)
 
   type Choice = {
@@ -57,10 +60,30 @@ Deno.serve(async (req: Request) => {
   } catch {
     return json({ error: 'upstream returned non-JSON', detail: text.slice(0, 200) }, 502)
   }
-  const choice = parsed.choices?.[0]
-  const raw = choice?.message?.content
-  const joined = Array.isArray(raw) ? raw.map((part) => part?.text ?? '').join('') : (raw ?? '')
-  const content = joined.trim() ? joined : (choice?.message?.reasoning_content ?? '')
+  let choice = parsed.choices?.[0]
+  const read = (c: typeof choice) => {
+    const raw = c?.message?.content
+    const joined = Array.isArray(raw) ? raw.map((part) => part?.text ?? '').join('') : (raw ?? '')
+    return joined.trim() ? joined : (c?.message?.reasoning_content ?? '')
+  }
+  let content = read(choice)
+
+  // Some routed models spend the whole budget on reasoning and return no text
+  // with finish_reason "length". Ask once more with room to answer.
+  if (!content.trim() && choice?.finish_reason === 'length' && budget < 16000) {
+    upstream = await ask(Math.min(budget * 2, 16000))
+    text = await upstream.text()
+    if (upstream.ok) {
+      try {
+        parsed = JSON.parse(text)
+        choice = parsed.choices?.[0]
+        content = read(choice)
+      } catch {
+        /* keep the first answer's error below */
+      }
+    }
+  }
+
   if (!content.trim()) {
     return json(
       {
