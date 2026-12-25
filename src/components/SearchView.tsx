@@ -276,7 +276,23 @@ export function SearchView({ route, onNavigate }: Props) {
     icon: React.ReactNode,
     hits: Array<{ id: string; title: string; meta: string; body: string; onOpen: () => void; action: string }>,
   ) => {
-    if (!hits.length) return null
+    if (!hits.length) {
+      // A chip that was chosen explicitly gets an answer, not a blank column.
+      if (chip === 'all') return null
+      return (
+        <section className="mt-5">
+          <div className="mb-2 flex items-center gap-2">
+            <span className="text-muted">{icon}</span>
+            <h3 className="text-[13.5px] font-semibold text-ink">{title}</h3>
+          </div>
+          <Card className="p-3.5">
+            <p className="text-[12.5px] text-inksoft">
+              {lang === 'ar' ? 'مفيش نتيجة في القسم ده لكلمة البحث دي.' : 'Nothing in this section matches that search.'}
+            </p>
+          </Card>
+        </section>
+      )
+    }
     return (
       <section className="mt-5">
         <div className="mb-2 flex items-center gap-2">
