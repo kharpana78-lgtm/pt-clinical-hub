@@ -49,6 +49,8 @@ export function RegionView({ route, onNavigate }: Props) {
   const { setPageSources, openSources } = usePanel()
   const [flagsOpen, setFlagsOpen] = useState(true)
   const [depth, setDepth] = useState<'quick' | 'deep'>('deep')
+  const [titleGone, setTitleGone] = useState(false)
+  const titleRef = useRef<HTMLDivElement | null>(null)
   const [guideOpen, setGuideOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const downloadRef = useRef<HTMLAnchorElement | null>(null)
@@ -59,6 +61,20 @@ export function RegionView({ route, onNavigate }: Props) {
   // tab and shortens each one, so a five-minute pass is possible before an exam.
   const blocks = depth === 'quick' ? allBlocks.slice(0, 2) : allBlocks
   const hasAnyContent = Object.values(region.tabs).some((value) => (value?.length ?? 0) > 0)
+
+  useEffect(() => {
+    const node = titleRef.current
+    if (!node || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (entry) setTitleGone(!entry.isIntersecting)
+      },
+      { rootMargin: '-56px 0px 0px 0px' },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
 
   const sources = useMemo(() => regionSources(region, lang), [region, lang])
 
@@ -86,7 +102,35 @@ export function RegionView({ route, onNavigate }: Props) {
   return (
     <div className="mx-auto w-full max-w-[1080px] px-4 py-5 sm:px-6">
       <a ref={downloadRef} className="hidden" aria-hidden="true" tabIndex={-1} />
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      {titleGone ? (
+        <div className="sticky top-0 z-20 -mx-4 mb-2 flex h-14 items-center gap-3 border-b border-line bg-surface/95 px-4 backdrop-blur sm:-mx-6 sm:px-6">
+          <span className="text-[16px] font-semibold text-ink">{L(region.name)}</span>
+          <div className="ms-auto flex items-center gap-1 rounded-lg border border-line p-0.5 text-[12px]">
+            {(['quick', 'deep'] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => setDepth(mode)}
+                className={
+                  depth === mode
+                    ? 'rounded-md bg-accent px-2 py-1 font-semibold text-accentink'
+                    : 'rounded-md px-2 py-1 text-muted hover:text-ink'
+                }
+              >
+                {t(mode === 'quick' ? 'depthQuick' : 'depthDeep')}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate({ ...route, view: 'anatomy3d' })}
+            className="rounded-lg border border-line px-2 py-1 text-[12px] text-inksoft"
+          >
+            3D
+          </button>
+        </div>
+      ) : null}
+      <div ref={titleRef} className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="grid h-11 w-11 place-items-center rounded-2xl border border-line bg-surface text-accent">
             <RegionGlyph region={region.id} className="h-6 w-6" />
