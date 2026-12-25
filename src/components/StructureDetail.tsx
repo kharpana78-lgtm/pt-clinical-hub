@@ -1,0 +1,143 @@
+import { useLang } from '../i18n/LanguageProvider'
+import { regionLabel, type MuscleDetail, type StructureInfo, type StructureRecord } from '../lib/anatomy'
+import { clinicalNotes, relatedContent } from '../lib/structure-content'
+import { Badge } from './ui'
+
+interface Props {
+  info: StructureInfo
+  record: StructureRecord | null
+  detail: MuscleDetail | null
+  isolated: boolean
+  tone?: 'light' | 'dark'
+  onIsolate?: () => void
+  onShowAll?: () => void
+  onClose?: () => void
+}
+
+/**
+ * Everything we hold on one structure, in one panel.
+ *
+ * The same component is used on the landing stage, in the depth panels and in the
+ * full 3D view, so a click behaves the same wherever it happens. A field we do
+ * not have is said out loud rather than left as a blank row.
+ */
+export function StructureDetail({ info, record, detail, isolated, tone = 'light', onIsolate, onShowAll, onClose }: Props) {
+  const { lang, t } = useLang()
+  const dark = tone === 'dark'
+  const surface = dark ? 'border-white/15 bg-[#11151a] text-white' : 'border-line bg-surface text-ink'
+  const muted = dark ? 'text-white/55' : 'text-muted'
+  const soft = dark ? 'text-white/80' : 'text-inksoft'
+  const arabicName = record?.ar?.trim()
+  const notes = record ? clinicalNotes(record, lang) : { specific: [], region: [] }
+  const related = record ? relatedContent(record) : { quizzes: [], cases: [] }
+
+  const field = (label: string, value: string | null) => (
+    <div key={label}>
+      <dt className={`text-[10.5px] font-semibold uppercase tracking-wide ${muted}`}>{label}</dt>
+      <dd className={value ? soft : muted}>{value ?? '—'}</dd>
+    </div>
+  )
+
+  return (
+    <div className={`w-[300px] max-w-[86vw] rounded-xl border ${surface} p-3 text-[12.5px] shadow-xl`}>
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <p className="text-[13.5px] font-semibold">{lang === 'ar' && arabicName ? arabicName : info.name}</p>
+          {lang === 'ar' && arabicName ? <p className="text-[11px]" dir="ltr">{info.name}</p> : null}
+          {info.latin ? <p className={`text-[11px] italic ${muted}`}>{info.latin}</p> : null}
+        </div>
+        <div className="flex shrink-0 items-center gap-1">
+          <Badge tone="neutral">{info.side}</Badge>
+          {onClose ? (
+            <button type="button" onClick={onClose} className={`text-[15px] leading-none ${muted}`} aria-label={t('threeDClose')}>
+              ×
+            </button>
+          ) : null}
+        </div>
+      </div>
+
+      {record ? (
+        <div className={`mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border px-2 py-1.5 text-[11px] ${dark ? 'border-white/10' : 'border-line'} ${muted}`}>
+          <span>
+            {t('threeDRegion')}: {regionLabel(record.region, lang)}
+          </span>
+          <span>·</span>
+          <span>{record.layer}</span>
+          {isolated ? <span className="ms-auto font-semibold text-accent">{t('threeDIsolated')}</span> : null}
+        </div>
+      ) : null}
+
+      {detail ? (
+        <dl className="mt-2 space-y-1.5">
+          {field(t('threeDOrigin'), detail.origin.join(' · '))}
+          {field(t('threeDInsertion'), detail.insertion.join(' · '))}
+          {field(t('threeDAction'), detail.action.join(' · '))}
+          {field(t('threeDNerve'), detail.nerve)}
+        </dl>
+      ) : info.layer === 'muscles' ? (
+        <p className={`mt-2 text-[11.5px] ${muted}`}>{t('threeDNoDetail')}</p>
+      ) : null}
+
+      {notes.specific.length ? (
+        <div className="mt-2">
+          <p className={`text-[10.5px] font-semibold uppercase tracking-wide ${muted}`}>{t('structureClinical')}</p>
+          <ul className={`mt-1 space-y-1 ${soft}`}>
+            {notes.specific.map((note, index) => (
+              <li key={index}>· {note.text}</li>
+            ))}
+          </ul>
+        </div>
+      ) : notes.region.length ? (
+        <div className="mt-2">
+          <p className={`text-[10.5px] font-semibold uppercase tracking-wide ${muted}`}>
+            {t('structureRegionFlags')} {record ? regionLabel(record.region, lang) : ''}
+          </p>
+          <ul className={`mt-1 space-y-1 ${soft}`}>
+            {notes.region.map((note, index) => (
+              <li key={index}>· {note.text}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {related.quizzes.length || related.cases.length ? (
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px]">
+          {related.quizzes.length ? (
+            <a href={related.quizzes[0].href} className="text-accent underline">
+              {t('structureQuiz')} ({related.quizzes.length})
+            </a>
+          ) : null}
+          {related.cases.length ? (
+            <a href={related.cases[0].href} className="text-accent underline">
+              {t('structureCases')} ({related.cases.length})
+            </a>
+          ) : null}
+        </div>
+      ) : (
+        <p className={`mt-2 text-[11px] ${muted}`}>{t('structureNoRelated')}</p>
+      )}
+
+      <div className="mt-2 flex flex-wrap items-center gap-2 text-[11.5px]">
+        {onIsolate && !isolated ? (
+          <button type="button" onClick={onIsolate} className="rounded-full border border-accent px-2 py-0.5 text-accent">
+            {t('structureOnlyThis')}
+          </button>
+        ) : null}
+        {onShowAll && isolated ? (
+          <button type="button" onClick={onShowAll} className="rounded-full border border-accent px-2 py-0.5 text-accent">
+            {t('threeDShowAll')}
+          </button>
+        ) : null}
+        {record?.site ? (
+          <a href={`#/region/${record.site}/anatomy`} className={`ms-auto underline ${muted}`}>
+            {t('threeDOpenRegion')}
+          </a>
+        ) : null}
+      </div>
+
+      <p className={`mt-2 text-[10.5px] ${muted}`}>
+        {t('threeDSideNote')} {info.side === 'left' ? t('threeDRight') : info.side === 'right' ? t('threeDLeft') : t('threeDBoth')}
+      </p>
+    </div>
+  )
+}

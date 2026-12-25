@@ -15,7 +15,8 @@ import {
   type StructureInfo,
   type StructureRecord,
 } from '../lib/anatomy'
-import { Badge, SecondaryButton, cx } from './ui'
+import { SecondaryButton, cx } from './ui'
+import { StructureDetail } from './StructureDetail'
 
 const LAYERS: Array<{ id: Layer; en: string; ar: string; file: string; lazy?: boolean }> = [
   { id: 'bones', en: 'Bones', ar: 'العظام', file: 'anatomy/bones.glb' },
@@ -473,6 +474,62 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             {t('threeDFailed')}
           </div>
         ) : null}
+        {status === 'ready' ? (
+          <div className="absolute start-2 top-2 z-20 w-[220px] max-w-[70%]">
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={t('threeDSearch')}
+              aria-label={t('threeDSearch')}
+              className="h-7 w-full rounded-full border border-white/15 bg-black/55 px-3 text-[11.5px] text-white placeholder:text-white/45 focus:border-white/40 focus:outline-none"
+            />
+            {query.trim().length >= 2 ? (
+              <div className="mt-1 max-h-[240px] overflow-auto rounded-xl border border-white/15 bg-[#11151a] shadow-xl">
+                {results.length ? (
+                  results.map((record) => (
+                    <button
+                      key={record.id}
+                      type="button"
+                      onClick={() => pick(record)}
+                      className="flex w-full items-start gap-2 border-b border-white/10 px-3 py-1.5 text-start last:border-b-0 hover:bg-white/5"
+                    >
+                      <span className="min-w-0">
+                        <span className="block truncate text-[12.5px] text-white">
+                          {lang === 'ar' && record.ar ? record.ar : record.en}
+                        </span>
+                        <span className="block truncate text-[10.5px] text-white/45" dir="ltr">
+                          {record.en}
+                        </span>
+                      </span>
+                    </button>
+                  ))
+                ) : (
+                  <p className="px-3 py-2 text-[11.5px] text-white/50">{t('threeDNoMatch')}</p>
+                )}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+        {selection ? (
+          <div className="absolute bottom-2 start-2 z-20">
+            <StructureDetail
+              info={selection}
+              record={isolated ?? structureById(selection.id)}
+              detail={detail}
+              isolated={Boolean(isolated)}
+              tone="dark"
+              onIsolate={() => {
+                const record = isolated ?? structureById(selection.id)
+                if (record) pick(record)
+              }}
+              onShowAll={showAll}
+              onClose={() => {
+                setSelection(null)
+                setDetail(null)
+              }}
+            />
+          </div>
+        ) : null}
       </div>
     )
   }
@@ -585,61 +642,22 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
         ) : null}
 
         {selection ? (
-          <div className="absolute end-2 top-2 w-[290px] max-w-[82%] rounded-xl border border-line bg-surface p-3 text-[12.5px] text-ink shadow-xl">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <p className="text-[13.5px] font-semibold text-ink">{selection.name}</p>
-                {selection.latin ? <p className="text-[11px] italic text-muted">{selection.latin}</p> : null}
-              </div>
-              <Badge tone="neutral">{selection.side}</Badge>
-            </div>
-            {(() => {
-              const record = isolated ?? structureById(selection.id)
-              if (!record) return null
-              return (
-                <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-line px-2 py-1.5">
-                  <span className="text-[11px] text-muted">
-                    {t('threeDRegion')}: {regionLabel(record.region, lang)}
-                  </span>
-                  {record.site ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        window.location.hash = `#/region/${record.site}/anatomy`
-                      }}
-                      className="ms-auto text-[11px] text-accent underline"
-                    >
-                      {t('threeDOpenRegion')}
-                    </button>
-                  ) : null}
-                </div>
-              )
-            })()}
-            {detail ? (
-              <dl className="mt-2 space-y-1.5">
-                <div>
-                  <dt className="text-[10.5px] font-semibold uppercase tracking-wide text-muted">{t('threeDOrigin')}</dt>
-                  <dd className="text-inksoft">{detail.origin.join(' · ')}</dd>
-                </div>
-                <div>
-                  <dt className="text-[10.5px] font-semibold uppercase tracking-wide text-muted">{t('threeDInsertion')}</dt>
-                  <dd className="text-inksoft">{detail.insertion.join(' · ')}</dd>
-                </div>
-                <div>
-                  <dt className="text-[10.5px] font-semibold uppercase tracking-wide text-muted">{t('threeDAction')}</dt>
-                  <dd className="text-inksoft">{detail.action.join(' · ')}</dd>
-                </div>
-                <div>
-                  <dt className="text-[10.5px] font-semibold uppercase tracking-wide text-muted">{t('threeDNerve')}</dt>
-                  <dd className="text-inksoft">{detail.nerve}</dd>
-                </div>
-              </dl>
-            ) : selection.layer === 'muscles' ? (
-              <p className="mt-2 text-[11.5px] text-muted">{t('threeDNoDetail')}</p>
-            ) : null}
-            <p className="mt-2 text-[10.5px] text-muted">
-              {t('threeDSideNote')} {oppositeSide(selection.side)}
-            </p>
+          <div className="absolute end-2 top-2">
+            <StructureDetail
+              info={selection}
+              record={isolated ?? structureById(selection.id)}
+              detail={detail}
+              isolated={Boolean(isolated)}
+              onIsolate={() => {
+                const record = isolated ?? structureById(selection.id)
+                if (record) pick(record)
+              }}
+              onShowAll={showAll}
+              onClose={() => {
+                setSelection(null)
+                setDetail(null)
+              }}
+            />
           </div>
         ) : null}
       </div>
