@@ -273,6 +273,9 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             return
           }
           const info = structureOf.get(hit.object) ?? null
+          // A new pick replaces any isolation from an earlier one: leaving it set
+          // showed the old structure's Arabic name beside the new one's English.
+          setIsolated(null)
           setSelection(info)
           const mesh = hit.object as import('three').Mesh
           const material = mesh.material as import('three').MeshStandardMaterial
