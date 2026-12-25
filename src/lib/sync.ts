@@ -144,7 +144,12 @@ export async function syncNow(): Promise<SyncStatus> {
     return {
       ...status,
       state: 'error',
-      message: error instanceof Error ? error.message : 'sync failed',
+      message:
+        error instanceof TypeError || /fetch|network/i.test(String(error))
+          ? 'network'
+          : error instanceof Error
+            ? error.message
+            : 'sync failed',
     }
   }
 }

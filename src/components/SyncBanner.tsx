@@ -42,7 +42,7 @@ export function SyncBanner() {
         </span>
         <span className="font-semibold text-inksoft">{status.configured ? label() : t('localOnlyTitle')}</span>
         {status.state === 'error' && status.message ? (
-          <span className="text-bad">{status.message}</span>
+          <span className="text-bad">{status.message === 'network' ? t('syncOffline') : status.message}</span>
         ) : null}
         <div className="ms-auto flex items-center gap-1.5">
           {status.configured && status.hasCode ? (
