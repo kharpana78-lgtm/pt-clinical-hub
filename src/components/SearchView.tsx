@@ -134,7 +134,7 @@ export function SearchView({ route, onNavigate }: Props) {
     // leaves the paper list empty rather than showing a wrong match.
     const latinQuery = /[A-Za-z]/.test(trimmed)
     if (!latinQuery) {
-      setResponse({ status: 'ok', query: trimmed, results: [] } as SearchResponse)
+      setResponse({ status: "ok", query: trimmed, results: [], sources: [] } as unknown as SearchResponse)
       setCached(null)
       setLoading(false)
       return
