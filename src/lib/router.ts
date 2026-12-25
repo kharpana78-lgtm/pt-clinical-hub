@@ -50,7 +50,9 @@ export function parseRoute(hash: string): Route {
   else if (view === '3d') {
     route.view = 'anatomy3d'
     // #/3d/knee keeps the region, so the stage can open framed on it.
-    if (a && REGION_IDS.includes(a as RegionId)) route.region = a as RegionId
+    // #/3d alone must not inherit the default region: that made the stage open
+    // on the shoulder preset, a chest close-up on a page nobody had touched.
+    route.region = (a && REGION_IDS.includes(a as RegionId) ? a : '') as RegionId
   }
   else if (view === 'case') {
     route.view = 'case'
