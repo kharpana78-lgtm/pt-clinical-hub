@@ -400,6 +400,24 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             void run()
           },
           preset: (site) => {
+            // Hand-tuned views, one region at a time: the joint fills about 70% of
+            // the frame height and sits a little above centre, because the control
+            // row occupies the bottom. Distances are in metres on the standing body.
+            const VIEW: Record<string, { y: number; distance: number }> = {
+              knee: { y: 0.44, distance: 0.5 },
+            }
+            const tuned = VIEW[site]
+            if (tuned) {
+              camera.position.set(0, tuned.y, tuned.distance)
+              camera.near = 0.01
+              camera.far = 20
+              camera.updateProjectionMatrix()
+              controls.target.set(0, tuned.y, 0)
+              controls.minDistance = 0.12
+              controls.maxDistance = 4
+              controls.update()
+              return 1
+            }
             // Frame one region: everything whose structure record sits in that
             // site, across the layers that are on. This is what gives a region a
             // real view instead of the whole body from the front.
@@ -422,7 +440,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             if (!counted) return 0
             const sphere = box.getBoundingSphere(new THREE.Sphere())
             const radius = Math.max(sphere.radius, 0.02)
-            const distance = (radius / Math.sin((camera.fov * Math.PI) / 360)) * 2.3
+            const distance = (radius / Math.sin((camera.fov * Math.PI) / 360)) * 1.5
             camera.position.set(sphere.center.x, sphere.center.y, sphere.center.z + distance)
             camera.near = Math.max(0.004, radius / 60)
             camera.far = Math.max(distance * 20, radius * 60)
