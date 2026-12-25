@@ -48,25 +48,40 @@ export interface MuscleDetail {
   nerve: string
 }
 
+/**
+ * The atlas splits one muscle into separate meshes ("Lateral head of
+ * gastrocnemius", "Ascending part of trapezius"). The detail table keys the
+ * muscle a student would look up, so a leading head/part qualifier is dropped
+ * before the second lookup.
+ */
+const QUALIFIER =
+  /^(?:lateral|medial|long|short|superior|inferior|ascending|descending|transverse|oblique|abdominal|clavicular|sternocostal|anterior|posterior|deep|superficial|spinal|accessory|major|minor)\s+(?:head|part|portion|slip)\s+of\s+/
+
 const NORMALISE = (value: string) =>
   value
     .toLowerCase()
-    .replace(/\bmuscle\b/g, '')
+    .replace(/[()]/g, ' ')
+    .replace(/\bmuscles?\b/g, '')
     .replace(/\s+/g, ' ')
     .trim()
 
 let muscleTable: Record<string, MuscleDetail> | null = null
 
+/** Keys the raw table by its normalised name, so lookups are shape-insensitive. */
+export function buildMuscleTable(raw: Record<string, MuscleDetail>): Record<string, MuscleDetail> {
+  return Object.fromEntries(Object.entries(raw).map(([key, value]) => [NORMALISE(key), value]))
+}
+
 export async function loadMuscleDetails(): Promise<Record<string, MuscleDetail>> {
   if (muscleTable) return muscleTable
   const module = await import('../data/muscles.json')
-  const raw = module.default as Record<string, MuscleDetail>
-  muscleTable = Object.fromEntries(Object.entries(raw).map(([key, value]) => [NORMALISE(key), value]))
+  muscleTable = buildMuscleTable(module.default as Record<string, MuscleDetail>)
   return muscleTable
 }
 
 export function lookupMuscle(table: Record<string, MuscleDetail>, name: string): MuscleDetail | null {
-  return table[NORMALISE(name)] ?? null
+  const key = NORMALISE(name)
+  return table[key] ?? table[key.replace(QUALIFIER, '')] ?? null
 }
 
 export const ANATOMY_ATTRIBUTION = {
