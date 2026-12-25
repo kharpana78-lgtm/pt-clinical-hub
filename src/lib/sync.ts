@@ -99,13 +99,18 @@ async function pull(key: string): Promise<SyncRecord[]> {
     syncKey: key,
   })
   const rows = (await response.json()) as RemoteRow[]
-  return rows.map(toRecord)
+  const prefix = `${key.slice(0, 12)}:`
+  return rows.map((row) => toRecord({ ...row, id: row.id.startsWith(prefix) ? row.id.slice(prefix.length) : row.id }))
 }
 
 async function push(key: string, records: SyncRecord[]): Promise<void> {
   if (!records.length) return
+  // Row ids are namespaced by the sync key. Without this, two devices with
+  // different codes that happen to save the same item id collide, and the second
+  // one hits the other's row and is refused by the row policy.
+  const prefix = `${key.slice(0, 12)}:`
   const rows = records.map((record) => ({
-    id: record.id,
+    id: `${prefix}${record.id}`,
     kind: record.kind,
     deleted: Boolean(record.deleted),
     payload: record.deleted ? null : record.payload,
