@@ -75,3 +75,11 @@ Ordered as received. Status updated as each closes.
 | 21 | 3D | Canvas clicks selected bones rather than muscles. | fixed (9e40269): nearest muscle hit wins when the muscle layer is on; verified on the upper chest |
 | 22 | 3D | Thigh clicks selected nothing. | fixed (69c53dd): not reproducible after the picking change; testing it exposed and fixed stale isolation showing two different structures in one panel |
 | 23 | #/study | Provider timeout inside the edge function cannot be deployed: the Supabase token is rejected and the dashboard session belongs to another account. | open - needs a fresh token |
+
+## Dec 26 - muscle data and region presets
+
+| # | Page | What is wrong | Status |
+|---|---|---|---|
+| 24 | 3D panel | 183 of 264 muscle structures had no origin/insertion/action/nerve. | partly fixed (762e08b): Humanome OIA dataset imported (CC BY-SA 4.0, Zenodo 10.5281/zenodo.25195287), 43 muscles added, coverage 81 -> 135 of 264, attribution shown in the panel; 129 still have no entry |
+| 25 | 3D | No per-region view; the stage always opened on the whole body. | knee hand-tuned and awaiting sign-off (18491fb): camera [0, 0.42, 0.8], joint slightly above centre with context above and below; other six not tuned yet, card renders not started |
+| 26 | Study / quiz / cards | Egyptian dialect still in a few strings outside the region pages. | open: flashcards 3, models.json 3, quiz 2, sample-study 10 - scanned, not yet rewritten |
