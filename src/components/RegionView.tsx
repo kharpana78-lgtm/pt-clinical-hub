@@ -103,7 +103,7 @@ export function RegionView({ route, onNavigate }: Props) {
     <div className="mx-auto w-full max-w-[1080px] px-4 py-5 sm:px-6">
       <a ref={downloadRef} className="hidden" aria-hidden="true" tabIndex={-1} />
       {titleGone ? (
-        <div className="sticky top-0 z-20 -mx-4 mb-2 flex h-14 items-center gap-3 border-b border-line bg-surface/95 px-4 backdrop-blur sm:-mx-6 sm:px-6">
+        <div className="sticky top-0 z-20 -mx-4 mb-2 flex h-14 items-center gap-3 border-b border-line bg-surface px-4 shadow-[0_1px_0_rgba(0,0,0,0.04)] sm:-mx-6 sm:px-6">
           <span className="text-[16px] font-semibold text-ink">{L(region.name)}</span>
           <div className="ms-auto flex items-center gap-1 rounded-lg border border-line p-0.5 text-[12px]">
             {(['quick', 'deep'] as const).map((mode) => (
@@ -332,7 +332,7 @@ export function RegionView({ route, onNavigate }: Props) {
         ) : (
           <div className="grid gap-3.5 xl:grid-cols-2">
             {blocks.map((block, index) => (
-              <Card key={`${block.heading.en}-${index}`} id={`block-${index}`} className="fade-up scroll-mt-24 p-4">
+              <Card key={`${block.heading.en}-${index}`} id={`block-${index}`} className="fade-up scroll-mt-28 p-4">
                 <div className="flex items-start justify-between gap-2">
                   <h3 className="text-[15px] font-semibold leading-6 text-ink">
                     <LockedText text={sanitizeText(L(block.heading))} />
