@@ -719,10 +719,7 @@
     },
     "placeholder": false,
     "redFlags": [
-      {
-        "en": "Weight bearing pain after a fall in an older adult, or a shortened externally rotated leg: fracture until imaging says otherwise.",
-        "ar": "ألم مع تحميل الوزن بعد وقعة في كبير في السن، أو رجل أقصر ومدورة للخارج: كسر لحد ما التصوير يقول غير كده."
-      },
+      "ألم مع تحميل الوزن بعد رضح في مسنّ، أو رجل أقصر ومدورة للخارج: كسر إلى أن يقول التصوير غير ذلك.",
       {
         "en": "Groin pain with fever, or inability to bear weight at all: infection or an occult fracture.",
         "ar": "ألم في الأربية مع حرارة أو عدم قدرة على تحميل الوزن نهائيًا: عدوى أو كسر خفي."
@@ -731,10 +728,7 @@
         "en": "Night pain with weight loss, or a history of cancer: image before treating as muscular.",
         "ar": "ألم ليلي مع نزول وزن أو تاريخ سرطان: صوّر قبل ما تعالجه كعضلي."
       },
-      {
-        "en": "Sudden severe pain with a new inability to walk in a child or adolescent: urgent referral for hip pathology, not a muscle strain.",
-        "ar": "ألم شديد مفاجئ مع عدم قدرة جديدة على المشي في طفل أو مراهق: تحويل عاجل لأمراض الورك مش شد عضلي."
-      }
+      "ألم شديد مفاجئ مع عدم قدرة جديدة على المشي في طفل أو مراهق: تحويل عاجل إلى جراحة الورك لا شد عضلي."
     ],
     "tabs": {
       "anatomy": [
@@ -743,10 +737,7 @@
             "en": "A deep ball-and-socket joint",
             "ar": "مفصل كروي عميق"
           },
-          "body": {
-            "en": "The femoral head sits in the acetabulum with a labrum around the rim. Congruence is high, so the joint is stable but has little accessory movement: unlike the shoulder, the capsule is strong and the range is limited by bone and capsule rather than by muscle length. The acetabulum faces laterally, anteriorly and inferiorly, which is why the leg sits in slight anteversion.",
-            "ar": "رأس الفخذ داخل الحق مع Labrum على الحافة. التطابق عالي، فالمفصل ثابت لكن حركته الإضافية قليلة: خلافًا للكتف، المحفظة قوية والمدى محدود بالعظم والمحفظة مش بطول العضلة. الحق متجه للوحشي وللأمام وللتحت، وعشان كده الساق في ميل أمامي بسيط."
-          },
+          "body": "رأس الفخذ داخل الحق مع Labrum على الحافة. التطابق عالٍ، فالمفصل ثابت لكن حركته الإضافية قليلة: خلافًا للكتف، المحفظة قوية والمدى محدود بالعظم والمحفظة لا بطول العضلة. والحق متجه للوحشي وللأمام وللأسفل، ولذلك تكون الساق في ميل أمامي بسيط.",
           "tags": [
             "Acetabulum",
             "Hip joint",
@@ -788,14 +779,8 @@
       ],
       "physio": [
         {
-          "heading": {
-            "en": "The hip is a load transmitter, not just a mover",
-            "ar": "الورك ناقل حمل مش محرك بس"
-          },
-          "body": {
-            "en": "In single-leg stance the abductors must generate a force several times body weight to keep the pelvis level, and that force passes through the joint. That is why hip strengthening changes knee and back pain: the hip sets how much the whole limb has to absorb. The joint reaction force in walking is already several times body weight and rises in running and stairs.",
-            "ar": "في الوقوف على رجل واحدة الـ Abductors لازم تولّد قوة أضعاف وزن الجسم لتثبيت الحوض، والقوة دي بتعدي على المفصل. عشان كده تقوية الورك بتغيّر ألم الركبة والضهر: الورك بيحدد قد إيه الطرف كله بيستقبل حمل. قوة رد الفعل في المفصل أصلًا أضعاف وزن الجسم في المشي وبتزيد في الجري والسلالم."
-          },
+          "heading": "الورك ناقل حمل لا محرك فقط",
+          "body": "في الوقوف على رجل واحدة يجب أن تولّد الـ Abductors قوة أضعاف وزن الجسم لتثبيت الحوض، وهذه القوة تمر على المفصل. لذلك تغيّر تقوية الورك ألم الركبة والظهر: فالورك يحدد قدر الحمل الذي يستقبله الطرف كله. وقوة رد الفعل في المفصل أصلًا أضعاف وزن الجسم في المشي وتزيد في الجري والسلالم.",
           "tags": [
             "Joint reaction force",
             "Single-leg stance"
@@ -807,10 +792,7 @@
             "en": "Capsular pattern and what it tells you",
             "ar": "الـ Capsular pattern وبيقولك إيه"
           },
-          "body": {
-            "en": "In the hip the capsular pattern is internal rotation most limited, then flexion, abduction and extension. When the limitation follows that order, think of the joint itself: osteoarthritis, capsulitis or an effusion. When one direction is limited out of proportion, think of a local structure: a labral tear with a painful impingement position, or a psoas problem with resisted flexion.",
-            "ar": "في الورك الـ Capsular pattern هو Internal rotation الأكثر محدودية، بعده Flexion ثم Abduction ثم Extension. لما المحدودية تمشي بالترتيب ده فكر في المفصل نفسه: Osteoarthritis أو Capsulitis أو ارتشاح. لما اتجاه واحد محدود بشكل غير متناسب فكر في تركيب موضعي: Labral tear في وضع الـ Impingement، أو مشكلة Psoas مع مقاومة الثني."
-          },
+          "body": "في الورك يكون الـ Capsular pattern هو Internal rotation الأكثر محدودية، ثم Flexion ثم Abduction ثم Extension. وعندما تسير المحدودية بهذا الترتيب فكّر في المفصل نفسه: Osteoarthritis أو Capsulitis أو ارتشاح. وعندما يكون اتجاه واحد محدودًا بشكل غير متناسب فكّر في تركيب موضعي: Labral tear في وضع الـ Impingement، أو مشكلة Psoas مع مقاومة الثني.",
           "tags": [
             "Capsular pattern",
             "Range of motion"
@@ -824,10 +806,7 @@
             "en": "FADIR and FABER",
             "ar": "FADIR و FABER"
           },
-          "body": {
-            "en": "FADIR: supine, hip flexed to 90, adducted and internally rotated; groin pain is positive and suggests anterior impingement or a labral tear. FABER (figure-of-four): the ankle on the opposite knee and the knee eased toward the table; groin pain suggests hip pathology, buttock pain suggests the sacroiliac joint. Both are provocation tests: a positive result narrows the region, it does not name the tissue.",
-            "ar": "FADIR: نائم على الضهر، الورك 90 ثني وضم و Internal rotation؛ ألم الأربية موجب ويشير لـ Impingement أمامي أو Labral tear. FABER: الكاحل على الركبة التانية والركبة تنزل ناحية الترابيزة؛ ألم الأربية يشير للورك وألم الإلية يشير لمفصل الحوض. الاتنين اختبارات إثارة: الموجب بيضيّق المنطقة مش بيسمّي النسيج."
-          },
+          "body": "FADIR: المريض مستلقٍ على الظهر، الورك 90 ثنيًا وضم و Internal rotation؛ ألم الأربية موجب ويشير إلى Impingement أمامي أو Labral tear. FABER: الكاحل على الركبة الأخرى والركبة تنزل ناحية الطاولة؛ ألم الأربية يشير إلى الورك وألم الإلية يشير إلى مفصل الحوض. والاثنان اختبارا إثارة: الموجب يضيّق المنطقة لا يسمّي النسيج.",
           "tags": [
             "FADIR",
             "FABER",
@@ -840,10 +819,7 @@
             "en": "Trendelenburg and single-leg stance",
             "ar": "Trendelenburg والوقوف على رجل"
           },
-          "body": {
-            "en": "Ask the patient to stand on one leg for 30 seconds and watch the pelvis: a drop on the unsupported side means the stance-side abductors cannot hold it. A compensated Trendelenburg, where the trunk leans over the stance leg, is the same weakness with a strategy. Time the stance and note pain: pain that appears at 10 seconds is a different problem from weakness that appears at 30.",
-            "ar": "اطلب من المريض يقف على رجل 30 ثانية وراقب الحوض: نزول الجانب غير المدعوم معناه مُبعّدات رجل الوقوف مش قادرة. الـ Compensated Trendelenburg، لما الجذع يميل على رجل الوقوف، هو نفس الضعف مع استراتيجية تعويض. قيس الزمن وسجّل الألم: ألم يظهر في 10 ثواني مشكلة مختلفة عن ضعف يظهر في 30."
-          },
+          "body": "اطلب من المريض أن يقف على رجل 30 ثانية وراقب الحوض: نزول الجانب غير المدعوم معناه أن مُبعّدات رجل الوقوف غير قادرة. والـ Compensated Trendelenburg، عندما يميل الجذع على رجل الوقوف، هو الضعف نفسه مع استراتيجية تعويض. قس الزمن وسجّل الألم: ألم يظهر في 10 ثوانٍ مشكلة مختلفة عن ضعف يظهر في 30.",
           "tags": [
             "Trendelenburg test",
             "Gluteus medius"
@@ -872,10 +848,7 @@
             "en": "Radiographs of the hip",
             "ar": "أشعة الورك"
           },
-          "body": {
-            "en": "An AP pelvis and a lateral of the affected hip. Look at the joint space superiorly, subchondral cysts, osteophytes and the neck-shaft angle. A frog-leg lateral shows the head-neck junction and a cam deformity. In a younger patient with groin pain and a normal film, the next step is MRI, not more X-rays.",
-            "ar": "AP للحوض و Lateral للورك المصاب. بص على المسافة المفصلية من فوق والـ Subchondral cysts والـ Osteophytes وزاوية العنق بالجذع. الـ Frog-leg lateral بيوضح وصلة الرأس بالعنق وتشوه الـ Cam. في مريض صغير بألم أربية وصورة طبيعية الخطوة الجاية MRI مش أشعة أكتر."
-          },
+          "body": "AP للحوض و Lateral للورك المصاب. انظر إلى المسافة المفصلية من الأعلى وإلى الـ Subchondral cysts والـ Osteophytes وزاوية العنق بالجذع. ويوضح الـ Frog-leg lateral وصلة الرأس بالعنق وتشوه الـ Cam. وفي مريض صغير بألم أربية وصورة طبيعية تكون الخطوة التالية MRI لا أشعة أكثر.",
           "tags": [
             "AP pelvis",
             "Cam deformity"
@@ -904,10 +877,7 @@
             "en": "Hip osteoarthritis",
             "ar": "خشونة الورك"
           },
-          "body": {
-            "en": "Groin pain, stiffness in the morning that eases with movement, and loss of internal rotation first. Walking distance falls and the patient starts to lean over the affected side. Exercise, weight management and load modification are the first line; a cane in the opposite hand reduces the joint force and is underused.",
-            "ar": "ألم في الأربية وتيبس صباحي بيخف بالحركة وفقدان Internal rotation الأول. مسافة المشي بتقل والمريض يبدأ يميل على الجانب المصاب. التمرين وإدارة الوزن وتعديل الحمل هي الخط الأول؛ العصا في اليد المعاكسة بتقلل قوة المفصل وقليل اللي بيستخدمها."
-          },
+          "body": "ألم في الأربية وتيبس صباحي يخف بالحركة وفقدان Internal rotation أولًا. تقل مسافة المشي ويبدأ المريض يميل على الجانب المصاب. والتمرين وإدارة الوزن وتعديل الحمل هي الخط الأول؛ والعصا في اليد المعاكسة تقلل قوة المفصل وقليل من يستخدمها.",
           "tags": [
             "Osteoarthritis",
             "Groin pain"
@@ -919,10 +889,7 @@
             "en": "Gluteal tendinopathy",
             "ar": "ألم أوتار الـ Gluteal"
           },
-          "body": {
-            "en": "Lateral hip pain over the greater trochanter, worse lying on that side, on stairs and after sitting cross-legged. It is a tendon load problem, not bursitis to be injected and left. The provocative position is adduction with the hip flexed, so the programme starts by avoiding that position and loading the abductors.",
-            "ar": "ألم على الجانب الوحشي للورك فوق المدور الكبير، بيزيد بالنوم على الجانب وعلى السلالم وبعد الجلوس متربعًا. مشكلة تحميل وتر مش جراب بيتحقن ويتساب. الوضع المثير هو الضم مع ثني الورك، فالبرنامج بيبدأ بتجنب الوضع ده وتحميل المُبعّدات."
-          },
+          "body": "ألم على الجانب الوحشي للورك فوق المدور الكبير، يزيد بالنوم على الجانب وعلى السلالم وبعد الجلوس متربعًا. مشكلة تحميل وتر لا جراب يُحقن ويُترك. والوضع المثير هو الضم مع ثني الورك، فالبرنامج يبدأ بتجنب هذا الوضع وتحميل المُبعّدات.",
           "tags": [
             "Gluteal tendinopathy",
             "Greater trochanter"
@@ -948,14 +915,8 @@
       ],
       "rehab": [
         {
-          "heading": {
-            "en": "Hip strengthening that transfers",
-            "ar": "تقوية الورك اللي بتنتقل للحياة"
-          },
-          "body": {
-            "en": "Start with isometric abduction against a wall, then side-lying and standing abduction, then single-leg work: step-downs, split squats, single-leg bridges. The test of transfer is the gait: if the pelvis still drops in single support after weeks of clamshells, the exercise was not hard enough to change anything.",
-            "ar": "ابدأ بـ Isometric Abduction على الحيطة، بعدها Abduction نائم على الجانب وواقف، بعدها شغل على رجل واحدة: Step-down و Split squat و Single-leg bridge. اختبار الانتقال هو المشي: لو الحوض لسه بينزل في الوقوف على رجل بعد أسابيع من الـ Clamshells، يبقى التمرين مكانش صعب كفاية يغيّر حاجة."
-          },
+          "heading": "تقوية الورك التي تنتقل إلى الحياة",
+          "body": "ابدأ بـ Isometric Abduction على الحائط، ثم Abduction مستلقيًا على الجانب وواقفًا، ثم عمل على رجل واحدة: Step-down و Split squat و Single-leg bridge. واختبار الانتقال هو المشي: إذا كان الحوض لا يزال ينزل في الوقوف على رجل بعد أسابيع من الـ Clamshells، فالتمرين لم يكن صعبًا بما يكفي ليغيّر شيئًا.",
           "tags": [
             "Progressive loading",
             "Single-leg work"
@@ -963,14 +924,8 @@
           "sourceId": "src-openstax-lower-limb"
         },
         {
-          "heading": {
-            "en": "Hip osteoarthritis: the programme that works",
-            "ar": "خشونة الورك: البرنامج اللي بينفع"
-          },
-          "body": {
-            "en": "Strengthen the abductors and extensors, keep the available range with daily movement, add balance work, and manage the load: shorter walks more often, a cane if needed, weight loss if it applies. Exercise reduces pain and improves function in hip osteoarthritis; the joint does not need to be rested to be protected.",
-            "ar": "قوّي المُبعّدات والباسطات، حافظ على المدى المتاح بحركة يومية، ضيف تدريب توازن، وظبط الحمل: مشي أقصر وبتكرار أكتر، عصا لو لزم، ونزول وزن لو ينفع. التمرين بيقلل الألم ويحسن الوظيفة في خشونة الورك؛ المفصل مش محتاج راحة عشان يتحمي."
-          },
+          "heading": "خشونة الورك: البرنامج الذي ينفع",
+          "body": "قوِّ المُبعّدات والباسطات، وحافظ على المدى المتاح بحركة يومية، وأضف تدريب توازن، واضبط الحمل: مشي أقصر وبتكرار أكثر، وعصا إن لزم، ونزول وزن إن أمكن. التمرين يقلل الألم ويحسن الوظيفة في خشونة الورك؛ والمفصل لا يحتاج راحة ليُحمى.",
           "tags": [
             "Osteoarthritis",
             "Exercise"
@@ -982,10 +937,7 @@
             "en": "After total hip replacement",
             "ar": "بعد تغيير مفصل الورك"
           },
-          "body": {
-            "en": "The precautions depend on the surgical approach: a posterior approach carries more risk of dislocation in flexion, adduction and internal rotation, while an anterior approach has fewer such restrictions but more risk around the wound and the hip flexors. Follow the surgeon's note, train the abductors early, and progress walking distance before speed.",
-            "ar": "الاحتياطات بتعتمد على المدخل الجراحي: المدخل الخلفي خطر خلعه أعلى في الثني والضم والـ Internal rotation، والمدخل الأمامي احتياطاته أقل في ده لكن أخطر على الجرح ومُثنّيات الورك. اتبع تقرير الجراح، درّب المُبعّدات بدري، وقدّم مسافة المشي قبل السرعة."
-          },
+          "body": "تعتمد الاحتياطات على المدخل الجراحي: المدخل الخلفي خطر خلعه أعلى في الثني والضم والـ Internal rotation، والمدخل الأمامي احتياطاته أقل في ذلك لكنه أخطر على الجرح ومُثنّيات الورك. اتبع تقرير الجراح، ودرّب المُبعّدات مبكرًا، وقدّم مسافة المشي قبل السرعة.",
           "tags": [
             "Total hip replacement",
             "Precautions"
