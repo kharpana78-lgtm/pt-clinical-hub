@@ -51,6 +51,9 @@ export function RegionView({ route, onNavigate }: Props) {
   const [depth, setDepth] = useState<'quick' | 'deep'>('deep')
   const [titleGone, setTitleGone] = useState(false)
   const titleRef = useRef<HTMLDivElement | null>(null)
+  // The bar carries the depth toggle, so it should appear exactly when the real
+  // toggle has left the screen - not when the title has.
+  const depthRef = useRef<HTMLDivElement | null>(null)
   const [guideOpen, setGuideOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const downloadRef = useRef<HTMLAnchorElement | null>(null)
@@ -63,7 +66,7 @@ export function RegionView({ route, onNavigate }: Props) {
   const hasAnyContent = Object.values(region.tabs).some((value) => (value?.length ?? 0) > 0)
 
   useEffect(() => {
-    const node = titleRef.current
+    const node = depthRef.current
     if (!node || typeof IntersectionObserver === 'undefined') return
     const observer = new IntersectionObserver(
       (entries) => {
@@ -168,7 +171,7 @@ export function RegionView({ route, onNavigate }: Props) {
         </div>
       ) : null}
 
-      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+      <div ref={depthRef} className="mt-4 flex flex-col gap-2 sm:flex-row">
         {(['quick', 'deep'] as const).map((mode) => (
           <button
             key={mode}
