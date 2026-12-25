@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import type { SectionStudy } from './study'
 import { CHUNK_CHARS, buildUserPrompt, chunkSectionText, mergeStudies, parseStudyJson } from './study'
 
 const sample = {
@@ -91,7 +92,8 @@ describe('chunkSectionText', () => {
 
 describe('mergeStudies', () => {
   const section = { id: 's1', title: 'Rotator cuff', text: '', pages: [1] }
-  const part = (overrides: Partial<typeof sample> = {}) => ({ ...(sample as never), ...overrides }) as never
+  const base = sample as unknown as SectionStudy
+  const part = (overrides: Partial<SectionStudy> = {}): SectionStudy => ({ ...base, ...overrides })
 
   it('joins the packs of every part', () => {
     const merged = mergeStudies(section, [
