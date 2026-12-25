@@ -258,7 +258,14 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           const targets: import('three').Object3D[] = []
           for (const layer of LAYERS) if (groups[layer.id].visible) targets.push(groups[layer.id])
           const hits = raycaster.intersectObjects(targets, true)
-          const hit = hits.find((item) => structureOf.has(item.object))
+          // Muscles sit over bone, so a click on the chest is a click on the
+          // pectoralis even though the clavicle is under it. Prefer the nearest
+          // muscle hit when the muscle layer is on, and fall back to the nearest
+          // identified mesh otherwise.
+          const muscleHit = groups.muscles.visible
+            ? hits.find((item) => structureOf.get(item.object)?.layer === 'muscles')
+            : undefined
+          const hit = muscleHit ?? hits.find((item) => structureOf.has(item.object))
           clearHighlight()
           if (!hit) {
             setSelection(null)

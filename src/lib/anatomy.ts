@@ -85,7 +85,17 @@ export async function loadMuscleDetails(): Promise<Record<string, MuscleDetail>>
 
 export function lookupMuscle(table: Record<string, MuscleDetail>, name: string): MuscleDetail | null {
   const key = NORMALISE(name)
-  return table[key] ?? table[key.replace(QUALIFIER, '')] ?? null
+  const direct = table[key] ?? table[key.replace(QUALIFIER, '')]
+  if (direct) return direct
+  // "Acromial part of deltoid muscle" and its relatives: strip any qualifier,
+  // not only the ones in the list above, then fall back to the longest table key
+  // the name contains. A part of a muscle inherits the muscle's anatomy.
+  const generic = key.replace(/^.*?\s(?:head|part|portion|slip)\s+of\s+/, '')
+  if (table[generic]) return table[generic]
+  const contained = Object.keys(table)
+    .filter((candidate) => candidate.length >= 4 && key.includes(candidate))
+    .sort((a, b) => b.length - a.length)[0]
+  return contained ? table[contained] : null
 }
 
 export const ANATOMY_ATTRIBUTION = {
