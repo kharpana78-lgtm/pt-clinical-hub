@@ -35,7 +35,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
   const copy =
     lang === 'ar'
       ? {
-          eyebrow: `${structures.toLocaleString('ar-EG')} تركيب · ${sources} مصادر مفتوحة`,
+          eyebrow: `${structures.toLocaleString('ar-EG')} تركيب · ${sources.toLocaleString('ar-EG')} مصدرًا مفتوحًا`,
           headline: ['شوف الجسم.', 'افتح المرجع.', 'ذاكر الحالة.'],
           sub: 'تشريح 3D، مراجع مفتوحة بمصادرها، وحزم مذاكرة من محاضراتك — في منصة واحدة.',
           primary: 'ابدأ بالتشريح',
@@ -86,15 +86,15 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
           <div className="absolute inset-0 overflow-hidden">
             {/* A floor glow so the figure is standing on something, not floating. */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] bg-[radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.13),rgba(255,255,255,0.03)_45%,transparent_72%)]" />
-            <div className="absolute inset-0 origin-bottom translate-y-[7%] scale-[1.42]">
+            <div className="absolute inset-0">
               <Anatomy3D variant="hero" layerOverride={layer} />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="relative z-10 flex shrink-0 flex-col gap-2 px-5 pb-5 pt-2 sm:px-8 lg:ps-12">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 px-5 pb-5 sm:px-8 lg:w-[58.333%] lg:ps-12">
+        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
           {SCENE_LAYERS.map((item) => (
             <button
               key={item}

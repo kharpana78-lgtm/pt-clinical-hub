@@ -106,13 +106,23 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
         controls.minDistance = 0.35
         controls.maxDistance = 6
 
-        scene.add(new THREE.HemisphereLight(0xffffff, 0x33404a, 1.4))
-        const key = new THREE.DirectionalLight(0xffffff, 1.6)
-        key.position.set(1.6, 2.4, 1.8)
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x1a2228, variant === 'hero' ? 0.45 : 1.4))
+        // Key from the upper left, rim from behind the right shoulder, fill at 15%:
+        // flat light is what makes a good mesh read like a model viewer.
+        const key = new THREE.DirectionalLight(0xffffff, variant === 'hero' ? 2.9 : 1.6)
+        key.position.set(-2.4, 3.2, 1.8)
         scene.add(key)
-        const rim = new THREE.DirectionalLight(0x8899aa, 0.7)
-        rim.position.set(-1.8, 1.2, -1.6)
+        const rim = new THREE.DirectionalLight(0xbfd4e6, variant === 'hero' ? 1.5 : 0.7)
+        rim.position.set(2.6, 1.6, -2.2)
         scene.add(rim)
+        const fill = new THREE.DirectionalLight(0xffffff, variant === 'hero' ? 0.15 : 0)
+        fill.position.set(0.6, 0.4, 2.6)
+        scene.add(fill)
+        if (variant === 'hero') {
+          renderer.toneMapping = THREE.ACESFilmicToneMapping
+          renderer.toneMappingExposure = 1.08
+          renderer.shadowMap.enabled = true
+        }
 
         const loader = new GLTFLoader()
         loader.setMeshoptDecoder(MeshoptDecoder)
@@ -180,11 +190,15 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
         const size = box.getSize(new THREE.Vector3())
         const center = box.getCenter(new THREE.Vector3())
         const fitDistance = Math.max(size.y, size.x) / (2 * Math.tan((camera.fov * Math.PI) / 360))
-        camera.position.set(center.x, center.y, center.z + fitDistance * 1.15)
+        // The stage crops at the feet, never at the head: aim above centre and come
+        // in closer, so the skull keeps a margin and the body runs past the bottom.
+        const zoom = variant === 'hero' ? 0.74 : 1.15
+        const lift = variant === 'hero' ? size.y * 0.1 : 0
+        camera.position.set(center.x, center.y + lift, center.z + fitDistance * zoom)
         camera.near = Math.max(0.01, fitDistance / 100)
         camera.far = fitDistance * 10
         camera.updateProjectionMatrix()
-        controls.target.copy(center)
+        controls.target.set(center.x, center.y + lift, center.z)
         controls.minDistance = fitDistance * 0.12
         controls.maxDistance = fitDistance * 2.4
         controls.update()
