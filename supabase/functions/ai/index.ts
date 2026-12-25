@@ -3,7 +3,8 @@
 // The Arena API refuses browser requests (no CORS), so the page cannot call it
 // directly. This function holds the key server-side and forwards the call, so
 // the key never reaches the browser and the student's own project pays for the
-// request. Deploy with the ARENA_API_KEY secret set.
+// request. Deploy with ARENA_API_KEY set; OPENROUTER_API_KEY is the fallback so
+// the site keeps answering when Arena runs out of credit.
 //
 // Deploy: Supabase dashboard -> Edge Functions -> Deploy a new function -> "ai"
 //         paste this file, add secret ARENA_API_KEY, deploy.
@@ -19,9 +20,6 @@ const json = (body: unknown, status = 200) =>
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405)
-
-  const key = Deno.env.get('ARENA_API_KEY') ?? ''
-  if (!key) return json({ error: 'ARENA_API_KEY is not set on this function' }, 500)
 
   let payload: { messages?: unknown; maxTokens?: number; temperature?: number; model?: string; json?: boolean; heavy?: boolean }
   try {
@@ -42,6 +40,8 @@ Deno.serve(async (req: Request) => {
     url: string
     key: string
     model: string
+    openrouter?: boolean
+    headers?: Record<string, string>
   }
 
   const providers: Provider[] = []
@@ -53,13 +53,51 @@ Deno.serve(async (req: Request) => {
   }
   const openRouterKey = Deno.env.get('OPENROUTER_API_KEY') ?? ''
   if (openRouterKey) {
-    providers.push({
-      name: 'openrouter',
-      url: 'https://openrouter.ai/api/v1/chat/completions',
-      key: openRouterKey,
-      model: payload.model?.startsWith('openrouter/') ? payload.model.slice('openrouter/'.length) : 'deepseek/deepseek-chat-v3.1:free',
+    // Free models come and go, and any one of them can be rate-limited upstream
+    // at any moment, so the fallback is a short queue rather than a single name.
+    const requested = payload.model?.startsWith('openrouter/') ? [payload.model.slice('openrouter/'.length)] : []
+    const freeModels = requested.length
+      ? requested
+      : ['nvidia/nemotron-3.5-super-vl:free', 'particle-ai/particle-1:free', 'openrouter/free']
+    freeModels.forEach((model, index) => {
+      providers.push({
+        name: index === 0 ? 'openrouter' : `openrouter-${index + 1}`,
+        url: 'https://openrouter.ai/api/v1/chat/completions',
+        key: openRouterKey,
+        model,
+        openrouter: true,
+      })
     })
   }
+  // Each of these is a separate service with its own free quota, so the chain
+  // buys headroom that no single provider can give. A provider is skipped when
+  // its key is absent, and dropped when it rate-limits, empties or returns junk.
+  const addOpenAiCompatible = (name: string, url: string, key: string, models: string[], extra: Record<string, string> = {}) => {
+    if (!key) return
+    models.forEach((model, index) => {
+      providers.push({
+        name: index === 0 ? name : `${name}-${index + 1}`,
+        url,
+        key,
+        model,
+        openrouter: true,
+        headers: extra,
+      })
+    })
+  }
+  addOpenAiCompatible('gemini', 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', Deno.env.get('GEMINI_API_KEY') ?? '', [
+    'gemini-2.5-flash',
+    'gemini-2.5-flash-lite',
+  ])
+  addOpenAiCompatible('groq', 'https://api.groq.com/openai/v1/chat/completions', Deno.env.get('GROQ_API_KEY') ?? '', [
+    'llama-3.3-70b-versatile',
+    'llama-3.1-8b-instant',
+  ])
+  addOpenAiCompatible('cerebras', 'https://api.cerebras.ai/v1/chat/completions', Deno.env.get('CEREBRAS_API_KEY') ?? '', [
+    'llama3.3-70b',
+    'llama3.1-8b',
+  ])
+
   if (!providers.length) return json({ error: 'no model provider is configured on this function' }, 500)
 
   const stripFence = (value: string) => value.replace(/```(?:json)?/gi, '').trim()
@@ -88,13 +126,15 @@ Deno.serve(async (req: Request) => {
         headers: {
           Authorization: `Bearer ${provider.key}`,
           'Content-Type': 'application/json',
-          ...(provider.name === 'openrouter' ? { 'HTTP-Referer': 'https://kharpana78-lgtm.github.io/pt-clinical-hub/', 'X-Title': 'PT Clinical Hub' } : {}),
+          ...(provider.headers ?? {}),
+          ...(provider.openrouter ? { 'HTTP-Referer': 'https://kharpana78-lgtm.github.io/pt-clinical-hub/', 'X-Title': 'PT Clinical Hub' } : {}),
         },
         body: JSON.stringify({
           model: provider.model,
           messages: payload.messages,
           temperature: payload.temperature ?? 0.2,
           max_tokens: Math.min(maxTokens, 16000),
+          ...(provider.openrouter && wantsJson ? { response_format: { type: 'json_object' } } : {}),
         }),
       })
     } catch (error) {
@@ -145,5 +185,4 @@ Deno.serve(async (req: Request) => {
   }
 
   return json({ error: 'every model provider failed', attempts }, 502)
-  return json({ text: content, model: parsed.model ?? 'arena-auto', usage: parsed.usage ?? {} })
 })
