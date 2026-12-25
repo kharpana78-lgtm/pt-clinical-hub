@@ -193,6 +193,7 @@ export const S = {
   studyCancel: { en: 'Cancel', ar: 'إلغاء' },
   studyGenerate: { en: 'Generate study pack', ar: 'ولّد حزمة المذاكرة' },
   studyWorking: { en: 'Working...', ar: 'بيشتغل...' },
+  studyScannedPdf: { en: 'This PDF is a scan with no text layer. Reading it as images is not wired yet.', ar: 'الـ PDF ده صور من غير نص. قراءته كصور لسه مش متوصلة.' },
   studyVoice: { en: 'Voice', ar: 'الصوت' },
   studyPickOutputs: { en: 'What to generate', ar: 'تولّد إيه' },
   studyEverything: { en: 'Everything', ar: 'كل حاجة' },

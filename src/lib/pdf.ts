@@ -80,7 +80,17 @@ export function sectionise(pages: PdfPage[]): PdfSection[] {
   return sections
 }
 
-export async function extractPdf(file: File): Promise<ExtractedLecture> {
+export class NoTextLayerError extends Error {
+  constructor(public readonly pageCount: number) {
+    super('This PDF has no text layer, so it has to be read as images first')
+    this.name = 'NoTextLayerError'
+  }
+}
+
+export async function extractPdf(
+  file: File,
+  options: { onProgress?: (page: number, total: number) => void } = {},
+): Promise<ExtractedLecture> {
   const pdfjs = await import('pdfjs-dist')
   // The worker is inlined as text and started from a blob URL: that keeps the
   // single-file build (iPad, opened from Files) working with no server and no
@@ -92,7 +102,9 @@ export async function extractPdf(file: File): Promise<ExtractedLecture> {
   const data = new Uint8Array(await file.arrayBuffer())
   const doc = await pdfjs.getDocument({ data }).promise
   const pages: PdfPage[] = []
+  let characters = 0
   for (let i = 1; i <= doc.numPages; i += 1) {
+    options.onProgress?.(i, doc.numPages)
     const page = await doc.getPage(i)
     const content = await page.getTextContent()
     // Rebuild lines from the text geometry: pdf.js gives items in reading order
@@ -119,14 +131,19 @@ export async function extractPdf(file: File): Promise<ExtractedLecture> {
       .filter(Boolean)
     // A line set larger than the body text is a heading candidate.
     const bodySize = median(pieces.map((piece) => piece.size))
+    const orderedRows = [...rows.entries()].sort((a, b) => b[0] - a[0])
     const text = lines
       .map((line, index) => {
-        const row = [...rows.entries()].sort((a, b) => b[0] - a[0])[index]?.[1] ?? []
+        const row = orderedRows[index]?.[1] ?? []
         const lineSize = row.length ? Math.max(...row.map((piece) => piece.size)) : bodySize
         return lineSize > bodySize * 1.12 ? `# ${line}` : line
       })
       .join('\n')
+    characters += text.replace(/\s/g, '').length
     pages.push({ page: i, text })
   }
+  // Scanned slides carry images, not text. Twenty characters a page across the
+  // document means there is nothing to read, and OCR is the only way in.
+  if (pages.length && characters / pages.length < 20) throw new NoTextLayerError(pages.length)
   return { pageCount: doc.numPages, pages, sections: sectionise(pages) }
 }

@@ -3,7 +3,7 @@ import { useLang } from '../i18n/LanguageProvider'
 import { LockedText } from '../i18n/termLock'
 import sampleStudy from '../data/sample-study.json'
 
-import { extractPdf, type ExtractedLecture, type PdfSection } from '../lib/pdf'
+import { NoTextLayerError, extractPdf, type ExtractedLecture, type PdfSection } from '../lib/pdf'
 import { ALL_STUDY_PARTS, explainLine, studySection, type SectionStudy, type StudyPart } from '../lib/study'
 import { getKV, setKV, saveItem, uid } from '../lib/storage'
 import { triggerDownload } from '../lib/download'
@@ -76,11 +76,15 @@ export function StudyView() {
     setError('')
     setBusy('extract')
     try {
-      const extracted = await extractPdf(file)
+      const extracted = await extractPdf(file, {
+        onProgress: (page, total) => setProgress(`${page}/${total}`),
+      })
       setPending(extracted)
       setSelected(Object.fromEntries(extracted.sections.map((s) => [s.id, true])))
     } catch (err) {
-      setError(err instanceof Error ? err.message : t('studyExtractFailed'))
+      setError(
+        err instanceof NoTextLayerError ? t('studyScannedPdf') : err instanceof Error ? err.message : t('studyExtractFailed'),
+      )
     } finally {
       setBusy('')
     }
