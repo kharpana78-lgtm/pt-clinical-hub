@@ -118,7 +118,7 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
         </button>
 
         <form
-          className="relative mx-auto w-full min-w-0 max-w-xl"
+          className="relative mx-auto hidden w-full min-w-0 max-w-xl min-[900px]:block"
           onSubmit={(event) => {
             event.preventDefault()
             onNavigate({ view: 'search', q: query.trim(), chip: 'all' })
