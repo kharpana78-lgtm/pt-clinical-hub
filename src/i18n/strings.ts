@@ -276,6 +276,7 @@ export const S = {
   structureCases: { en: 'Cases on it', ar: 'حالات عليه' },
   structureNoRelated: { en: 'No question or case names this structure yet.', ar: 'مفيش سؤال أو حالة بتذكر التركيب ده لحد الآن.' },
   structureOnlyThis: { en: 'Show only this', ar: 'اعرضه لوحده' },
+  muscleDataAttribution: { en: 'Muscle origin, insertion, action and nerve: Humanome OIA dataset, CC BY-SA 4.0', ar: 'أصل العضلة ومدخلها وعملها وعصبها: مجموعة Humanome، رخصة CC BY-SA 4.0' },
   threeDAttribution: { en: 'Meshes: Z-Anatomy and BodyParts3D, licence', ar: 'المجسمات: Z-Anatomy و BodyParts3D، الرخصة' },
   studyExplainPlaceholder: { en: 'Paste any line or slide sentence and explain it', ar: 'الصق أي سطر أو جملة من السلايد واشرحها' },
   syncReady: { en: 'Sync on - tap Sync now', ar: 'المزامنة جاهزة - اضغط زامن الآن' },

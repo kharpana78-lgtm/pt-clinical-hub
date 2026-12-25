@@ -1003,5 +1003,525 @@
       "Inverts the foot"
     ],
     "nerve": "Deep fibular nerve (L5-S1)"
+  },
+  "Abductor digiti minimi of foot": {
+    "origin": [
+      "Plantar aponeurosis"
+    ],
+    "insertion": [
+      "Fifth toe or phalanges"
+    ],
+    "action": [
+      "Flexion and abduction of the fifth toe"
+    ],
+    "nerve": "Lateral plantar nerve"
+  },
+  "Abductor digiti minimi of hand": {
+    "origin": [
+      "Pisiform bone, the pisohamate ligament, and the flexor retinaculum"
+    ],
+    "insertion": [
+      "Base of the proximal phalanx of the 5th digit on the ulnar or medial side"
+    ],
+    "action": [
+      "Abducts little finger"
+    ],
+    "nerve": "Deep branch of ulnar nerve"
+  },
+  "Abductor hallucis": {
+    "origin": [
+      "Medial process of calcaneal tuberosity, Plantar aponeurosis, Flexor retinaculum"
+    ],
+    "insertion": [
+      "Medial aspect of base of 1st phalanx of hallux"
+    ],
+    "action": [
+      "Abducts hallux"
+    ],
+    "nerve": "Medial plantar nerve"
+  },
+  "Abductor pollicis brevis": {
+    "origin": [
+      "Transverse carpal ligament, the scaphoid and trapezium"
+    ],
+    "insertion": [
+      "Base of the proximal phalanx of thumb"
+    ],
+    "action": [
+      "Abduction of the thumb by acting across the carpometacarpal joint and the metacarpophalangeal joint. It also assists in opposition and extension of the thumb."
+    ],
+    "nerve": "Recurrent branch of the median nerve"
+  },
+  "Abductor pollicis longus": {
+    "origin": [
+      "Ulna, radius, Interosseous membrane"
+    ],
+    "insertion": [
+      "Base of 1st metacarpal"
+    ],
+    "action": [
+      "Abduction, extension of thumb"
+    ],
+    "nerve": "Radial nerve; C8, T1"
+  },
+  "Adductor brevis": {
+    "origin": [
+      "Anterior surface of the inferior ramus and body of the pubis"
+    ],
+    "insertion": [
+      "The lesser trochanter and linea aspera of the femur"
+    ],
+    "action": [
+      "Adduction of hip"
+    ],
+    "nerve": "Obturator nerve"
+  },
+  "Adductor hallucis": {
+    "origin": [
+      "Oblique head: proximal ends of middle 3 metatarsal bones",
+      "Transverse head: MTP ligaments of lateral 3 toes"
+    ],
+    "insertion": [
+      "Lateral side of base of first phalanx of the 1st toe",
+      "sesamoid apparatus"
+    ],
+    "action": [
+      "Adducts hallux"
+    ],
+    "nerve": "Lateral plantar nerve"
+  },
+  "Adductor minimus": {
+    "origin": [
+      "Inferior ramus"
+    ],
+    "insertion": [
+      "Linea aspera of the femur"
+    ],
+    "action": [
+      "Adduction and lateral rotation of thigh"
+    ],
+    "nerve": "Obturator and tibial nerves"
+  },
+  "Adductor pollicis": {
+    "origin": [
+      "Transverse head: anterior body of the third metacarpal",
+      "Oblique head: bases of the second and the third metacarpals and the adjacent trapezoid and capitate bones"
+    ],
+    "insertion": [
+      "Medial side of the base of the proximal phalanx of the thumb and the ulnar sesamoid"
+    ],
+    "action": [
+      "Adducts the thumb at the carpometacarpal joint"
+    ],
+    "nerve": "Deep branch of the ulnar nerve (T1)"
+  },
+  "Anconeus": {
+    "origin": [
+      "Lateral epicondyle of the humerus proximally"
+    ],
+    "insertion": [
+      "Lateral surface of the olecranon process of the ulna and the superior proximal part of the posterior ulna"
+    ],
+    "action": [
+      "It is partly blended in with the triceps, which it assists in extension of the elbow. It also stabilizes the elbow during pronation and supination and pulls slack out of the elbow joint capsule during extension to prevent impingement."
+    ],
+    "nerve": "Radial nerve (C5, C6, C7, C8, and T1)"
+  },
+  "Brachialis": {
+    "origin": [
+      "Anterior surface of the humerus, particularly the distal half of this bone"
+    ],
+    "insertion": [
+      "Coronoid process and the tuberosity of the ulna"
+    ],
+    "action": [
+      "Flexion at elbow joint"
+    ],
+    "nerve": "Musculocutaneous nerve (C5-C7) and radial nerve (C5, C6)"
+  },
+  "Brachioradialis": {
+    "origin": [
+      "Lateral supracondylar ridge of the humerus and the orbicular ligament of the radius"
+    ],
+    "insertion": [
+      "Distal radius (radial styloid process)"
+    ],
+    "action": [
+      "Flexion of elbow, supination and pronation of the radioulnar joint to 90"
+    ],
+    "nerve": "Radial nerve (C5-C8 & T1)"
+  },
+  "Buccinator": {
+    "origin": [
+      "From the alveolar processes of maxilla and mandible, buccinator crest and pterygomandibular raphe"
+    ],
+    "insertion": [
+      "In the fibers of the orbicularis oris"
+    ],
+    "action": [
+      "The buccinator compresses the cheeks against the teeth and is used in acts such as blowing. It is an assistant muscle of mastication (chewing) and in neonates it is used to suckle."
+    ],
+    "nerve": "Buccal branch of the facial nerve (VII cranial nerve)"
+  },
+  "Corrugator supercilii": {
+    "origin": [
+      "Supraorbital ridge (superciliary arches)"
+    ],
+    "insertion": [
+      "Forehead skin, near eyebrow"
+    ],
+    "action": [
+      "Wrinkles forehead"
+    ],
+    "nerve": "Facial nerve"
+  },
+  "Cricothyroid": {
+    "origin": [
+      "Anterior and lateral cricoid cartilage"
+    ],
+    "insertion": [
+      "Inferior cornu and lamina of the thyroid cartilage"
+    ],
+    "action": [
+      "Tension and elongation of the vocal folds"
+    ],
+    "nerve": "External branch of superior laryngeal nerve (branch of the vagus nerve)"
+  },
+  "Depressor anguli oris": {
+    "origin": [
+      "Tubercle of mandible"
+    ],
+    "insertion": [
+      "Modiolus of mouth"
+    ],
+    "action": [
+      "Depresses angle of mouth"
+    ],
+    "nerve": "Marginal mandibular branch of the facial nerve"
+  },
+  "Depressor labii inferioris": {
+    "origin": [
+      "Oblique line of the mandible, between the symphysis and the mental foramen"
+    ],
+    "insertion": [
+      "Integument of the lower lip, orbicularis oris fibers, its fellow of the opposite side"
+    ],
+    "action": [
+      "Depression of the lower lip"
+    ],
+    "nerve": "Marginal mandibular branch of the facial nerve"
+  },
+  "Depressor septi nasi": {
+    "origin": [
+      "Incisive fossa of the maxilla"
+    ],
+    "insertion": [
+      "Nasal septum and back part of the alar part of nasalis muscle"
+    ],
+    "action": [
+      "Depresses nasal septum, constricts nostril, moves apex of nose during movement of upper lip (e.g. talking)"
+    ],
+    "nerve": "Buccal branch of the facial nerve"
+  },
+  "Diaphragm": {
+    "origin": [
+      "L1-L3, the xiphoid process, 6-12th rib and their costal cartilages"
+    ],
+    "insertion": [
+      "Central tendon"
+    ],
+    "action": [
+      "assists inspiration, depresses costal cartilages"
+    ],
+    "nerve": "Phrenic and lower intercostal nerves"
+  },
+  "Digastric": {
+    "origin": [
+      "Anterior belly - digastric fossa (mandible)",
+      "posterior belly - mastoid notch of temporal bone"
+    ],
+    "insertion": [
+      "Intermediate tendon (hyoid bone)"
+    ],
+    "action": [
+      "Opens the jaw when the masseter and the temporalis are relaxed."
+    ],
+    "nerve": "Anterior belly - mandibular division (V3) of the trigeminal (CN V) via the mylohyoid nerve; posterior belly - facial nerve (CN VII)"
+  },
+  "Extensor carpi radialis brevis": {
+    "origin": [
+      "Humerus at the anterior of lateral epicondyle (common extensor tendon)"
+    ],
+    "insertion": [
+      "Posterior base of the 3rd metacarpal"
+    ],
+    "action": [
+      "Extensor and abductor of the hand at the wrist joint"
+    ],
+    "nerve": "Deep branch of the radial nerve"
+  },
+  "Extensor carpi radialis longus": {
+    "origin": [
+      "Lateral supracondylar ridge"
+    ],
+    "insertion": [
+      "2nd metacarpal"
+    ],
+    "action": [
+      "Extensor at the wrist joint, abducts the hand at the wrist"
+    ],
+    "nerve": "Radial nerve"
+  },
+  "Extensor carpi ulnaris": {
+    "origin": [
+      "Humeral head: Lateral epicondyle of the humerus. (???-->)Ulnar head: Olecranon, posterior surface of ulna, antebrachial fascia"
+    ],
+    "insertion": [
+      "5th metacarpal"
+    ],
+    "action": [
+      "Extends and adducts the wrist"
+    ],
+    "nerve": "Posterior interosseous nerve"
+  },
+  "Extensor digiti minimi": {
+    "origin": [
+      "The anterior portion of the lateral epicondyle of the humerus (common extensor tendon)"
+    ],
+    "insertion": [
+      "At the extensor expansion, located at the base of the middle and distal phalanx of digit V on the dorsal side"
+    ],
+    "action": [
+      "Extends the wrist and the little finger at all joints"
+    ],
+    "nerve": "Posterior interosseous nerve (C7, 8)"
+  },
+  "Extensor digitorum": {
+    "origin": [
+      "Lateral epicondyle (common extensor tendon)"
+    ],
+    "insertion": [
+      "Extensor expansion of middle and distal phalanges of the 2nd, 3rd, 4th, and 5th fingers"
+    ],
+    "action": [
+      "Extension of hand, wrist and fingers"
+    ],
+    "nerve": "Posterior interosseous nerve"
+  },
+  "Extensor hallucis brevis": {
+    "origin": [
+      "Calcaneus"
+    ],
+    "insertion": [
+      "Proximal phalanx of digit 1 (hallux, or the great toe)"
+    ],
+    "action": [
+      "Extend hallux"
+    ],
+    "nerve": "Deep fibular nerve"
+  },
+  "Extensor indicis": {
+    "origin": [
+      "Posterior distal third of ulna and interosseous membrane"
+    ],
+    "insertion": [
+      "Index finger (extensor hood)"
+    ],
+    "action": [
+      "Extends index finger, wrist"
+    ],
+    "nerve": "Posterior interosseous nerve"
+  },
+  "Extensor pollicis brevis": {
+    "origin": [
+      "Radius and the Interosseous membrane"
+    ],
+    "insertion": [
+      "Thumb, proximal phalanx"
+    ],
+    "action": [
+      "Extension of thumb at metacarpophalangeal joint"
+    ],
+    "nerve": "Posterior interosseous nerve"
+  },
+  "Extensor pollicis longus": {
+    "origin": [
+      "Middle third of posterior surface of ulna, interosseous membrane"
+    ],
+    "insertion": [
+      "Thumb, distal phalanx"
+    ],
+    "action": [
+      "Extension of the thumb (metacarpophalangeal and interphalangeal)"
+    ],
+    "nerve": "Posterior interosseous nerve (branching from the radial nerve)"
+  },
+  "External intercostal muscles": {
+    "origin": [
+      "Lower border of ribs"
+    ],
+    "insertion": [
+      "Upper border of rib below"
+    ],
+    "action": [
+      "Inhalation"
+    ],
+    "nerve": "Intercostal nerves"
+  },
+  "Flexor carpi radialis": {
+    "origin": [
+      "Medial epicondyle of humerus (common flexor tendon)"
+    ],
+    "insertion": [
+      "Bases of second and third metacarpal bones"
+    ],
+    "action": [
+      "Flexion and abduction at wrist"
+    ],
+    "nerve": "Median nerve"
+  },
+  "Flexor carpi ulnaris": {
+    "origin": [
+      "Medial epicondyle (common flexor tendon) and medial margin on olecranon of ulna"
+    ],
+    "insertion": [
+      "Pisiform, hook of the hamate, base of the fifth metacarpal bone (volar aspect)"
+    ],
+    "action": [
+      "Flexion and adduction of wrist"
+    ],
+    "nerve": "Muscular branches of ulnar nerve (from C8 and T1)"
+  },
+  "Flexor digitorum brevis": {
+    "origin": [
+      "Calcaneus"
+    ],
+    "insertion": [
+      "Middle phalanges of toe 2-5"
+    ],
+    "action": [
+      "Flexion of the lateral four digits"
+    ],
+    "nerve": "Medial plantar nerve"
+  },
+  "Flexor digitorum profundus": {
+    "origin": [
+      "Upper 3/4 of the anterior and medial surfaces of the body of the ulna, interosseous membrane and deep fascia of the forearm"
+    ],
+    "insertion": [
+      "Base of the distal phalanges of the fingers"
+    ],
+    "action": [
+      "Flex hand and both interphalangeal joints"
+    ],
+    "nerve": "Lateral part of the muscle by median (anterior interosseous), medial (ulnar) part of the muscle by muscular branches of ulnar"
+  },
+  "Flexor digitorum superficialis": {
+    "origin": [
+      "Medial epicondyle of the humerus (common flexor tendon) as well as parts of the radius and ulna"
+    ],
+    "insertion": [
+      "Anterior margins on the base of the middle phalanges of the four fingers"
+    ],
+    "action": [
+      "Flexor of fingers (primarily at proximal interphalangeal joints)"
+    ],
+    "nerve": "Median nerve"
+  },
+  "Flexor hallucis brevis": {
+    "origin": [
+      "Plantar aspect of the cuneiforms, plantar calcaneocuboid ligament, long plantar ligament"
+    ],
+    "insertion": [
+      "Medial Head: Medial sesamoid bone of the metatarsophalangeal joint, proximal phalanx of great toe. Lateral head: Lateral sesamoid bone of the metatarsophalangeal joint, proximal phalanx of great toe"
+    ],
+    "action": [
+      "Flex hallux"
+    ],
+    "nerve": "Medial plantar nerve"
+  },
+  "Flexor pollicis brevis": {
+    "origin": [
+      "Trapezium, flexor retinaculum"
+    ],
+    "insertion": [
+      "Thumb, proximal phalanx"
+    ],
+    "action": [
+      "Flexes the thumb at the first metacarpophalangeal joint"
+    ],
+    "nerve": "Recurrent branch of the median nerve, deep branch of ulnar nerve (medial head)"
+  },
+  "Flexor pollicis longus": {
+    "origin": [
+      "The middle 1/2 of the anterior surface of the radius and adjacent to the interosseus membrane."
+    ],
+    "insertion": [
+      "The base of the distal phalanx of the thumb"
+    ],
+    "action": [
+      "Flexion of the thumb"
+    ],
+    "nerve": "Anterior interosseous nerve (branch of median nerve) (C8, T1)"
+  },
+  "Frontalis": {
+    "origin": [
+      "Galea aponeurotica (epicranial aponeurotis)"
+    ],
+    "insertion": [
+      "Orbicularis oculi muscle"
+    ],
+    "action": [
+      "Raises eyebrows and wrinkles forehead"
+    ],
+    "nerve": "Facial nerve; Temporal branch"
+  },
+  "Genioglossus": {
+    "origin": [
+      "Superior part of mental spine of mandible (symphysis menti)"
+    ],
+    "insertion": [
+      "Underside of tongue and body of hyoid"
+    ],
+    "action": [
+      "Inferior fibers protrude the tongue, middle fibers depress the tongue, and its superior fibers draw the tip back and down"
+    ],
+    "nerve": "Hypoglossal nerve"
+  },
+  "Geniohyoid": {
+    "origin": [
+      "Inferior mental spine of mandible"
+    ],
+    "insertion": [
+      "Hyoid bone"
+    ],
+    "action": [
+      "Carry hyoid bone and the tongue upward during deglutition"
+    ],
+    "nerve": "C1 via the hypoglossal nerve"
+  },
+  "Hyoglossus": {
+    "origin": [
+      "Hyoid"
+    ],
+    "insertion": [
+      "Side of the tongue"
+    ],
+    "action": [
+      "Depresses and retracts the tongue"
+    ],
+    "nerve": "Hypoglossal (CN XII)"
+  },
+  "Iliocostalis thoracis": {
+    "origin": [
+      "Sacrum, iliac crest, thoracolumbar fascia, spinous processes of vertebrae from T11 - L5"
+    ],
+    "insertion": [
+      "Ribs"
+    ],
+    "action": [
+      "Unilaterally: laterally flex the vertebral column to the same side. Bilaterally: Extend the vertebral column."
+    ],
+    "nerve": "Posterior branch of spinal nerve"
   }
 }

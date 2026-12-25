@@ -135,6 +135,19 @@ export function StructureDetail({ info, record, detail, isolated, tone = 'light'
         ) : null}
       </div>
 
+      {detail ? (
+        <p className={`mt-2 text-[10.5px] leading-4 ${muted}`}>
+          <a
+            className="underline"
+            href="https://doi.org/10.5281/zenodo.25195287"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t('muscleDataAttribution')}
+          </a>
+        </p>
+      ) : null}
+
       <p className={`mt-2 text-[10.5px] ${muted}`}>
         {t('threeDSideNote')} {info.side === 'left' ? t('threeDRight') : info.side === 'right' ? t('threeDLeft') : t('threeDBoth')}
       </p>
