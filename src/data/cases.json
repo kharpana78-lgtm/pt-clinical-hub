@@ -505,7 +505,7 @@
               "correct": true,
               "evidence": {
                 "en": "Locking and giving way point to a mechanical block, which changes the plan from exercise to referral.",
-                "ar": "الإقفال والخيانة يشيران إلى انحصار ميكانيكي، فيتغير المسار من تمرين إلى إحالة."
+                "ar": "الإقفال والعدم ثبات يشيران إلى انحصار ميكانيكي، فيتغير المسار من تمرين إلى إحالة."
               }
             },
             {
@@ -629,7 +629,7 @@
               "id": "a",
               "text": {
                 "en": "A pop at the moment of injury, swelling within a few hours, and giving way when turning",
-                "ar": "سماع فرقعة وقت الإصابة، وتورم في خلال ساعات، وخيانة الركبة عند اللف"
+                "ar": "سماع فرقعة وقت الإصابة، وتورم في خلال ساعات، وعدم ثبات الركبة عند اللف"
               },
               "correct": true,
               "evidence": {
@@ -2716,7 +2716,7 @@
               },
               "correct": true,
               "evidence": {
-                "en": "Internal rotation limited first, then flexion, is the capsular pattern of the hip and points to the joint itself.",
+                "en": "Flexion limited first, then abduction, then internal rotation, is the capsular pattern of the hip and points to the joint itself.",
                 "ar": "تحديد الثني أولاً ثم التبعيد ثم التدوير الداخلي هو النمط المحفظي للورك ويشير إلى المفصل نفسه."
               }
             },
