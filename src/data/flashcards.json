@@ -385,6 +385,125 @@
           }
         }
       ]
+    },
+    {
+      "id": "hip-tests",
+      "title": {
+        "en": "Hip: tests and pathology",
+        "ar": "الورك: الاختبارات والأمراض"
+      },
+      "cards": [
+        {
+          "id": "h1",
+          "front": {
+            "en": "What does the FADIR test provoke, and how is it performed?",
+            "ar": "إلى أي شيء يؤدي FADIR test، وكيف يُجرى؟"
+          },
+          "back": {
+            "en": "Flexion to 90 degrees, then adduction and internal rotation. A positive test reproduces groin pain. It is sensitive for hip joint pathology - labral tear, femoroacetabular impingement, early osteoarthritis - but not specific to any one of them.",
+            "ar": "ثني الورك إلى 90 درجة ثم الضم والتدوير الداخلي. الاختبار الإيجابي يعيد إنتاج ألم في منطقة الأربية. وهو حساس لمرض مفصل الورك - Labral tear أو Femoroacetabular impingement أو بداية Osteoarthritis - لكنه غير نوعي لواحد منها."
+          }
+        },
+        {
+          "id": "h2",
+          "front": {
+            "en": "How does the FABER (Patrick) test differ from FADIR in what it tells you?",
+            "ar": "كيف يختلف FABER (Patrick) test عن FADIR فيما يخبرك به؟"
+          },
+          "back": {
+            "en": "FABER places the hip in flexion, abduction and external rotation. Groin pain points to the hip joint itself; buttock or posterior pain points to the sacroiliac joint. It screens the joint, it does not diagnose the tissue.",
+            "ar": "يضع FABER الورك في الثني والتبعيد والتدوير الخارجي. الألم في الأربية يشير إلى مفصل الورك نفسه، والألم في الألية أو الخلف يشير إلى Sacroiliac joint. الاختبار يفحص المفصل ولا يشخص النسيج المصاب."
+          }
+        },
+        {
+          "id": "h3",
+          "front": {
+            "en": "What exactly is a positive Trendelenburg test, and which muscle is failing?",
+            "ar": "ما هو Trendelenburg test الإيجابي بالضبط، وأي عضلة تكون قاصرة؟"
+          },
+          "back": {
+            "en": "Standing on one leg, the pelvis drops on the opposite, unsupported side. The stance-side gluteus medius is failing to hold the pelvis level. If the trunk lurches over the stance leg instead, the sign is compensated and the muscle is still working.",
+            "ar": "عند الوقوف على ساق واحدة، تهبط الحوض في الجانب المقابل غير المدعوم. العضلة القاصرة هي Gluteus medius في جانب الوقوف لأنها لم تثبت الحوض أفقياً. وإذا مال الجذع فوق ساق الوقوف بدلاً من هبوط الحوض فالعلامة متعوضة والعضلة ما زالت تعمل."
+          }
+        },
+        {
+          "id": "h4",
+          "front": {
+            "en": "Which muscles does the Thomas test assess, and how do you tell them apart?",
+            "ar": "أي عضلات يقيّمها Thomas test، وكيف تفرق بينها؟"
+          },
+          "back": {
+            "en": "It assesses hip flexor length. If the thigh lifts off the table the iliopsoas is short. If the knee extends as well, rectus femoris is short too. If the thigh abducts, tensor fasciae latae is tight.",
+            "ar": "الاختبار يقيّم طول مثنيات الورك. إذا ارتفع الفخذ عن الطاولة فـ Iliopsoas قصير. وإذا امتدت الركبة أيضاً فـ Rectus femoris قصير كذلك. وإذا تبعّد الفخذ فـ Tensor fasciae latae مشدود."
+          }
+        },
+        {
+          "id": "h5",
+          "front": {
+            "en": "What is the capsular pattern of the hip, and why does it matter in examination?",
+            "ar": "ما هو النمط المحفظي لمفصل الورك، ولماذا يهم في الفحص؟"
+          },
+          "back": {
+            "en": "Internal rotation is limited most, then flexion, then abduction. A range that is restricted in that order suggests the joint capsule or arthritis rather than a muscle problem, so it changes whether you treat tissue or refer for imaging.",
+            "ar": "التدوير الداخلي هو الأكثر تحديداً، ثم الثني، ثم التبعيد. المدى المحدود بهذا الترتيب يشير إلى المحفظة أو Arthritis أكثر من مشكلة عضلية، وهذا يغيّر قرارك بين علاج النسيج أو الإحالة للتصوير."
+          }
+        },
+        {
+          "id": "h6",
+          "front": {
+            "en": "Which clinical findings support a diagnosis of hip osteoarthritis without imaging?",
+            "ar": "أي النتائج السريرية تدعم تشخيص Hip osteoarthritis دون تصوير؟"
+          },
+          "back": {
+            "en": "Age over 50, groin pain, internal rotation of 15 degrees or less, pain on internal rotation, and morning stiffness lasting under 60 minutes. Three or more of these together are reasonably specific.",
+            "ar": "العمر فوق 50، وألم في الأربية، وتدوير داخلي 15 درجة أو أقل، وألم مع التدوير الداخلي، و Stiffness صباحية تقل عن 60 دقيقة. وجود ثلاثة منها أو أكثر يعطي نوعية مقبولة."
+          }
+        },
+        {
+          "id": "h7",
+          "front": {
+            "en": "What is greater trochanteric pain syndrome, and what does treatment focus on?",
+            "ar": "ما هو Greater trochanteric pain syndrome، وعلى أي شيء يركز العلاج؟"
+          },
+          "back": {
+            "en": "Lateral hip pain from gluteal tendinopathy or bursitis, tender over the greater trochanter and reproduced by resisted abduction. Treatment is load management and progressive abduction strengthening, not rest and not stretching the tendon.",
+            "ar": "ألم في الجانب الوحشي للورك بسبب Gluteal tendinopathy أو Bursitis، مع إيلام فوق المدور الكبير وألم مع التبعيد المقاوم. العلاج إدارة الحمل وتقوية تدريجية للتبعيد، وليس الراحة ولا شد الوتر."
+          }
+        },
+        {
+          "id": "h8",
+          "front": {
+            "en": "How do cam and pincer impingement differ?",
+            "ar": "كيف يختلف Cam عن Pincer impingement؟"
+          },
+          "back": {
+            "en": "Cam is a bony prominence at the femoral head-neck junction that jams into the acetabulum in flexion. Pincer is over-coverage of the acetabular rim. Both give deep flexion pain and a positive FADIR, and both are common in young active people.",
+            "ar": "Cam هو بروز عظمي عند اتصال الرأس بالعنق يشتك في الحق في الثني. و Pincer هو زيادة تغطية حافة الحق. كلاهما يسبب ألماً في الثني العميق و FADIR إيجابياً، وكلاهما شائع في صغار السن النشطين."
+          }
+        },
+        {
+          "id": "h9",
+          "front": {
+            "en": "Which red flags in hip pain mean imaging before treatment?",
+            "ar": "أي العلامات الحمراء في ألم الورك تستوجب تصويراً قبل العلاج؟"
+          },
+          "back": {
+            "en": "Night pain with weight loss or a cancer history, a fall in an older adult with a shortened and externally rotated leg, fever with an inability to bear weight, and sudden severe pain with a new inability to walk in a child. Each of these is a reason to image before treating it as muscular.",
+            "ar": "ألم ليلي مع فقدان وزن أو تاريخ سرطان، وسقوط في مسن مع قصر وتدوير خارجي للساق، وحمى مع عدم القدرة على تحمل الوزن، وألم شديد مفاجئ مع عجز جديد عن المشي عند طفل. كل واحدة منها سبب للتصوير قبل معالجته كألم عضلي."
+          }
+        },
+        {
+          "id": "h10",
+          "front": {
+            "en": "Why does hip pain need a lumbar spine examination in the same session?",
+            "ar": "لماذا يحتاج ألم الورك إلى فحص الفقرات القطنية في الجلسة نفسها؟"
+          },
+          "back": {
+            "en": "The hip joint, the sacroiliac joint and the lumbar spine share nerve supply and refer pain to the same regions. Groin pain can come from L3, buttock pain from the sacroiliac joint, and lateral hip pain from the gluteal tendons - so clearing the spine is part of a hip assessment, not an extra.",
+            "ar": "مفصل الورك و Sacroiliac joint والفقرات القطنية تتشارك التعصيب وتُحيل الألم إلى المناطق نفسها. ألم الأربية قد يأتي من L3، وألم الألية من Sacroiliac joint، وألم الجانب الوحشي من أوتار Gluteal - لذلك استبعاد العمود الفقري جزء من تقييم الورك وليس إضافة."
+          }
+        }
+      ]
     }
   ]
 }
