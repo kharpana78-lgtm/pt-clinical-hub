@@ -126,6 +126,7 @@ export function LeftRail({ route, onNavigate }: Props) {
         <p className="mt-5 hidden px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted lg:block">{t('studyTools')}</p>
         <div className="space-y-0.5">
           {tool('anatomy3d', t('threeDNav'), <CubeIcon className="h-[18px] w-[18px]" />)}
+          {tool('muscles', t('musclesNav'), <CubeIcon className="h-[18px] w-[18px]" />)}
           {tool('study', t('studyNav'), <SparkIcon className="h-[18px] w-[18px]" />)}
           {tool('flashcards', t('flashcards'), <CardsIcon className="h-[18px] w-[18px]" />)}
           {tool('quiz', t('quiz'), <QuizIcon className="h-[18px] w-[18px]" />)}

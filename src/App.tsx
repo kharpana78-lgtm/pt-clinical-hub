@@ -15,6 +15,7 @@ import { LibraryView } from './components/LibraryView'
 import { CaseView } from './components/CaseView'
 import { StudyView } from './components/StudyView'
 import { SourcesView } from './components/SourcesView'
+import { MuscleIndex } from './components/MuscleIndex'
 import { LandingHero } from './components/LandingHero'
 import { ProofStrip } from './components/ProofStrip'
 import { DepthSection } from './components/DepthSection'
@@ -109,6 +110,8 @@ function Shell() {
         return <StudyView />
       case 'sources':
         return <SourcesView />
+      case 'muscles':
+        return <MuscleIndex onNavigate={navigate} />
       case 'anatomy3d':
         return (
           <div className="flex h-full min-h-0 w-full min-w-0 flex-col px-3 py-3">
