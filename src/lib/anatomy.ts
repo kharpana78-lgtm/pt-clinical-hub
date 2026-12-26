@@ -161,6 +161,7 @@ export const REGION_LABELS: Record<string, { en: string; ar: string }> = {
   'upper-limb': { en: 'Arm and forearm', ar: 'الذراع والساعد' },
   cervical: { en: 'Cervical spine', ar: 'الفقرات العنقية' },
   head: { en: 'Head and neck', ar: 'الرأس والرقبة' },
+  hand: { en: 'Hand and wrist', ar: 'اليد والرسغ' },
 }
 
 export function regionLabel(region: string, lang: 'en' | 'ar'): string {

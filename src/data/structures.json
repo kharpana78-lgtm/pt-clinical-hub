@@ -65,8 +65,8 @@
     "la": "Abductor digiti minimi manus",
     "ar": "",
     "layer": "muscles",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.812
   },
   {
@@ -85,8 +85,8 @@
     "la": "Abductor brevis pollicis",
     "ar": "",
     "layer": "muscles",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.843
   },
   {
@@ -95,8 +95,8 @@
     "la": "Abductor longus pollicis",
     "ar": "",
     "layer": "muscles",
-    "region": "hip",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.948
   },
   {
@@ -525,8 +525,8 @@
     "la": "Ligamentum capitohamatum interosseum",
     "ar": "",
     "layer": "ligaments",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.842
   },
   {
@@ -595,8 +595,8 @@
     "la": "Ligamenta interphalangea collateralia manus",
     "ar": "",
     "layer": "ligaments",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.741
   },
   {
@@ -605,8 +605,8 @@
     "la": "Ligamenta metacarpophalangea collateralia",
     "ar": "",
     "layer": "ligaments",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.785
   },
   {
@@ -755,8 +755,8 @@
     "la": "Caput profundum flexoris brevis pollicis",
     "ar": "",
     "layer": "muscles",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.839
   },
   {
@@ -795,8 +795,8 @@
     "la": "Ligamentum metacarpeum transversum profundum",
     "ar": "",
     "layer": "ligaments",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.779
   },
   {
@@ -935,8 +935,8 @@
     "la": "Ligamenta intercarpea dorsalia",
     "ar": "",
     "layer": "ligaments",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.844
   },
   {
@@ -955,8 +955,8 @@
     "la": "Ligamenta metacarpea dorsalia",
     "ar": "",
     "layer": "ligaments",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.829
   },
   {
@@ -1005,8 +1005,8 @@
     "la": "Ligamentum ulnocarpeum dorsale",
     "ar": "",
     "layer": "ligaments",
-    "region": "hip",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.854
   },
   {
@@ -1055,8 +1055,8 @@
     "la": "Extensor digiti minimi",
     "ar": "",
     "layer": "muscles",
-    "region": "hip",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.956
   },
   {
@@ -1125,8 +1125,8 @@
     "la": "Extensor brevis pollicis",
     "ar": "",
     "layer": "muscles",
-    "region": "hip",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.89
   },
   {
@@ -1135,8 +1135,8 @@
     "la": "Extensor longus pollicis",
     "ar": "",
     "layer": "muscles",
-    "region": "hip",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.898
   },
   {
@@ -1325,8 +1325,8 @@
     "la": "Flexor digiti minimi manus",
     "ar": "",
     "layer": "muscles",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.81
   },
   {
@@ -1375,8 +1375,8 @@
     "la": "Flexor longus pollicis",
     "ar": "",
     "layer": "muscles",
-    "region": "hip",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.928
   },
   {
@@ -1875,8 +1875,8 @@
     "la": "Membrana interossea antebrachii",
     "ar": "",
     "layer": "ligaments",
-    "region": "hip",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.942
   },
   {
@@ -1895,8 +1895,8 @@
     "la": "Ligamenta metacarpea interossea",
     "ar": "",
     "layer": "ligaments",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.83
   },
   {
@@ -1905,8 +1905,8 @@
     "la": "Ligamentum sacroiliacum interosseum",
     "ar": "",
     "layer": "ligaments",
-    "region": "hip",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.942
   },
   {
@@ -2375,8 +2375,8 @@
     "la": "Ligamentum lunotriquetrum interosseum",
     "ar": "",
     "layer": "ligaments",
-    "region": "hip",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.851
   },
   {
@@ -2705,8 +2705,8 @@
     "la": "Caput obliquum adductoris pollicis",
     "ar": "",
     "layer": "muscles",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.827
   },
   {
@@ -2815,8 +2815,8 @@
     "la": "Musculus opponens digiti minimi manus",
     "ar": "",
     "layer": "muscles",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.815
   },
   {
@@ -2825,8 +2825,8 @@
     "la": "Musculus opponens pollicis",
     "ar": "",
     "layer": "muscles",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.831
   },
   {
@@ -2895,8 +2895,8 @@
     "la": "Musculi interossei palmares",
     "ar": "",
     "layer": "muscles",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.798
   },
   {
@@ -2925,8 +2925,8 @@
     "la": "Ligamenta metacarpea palmaria",
     "ar": "",
     "layer": "ligaments",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.832
   },
   {
@@ -3065,8 +3065,8 @@
     "la": "Ligamentum pisometacarpeum",
     "ar": "",
     "layer": "ligaments",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.838
   },
   {
@@ -3505,8 +3505,8 @@
     "la": "Ligamentum radiatum carpi",
     "ar": "",
     "layer": "ligaments",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.844
   },
   {
@@ -3745,8 +3745,8 @@
     "la": "Ligamentum scapholunatum interosseum",
     "ar": "",
     "layer": "ligaments",
-    "region": "hip",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.857
   },
   {
@@ -4145,8 +4145,8 @@
     "la": "Caput superficiale flexoris brevis pollicis",
     "ar": "",
     "layer": "muscles",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.832
   },
   {
@@ -4185,8 +4185,8 @@
     "la": "Ligamentum metacarpeum transversum superficiale",
     "ar": "",
     "layer": "ligaments",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.778
   },
   {
@@ -4455,8 +4455,8 @@
     "la": "Os tertium metacarpi",
     "ar": "",
     "layer": "bones",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.801
   },
   {
@@ -4575,8 +4575,8 @@
     "la": "Caput transversum adductoris pollicis",
     "ar": "",
     "layer": "muscles",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.809
   },
   {
@@ -4655,8 +4655,8 @@
     "la": "Ligamentum trapeziotrapezoideum interosseum",
     "ar": "",
     "layer": "ligaments",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.844
   },
   {
@@ -4695,8 +4695,8 @@
     "la": "Ligamentum trapezoideocapitatum interosseum",
     "ar": "",
     "layer": "ligaments",
-    "region": "thigh",
-    "site": "hip",
+    "region": "hand",
+    "site": "hand",
     "y": 0.839
   },
   {
