@@ -241,6 +241,10 @@ export const S = {
     en: 'The section text is kept, and anything already generated is kept with it. Generating again resumes from the parts that are missing.',
     ar: 'نص الجزء محفوظ، وكل ما تولّد منه محفوظ معه. لو ولّدت تاني، يبدأ من الأجزاء الناقصة.',
   },
+  studySectionNotGenerated: {
+    en: 'This section has not been generated yet. Press Generate, and it costs about five requests.',
+    ar: 'الجزء ده لسه ما اتولّدش. اضغط توليد، وهيكلّف حوالي خمس طلبات.',
+  },
   studyEmptyTitle: { en: 'Pick a section', ar: 'اختار جزء' },
   studyEmptyBody: { en: 'Choose a section on the left, then generate its study pack.', ar: 'اختار جزء من الشمال وبعدين ولّد حزمة المذاكرة.' },
   studySummary: { en: 'Summary', ar: 'الملخص' },

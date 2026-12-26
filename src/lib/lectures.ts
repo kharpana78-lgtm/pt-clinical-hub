@@ -287,6 +287,31 @@ export async function lectureRows(): Promise<LectureRow[]> {
  * re-split in place, because the splitter fix must reach what he has saved, not
  * only what he uploads next.
  */
+/**
+ * A section's name, computed the same way a lecture's is: from the section's own
+ * text, skipping furniture, objective items and repeated lines. Used on every
+ * stored section because a name costs nothing and it is the first thing he reads.
+ */
+export function sectionTitle(section: PdfSection, index: number): string {
+  const stored = (section.title ?? '').trim()
+  if (stored && !NOT_A_NAME.test(stored) && !/^\d/.test(stored) && /[A-Za-z\u0600-\u06FF]/.test(stored)) return stored
+  const lines = (section.text ?? '')
+    .split(/\r?\n/)
+    .map((raw) => raw.replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+  const counts = new Map<string, number>()
+  for (const line of lines) if (line.length <= 60) counts.set(line, (counts.get(line) ?? 0) + 1)
+  for (const line of [...lines.slice(1, -1), ...lines]) {
+    if (line.length < 3 || line.length > 70 || line.split(' ').length > 12) continue
+    if (NOT_A_NAME.test(line) || /^\d/.test(line)) continue
+    if (!/[A-Za-z\u0600-\u06FF]/.test(line)) continue
+    if ((counts.get(line) ?? 0) >= 3) continue
+    return line
+  }
+  const pages = section.pages?.length ? ` · ${section.pages[0]}-${section.pages[section.pages.length - 1]}` : ''
+  return `Section ${index + 1}${pages}`
+}
+
 export async function repairStoredLectures(): Promise<number> {
   const lectures = await listLectures()
   let repaired = 0
@@ -294,15 +319,22 @@ export async function repairStoredLectures(): Promise<number> {
     // Retitling costs nothing and it is the first thing he sees, so it runs on
     // every lecture; only the re-split is limited to the oversized ones.
     const better = displayTitle(lecture, { ignoreStored: !lecture.fileName })
-    const oversized = (lecture.sections ?? []).some((section) => (section.text ?? '').length > 8000)
+    // Section names are recomputed on every lecture, whatever its size: the guard
+    // below exists to avoid re-paying for a re-split, and a name costs nothing.
+    const namedSections = (lecture.sections ?? []).map((section, index) => {
+      const name = sectionTitle(section, index)
+      return name === section.title ? section : { ...section, title: name }
+    })
+    const renamed = namedSections.some((section, index) => section !== (lecture.sections ?? [])[index])
+    const oversized = namedSections.some((section) => (section.text ?? '').length > 8000)
     if (!oversized) {
-      if (better && better !== lecture.title) {
-        await writeLecture({ ...lecture, title: better })
+      if ((better && better !== lecture.title) || renamed) {
+        await writeLecture({ ...lecture, title: better || lecture.title, sections: namedSections })
         repaired += 1
       }
       continue
     }
-    const sections = resplitStoredSections(lecture.sections ?? [])
+    const sections = resplitStoredSections(namedSections)
     const ids = new Set(sections.map((section) => section.id))
     const packs = Object.fromEntries(Object.entries(lecture.packs ?? {}).filter(([id]) => ids.has(id)))
     await writeLecture({

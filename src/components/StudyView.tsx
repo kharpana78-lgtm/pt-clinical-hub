@@ -549,7 +549,7 @@ export function StudyView() {
                       )}
                     >
                       <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', done ? 'bg-ok' : 'bg-line')} />
-                      <span className="truncate">{section.title}</span>
+                      <span className="break-words text-start leading-5 line-clamp-2">{section.title}</span>
                       {busy === section.id ? <span className="ms-auto text-[10px] text-accent">…</span> : null}
                     </button>
                   </li>
@@ -625,7 +625,10 @@ export function StudyView() {
                 <p className="mt-2 text-[11px] text-muted">{t('studyFailureHint')}</p>
               </Card>
             ) : !currentStudy ? (
-              <EmptyState title={t('studyEmptyTitle')} body={t('studyEmptyBody')} />
+              <EmptyState
+                title={currentSection ? currentSection.title : t('studyEmptyTitle')}
+                body={currentSection ? t('studySectionNotGenerated') : t('studyEmptyBody')}
+              />
             ) : (
               <Card className="p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
