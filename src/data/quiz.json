@@ -1170,6 +1170,351 @@
           }
         }
       ]
+    },
+    {
+      "id": "hip-basics",
+      "title": {
+        "en": "Hip: joint, tendons and red flags",
+        "ar": "الورك: المفصل والأوتار والعلامات الحمراء"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": {
+            "en": "A 24-year-old footballer has deep groin pain when he squats and when he kicks. FADIR reproduces the pain, and internal rotation is limited to 10 degrees on that side. What is the most likely diagnosis?",
+            "ar": "لاعب كرة قدم عمره 24 عاماً يشكو من ألم عميق في الأربية عند القرفصاء وعند الركل. FADIR يعيد إنتاج الألم، والتدوير الداخلي محدود إلى 10 درجات في ذلك الجانب. ما التشخيص الأرجح؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Femoroacetabular impingement",
+                "ar": "Femoroacetabular impingement"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Gluteal tendinopathy",
+                "ar": "Gluteal tendinopathy"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Lumbar radiculopathy at L5",
+                "ar": "Lumbar radiculopathy عند L5"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Hamstring origin strain",
+                "ar": "Hamstring origin strain"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Deep flexion pain in a young athlete with a positive FADIR and limited internal rotation fits impingement. Gluteal tendinopathy gives lateral pain, and L5 gives a different pattern of pain and weakness.",
+            "ar": "ألم الثني العميق عند رياضي شاب مع FADIR إيجابي وتدوير داخلي محدود يناسب Impingement. أما Gluteal tendinopathy فيسبب ألماً وحشياً، و L5 نمطاً مختلفاً من الألم والضعف."
+          }
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "en": "A 68-year-old reports groin pain on walking, morning stiffness that eases in 20 minutes, and internal rotation of 5 degrees. Which diagnosis do these findings support?",
+            "ar": "مريض 68 عاماً يشكو من ألم في الأربية عند المشي، و Stiffness صباحية تتحسن في 20 دقيقة، وتدوير داخلي 5 درجات. أي تشخيص تدعمه هذه النتائج؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Hip osteoarthritis",
+                "ar": "Hip osteoarthritis"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Psoas abscess",
+                "ar": "Psoas abscess"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Adductor strain",
+                "ar": "Adductor strain"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Meralgia paraesthetica",
+                "ar": "Meralgia paraesthetica"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Groin pain with stiffness under 60 minutes and a hard limitation of internal rotation is the classic clinical picture of hip osteoarthritis; imaging is only needed if the picture is unclear or surgery is being considered.",
+            "ar": "ألم الأربية مع Stiffness أقل من 60 دقيقة وتحديد واضح للتدوير الداخلي هو الصورة السريرية الكلاسيكية لـ Hip osteoarthritis، ولا يلزم التصوير إلا إذا كانت الصورة غير واضحة أو كان الجراح مطروحاً."
+          }
+        },
+        {
+          "id": "q3",
+          "stem": {
+            "en": "A 55-year-old runner has pain over the lateral hip that is worse lying on that side and on stairs. There is point tenderness over the greater trochanter and pain with resisted abduction. What is the best first-line management?",
+            "ar": "عدّاء عمره 55 عاماً يشكو من ألم في الجانب الوحشي للورك يزداد عند النوم على ذلك الجانب وعند صعود الدرج. يوجد إيلام موضعي فوق المدور الكبير وألم مع التبعيد المقاوم. ما أفضل تدبير أولي؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Load management and progressive abduction strengthening",
+                "ar": "إدارة الحمل وتقوية تدريجية للتبعيد"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Aggressive stretching of the gluteal tendon",
+                "ar": "شد قوي لوتر Gluteal"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Complete bed rest for two weeks",
+                "ar": "راحة تامة في السرير لأسبوعين"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Immediate corticosteroid injection without changing activity",
+                "ar": "حقن كورتيزون فوري دون تغيير النشاط"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "This is gluteal tendinopathy. Tendons need load, applied gradually; stretching compresses the tendon against the trochanter and provokes it, and rest only deconditions the muscle.",
+            "ar": "هذه Gluteal tendinopathy. الوتر يحتاج حملًا يُزاد تدريجياً، أما الشد فيضغط الوتر على المدور ويستثيره، والراحة تضعف العضلة."
+          }
+        },
+        {
+          "id": "q4",
+          "stem": {
+            "en": "Which test assesses the length of iliopsoas and rectus femoris?",
+            "ar": "أي اختبار يقيّم طول Iliopsoas و Rectus femoris؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Thomas test",
+                "ar": "Thomas test"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Ober test",
+                "ar": "Ober test"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Trendelenburg test",
+                "ar": "Trendelenburg test"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "FABER test",
+                "ar": "FABER test"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Thomas test measures hip flexor length: a lifted thigh means iliopsoas is short, and knee extension means rectus femoris is short as well. Ober tests tensor fasciae latae and the iliotibial band.",
+            "ar": "Thomas test يقيس طول مثنيات الورك: ارتفاع الفخذ يعني قصر Iliopsoas، وامتداد الركبة يعني قصر Rectus femoris أيضاً. أما Ober فيقيّم Tensor fasciae latae و Iliotibial band."
+          }
+        },
+        {
+          "id": "q5",
+          "stem": {
+            "en": "On single-leg stance the pelvis drops on the opposite side. Which muscle is failing on the stance side?",
+            "ar": "عند الوقوف على ساق واحدة يهبط الحوض في الجانب المقابل. أي عضلة تكون قاصرة في جانب الوقوف؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Gluteus medius",
+                "ar": "Gluteus medius"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Gluteus maximus",
+                "ar": "Gluteus maximus"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Iliopsoas",
+                "ar": "Iliopsoas"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Adductor longus",
+                "ar": "Adductor longus"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Gluteus medius holds the pelvis level over the stance leg. If the trunk leans over that leg instead, the sign is compensated: the muscle is weak but still controlling the pelvis.",
+            "ar": "Gluteus medius يثبت الحوض أفقياً فوق ساق الوقوف. وإذا مال الجذع فوق تلك الساق فالعلامة متعوضة: العضلة ضعيفة لكنها ما زالت تتحكم بالحوض."
+          }
+        },
+        {
+          "id": "q6",
+          "stem": {
+            "en": "Which range restriction order suggests a capsular pattern of the hip?",
+            "ar": "أي ترتيب لتحديد المدى يشير إلى نمط محفظي في الورك؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Internal rotation, then flexion, then abduction",
+                "ar": "التدوير الداخلي ثم الثني ثم التبعيد"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Abduction, then extension, then flexion",
+                "ar": "التبعيد ثم البسط ثم الثني"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Extension, then external rotation, then flexion",
+                "ar": "البسط ثم التدوير الخارجي ثم الثني"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "All ranges equally limited",
+                "ar": "كل المدى محدود بالتساوي"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "The hip capsule restricts internal rotation first, then flexion, then abduction. A range that follows that order points to the joint rather than to a muscle.",
+            "ar": "محفظة الورك تحدّ التدوير الداخلي أولاً ثم الثني ثم التبعيد. والمدى الذي يتبع هذا الترتيب يشير إلى المفصل لا إلى العضلة."
+          }
+        },
+        {
+          "id": "q7",
+          "stem": {
+            "en": "A 61-year-old with a history of breast cancer has new hip pain that wakes her at night and does not change with position. What is the correct next step?",
+            "ar": "مريضة 61 عاماً لديها تاريخ سرطان ثدي، تشكو من ألم جديد في الورك يوقظها ليلاً ولا يتغير بتغير الوضع. ما الخطوة الصحيحة التالية؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Image and refer before treating it as musculoskeletal",
+                "ar": "التصوير والإحالة قبل معالجته كألم عضلي هيكلي"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Start a hip strengthening programme for six weeks",
+                "ar": "بدء برنامج تقوية للورك لستة أسابيع"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Reassure and review in three months",
+                "ar": "الطمأنة والمراجعة بعد ثلاثة أشهر"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Treat as trochanteric bursitis",
+                "ar": "معالجته كـ Trochanteric bursitis"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Night pain that is unrelieved by position, with a cancer history and weight loss, is a red flag for metastatic disease or fracture. Physiotherapy does not start before imaging.",
+            "ar": "ألم ليلي لا يخف بتغير الوضع مع تاريخ سرطان وفقدان وزن علامة حمراء على مرض نقيلي أو كسر. لا يبدأ العلاج الفيزيائي قبل التصوير."
+          }
+        },
+        {
+          "id": "q8",
+          "stem": {
+            "en": "Which finding most suggests that hip pain is coming from the hip joint rather than the lumbar spine?",
+            "ar": "أي نتيجة ترجّح أن ألم الورك مصدره مفصل الورك وليس الفقرات القطنية؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Groin pain reproduced by internal rotation with a hard end-feel",
+                "ar": "ألم في الأربية يتكرر مع التدوير الداخلي مع End-feel صلب"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Pain radiating below the knee with pins and needles",
+                "ar": "ألم يمتد أسفل الركبة مع تنميل"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Pain relieved by sitting",
+                "ar": "ألم يخف بالجلوس"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Pain on lumbar extension",
+                "ar": "ألم مع بسط الفقرات القطنية"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Groin pain with a mechanical, hard-end-feel restriction of rotation is joint-driven. Pain below the knee with paraesthesia, or pain changed by lumbar movement, points to the spine.",
+            "ar": "ألم الأربية مع تحديد ميكانيكي صلب في التدوير مصدره المفصل. أما الألم أسفل الركبة مع تنميل أو الذي يتغير بحركة الفقرات فيشير إلى العمود الفقري."
+          }
+        }
+      ]
     }
   ]
 }

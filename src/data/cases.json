@@ -1251,6 +1251,612 @@
           ]
         }
       ]
+    },
+    {
+      "id": "case-hip-oa",
+      "title": {
+        "en": "Case 1: Groin pain in an older walker",
+        "ar": "الحالة 1: ألم في الأربية عند مسنّ يمشي"
+      },
+      "summary": {
+        "en": "A 68-year-old retired teacher reports eight months of groin pain that is worse after walking two blocks and eases with rest. She has stopped her daily walk.",
+        "ar": "مدرّسة متقاعدة عمرها 68 عاماً تشكو منذ ثمانية أشهر من ألم في الأربية يزداد بعد المشي مسافة شارعين ويخف بالراحة. توقفت عن مشيها اليومي."
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "history",
+          "prompt": {
+            "en": "Which history detail best separates hip joint pain from referred lumbar pain?",
+            "ar": "أي تفصيل في التاريخ المرضي يفصل ألم مفصل الورك عن الألم المحال من الفقرات القطنية؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Pain felt in the groin and the front of the thigh",
+                "ar": "ألم في الأربية وأمام الفخذ"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Hip joint pain is referred to the groin and anterior thigh; lumbar referral usually travels down the buttock and the back of the leg.",
+                "ar": "ألم مفصل الورك يُحال إلى الأربية وأمام الفخذ، أما الإحالة القطنية فتنزل في الألية وخلف الساق."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Pain that is worse in the morning",
+                "ar": "ألم يزداد في الصباح"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Morning pain occurs in both, so it does not separate them. The duration of stiffness is what helps.",
+                "ar": "ألم الصباح موجود في الحالتين فلا يفصل بينهما. الذي يفيد هو مدة الـ Stiffness."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Pain that eases with walking",
+                "ar": "ألم يخف بالمشي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Hip osteoarthritis pain usually worsens with walking, not eases.",
+                "ar": "ألم Hip osteoarthritis عادة يزداد بالمشي لا يخف."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Pain that changes with the weather",
+                "ar": "ألم يتغير بتغير الطقس"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Weather sensitivity is reported but has no diagnostic value here.",
+                "ar": "الحساسية للطقس تُذكر لكن لا قيمة تشخيصية لها هنا."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "kind": "tests",
+          "prompt": {
+            "en": "On examination internal rotation is 5 degrees and reproduces her groin pain, FADIR is positive, and hip flexion is 95 degrees. What do these findings mean together?",
+            "ar": "في الفحص: التدوير الداخلي 5 درجات ويعيد إنتاج ألم الأربية، و FADIR إيجابي، وثني الورك 95 درجة. ماذا تعني هذه النتائج مجتمعة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A joint-driven restriction in a capsular pattern",
+                "ar": "تحديد مصدره المفصل بنمط محفظي"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Internal rotation limited first, then flexion, is the capsular pattern of the hip and points to the joint itself.",
+                "ar": "تحديد التدوير الداخلي أولاً ثم الثني هو النمط المحفظي للورك ويشير إلى المفصل نفسه."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Short hip flexors as the primary problem",
+                "ar": "قصر مثنيات الورك هو المشكلة الأساسية"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Short flexors limit extension, not internal rotation, and do not reproduce groin pain on rotation.",
+                "ar": "قصر المثنيات يحد البسط لا التدوير الداخلي، ولا يعيد إنتاج ألم الأربية بالتدوير."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Trochanteric bursitis",
+                "ar": "Trochanteric bursitis"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Bursitis gives lateral pain and point tenderness over the trochanter, not a rotation restriction.",
+                "ar": "الـ Bursitis يسبب ألماً وحشياً وإيلاماً فوق المدور، لا تحديداً في التدوير."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A normal examination for her age",
+                "ar": "فحص طبيعي بالنسبة لعمرها"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Five degrees of internal rotation is not a normal finding at any age and it reproduces her pain.",
+                "ar": "خمس درجات تدوير داخلي ليست نتيجة طبيعية في أي عمر، وهي تعيد إنتاج ألمها."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "imaging",
+          "prompt": {
+            "en": "She asks whether she needs an X-ray before starting physiotherapy. What is the right answer?",
+            "ar": "تسأل إن كانت تحتاج صورة شعاعية قبل بدء العلاج الفيزيائي. ما الجواب الصحيح؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Not required to start; the clinical picture is enough, and imaging is for an unclear picture or a surgical decision",
+                "ar": "غير لازمة للبدء؛ الصورة السريرية كافية، والتصوير للحالات غير الواضحة أو لقرار جراحي"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Hip osteoarthritis is diagnosed clinically when the criteria are met. Imaging does not change first-line physiotherapy.",
+                "ar": "يُشخّص Hip osteoarthritis سريرياً عند تحقق المعايير، والتصوير لا يغيّر العلاج الفيزيائي الأولي."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Required before any exercise",
+                "ar": "لازمة قبل أي تمرين"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Waiting for imaging delays care and does not change the exercise plan.",
+                "ar": "الانتظار للتصوير يؤخر الرعاية ولا يغيّر خطة التمرين."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Required to decide the exercise dose",
+                "ar": "لازمة لتحديد جرعة التمرين"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The dose comes from her irritability and strength, not from the radiograph.",
+                "ar": "الجرعة تُحدد من شدة التهيج وقوتها العضلية لا من الصورة."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Only if she agrees to surgery",
+                "ar": "فقط إذا وافقت على الجراحة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Surgery is a separate decision, and imaging would follow it, not precede the diagnosis.",
+                "ar": "الجراحة قرار منفصل، والتصوير يتبعها لا يسبق التشخيص."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "differential",
+          "prompt": {
+            "en": "Which alternative must be excluded before you settle on hip osteoarthritis?",
+            "ar": "أي بديل يجب استبعاده قبل أن تستقر على Hip osteoarthritis؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Lumbar spinal stenosis referring pain to the thigh",
+                "ar": "Lumbar spinal stenosis يحيل الألم إلى الفخذ"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Stenosis gives thigh pain with walking that eases on sitting or bending forward, and often paraesthesia. It must be cleared.",
+                "ar": "الـ Stenosis يسبب ألماً في الفخذ مع المشي يخف بالجلوس أو الانحناء للأمام، وغالباً مع تنميل. يجب استبعاده."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Rotator cuff tear",
+                "ar": "Rotator cuff tear"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That is a shoulder diagnosis and cannot explain groin pain.",
+                "ar": "هذا تشخيص في الكتف ولا يفسر ألم الأربية."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Carpal tunnel syndrome",
+                "ar": "Carpal tunnel syndrome"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A median nerve problem in the hand, unrelated to the hip.",
+                "ar": "مشكلة في العصب المتوسط باليد ولا علاقة لها بالورك."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Plantar fasciitis",
+                "ar": "Plantar fasciitis"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Heel pain does not refer to the groin.",
+                "ar": "ألم الكعب لا يُحال إلى الأربية."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "rehab",
+          "prompt": {
+            "en": "What is the most appropriate first phase of her programme?",
+            "ar": "ما أنسب مرحلة أولى لبرنامجها؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Activity adjustment plus daily hip and gluteal strengthening within her pain tolerance",
+                "ar": "تعديل النشاط مع تقوية يومية للورك و Gluteal داخل حدود تحملها للألم"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Exercise is first-line for hip osteoarthritis. Keeping her walking distance stable while strength improves is the goal of the first phase.",
+                "ar": "التمرين هو الخط الأول لـ Hip osteoarthritis، والهدف في المرحلة الأولى تثبيت مسافة مشيها مع تحسن القوة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Complete rest until the pain settles",
+                "ar": "راحة تامة حتى يهدأ الألم"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Rest reduces strength and makes the pain return sooner when she resumes walking.",
+                "ar": "الراحة تقلل القوة وتعيد الألم أسرع عند استئناف المشي."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Stretching into internal rotation to regain the range",
+                "ar": "شد إلى التدوير الداخلي لاستعادة المدى"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Forcing a capsular restriction provokes the joint and does not restore range.",
+                "ar": "إجبار المدى في تحديد محفظي يستثير المفصل ولا يعيد المدى."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Immediate referral for hip replacement",
+                "ar": "إحالة فورية لتبديل الورك"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Surgery is considered after a trial of exercise and when pain or function is unacceptable.",
+                "ar": "الجراحة تُنظر بعد تجربة التمرين وعندما يكون الألم أو الوظيفة غير مقبولين."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "case-hip-gtps",
+      "title": {
+        "en": "Case 2: Lateral hip pain in a runner",
+        "ar": "الحالة 2: ألم وحشي في الورك عند عدّاء"
+      },
+      "summary": {
+        "en": "A 55-year-old recreational runner has six months of lateral hip pain. It is worse lying on that side, on stairs and after long runs. She has been stretching it daily, which makes it sharper.",
+        "ar": "عدّاء للترفيه عمره 55 عاماً يشكو منذ ستة أشهر من ألم في الجانب الوحشي للورك. يزداد عند النوم على ذلك الجانب وعند الدرج وبعد الجري الطويل. يمارس شد العضلة يومياً ويزداد الألم حدة بذلك."
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "history",
+          "prompt": {
+            "en": "Which feature of her history is most typical of gluteal tendinopathy?",
+            "ar": "أي عنصر في تاريخها أكثر نمطية لـ Gluteal tendinopathy؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Pain lying on the affected side and on stairs",
+                "ar": "ألم عند النوم على الجانب المصاب وعند الدرج"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Compression of the tendon against the trochanter in side-lying, and the abductor load on stairs, are the two classic provokers.",
+                "ar": "ضغط الوتر على المدور في النوم الجانبي، وحمل المبعّدات على الدرج، هما المستثيران الكلاسيكيان."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Pain in the groin on squatting",
+                "ar": "ألم في الأربية عند القرفصاء"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Groin pain on squatting points to the joint, not the lateral tendons.",
+                "ar": "ألم الأربية عند القرفصاء يشير إلى المفصل لا إلى الأوتار الوحشية."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Pain radiating to the little toe",
+                "ar": "ألم يمتد إلى الإصبع الصغير"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That suggests a nerve root distribution, not a tendon.",
+                "ar": "هذا يوحي بتوزيع جذر عصبي لا بوتر."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Pain that is worse first thing in the morning only",
+                "ar": "ألم يزداد في الصباح فقط"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Morning pain alone is nonspecific; her mechanical provokers are the useful part.",
+                "ar": "ألم الصباح وحده غير نوعي، والمفيد هو المستثيرات الميكانيكية."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "kind": "tests",
+          "prompt": {
+            "en": "Examination shows point tenderness over the greater trochanter and pain on single-leg stance for 20 seconds on that side, with no pain on FADIR. What does the single-leg stance finding add?",
+            "ar": "الفحص يظهر إيلاماً موضعياً فوق المدور الكبير وألماً عند الوقوف على ساق واحدة لمدة 20 ثانية في ذلك الجانب، دون ألم مع FADIR. ماذا تضيف نتيجة الوقوف على ساق واحدة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "It loads the abductors in compression, reproducing tendon pain",
+                "ar": "تُحمّل المبعّدات بالضغط فتعيد إنتاج ألم الوتر"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Standing on one leg compresses the gluteal tendons against the trochanter. Reproduction is a clinical sign of tendinopathy.",
+                "ar": "الوقوف على ساق واحدة يضغط أوتار Gluteal على المدور، وإعادة إنتاج الألم علامة سريرية على Tendinopathy."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "It proves a labral tear",
+                "ar": "يثبت وجود Labral tear"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A labral tear is provoked by rotation and flexion, not by single-leg stance.",
+                "ar": "الـ Labral tear يُستثار بالتدوير والثني لا بالوقوف على ساق."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "It measures hip flexor length",
+                "ar": "يقيس طول مثنيات الورك"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Hip flexor length is measured by the Thomas test.",
+                "ar": "طول المثنيات يُقاس بـ Thomas test."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "It shows the joint is normal",
+                "ar": "يظهر أن المفصل سليم"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "It supports a tendon source; it does not clear the joint.",
+                "ar": "هو يدعم مصدراً وترياً ولا ينفي مرض المفصل."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "differential",
+          "prompt": {
+            "en": "Which alternative should you rule out before treating this as gluteal tendinopathy?",
+            "ar": "أي بديل يجب استبعاده قبل معالجتها كـ Gluteal tendinopathy؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Lumbar radiculopathy referring pain to the lateral thigh",
+                "ar": "Lumbar radiculopathy تحيل الألم إلى الفخذ الوحشي"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "L5 referral can mimic lateral hip pain. Look for paraesthesia, weakness and pain changed by lumbar movement.",
+                "ar": "إحالة L5 قد تحاكي ألم الورك الوحشي. ابحث عن تنميل وضعف وألم يتغير بحركة الفقرات."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Achilles tendinopathy",
+                "ar": "Achilles tendinopathy"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That is at the heel and cannot refer to the trochanter.",
+                "ar": "هو في الكعب ولا يُحال إلى المدور."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Frozen shoulder",
+                "ar": "Frozen shoulder"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A shoulder diagnosis with no relation to the hip.",
+                "ar": "تشخيص في الكتف لا علاقة له بالورك."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Cubital tunnel syndrome",
+                "ar": "Cubital tunnel syndrome"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "An ulnar nerve problem at the elbow.",
+                "ar": "مشكلة في العصب الزندي عند المرفق."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "rehab",
+          "prompt": {
+            "en": "She has been stretching the tendon daily. Why does that make her worse, and what replaces it?",
+            "ar": "كانت تشد الوتر يومياً. لماذا يزيدها ذلك سوءاً، وما البديل؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Stretching compresses the tendon against the trochanter; isometric and then progressive abduction loading replaces it",
+                "ar": "الشد يضغط الوتر على المدور؛ ويُستبدل بـ Isometric ثم تحميل تدريجي للتبعيد"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "A tendon that is being compressed needs load, not length. Isometrics settle pain, then slow heavy abduction builds capacity.",
+                "ar": "الوتر المضغوط يحتاج حِملاً لا طولاً. الـ Isometrics تهدئ الألم ثم التحميل الثقيل البطيء للتبعيد يبني القدرة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Stretching is right, she only needs to stretch harder",
+                "ar": "الشد صحيح، لكنها تحتاج أن تشد أقوى"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "More compression provokes the tendon further.",
+                "ar": "مزيد من الضغط يستثير الوتر أكثر."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Stop all activity for three months",
+                "ar": "إيقاف كل نشاط لثلاثة أشهر"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Deconditioning the abductors removes the capacity the tendon needs.",
+                "ar": "إضعاف المبعّدات يزيل القدرة التي يحتاجها الوتر."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Only icing, no exercise",
+                "ar": "الثلج فقط دون تمرين"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Ice may settle symptoms briefly but builds nothing.",
+                "ar": "الثلج قد يهدئ الأعراض مؤقتاً لكنه لا يبني شيئاً."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "rehab",
+          "prompt": {
+            "en": "Which load instruction is right for the next six weeks?",
+            "ar": "أي تعليمات حمل مناسبة للأسابيع الستة القادمة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Keep running short of the distance that provokes pain, and avoid side-lying on that hip at night",
+                "ar": "الجري أقل من المسافة التي تستثير الألم، وتجنب النوم على ذلك الجانب ليلاً"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Pain-guided loading keeps the tendon working without a flare; avoiding compression at night removes a daily provocation.",
+                "ar": "التحميل الموجه بالألم يبقي الوتر عاملاً دون تفاقم، وتجنب الضغط ليلاً يزيل استثارة يومية."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Increase distance by ten percent every run to build tolerance",
+                "ar": "زيادة المسافة عشرة بالمئة كل مرة لبناء التحمل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Progression belongs in strength work first; running volume is the last thing to add in a reactive tendon.",
+                "ar": "التقدم يكون في تمارين القوة أولاً، وحجم الجري آخر ما يُضاف في وتر متهيج."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Run through the pain, it will settle",
+                "ar": "الجري مع الألم حتى يهدأ"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Running through pain in a compressed tendon usually extends the episode.",
+                "ar": "الجري مع الألم في وتر مضغوط يطيل النوبة عادة."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Replace all activity with passive massage",
+                "ar": "استبدال كل نشاط بتدليك سلبي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Passive treatment alone does not build tendon capacity.",
+                "ar": "العلاج السلبي وحده لا يبني قدرة الوتر."
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
