@@ -260,6 +260,7 @@ export const S = {
   threeDOpenRegion: { en: 'Open the region', ar: 'افتح المنطقة' },
   threeDShowAll: { en: 'Show everything again', ar: 'أعرض كل شيء مرة أخرى' },
   threeDIsolated: { en: 'Isolated', ar: 'معزول' },
+  threeDIsolate: { en: 'Isolate', ar: 'اعزل' },
   structureClinical: { en: 'Clinical note', ar: 'ملاحظة سريرية' },
   structureRegionFlags: { en: 'Red flags for', ar: 'علامات خطر في' },
   structureQuiz: { en: 'Quiz questions on it', ar: 'أسئلة عليه' },

@@ -10,6 +10,8 @@ import { useOnline } from '../lib/online'
 import { usePanel } from '../lib/panel'
 import { safeUrl, sanitizeText } from '../lib/sanitize'
 import booksData from '../data/books.json'
+import structuresData from '../data/structures.json'
+import { requestIsolate } from './Anatomy3D'
 import modelsData from '../data/models.json'
 import casesData from '../data/cases.json'
 import {
@@ -96,7 +98,7 @@ interface Props {
 }
 
 export function SearchView({ route, onNavigate }: Props) {
-  const { t, L } = useLang()
+  const { t, L, lang } = useLang()
   const online = useOnline()
   const { setPageSources } = usePanel()
   const [query, setQuery] = useState(route.q)
@@ -207,6 +209,19 @@ export function SearchView({ route, onNavigate }: Props) {
   const modelHits = models.filter((model) => matches(`${model.title.en} ${model.title.ar} ${model.note.en} ${model.note.ar}`))
   const caseHits = cases.filter((item) => matches(`${item.title.en} ${item.title.ar} ${item.summary.en} ${item.summary.ar}`))
   const libraryHits = libraryItems.filter((item) => matches(item.title))
+  // The site's own anatomy is the first thing a student should find here: the
+  // landing box searches everything, and a structure result can be isolated.
+  const structureHits = useMemo(() => {
+    const rows = structuresData as Array<{ id: string; en: string; ar: string; la: string; layer: string; region: string }>
+    const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+    if (!terms.length) return []
+    return rows
+      .filter((row) => {
+        const target = `${row.en} ${row.ar} ${row.la}`.toLowerCase()
+        return terms.every((term) => target.includes(term))
+      })
+      .slice(0, 12)
+  }, [query])
 
   const saveTo = async (folderId: string, result: SearchResult) => {
     await saveItem({
@@ -508,6 +523,24 @@ export function SearchView({ route, onNavigate }: Props) {
         </div>
       ) : null}
 
+      {chip === '3d' || chip === 'all'
+        ? localSection(
+            t('threeDNav'),
+            <CubeIcon className="h-4 w-4" />,
+            structureHits.map((row) => ({
+              id: row.id,
+              title: lang === 'ar' && row.ar ? row.ar : row.en,
+              meta: `${row.en}${row.la ? ` · ${row.la}` : ''}`,
+              body: lang === 'ar' ? row.ar || row.en : row.en,
+              action: t('threeDIsolate'),
+              onOpen: () => {
+                requestIsolate(row.id)
+                onNavigate({ view: 'anatomy3d', region: row.region as Route['region'] })
+              },
+            })),
+          )
+        : null}
+
       {chip === 'books' || chip === 'all'
         ? localSection(
             t('booksTitle'),
@@ -568,7 +601,7 @@ export function SearchView({ route, onNavigate }: Props) {
           )
         : null}
 
-      {!loading && !articles.length && !bookHits.length && !modelHits.length && !caseHits.length && !libraryHits.length ? (
+      {!loading && !articles.length && !bookHits.length && !modelHits.length && !caseHits.length && !libraryHits.length && !structureHits.length ? (
         <div className="mt-6">
           <EmptyState
             title={query.trim() ? t('noResults') : t('noQuery')}

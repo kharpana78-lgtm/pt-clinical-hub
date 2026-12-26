@@ -49,6 +49,12 @@ interface Props {
 // muscle is wider than it is tall, so framing both halves in a narrow canvas
 // leaves two slivers with a canyon between them. The student's own choice wins
 // for the rest of the session, and landscape and desktop keep both sides.
+let pendingIsolateId: string | null = null
+// The search page finds a structure and offers to isolate it; the stage picks
+// the id up when it mounts, because the two are different routes.
+export function requestIsolate(id: string) {
+  pendingIsolateId = id
+}
 let sessionSideValue: 'both' | 'left' | 'right' | null = null
 const sideLog: string[] = []
 function noteSide(what: string) {
@@ -856,6 +862,25 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
   // opens, so it is applied once the component is mounted rather than trusted
   // to the state initialiser alone.
   useEffect(() => {
+    const id = pendingIsolateId
+    if (!id) return
+    const record = structureById(id)
+    if (!record) return
+    pendingIsolateId = null
+    let tries = 0
+    const timer = window.setInterval(() => {
+      tries += 1
+      if (api.current) {
+        window.clearInterval(timer)
+        pick(record)
+      } else if (tries > 40) {
+        window.clearInterval(timer)
+      }
+    }, 100)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  useEffect(() => {
     if (sessionSideValue) {
       noteSide(`effect-skip:${sessionSideValue}`)
       return
@@ -913,13 +938,23 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
         ) : null}
         {status === 'ready' ? (
           <div className="absolute bottom-4 left-4 z-30 w-[min(320px,60%)]">
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={t('threeDSearch')}
-              aria-label={t('threeDSearch')}
-              className="h-9 w-full rounded-full border border-white/30 bg-black/70 px-4 text-[12.5px] text-white shadow-lg backdrop-blur placeholder:text-white/70 focus:border-white/60 focus:outline-none"
-            />
+            <form
+              onSubmit={(event) => {
+                event.preventDefault()
+                const q = query.trim()
+                if (!q) return
+                setQuery('')
+                window.location.hash = `#/search?q=${encodeURIComponent(q)}`
+              }}
+            >
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={t('threeDSearch')}
+                aria-label={t('threeDSearch')}
+                className="h-9 w-full rounded-full border border-white/30 bg-black/70 px-4 text-[12.5px] text-white shadow-lg backdrop-blur placeholder:text-white/70 focus:border-white/60 focus:outline-none"
+              />
+            </form>
             {query.trim().length >= 2 ? (
               <div className="mt-1 max-h-[240px] overflow-auto rounded-xl border border-white/15 bg-[#11151a] shadow-xl">
                 {results.length ? (

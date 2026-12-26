@@ -50,15 +50,6 @@ export function RegionGrid({ onNavigate }: { onNavigate: (route: Route) => void 
         </div>
 
         <div className="mt-16 flex flex-col items-center">
-          <input
-            type="search"
-            placeholder={
-              lang === 'ar'
-                ? `ابحث في ${papers.length.toLocaleString('ar-EG')} بحثًا مفتوحًا`
-                : `Search ${papers.length} open papers`
-            }
-            className="h-14 w-full max-w-[640px] rounded-xl border border-white/20 bg-transparent px-5 text-[15px] text-white placeholder:text-white/40 focus:border-white/50 focus:outline-none"
-          />
           <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[13px] text-white/40">
             {journals.map((journal) => (
               <span key={journal}>{journal}</span>
