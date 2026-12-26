@@ -173,9 +173,11 @@ export async function recordAttempt(
  */
 const NOT_A_NAME = /will be able to|by the end of|^page \d+$|[:.]$|^[\d\s.,·-]+$/i
 
-export function displayTitle(lecture: SavedLecture): string {
+export function displayTitle(lecture: SavedLecture, options: { ignoreStored?: boolean } = {}): string {
   const fromFile = (lecture.fileName ?? '').replace(/\.pdf$/i, '').trim()
-  const stored = (lecture.title ?? '').trim()
+  // A title this code wrote itself is not evidence of anything, so the repair pass
+  // asks for it to be recomputed from the lecture's own text rather than trusted.
+  const stored = options.ignoreStored ? '' : (lecture.title ?? '').trim()
   if (fromFile) return fromFile
   // No file name - a lecture migrated from the first version of the page. The
   // stored title is a heading it happened to start on, often a learning
@@ -287,7 +289,7 @@ export async function repairStoredLectures(): Promise<number> {
   for (const lecture of lectures) {
     // Retitling costs nothing and it is the first thing he sees, so it runs on
     // every lecture; only the re-split is limited to the oversized ones.
-    const better = displayTitle(lecture)
+    const better = displayTitle(lecture, { ignoreStored: !lecture.fileName })
     const oversized = (lecture.sections ?? []).some((section) => (section.text ?? '').length > 8000)
     if (!oversized) {
       if (better && better !== lecture.title) {
