@@ -26,7 +26,9 @@ NAMES = ROOT / 'src' / 'data' / 'anatomy-names.json'
 ARABIC = ROOT / 'src' / 'data' / 'anatomy-ar.json'
 OUT = ROOT / 'src' / 'data' / 'structures.json'
 
-# Body region -> the region page that owns it. '' means the site has no page.
+# Body region -> the site a structure claims in the panel. A region and its site
+# are the same word now: sending the arm to the shoulder and the thigh to the hip
+# is what put hands under the hip and forearms under the lumbar spine.
 SITE_OF_REGION = {
     'ankle': 'ankle',
     'lower-leg': 'ankle',
@@ -35,10 +37,34 @@ SITE_OF_REGION = {
     'hip': 'hip',
     'lumbar': 'lumbar',
     'shoulder': 'shoulder',
-    'upper-limb': 'shoulder',
+    'upper-limb': 'upper-limb',
+    'hand': 'hand',
     'cervical': 'cervical',
-    'head': '',
+    'head': 'head',
 }
+
+# Height alone cannot tell a hand from a wrist from a forearm: the hands hang at
+# about 0.75-0.95 in this model, beside the thighs, so a lateral threshold puts
+# them inside the hip band. These name lists decide the arm's segments; the foot
+# is checked first because its intrinsic muscles carry the hand's words.
+HAND_NAMES = (
+    'metacarp', 'carpal', 'carpus', 'lunate', 'scaphoid', 'capitate', 'hamate', 'pisiform',
+    'triquetrum', 'trapezium', 'phalan', 'sesamoid', 'ulnopisiform', 'fibrous sheath',
+    'retinaculum of wrist', 'palmaris brevis', 'opponens', 'lumbrical', 'interosse',
+    'thenar', 'hypothenar', 'pollicis', 'digiti minimi', 'of hand', 'manus',
+)
+FOREARM_NAMES = (
+    'carpi', 'digitorum', 'radialis', 'ulnaris', 'supinator', 'pronator', 'brachioradialis',
+    'anconeus', 'indicis', 'pollicis longus', 'palmaris longus', 'radius', 'ulna',
+    'radioulnar', 'annular ligament', 'oblique cord', 'brachialis', 'biceps brachii',
+    'triceps brachii', 'coracobrachialis', 'humerus',
+)
+FOOT_NAMES = (
+    'foot', 'pedis', 'hallucis', 'plantae', 'calcane', 'tarsal', 'metatars',
+    'digitorum brevis', 'digitorum longus', 'fibularis', 'peronaeus', 'ankle',
+    'retinaculum of ankle', 'cuneo', 'cuboid', 'of leg', 'plantar', 'sesamoid', 'cuneiform',
+)
+CERVICAL_BONES = re.compile(r'^(atlas|axis)\b', re.I)
 
 QUALIFIER = re.compile(r'^.+?\s(?:head|part|portion|slip)\s+of\s+', re.I)
 # Only a head or a part of a muscle inherits the parent's Arabic name. A
@@ -56,10 +82,27 @@ def parent_of(name: str) -> str:
     return re.sub(r'\s+', ' ', stripped.replace('(', ' ').replace(')', ' ')).strip().lower()
 
 
-def region_for(x: float, y: float, z: float) -> str:
+def region_for(x: float, y: float, z: float, name: str = '') -> str:
+    if CERVICAL_BONES.match(name.strip()):
+        return 'cervical'
     lateral = abs(x)
-    if lateral > 0.17 and 0.90 <= y < 1.46:
-        return 'upper-limb'
+    # A name decides the arm's segments. The hands hang beside the thighs in this
+    # model, so height and a lateral threshold both fail there: a hand at |x| =
+    # 0.15 sits inside the hip band and was filed as hip twice.
+    lower = name.lower()
+    if not any(word in lower for word in FOOT_NAMES):
+        if any(word in lower for word in FOREARM_NAMES):
+            return 'upper-limb'
+        if any(word in lower for word in HAND_NAMES):
+            return 'hand'
+    # Unnamed arm structures - bones and ligaments without a hand or forearm word -
+    # are still found laterally, across the arm's whole length.
+    if lateral > 0.17 and y >= 0.55:
+        if y >= 1.30:
+            return 'shoulder'
+        if y >= 1.02:
+            return 'upper-limb'
+        return 'hand'
     if y < 0.10:
         return 'ankle'
     if y < 0.40:
@@ -77,6 +120,32 @@ def region_for(x: float, y: float, z: float) -> str:
     if y < 1.52:
         return 'cervical'
     return 'head'
+
+
+def sites_only() -> None:
+    """Recompute region and site for the published rows, changing nothing else."""
+    index = json.loads(INDEX.read_text(encoding='utf8'))
+    rows = json.loads(OUT.read_text(encoding='utf8'))
+    centres: dict[str, list] = {}
+    for node, meta in index['nodes'].items():
+        ta2 = node.split('-')[1].split('.')[0]
+        centres.setdefault(ta2, []).append(meta['c'])
+    moved = 0
+    for row in rows:
+        points = centres.get(row['id'])
+        if not points:
+            continue
+        x = sum(p[0] for p in points) / len(points)
+        y = sum(p[1] for p in points) / len(points)
+        z = sum(p[2] for p in points) / len(points)
+        region = region_for(x, y, z, row['en'])
+        site = SITE_OF_REGION.get(region, '')
+        if (row.get('region'), row.get('site')) != (region, site):
+            row['region'] = region
+            row['site'] = site
+            moved += 1
+    OUT.write_text(json.dumps(rows, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf8')
+    print(f'sites-only: {len(rows)} structures, {moved} moved')
 
 
 def main() -> None:
@@ -116,7 +185,7 @@ def main() -> None:
         x = sum(p[0] for p in points) / len(points)
         y = sum(p[1] for p in points) / len(points)
         z = sum(p[2] for p in points) / len(points)
-        region = region_for(x, y, z)
+        region = region_for(x, y, z, english)
         rows.append(
             {
                 'id': ta2,
@@ -142,4 +211,9 @@ def main() -> None:
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+
+    if '--sites-only' in sys.argv:
+        sites_only()
+    else:
+        main()
