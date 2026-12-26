@@ -2,10 +2,11 @@
  * Lecture section -> study pack.
  *
  * One model call per section, strict JSON back. The prompt carries the house
- * style the student asked for: explanation in Egyptian Arabic, every medical
+ * style the student asked for: explanation in Modern Standard Arabic, every medical
  * term left in English, nothing invented beyond the section text.
  */
 import { aiChat, hasModel, type AiUsage } from './ai'
+import { getKV, setKV } from './storage'
 import type { PdfSection } from './pdf'
 
 export interface StudyQuestion {
@@ -49,6 +50,10 @@ export interface StudyResult {
   title: string
   study: SectionStudy
   usage: AiUsage
+  /** Model calls this pack actually cost, retries included. */
+  requests?: number
+  /** Questions thrown away because their answer key could not be read exactly. */
+  droppedQuestions?: number
 }
 
 /** One model call never carries more than this much section text. */
@@ -58,7 +63,7 @@ export const SYSTEM_PROMPT = `You are a physical therapy professor writing study
 
 Rules you never break:
 - Work only from the section text you are given. If something is not in the text, leave it out. Never invent numbers, values, or references.
-- Explanation language: Egyptian colloquial Arabic. Every medical or anatomical term stays in English, exactly as written (Rotator cuff, Supraspinatus, Dermatome, MMT, SLR...). Do not translate or Arabise terms.
+- Explanation language: Modern Standard Arabic (فصحى), clear and direct, the same register as the rest of the site. Never Egyptian dialect, never a mix of registers. Every medical or anatomical term stays in English, exactly as written (Rotator cuff, Supraspinatus, Dermatome, MMT, SLR...). Do not translate or Arabise terms.
 - Do not mix languages inside one line: an English term sits on its own inside the Arabic sentence.
 - Be dense and exam-focused. No filler, no "in conclusion", no praise.
 
@@ -72,7 +77,7 @@ Answer with one JSON object and nothing else, no code fence, matching exactly th
   "tables": [{"title": "comparison title", "columns": ["c1","c2"], "rows": [["r1c1","r1c2"]]}],
   "flashcards": [{"front": "question", "back": "short answer"}],
   "mindMap": [{"label": "central node", "children": ["branch", "branch"]}],
-  "spokenSummary": "60-90 second spoken summary in Egyptian Arabic for text-to-speech, no markdown, no lists"
+  "spokenSummary": "60-90 second spoken summary in Modern Standard Arabic for text-to-speech, no markdown, no lists"
 }`
 
 export function buildUserPrompt(
@@ -123,7 +128,20 @@ export function chunkSectionText(text: string, maxChars = CHUNK_CHARS): string[]
     if (!piece) continue
     if (piece.length > maxChars) {
       push()
-      for (let i = 0; i < piece.length; i += maxChars) chunks.push(piece.slice(i, i + maxChars))
+      // A slide of table rows has no sentence end for a page, so a hard cut at
+      // the limit splits a row in half. Back off to the last line or sentence
+      // boundary inside the window before cutting.
+      let rest = piece
+      while (rest.length > maxChars) {
+        const window = rest.slice(0, maxChars)
+        const line = window.lastIndexOf('\n')
+        const sentence = Math.max(window.lastIndexOf('. '), window.lastIndexOf('؟ '), window.lastIndexOf('! '))
+        const cut = Math.max(line, sentence)
+        const at = cut > maxChars * 0.4 ? cut + 1 : maxChars
+        chunks.push(rest.slice(0, at).trim())
+        rest = rest.slice(at)
+      }
+      if (rest.trim()) chunks.push(rest.trim())
       continue
     }
     if ((current + ' ' + piece).trim().length > maxChars) push()
@@ -134,6 +152,18 @@ export function chunkSectionText(text: string, maxChars = CHUNK_CHARS): string[]
 }
 
 /** Joins the packs of every part of a section into one study pack. */
+/**
+ * How many model calls a section will cost: one per chunk per pair of parts.
+ * The page uses this to size its own deadline instead of guessing 150 seconds
+ * for work that is four requests or twenty.
+ */
+export function estimateWork(section: PdfSection, parts: StudyPart[] = ALL_STUDY_PARTS): { chunks: number; groups: number; tasks: number } {
+  const chunks = Math.max(1, chunkSectionText(section.text).length)
+  const wanted = parts.length ? parts : ALL_STUDY_PARTS
+  const groups = Math.max(1, Math.ceil(wanted.length / 2))
+  return { chunks, groups, tasks: chunks * groups }
+}
+
 export function mergeStudies(section: PdfSection, parts: SectionStudy[]): SectionStudy {
   const usable = parts.filter(Boolean)
   if (!usable.length) throw new Error(`The model returned nothing for ${section.title}`)
@@ -169,6 +199,26 @@ function asString(value: unknown, fallback = ''): string {
   return typeof value === 'string' ? value.trim() : fallback
 }
 
+/**
+ * The answer index, or null when it cannot be read exactly. Accepts a zero-based
+ * integer or a letter (a-d, with an optional bracket or full stop), because a
+ * model asked for an index sometimes answers with the option letter. Anything
+ * else - a missing field, a word, an index past the last option - is null.
+ */
+export function readAnswerIndex(value: unknown, optionCount: number): number | null {
+  let index: number | null = null
+  if (typeof value === 'number' && Number.isInteger(value)) index = value
+  else if (typeof value === 'string') {
+    const text = value.trim().toLowerCase()
+    if (/^[a-d]$/.test(text)) index = text.charCodeAt(0) - 97
+    else if (/^[a-d][).:]$/.test(text)) index = text.charCodeAt(0) - 97
+    else if (/^\d+$/.test(text)) index = Number(text)
+  }
+  if (index === null || !Number.isFinite(index)) return null
+  if (index < 0 || index >= optionCount) return null
+  return index
+}
+
 function asStringArray(value: unknown, limit = 40): string[] {
   if (!Array.isArray(value)) return []
   return value.map((item) => asString(item)).filter(Boolean).slice(0, limit)
@@ -188,23 +238,32 @@ export function parseStudyJson(raw: string): SectionStudy {
   }
   const root = (parsed ?? {}) as Record<string, unknown>
 
-  const questions: StudyQuestion[] = Array.isArray(root.questions)
-    ? root.questions
-        .map((item) => {
-          const q = (item ?? {}) as Record<string, unknown>
-          const options = asStringArray(q.options, 6)
-          const answerRaw = typeof q.answer === 'number' ? q.answer : Number(q.answer)
-          return {
-            stem: asString(q.stem),
-            options,
-            answer: Number.isFinite(answerRaw) ? answerRaw : 0,
-            whyRight: asString(q.whyRight),
-            whyWrong: asStringArray(q.whyWrong, 6),
-          }
-        })
-        .filter((q) => q.stem && q.options.length >= 2)
-        .map((q) => ({ ...q, answer: Math.min(Math.max(q.answer, 0), q.options.length - 1) }))
-    : []
+  // A wrong answer key teaches the wrong thing on his own exam material, so an
+  // answer that cannot be read exactly is a dropped question, never option A.
+  const questions: StudyQuestion[] = []
+  let droppedQuestions = 0
+  if (Array.isArray(root.questions)) {
+    for (const item of root.questions) {
+      const q = (item ?? {}) as Record<string, unknown>
+      const options = asStringArray(q.options, 6)
+      const whyRight = asString(q.whyRight)
+      const whyWrong = asStringArray(q.whyWrong, 6)
+      const stem = asString(q.stem)
+      const answer = readAnswerIndex(q.answer, options.length)
+      const complete =
+        stem.length > 0 &&
+        options.length === 4 &&
+        options.every((option) => option.trim().length > 0) &&
+        answer !== null &&
+        whyRight.length > 0 &&
+        whyWrong.length === options.length - 1
+      if (!complete) {
+        droppedQuestions += 1
+        continue
+      }
+      questions.push({ stem, options, answer: answer as number, whyRight, whyWrong })
+    }
+  }
 
   const tables: ComparisonTable[] = Array.isArray(root.tables)
     ? root.tables
@@ -237,7 +296,7 @@ export function parseStudyJson(raw: string): SectionStudy {
         .filter((n) => n.label)
     : []
 
-  return {
+  const study: SectionStudy = {
     summary: asString(root.summary),
     keyPoints: asStringArray(root.keyPoints, 20),
     practical: asStringArray(root.practical, 30),
@@ -248,6 +307,8 @@ export function parseStudyJson(raw: string): SectionStudy {
     mindMap,
     spokenSummary: asString(root.spokenSummary),
   }
+  Object.defineProperty(study, 'droppedQuestions', { value: droppedQuestions, enumerable: false })
+  return study
 }
 
 export type StudyPart = 'summary' | 'points' | 'practical' | 'questions' | 'exam' | 'tables' | 'cards' | 'map' | 'spoken'
@@ -268,14 +329,30 @@ const PART_INSTRUCTION: Record<StudyPart, string> = {
 
 
 /** Bump when the prompt changes, so old answers are not reused. */
-const PROMPT_VERSION = 'v1'
-const CACHE_KEY = 'study.packCache.v1'
+export const PROMPT_VERSION = 'v1'
+/**
+ * The pack cache lives in the same IndexedDB-backed store as the saved lectures
+ * rather than in localStorage. localStorage fills at a few megabytes, and when it
+ * does the old code swallowed the write and generated the section again on the
+ * next visit, charging for the same work twice. These keys are deliberately not
+ * synced: a cache is a copy of something that is already saved against a lecture.
+ */
+const CACHE_PREFIX = 'study.cache:'
+const PARTIAL_PREFIX = 'study.partial:'
 const CACHE_LIMIT = 60
 
 interface CacheEntry {
   key: string
   study: SectionStudy
   at: number
+}
+
+/** The answers already paid for, kept per chunk so a timeout does not lose them. */
+export interface PartialPack {
+  key: string
+  at: number
+  tasks: number
+  answers: Array<SectionStudy | null>
 }
 
 /**
@@ -311,28 +388,41 @@ export async function sectionCacheKey(
   return hashText([PROMPT_VERSION, [...parts].sort().join(','), String(questionCount), normaliseSectionText(section.text)].join('|'))
 }
 
-function readCache(): CacheEntry[] {
+export async function readCachedStudy(key: string): Promise<SectionStudy | null> {
+  const entry = await getKV<CacheEntry | null>(`${CACHE_PREFIX}${key}`, null)
+  return entry?.study ?? null
+}
+
+/**
+ * Writes the finished pack. A failure here is reported, not swallowed: silently
+ * failing to cache is what makes the same section cost a second time.
+ */
+async function writeCachedStudy(key: string, study: SectionStudy): Promise<boolean> {
   try {
-    const raw = localStorage.getItem(CACHE_KEY)
-    const parsed = raw ? (JSON.parse(raw) as CacheEntry[]) : []
-    return Array.isArray(parsed) ? parsed : []
+    await setKV(`${CACHE_PREFIX}${key}`, { key, study, at: Date.now() } satisfies CacheEntry)
+    return true
   } catch {
-    return []
+    return false
   }
 }
 
-export function readCachedStudy(key: string): SectionStudy | null {
-  const hit = readCache().find((entry) => entry.key === key)
-  return hit ? hit.study : null
+export async function readPartialPack(key: string): Promise<PartialPack | null> {
+  return getKV<PartialPack | null>(`${PARTIAL_PREFIX}${key}`, null)
 }
 
-function writeCachedStudy(key: string, study: SectionStudy): void {
+async function writePartialPack(pack: PartialPack): Promise<void> {
   try {
-    const rest = readCache().filter((entry) => entry.key !== key)
-    const next = [{ key, study, at: Date.now() }, ...rest].slice(0, CACHE_LIMIT)
-    localStorage.setItem(CACHE_KEY, JSON.stringify(next))
+    await setKV(`${PARTIAL_PREFIX}${pack.key}`, pack)
   } catch {
-    /* storage full or disabled: generating again is the fallback */
+    /* a partial write failing costs a retry, never the run */
+  }
+}
+
+async function clearPartialPack(key: string): Promise<void> {
+  try {
+    await setKV(`${PARTIAL_PREFIX}${key}`, null)
+  } catch {
+    /* ignore */
   }
 }
 
@@ -357,10 +447,10 @@ export async function studySection(
 ): Promise<StudyResult> {
   const wanted = options.parts && options.parts.length ? options.parts : ALL_STUDY_PARTS
   const cacheKey = await sectionCacheKey(section, wanted, options.questionCount ?? 6)
-  const cached = readCachedStudy(cacheKey)
+  const cached = await readCachedStudy(cacheKey)
   if (cached) {
     options.onProgress?.({ part: 1, parts: 1, cached: true })
-    return { sectionId: section.id, title: section.title, study: cached, usage: { model: 'cache' } }
+    return { sectionId: section.id, title: section.title, study: cached, usage: { model: 'cache' }, requests: 0 }
   }
   if (!hasModel()) throw new Error('No model key saved on this device and no cloud proxy configured')
   const chunks = chunkSectionText(section.text)
@@ -373,10 +463,21 @@ export async function studySection(
   const tasks = chunks.flatMap((text, chunkIndex) =>
     GROUPS.map((group) => ({ text, chunkIndex, group })),
   )
-  const answers: SectionStudy[] = new Array(tasks.length)
-  const done = { count: 0 }
+  // Every answer is kept as it lands. A section that runs out of time keeps what
+  // it already paid for, and the next attempt starts from there instead of
+  // buying the same chunks again.
+  const partial = await readPartialPack(cacheKey)
+  const answers: SectionStudy[] = new Array(tasks.length).fill(null)
+  if (partial && partial.tasks === tasks.length && Array.isArray(partial.answers)) {
+    partial.answers.forEach((answer, index) => {
+      if (answer && index < answers.length) answers[index] = answer
+    })
+  }
+  const done = { count: answers.filter(Boolean).length }
+  const cost = { requests: 0, dropped: 0 }
   let usage: AiUsage = { model: 'proxy' }
   const runTask = async (taskIndex: number) => {
+    if (answers[taskIndex]) return
     const task = tasks[taskIndex]
     const part = { index: taskIndex + 1, count: tasks.length, text: task.text }
     const messages = [
@@ -397,9 +498,13 @@ export async function studySection(
           // gives it the long provider cap on the function and the long deadline here.
           { maxTokens: budget, signal: options.signal, heavy: true },
         )
+        cost.requests += 1
         usage = reply.usage
-        answers[taskIndex] = parseStudyJson(reply.text)
+        const parsed = parseStudyJson(reply.text)
+        cost.dropped += Number((parsed as unknown as { droppedQuestions?: number }).droppedQuestions ?? 0)
+        answers[taskIndex] = parsed
         done.count += 1
+        await writePartialPack({ key: cacheKey, at: Date.now(), tasks: tasks.length, answers })
         options.onProgress?.({ part: done.count, parts: tasks.length })
         const soFar = answers.filter(Boolean)
         if (soFar.length) {
@@ -412,9 +517,13 @@ export async function studySection(
         break
       } catch (error) {
         attempt += 1
+        cost.requests += 1
         const message = error instanceof Error ? error.message : 'failed'
         const truncated = /JSON|no text back|empty/i.test(message)
-        if (attempt >= 3 || options.signal?.aborted) {
+        // Retrying the expensive failures is the one thing not to do: a 429 or a
+        // rejected key spends quota and will answer the same way the second time.
+        const permanent = /429|401|403|quota|rate.?limit|unauthori[sz]ed|invalid api key|too many requests/i.test(message)
+        if (permanent || attempt >= 2 || options.signal?.aborted) {
           const label = tasks.length > 1 ? ` (part ${part.index} of ${part.count})` : ''
           throw new Error(`${message}${label}`)
         }
@@ -440,12 +549,20 @@ export async function studySection(
   })
   await Promise.all(workers)
   const study = mergeStudies(section, answers.filter(Boolean))
-  writeCachedStudy(cacheKey, study)
-  return { sectionId: section.id, title: section.title, study, usage }
+  await writeCachedStudy(cacheKey, study)
+  await clearPartialPack(cacheKey)
+  return {
+    sectionId: section.id,
+    title: section.title,
+    study,
+    usage,
+    requests: cost.requests,
+    droppedQuestions: cost.dropped,
+  }
 }
 
 const EXPLAIN_PROMPT = `You explain one line of a physical therapy lecture to a 5th-year PT student.
-Answer in Egyptian colloquial Arabic, with every medical term left in English exactly as it appears.
+Answer in Modern Standard Arabic (فصحى), with every medical term left in English exactly as it appears. Never Egyptian dialect.
 Explain what the line means, why it matters clinically, and how it is usually asked in an exam.
 Six lines maximum. No preamble, no markdown, no lists.`
 

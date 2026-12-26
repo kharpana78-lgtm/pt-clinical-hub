@@ -229,6 +229,13 @@ export const S = {
     en: 'Your PDF was read on this device and its text is safe above - nothing was uploaded. The summaries, questions and tables are written by a model that is not connected yet, so they cannot be produced here today. Everything else on the site works without it.',
     ar: 'تمت قراءة ملف PDF على جهازك ونصه محفوظ بالأعلى، ولم يُرفع أي شيء. الملخصات والأسئلة والجداول يكتبها نموذج غير موصول بعد، لذلك لا يمكن إنتاجها هنا اليوم. وبقية الموقع تعمل دونها.',
   },
+  studyModel: { en: 'Model', ar: 'الموديل' },
+  studyFree: { en: 'free', ar: 'مجاني' },
+  studyRequests: { en: 'requests', ar: 'طلب' },
+  studyFailureHint: {
+    en: 'The section text is kept, and anything already generated is kept with it. Generating again resumes from the parts that are missing.',
+    ar: 'نص الجزء محفوظ، وكل ما تولّد منه محفوظ معه. لو ولّدت تاني، يبدأ من الأجزاء الناقصة.',
+  },
   studyEmptyTitle: { en: 'Pick a section', ar: 'اختار جزء' },
   studyEmptyBody: { en: 'Choose a section on the left, then generate its study pack.', ar: 'اختار جزء من الشمال وبعدين ولّد حزمة المذاكرة.' },
   studySummary: { en: 'Summary', ar: 'الملخص' },

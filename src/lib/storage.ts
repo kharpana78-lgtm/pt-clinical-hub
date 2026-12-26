@@ -333,6 +333,18 @@ export async function setKV(key: string, value: unknown): Promise<void> {
   await backend.put('kv', { key, value, updatedAt: Date.now() })
 }
 
+/**
+ * Removes a record and leaves a tombstone so the deletion travels to the other
+ * devices instead of the record being pulled back on the next sync.
+ */
+export async function deleteKV(key: string): Promise<void> {
+  const backend = await getBackend()
+  const now = Date.now()
+  await backend.delete('kv', key)
+  await backend.put('kv', { key: `${TOMB_PREFIX}kv:${key}`, value: now, updatedAt: now })
+  notify()
+}
+
 const SEARCH_CACHE_KEY = 'search.cache'
 const SEARCH_CACHE_LIMIT = 12
 

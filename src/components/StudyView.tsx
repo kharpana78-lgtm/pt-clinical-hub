@@ -5,21 +5,31 @@ import sampleStudy from '../data/sample-study.json'
 
 import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type PdfSection } from '../lib/pdf'
 import { ocrPdf } from '../lib/ocr'
-import { ALL_STUDY_PARTS, explainLine, studySection, type SectionStudy, type StudyPart } from '../lib/study'
-import { getKV, setKV, saveItem, uid } from '../lib/storage'
+import { ALL_STUDY_PARTS, PROMPT_VERSION, estimateWork, explainLine, studySection, type SectionStudy, type StudyPart } from '../lib/study'
+import { saveItem } from '../lib/storage'
+import { setUsageContext } from '../lib/usage'
+import {
+  deleteLecture,
+  lectureId,
+  lectureRows,
+  migrateLegacyLectures,
+  packIsThin,
+  readLecture,
+  recordAttempt,
+  savePack,
+  writeLecture,
+  type LectureRow,
+  type SavedLecture,
+} from '../lib/lectures'
 import { triggerDownload } from '../lib/download'
 import { bestArabicVoice, buildSpeakPlan, pickArabicVoices } from '../lib/speech'
 import { Card, DownloadIcon, EmptyState, PrimaryButton, SecondaryButton, SectionHeading, SparkIcon, UploadIcon, cx, inputClass } from './ui'
 
-interface SavedLecture {
+interface FileMeta {
   id: string
-  title: string
-  createdAt: number
-  sections: Array<{ id: string; title: string; text: string; pages: number[] }>
-  studies: Record<string, SectionStudy>
+  name: string
+  size: number
 }
-
-const STORE_KEY = 'study.lectures'
 
 const PART_LABELS: Array<{ id: StudyPart; key: string }> = [
   { id: 'summary', key: 'studySummary' },
@@ -51,6 +61,10 @@ export function StudyView() {
   // The model that writes the pack is served from the backend. Until that is
   // live, a failed generation is a state to explain, not an error to shout.
   const [unavailable, setUnavailable] = useState(false)
+  const [failure, setFailure] = useState('')
+  const [fileMeta, setFileMeta] = useState<FileMeta | null>(null)
+  const [rows, setRows] = useState<LectureRow[]>([])
+  const [refresh, setRefresh] = useState(0)
   const [tab, setTab] = useState<Tab>('summary')
   const [openSection, setOpenSection] = useState<string>('')
   const [line, setLine] = useState('')
@@ -61,21 +75,51 @@ export function StudyView() {
 
   useEffect(() => {
     void (async () => {
-      const saved = await getKV<SavedLecture[]>(STORE_KEY, [])
-      if (saved.length) {
-        setLecture(saved[0])
-        setStudies(saved[0].studies)
-        setOpenSection(saved[0].sections[0]?.id ?? '')
-      }
+      // Lectures saved by the first version of this page are moved into one
+      // object per lecture before anything is listed, so nothing already saved
+      // disappears when the store changes shape.
+      await migrateLegacyLectures()
+      setRows(await lectureRows())
     })()
-  }, [])
+  }, [refresh])
 
   const persist = useCallback(async (next: SavedLecture) => {
-    const all = await getKV<SavedLecture[]>(STORE_KEY, [])
-    const rest = all.filter((item) => item.id !== next.id)
-    await setKV(STORE_KEY, [next, ...rest].slice(0, 20))
-    setLecture(next)
+    const saved = await writeLecture(next)
+    setLecture(saved)
+    setRows(await lectureRows())
+    return saved
   }, [])
+
+  const openLecture = useCallback(async (id: string) => {
+    const found = await readLecture(id)
+    if (!found) return
+    const opened = await writeLecture({ ...found, openedAt: Date.now() })
+    setLecture(opened)
+    setStudies(Object.fromEntries(Object.entries(opened.packs).map(([sectionId, pack]) => [sectionId, pack.study])))
+    const next = opened.sections.find((section) => !opened.packs[section.id]) ?? opened.sections[0]
+    setOpenSection(next?.id ?? '')
+    // Nothing is selected on purpose: opening a lecture must not queue any work.
+    setSelected({})
+    setFailure('')
+    setUnavailable(false)
+    setPending(null)
+    setRefresh((value) => value + 1)
+  }, [])
+
+  const removeLecture = useCallback(
+    async (row: LectureRow) => {
+      const question = lang === 'ar' ? `تحذف محاضرة «${row.title}» وكل ما تولّد منها؟` : `Delete “${row.title}” and everything generated from it?`
+      if (!window.confirm(question)) return
+      await deleteLecture(row.id)
+      if (lecture?.id === row.id) {
+        setLecture(null)
+        setStudies({})
+        setOpenSection('')
+      }
+      setRows(await lectureRows())
+    },
+    [lang, lecture?.id],
+  )
 
   const runOcr = async () => {
     if (!scanned) return
@@ -105,13 +149,20 @@ export function StudyView() {
 
   const onFile = async (file: File) => {
     setError('')
+    setFailure('')
     setBusy('extract')
     try {
+      // The lecture is identified by its own bytes, so uploading the same deck
+      // again opens what is already saved against it instead of starting over.
+      const id = await lectureId(await file.arrayBuffer())
+      setFileMeta({ id, name: file.name, size: file.size })
       const extracted = await extractPdf(file, {
         onProgress: (page, total) => setProgress(`${page}/${total}`),
       })
       setPending(extracted)
-      setSelected(Object.fromEntries(extracted.sections.map((s) => [s.id, true])))
+      // Nothing is preselected: a 19-page deck must not queue nineteen sections
+      // because the reader pressed upload.
+      setSelected({})
     } catch (err) {
       if (err instanceof NoTextLayerError) {
         setScanned({ file, pages: err.pageCount })
@@ -126,21 +177,36 @@ export function StudyView() {
 
   const startFromPending = async () => {
     if (!pending) return
-    const created: SavedLecture = {
-      id: uid('lecture'),
-      title: pending.sections[0]?.title?.slice(0, 80) || t('studyUntitled'),
-      createdAt: Date.now(),
-      sections: pending.sections,
-      studies: {},
-    }
-    await persist(created)
+    const id = fileMeta?.id ?? (await lectureId(new TextEncoder().encode(pending.sections.map((section) => section.text).join('\n')).buffer as ArrayBuffer))
+    const existing = await readLecture(id)
+    const sections = pending.sections
+    const created: SavedLecture = existing
+      ? { ...existing, sections, updatedAt: Date.now(), openedAt: Date.now() }
+      : {
+          id,
+          title: sections[0]?.title?.slice(0, 80) || t('studyUntitled'),
+          fileName: fileMeta?.name ?? '',
+          sizeBytes: fileMeta?.size ?? 0,
+          pageCount: pending.pageCount,
+          charCount: sections.reduce((sum, section) => sum + section.text.length, 0),
+          sectionCount: sections.length,
+          partCount: sections.reduce((sum, section) => sum + estimateWork(section).chunks, 0),
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+          openedAt: Date.now(),
+          sections,
+          packs: {},
+          attempts: {},
+        }
+    const saved = await persist(created)
     setPending(null)
-    setSelected(Object.fromEntries(created.sections.map((section) => [section.id, true])))
-    setOpenSection(created.sections[0]?.id ?? '')
-    setStudies({})
+    setSelected({})
+    const next = saved.sections.find((section) => !saved.packs[section.id]) ?? saved.sections[0]
+    setOpenSection(next?.id ?? '')
+    setStudies(Object.fromEntries(Object.entries(saved.packs).map(([sectionId, pack]) => [sectionId, pack.study])))
     await saveItem({
       folderId: '',
-      title: created.title,
+      title: saved.title,
       source: t('studyLecture'),
       kind: 'lecture',
     })
@@ -149,63 +215,83 @@ export function StudyView() {
   const generate = async () => {
     if (!lecture) return
     setError('')
+    setFailure('')
     setUnavailable(false)
-    const chosen = lecture.sections.filter((s) => selected[s.id])
-    const targets = chosen.length ? chosen : lecture.sections.filter((s) => s.id === openSection)
+    const chosen = lecture.sections.filter((section) => selected[section.id])
+    // Only what he asked for: the section he is reading, or the ones he ticked.
+    // Generating a whole deck in one press is what made a lecture cost hundreds
+    // of requests, so the default target is one section.
+    const targets = chosen.length ? chosen : lecture.sections.filter((section) => section.id === openSection)
     if (!targets.length) {
       setError(t('studyNoSection'))
       return
     }
     const failed: string[] = []
+    let current = lecture
     for (const [position, section] of targets.entries()) {
       setBusy(section.id)
       setProgress(`${position + 1}/${targets.length}`)
-      // Without a deadline a request to a model that is not answering leaves the
-      // reader on "Working..." for as long as the network keeps the socket open.
-      // A minute is far longer than a real answer takes and short enough that the
-      // honest state below arrives while they are still on the page.
+      const work = estimateWork(section, parts)
+      // The deadline is sized to the work instead of a flat 150 seconds: one
+      // request per chunk per pair of parts, at the 30-90 seconds a request takes.
+      // Answers already paid for are kept per chunk, so a timeout resumes.
+      const budgetMs = Math.max(150000, Math.ceil(work.tasks / 2) * 95000 + 30000)
       const deadline = new AbortController()
-      let timer = setTimeout(() => deadline.abort(), 150000)
-      // The abort alone is not enough: a retrying client can hold the promise
-      // open past it. Racing the call against a deadline guarantees the reader
-      // gets the honest state while they are still on the page.
+      let timer = setTimeout(() => deadline.abort(), budgetMs)
       const stop = new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error('timeout')), 150000)
+        timer = setTimeout(() => reject(new Error('timeout')), budgetMs)
       })
+      setUsageContext({ lectureId: current.id, sectionId: section.id })
       try {
-        const result = await Promise.race([studySection(section as PdfSection, lecture.title, {
+        const result = await Promise.race([studySection(section as PdfSection, current.title, {
           signal: deadline.signal,
           parts,
           onPart: (partial) => {
-            setStudies((current) => ({ ...current, [section.id]: partial }))
+            setStudies((now) => ({ ...now, [section.id]: partial }))
             setOpenSection(section.id)
           },
           onProgress: (step) => {
-            const parts = step.parts > 1 ? ` · ${step.part}/${step.parts}` : ''
+            const part = step.parts > 1 ? ` · ${step.part}/${step.parts}` : ''
             const retry = step.retrying ? ` · ${t('studyRetrying')}` : ''
-            setProgress(`${position + 1}/${targets.length}${parts}${retry}`)
+            setProgress(`${position + 1}/${targets.length}${part}${retry}`)
           },
         }), stop])
         clearTimeout(timer)
-        setStudies((current) => {
-          const next = { ...current, [section.id]: result.study }
-          void persist({ ...lecture, studies: next })
-          return next
+        const saved = await savePack(current, section.id, {
+          study: result.study,
+          parts,
+          promptVersion: PROMPT_VERSION,
+          createdAt: Date.now(),
+          requests: result.requests ?? work.tasks,
+          model: result.usage?.model,
+          provider: result.usage?.provider,
+          costUsd: result.usage?.cost ?? null,
+          tokens: { prompt: result.usage?.promptTokens, completion: result.usage?.completionTokens },
         })
+        current = saved.lecture
+        setLecture(current)
+        setStudies((now) => ({ ...now, [section.id]: result.study }))
+        if (saved.kept === 'kept-existing') failed.push(`${section.title}: ${saved.reason ?? ''}`)
       } catch (err) {
         clearTimeout(timer)
         const raw = err instanceof Error ? err.message : 'failed'
         const timedOut = /abort|timeout|timed out/i.test(raw)
         const reason = timedOut ? t('studyTimeout') : raw
         failed.push(`${section.title}: ${reason}`)
+        current = await recordAttempt(current, section.id, reason)
+        setLecture(current)
+      } finally {
+        setBusy('')
       }
     }
     setBusy('')
     setProgress('')
-    // Every section that failed leaves its extracted text in place. Nothing the
-    // reader uploaded is lost, so the message says what is missing and why,
-    // instead of a red failure over a page that is still usable.
-    if (failed.length) setUnavailable(true)
+    setUsageContext({})
+    setRows(await lectureRows())
+    if (failed.length) {
+      setFailure(failed.join('\n'))
+      setUnavailable(true)
+    }
   }
 
   const currentStudy = lecture ? studies[openSection] : undefined
@@ -290,9 +376,18 @@ export function StudyView() {
             setLecture({
               id: 'sample',
               title: t('studySampleTitle'),
+              fileName: '',
+              sizeBytes: 0,
+              pageCount: 1,
+              charCount: 0,
+              sectionCount: 1,
+              partCount: 1,
               createdAt: Date.now(),
+              updatedAt: Date.now(),
+              openedAt: Date.now(),
               sections: [{ id: 's1', title: t('studySampleSection'), text: '', pages: [1] }],
-              studies: { s1: sample },
+              packs: { s1: { study: sample, parts: [], promptVersion: 'sample', createdAt: Date.now(), requests: 0, model: 'sample' } },
+              attempts: {},
             })
             setStudies({ s1: sample })
             setOpenSection('s1')
@@ -301,6 +396,32 @@ export function StudyView() {
           {t('studySampleOpen')}
         </SecondaryButton>
       </Card>
+
+      {rows.length ? (
+        <Card className="mt-4 p-3">
+          <p className="text-[11px] font-semibold text-muted">{lang === 'ar' ? 'محاضراتك' : 'Your lectures'}</p>
+          <ul className="mt-2 space-y-1">
+            {rows.map((row) => (
+              <li key={row.id} className="flex items-center gap-2 rounded-lg border border-line px-2 py-1.5">
+                <button
+                  type="button"
+                  className="flex min-w-0 flex-1 items-center gap-2 text-start"
+                  onClick={() => void openLecture(row.id)}
+                >
+                  <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', row.ready ? 'bg-ok' : 'bg-line')} />
+                  <span className="truncate text-[12.5px] text-ink">{row.title}</span>
+                  <span className="ms-auto shrink-0 text-[11px] text-muted">
+                    {row.ready}/{row.total} · {row.pageCount} {t('studyPages')}
+                  </span>
+                </button>
+                <button type="button" className="shrink-0 text-[11px] text-bad" onClick={() => void removeLecture(row)}>
+                  {lang === 'ar' ? 'حذف' : 'Delete'}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ) : null}
 
       <Card className="mt-4 p-4">
           <div className="flex flex-wrap items-center gap-3">
@@ -449,8 +570,11 @@ export function StudyView() {
               </Card>
             ) : !currentStudy && unavailable ? (
               <Card className="p-4">
-                <p className="text-[12.5px] font-medium text-ink">{t('studyUnavailableTitle')}</p>
-                <p className="mt-1 text-[11.5px] leading-6 text-muted">{t('studyUnavailableBody')}</p>
+                <p className="text-[12.5px] font-medium text-ink">{t('studySomeFailed')}</p>
+                <p className="mt-1 whitespace-pre-line text-[11.5px] leading-6 text-muted">
+                  {failure || t('studyUnavailableBody')}
+                </p>
+                <p className="mt-2 text-[11px] text-muted">{t('studyFailureHint')}</p>
               </Card>
             ) : !currentStudy ? (
               <EmptyState title={t('studyEmptyTitle')} body={t('studyEmptyBody')} />
@@ -533,6 +657,17 @@ export function StudyView() {
                     </p>
                   ) : null}
                 </div>
+
+                {lecture?.packs[openSection] ? (
+                  <p className="mt-3 text-[11px] text-muted">
+                    {t('studyModel')}: {lecture.packs[openSection].model || '—'}
+                    {lecture.packs[openSection].provider ? ` · ${lecture.packs[openSection].provider}` : ''}
+                    {' · '}
+                    {lecture.packs[openSection].costUsd == null ? t('studyFree') : `$${lecture.packs[openSection].costUsd.toFixed(4)}`}
+                    {' · '}
+                    {lecture.packs[openSection].requests} {t('studyRequests')}
+                  </p>
+                ) : null}
 
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {tabs.map((item) => (

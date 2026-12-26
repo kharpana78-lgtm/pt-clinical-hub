@@ -6,6 +6,7 @@
  * endpoint works - Arena by default, Gemini or OpenAI by changing the base URL.
  */
 import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from './supabase'
+import { recordUsage } from './usage'
 
 export interface AiConfig {
   baseUrl: string
@@ -15,9 +16,12 @@ export interface AiConfig {
 
 export interface AiUsage {
   model: string
+  /** Which rung of the ladder answered: nvidia-free, arena, and so on. */
+  provider?: string
   promptTokens?: number
   completionTokens?: number
-  cost?: number
+  /** Cost reported by the provider. Null on a free rung, which is most of them. */
+  cost?: number | null
 }
 
 export interface AiReply {
@@ -83,6 +87,7 @@ async function proxyChat(
   // timeout per provider; this is the backstop for the whole call.
   const timeout = AbortSignal.timeout(options.heavy ? 150000 : 45000)
   const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout
+  const started = Date.now()
   const response = await fetch(`${supabaseUrl}/functions/v1/ai`, {
     method: 'POST',
     headers: {
@@ -101,15 +106,51 @@ async function proxyChat(
   })
 
   const body = (await response.json().catch(() => null)) as
-    | { text?: string; model?: string; provider?: string; usage?: AiUsage; error?: string; detail?: string }
+    | {
+        text?: string
+        model?: string
+        provider?: string
+        usage?: { prompt_tokens?: number; completion_tokens?: number; cost?: number | null }
+        error?: string
+        detail?: string
+      }
     | null
+  const ms = Date.now() - started
 
   if (!response.ok || !body || body.error) {
+    // A failed attempt spends quota exactly like a good one, so it is counted.
+    void recordUsage({
+      ok: false,
+      ms,
+      model: body?.model,
+      provider: body?.provider,
+      promptTokens: body?.usage?.prompt_tokens,
+      completionTokens: body?.usage?.completion_tokens,
+    })
     const reason = body?.error ?? `model proxy failed (HTTP ${response.status})`
     throw new Error(body?.detail ? `${reason}: ${body.detail}` : reason)
   }
-  if (!body.text?.trim()) throw new Error('The model returned an empty answer')
-  return { text: body.text, usage: body.usage ?? { model: body.model ?? body.provider ?? 'proxy' } }
+  if (!body.text?.trim()) {
+    void recordUsage({ ok: false, ms, model: body.model, provider: body.provider })
+    throw new Error('The model returned an empty answer')
+  }
+  const usage: AiUsage = {
+    model: body.model ?? 'unknown',
+    provider: body.provider,
+    promptTokens: body.usage?.prompt_tokens,
+    completionTokens: body.usage?.completion_tokens,
+    cost: body.usage?.cost ?? null,
+  }
+  void recordUsage({
+    ok: true,
+    ms,
+    model: usage.model,
+    provider: usage.provider,
+    promptTokens: usage.promptTokens,
+    completionTokens: usage.completionTokens,
+    costUsd: usage.cost ?? null,
+  })
+  return { text: body.text, usage }
 }
 
 /** One chat completion. Throws with the provider's own message on failure. */

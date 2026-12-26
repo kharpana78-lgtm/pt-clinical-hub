@@ -1,0 +1,246 @@
+/**
+ * Saved lectures.
+ *
+ * One object per uploaded deck, keyed by a hash of the file's own bytes, so the
+ * same lecture is the same lecture after a re-upload and on a second device. A
+ * lecture carries what it cost to read (pages, sections, characters), the
+ * extracted text so a part can be generated later without the file, and the
+ * packs that have been generated for it.
+ *
+ * Each pack remembers the part list and the prompt version that produced it.
+ * Without those two fields a later change to the prompt silently mixes packs
+ * written by different instructions, and adding a section such as the whiteboard
+ * would orphan everything saved before it.
+ *
+ * A pack is never replaced by a worse one: a thin or failed answer is kept as an
+ * attempt beside the good pack, not on top of it.
+ */
+import { deleteKV, getKV, setKV } from './storage'
+import type { PdfSection } from './pdf'
+import type { SectionStudy, StudyPart } from './study'
+
+const PREFIX = 'lecture:'
+const LEGACY_KEY = 'study.lectures'
+
+export interface LecturePack {
+  study: SectionStudy
+  /** The parts this pack was asked for, in the order they were generated. */
+  parts: StudyPart[]
+  /** The prompt version that wrote it. A different version is a different pack. */
+  promptVersion: string
+  createdAt: number
+  /** Model calls this pack cost, counted at the client. */
+  requests: number
+  model?: string
+  provider?: string
+  costUsd?: number | null
+  tokens?: { prompt?: number; completion?: number }
+}
+
+export interface LectureAttempt {
+  at: number
+  reason: string
+}
+
+export interface SavedLecture {
+  id: string
+  title: string
+  fileName: string
+  sizeBytes: number
+  pageCount: number
+  charCount: number
+  sectionCount: number
+  /** Chunks across all sections: one request pair is generated per chunk. */
+  partCount: number
+  createdAt: number
+  updatedAt: number
+  openedAt: number
+  sections: PdfSection[]
+  packs: Record<string, LecturePack>
+  /** Failed or thin generations, kept so a retry sits beside the good pack. */
+  attempts: Record<string, LectureAttempt[]>
+}
+
+const key = (id: string) => `${PREFIX}${id}`
+
+/** SHA-256 of the file's bytes, shortened. The lecture's identity, not a session id. */
+export async function lectureId(bytes: ArrayBuffer): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+    .slice(0, 24)
+}
+
+export async function readLecture(id: string): Promise<SavedLecture | null> {
+  if (!id) return null
+  return getKV<SavedLecture | null>(key(id), null)
+}
+
+/** Every saved lecture, most recently opened first. */
+export async function listLectures(): Promise<SavedLecture[]> {
+  const stored = await getKV<Record<string, SavedLecture>>('lecture.index', {})
+  const ids = Object.keys(stored)
+  if (!ids.length) return []
+  const found = await Promise.all(ids.map((id) => readLecture(id)))
+  return found
+    .filter((item): item is SavedLecture => Boolean(item))
+    .sort((a, b) => (b.openedAt || b.updatedAt) - (a.openedAt || a.updatedAt))
+}
+
+async function writeIndex(lecture: SavedLecture): Promise<void> {
+  const index = await getKV<Record<string, SavedLecture>>('lecture.index', {})
+  index[lecture.id] = lecture
+  await setKV('lecture.index', index)
+}
+
+export async function writeLecture(lecture: SavedLecture): Promise<SavedLecture> {
+  const next: SavedLecture = { ...lecture, updatedAt: Date.now() }
+  await setKV(key(next.id), next)
+  await writeIndex(next)
+  return next
+}
+
+/** Deleting a lecture is the reader's decision and nothing else removes one. */
+export async function deleteLecture(id: string): Promise<void> {
+  await deleteKV(key(id))
+  const index = await getKV<Record<string, SavedLecture>>('lecture.index', {})
+  delete index[id]
+  await setKV('lecture.index', index)
+}
+
+/** A pack the reader would not want to study from is worse than no pack. */
+export function packIsThin(study: SectionStudy | undefined | null): boolean {
+  if (!study) return true
+  const summary = (study.summary ?? '').trim()
+  const points = Array.isArray(study.keyPoints) ? study.keyPoints.filter((point) => String(point ?? '').trim()).length : 0
+  const questions = Array.isArray(study.questions) ? study.questions.length : 0
+  const cards = Array.isArray(study.flashcards) ? study.flashcards.length : 0
+  if (!summary && !points) return true
+  if (summary && summary.length < 120 && points < 3) return true
+  return points + questions + cards === 0
+}
+
+/**
+ * Store a generated pack without ever letting a thin one replace a good one.
+ *
+ * Returns what happened so the page can say it: a pack that was kept, a pack
+ * that replaced an older one, or an attempt recorded beside the pack that stays.
+ */
+export async function savePack(
+  lecture: SavedLecture,
+  sectionId: string,
+  pack: LecturePack,
+): Promise<{ lecture: SavedLecture; kept: 'saved' | 'kept-existing'; reason?: string }> {
+  const existing = lecture.packs[sectionId]
+  const thin = packIsThin(pack.study)
+  if (thin) {
+    const reason = 'the answer was too thin to study from'
+    const attempts = { ...lecture.attempts, [sectionId]: [...(lecture.attempts[sectionId] ?? []), { at: Date.now(), reason }] }
+    const next = await writeLecture({ ...lecture, attempts })
+    return { lecture: next, kept: existing ? 'kept-existing' : 'saved', reason: existing ? reason : undefined }
+  }
+  const packs = { ...lecture.packs, [sectionId]: pack }
+  const next = await writeLecture({ ...lecture, packs })
+  return { lecture: next, kept: 'saved' }
+}
+
+export async function recordAttempt(lecture: SavedLecture, sectionId: string, reason: string): Promise<SavedLecture> {
+  const attempts = {
+    ...lecture.attempts,
+    [sectionId]: [...(lecture.attempts[sectionId] ?? []), { at: Date.now(), reason }],
+  }
+  return writeLecture({ ...lecture, attempts })
+}
+
+/** How much of a lecture has a pack, for the list: 3 of 7 sections. */
+export function packProgress(lecture: SavedLecture): { ready: number; total: number } {
+  const total = lecture.sections.length
+  const ready = lecture.sections.filter((section) => Boolean(lecture.packs[section.id])).length
+  return { ready, total }
+}
+
+/** One row per lecture for the list page, without loading every section text twice. */
+export interface LectureRow {
+  id: string
+  title: string
+  pageCount: number
+  sectionCount: number
+  ready: number
+  total: number
+  updatedAt: number
+  openedAt: number
+  attempts: number
+}
+
+export async function lectureRows(): Promise<LectureRow[]> {
+  const lectures = await listLectures()
+  return lectures.map((lecture) => {
+    const progress = packProgress(lecture)
+    return {
+      id: lecture.id,
+      title: lecture.title,
+      pageCount: lecture.pageCount,
+      sectionCount: lecture.sectionCount,
+      ready: progress.ready,
+      total: progress.total,
+      updatedAt: lecture.updatedAt,
+      openedAt: lecture.openedAt,
+      attempts: Object.values(lecture.attempts ?? {}).reduce((sum, list) => sum + list.length, 0),
+    }
+  })
+}
+
+/**
+ * Lectures saved by the first version of the study page lived in one array under
+ * a single key, capped at twenty. They are moved into one object per lecture so
+ * nothing already saved is lost when the store changes shape.
+ */
+export async function migrateLegacyLectures(): Promise<number> {
+  const legacy = await getKV<Array<{
+    id: string
+    title: string
+    createdAt: number
+    sections: PdfSection[]
+    studies: Record<string, SectionStudy>
+  }>>(LEGACY_KEY, [])
+  if (!Array.isArray(legacy) || !legacy.length) return 0
+  let moved = 0
+  for (const old of legacy) {
+    const text = old.sections?.map((section) => section.text ?? '').join('\n') ?? ''
+    const id = await lectureId(new TextEncoder().encode(`${old.id}|${old.title}|${text.slice(0, 4000)}`).buffer as ArrayBuffer)
+    const existing = await readLecture(id)
+    if (existing) continue
+    const packs: Record<string, LecturePack> = {}
+    for (const [sectionId, study] of Object.entries(old.studies ?? {})) {
+      if (!study || packIsThin(study)) continue
+      packs[sectionId] = {
+        study,
+        parts: [],
+        promptVersion: 'legacy',
+        createdAt: old.createdAt || Date.now(),
+        requests: 0,
+      }
+    }
+    const lecture: SavedLecture = {
+      id,
+      title: old.title || 'Lecture',
+      fileName: '',
+      sizeBytes: 0,
+      pageCount: old.sections?.reduce((max, section) => Math.max(max, ...(section.pages ?? [0])), 0) ?? 0,
+      charCount: text.length,
+      sectionCount: old.sections?.length ?? 0,
+      partCount: 0,
+      createdAt: old.createdAt || Date.now(),
+      updatedAt: Date.now(),
+      openedAt: old.createdAt || Date.now(),
+      sections: old.sections ?? [],
+      packs,
+      attempts: {},
+    }
+    await writeLecture(lecture)
+    moved += 1
+  }
+  await setKV(LEGACY_KEY, [])
+  return moved
+}

@@ -82,6 +82,7 @@ Deno.serve(async (req: Request) => {
     key: string
     model: string
     openrouter?: boolean
+    jsonFormat?: boolean
     headers?: Record<string, string>
   }
 
@@ -101,7 +102,6 @@ Deno.serve(async (req: Request) => {
         url: 'https://integrate.api.nvidia.com/v1/chat/completions',
         key: nvidiaKey,
         model,
-        openrouter: true,
       })
     })
   }
@@ -122,7 +122,7 @@ Deno.serve(async (req: Request) => {
         url,
         key,
         model,
-        openrouter: true,
+        jsonFormat: true,
         headers: extra,
       })
     })
@@ -185,7 +185,10 @@ Deno.serve(async (req: Request) => {
           messages: payload.messages,
           temperature: payload.temperature ?? 0.2,
           max_tokens: Math.min(maxTokens, 16000),
-          ...(provider.openrouter && wantsJson ? { response_format: { type: 'json_object' } } : {}),
+          // Only the providers that document this field get it. NVIDIA's endpoint
+          // answers 503 when it receives a field it does not expect, which is how
+          // the free lane looked "down" while it was answering curl perfectly.
+          ...(provider.jsonFormat === true && wantsJson ? { response_format: { type: 'json_object' } } : {}),
         }),
       })
     } catch (error) {
@@ -229,8 +232,10 @@ Deno.serve(async (req: Request) => {
    */
   const looksHealthy = (text: string, askedInArabic: boolean): boolean => {
     if (text.includes('\uFFFD')) return false
-    // A word that fuses Arabic and Latin letters is corruption, not terminology.
-    if (/(?:[\u0600-\u06FF][A-Za-z]|[A-Za-z][\u0600-\u06FF])/.test(text)) return false
+    // Arabic medical writing glues the article to a Latin term on purpose
+    // ("الـsupraspinatus"), so adjacency alone is not corruption. What is
+    // corruption is Latin buried inside an Arabic word with Arabic on both sides.
+    if (/[\u0600-\u06FF][A-Za-z]+[\u0600-\u06FF]/.test(text)) return false
     if (!wantsJson) return true
     const body = stripFence(text)
     let parsed: unknown
