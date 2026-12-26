@@ -1,5 +1,7 @@
 import type { SearchResult } from '../types'
 
+// Europe PMC answers 503 to a request that carries sort=RELEVANCE; its default
+// ordering is relevance already, so the parameter only ever cost us the source.
 const EUROPE_PMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search'
 const EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils'
 
@@ -164,7 +166,7 @@ export async function fetchEuropePmc(
   fetchImpl: typeof fetch,
   timeoutMs: number,
 ): Promise<SearchResult[]> {
-  const url = `${EUROPE_PMC}?query=${encodeURIComponent(query)}&format=json&pageSize=${limit}&resultType=core&sort=RELEVANCE`
+  const url = `${EUROPE_PMC}?query=${encodeURIComponent(query)}&format=json&pageSize=${limit}&resultType=core`
   const response = await fetchWithTimeout(url, fetchImpl, timeoutMs)
   if (!response.ok) throw new Error(`Europe PMC ${response.status}`)
   return parseEuropePmcResponse(await response.json(), limit)
