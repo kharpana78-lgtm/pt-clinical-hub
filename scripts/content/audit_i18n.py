@@ -27,12 +27,23 @@ def check(node, path, problems):
         for i, item in enumerate(node):
             check(item, f'{path}[{i}]', problems)
 
+def check_case_shape(data, path, problems):
+    """A case step with no correct option, or two, is a dead end for a reader."""
+    for case in data.get('cases', []):
+        for step in case.get('steps', []):
+            correct = [o for o in step.get('options', []) if o.get('correct')]
+            if len(correct) != 1:
+                problems.append((f"{path}:{case['id']}.{step['id']}", 'correct-options=' + str(len(correct)), ''))
+
+
 def main(paths):
     total = 0
     for path in paths:
         data = json.load(open(path, encoding='utf-8'))
         problems = []
         check(data, path.split('/')[-1], problems)
+        if path.endswith('cases.json'):
+            check_case_shape(data, path.split('/')[-1], problems)
         total += len(problems)
         if problems:
             print(f'{path}: {len(problems)}')

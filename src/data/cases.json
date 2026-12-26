@@ -487,6 +487,122 @@
               }
             }
           ]
+        },
+        {
+          "id": "k4",
+          "kind": "differential",
+          "prompt": {
+            "en": "Which alternative must be excluded before calling this knee osteoarthritis?",
+            "ar": "أي بديل يجب استبعاده قبل تسمية الحالة خشونة ركبة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A meniscal tear or a loose body giving mechanical symptoms",
+                "ar": "تمزق هلالي أو جسم حر يعطي أعراضاً ميكانيكية"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Locking and giving way point to a mechanical block, which changes the plan from exercise to referral.",
+                "ar": "الإقفال والخيانة يشيران إلى انحصار ميكانيكي، فيتغير المسار من تمرين إلى إحالة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Rotator cuff tendinopathy",
+                "ar": "التهاب وتر الكفة المدورة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A shoulder diagnosis.",
+                "ar": "تشخيص في الكتف."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Carpal tunnel syndrome",
+                "ar": "متلازمة النفق الرسغي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A hand nerve problem.",
+                "ar": "مشكلة عصب في اليد."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Achilles tendinopathy",
+                "ar": "التهاب وتر أخيل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Pain at the heel, not the knee.",
+                "ar": "ألم في الكعب لا في الركبة."
+              }
+            }
+          ]
+        },
+        {
+          "id": "k5",
+          "kind": "plan",
+          "prompt": {
+            "en": "What does the evidence support as first-line management?",
+            "ar": "ما الذي تدعمه الأدلة كتدبير أولي؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Exercise and weight management, with imaging only if the picture changes",
+                "ar": "التمرين وإدارة الوزن، والتصوير فقط إذا تغيرت الصورة"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Exercise and weight are the interventions with the best evidence in knee osteoarthritis, and imaging does not change the first-line plan.",
+                "ar": "التمرين والوزن هما التدخلان الأفضل دليلاً في خشونة الركبة، والتصوير لا يغيّر الخطة الأولية."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Arthroscopy to wash the joint",
+                "ar": "منظار لغسل المفصل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Arthroscopic lavage has not shown benefit over sham in osteoarthritis.",
+                "ar": "غسل المفصل بالمنظار لم يُظهر فائدة على الإجراء الوهمي في الخشونة."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Rest until the pain is gone",
+                "ar": "راحة حتى زوال الألم"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Rest reduces strength and increases stiffness.",
+                "ar": "الراحة تقلل القوة وتزيد التيبس."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Immediate referral for replacement",
+                "ar": "إحالة فورية لتبديل المفصل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Replacement follows a trial of exercise unless the disability is severe.",
+                "ar": "التبديل يأتي بعد تجربة التمرين إلا إذا كان العجز شديداً."
+              }
+            }
+          ]
         }
       ]
     },
@@ -895,6 +1011,180 @@
               }
             }
           ]
+        },
+        {
+          "id": "s3",
+          "kind": "tests",
+          "prompt": {
+            "en": "Which assessment of the painful shoulder comes before handling it?",
+            "ar": "أي تقييم للكتف المؤلم يسبق التعامل معه؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Check whether it is subluxed, whether tone is raised, and whether pain comes from the joint or the soft tissue",
+                "ar": "فحص وجود انخلاع جزئي وارتفاع النغمة وما إذا كان الألم من المفصل أم من الأنسجة الرخوة"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Each of those changes the handling: a subluxed shoulder needs support, a raised tone needs positioning, soft tissue pain needs a different approach.",
+                "ar": "كل منها يغيّر طريقة التعامل: الانخلاع يحتاج دعماً، والنغمة المرتفعة تحتاج وضعاً، وألم الأنسجة الرخوة يحتاج مقاربة مختلفة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Measure grip strength only",
+                "ar": "قياس قوة القبضة فقط"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Grip says nothing about the shoulder that is painful.",
+                "ar": "القبضة لا تقول شيئاً عن الكتف المؤلم."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Ask him to lift the arm overhead to see if it hurts",
+                "ar": "أن يرفع ذراعه فوق رأسه لمعرفة إن كان يؤلم"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Testing an unsupported painful arm overhead adds strain to a shoulder that is already at risk.",
+                "ar": "اختبار ذراع مؤلمة غير مدعومة فوق الرأس يضيف إجهاداً لكتف معرض للخطر أصلاً."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Wait until he can walk before examining the arm",
+                "ar": "الانتظار حتى يمشي قبل فحص الذراع"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Shoulder pain and subluxation begin in the first days and are easier to prevent than to treat.",
+                "ar": "ألم الكتف والانخلاع يبدآن في الأيام الأولى والوقاية أسهل من العلاج."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "plan",
+          "prompt": {
+            "en": "How should the arm be handled today?",
+            "ar": "كيف تُعامل الذراع اليوم؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Support the arm in a position that keeps the joint aligned, and move it within pain limits",
+                "ar": "دعم الذراع في وضع يحفظ انطباق المفصل وتحريكه داخل حدود الألم"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Alignment removes the strain on the capsule and the plexus, which is what causes the pain.",
+                "ar": "الانطباق يزيل الشد عن المحفظة والضفيرة، وهو سبب الألم."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Encourage repeated overhead reaching to build strength",
+                "ar": "تشجيع مدّ الذراع فوق الرأس مراراً لبناء القوة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Reaching overhead with no control loads an unstable joint and increases pain.",
+                "ar": "المد فوق الرأس دون تحكم يحمّل مفصلاً غير مستقر ويزيد الألم."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Leave it hanging, since it will recover on its own",
+                "ar": "تركها معلقة لأنها ستتعافى وحدها"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A hanging arm pulls on the capsule and the plexus, and the pain then limits training.",
+                "ar": "الذراع المعلقة تشد المحفظة والضفيرة، فيحد الألم التدريب لاحقاً."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Immobilise it in a sling for six weeks",
+                "ar": "تثبيتها في حاملة لستة أسابيع"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Prolonged immobilisation loses range and does not restore control.",
+                "ar": "التثبيت المطول يفقد المدى ولا يعيد التحكم."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "rehab",
+          "prompt": {
+            "en": "What is the progression once the pain is controlled?",
+            "ar": "ما التدرج بعد السيطرة على الألم؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Graded activity with the arm supported, then reach, then task practice, then strength",
+                "ar": "نشاط متدرج مع دعم الذراع ثم المد ثم تدريب المهام ثم القوة"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "The sequence follows control before range before strength, which is how a hemiplegic arm is trained.",
+                "ar": "التسلسل يبدأ بالتحكم ثم المد ثم القوة، وهكذا يُدرَّب الذراع بعد الجلطة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Strength training first, range later",
+                "ar": "القوة أولاً والمدى لاحقاً"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Strength without alignment and range reinforces the wrong pattern.",
+                "ar": "القوة دون انطباق ومدى تعزز النمط الخاطئ."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Passive movement only for three months",
+                "ar": "حركة سلبية فقط لثلاثة أشهر"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Passive work alone does not rebuild control.",
+                "ar": "العمل السلبي وحده لا يعيد التحكم."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Constraint of the unaffected arm from day three",
+                "ar": "تقييد الذراع السليمة من اليوم الثالث"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Constraint-induced work needs some active control first; it is not a day-three intervention.",
+                "ar": "العلاج بتقييد الحركة يحتاج بعض التحكم النشط أولاً وليس تدخلاً لليوم الثالث."
+              }
+            }
+          ]
         }
       ]
     },
@@ -1000,6 +1290,180 @@
               }
             }
           ]
+        },
+        {
+          "id": "s3",
+          "kind": "differential",
+          "prompt": {
+            "en": "Which other cause of falls must be considered before blaming freezing alone?",
+            "ar": "أي سبب آخر للسقوط يجب أخذه في الحسبان قبل إرجاعه إلى التجمد وحده؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Orthostatic hypotension and medication timing",
+                "ar": "هبوط الضغط الانتصابي وتوقيت الأدوية"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Blood pressure drops on standing and dopaminergic medication cause falls that look like freezing but need a different fix.",
+                "ar": "هبوط الضغط عند الوقوف وأدوية الدوبامين تسبب سقوطاً يشبه التجمد لكنه يحتاج حلاً مختلفاً."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A meniscal tear",
+                "ar": "تمزق هلالي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A knee injury does not explain freezing in doorways.",
+                "ar": "إصابة الركبة لا تفسر التجمد عند الأبواب."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Carpal tunnel syndrome",
+                "ar": "متلازمة النفق الرسغي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A hand nerve problem unrelated to gait.",
+                "ar": "مشكلة عصب في اليد لا علاقة لها بالمشية."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Plantar fasciitis",
+                "ar": "التهاب اللفافة الأخمصية"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Heel pain is not a cause of sudden freezing.",
+                "ar": "ألم الكعب ليس سبباً للتجمد المفاجئ."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "plan",
+          "prompt": {
+            "en": "Which cue is most likely to break the freeze at the doorway?",
+            "ar": "أي إشارة أكثر احتمالاً لكسر التجمد عند الباب؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "An external rhythmic cue such as counting or a laser line to step over",
+                "ar": "إشارة إيقاعية خارجية كالعدّ أو خط ليزر يتجاوزه"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Freezing is a failure of internally generated movement, and an external rhythm bypasses it.",
+                "ar": "التجمد فشل في توليد الحركة داخلياً، والإيقاع الخارجي يتجاوزه."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Telling him to try harder",
+                "ar": "أن تقول له حاول أكثر"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Effort increases freezing; the problem is not motivation.",
+                "ar": "الجهد يزيد التجمد، والمشكلة ليست في الدافع."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Widening the doorway",
+                "ar": "توسيع المدخل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Narrow spaces are a trigger, but the useful change is the cue, not the building.",
+                "ar": "الأماكن الضيقة مسبب، لكن التغيير المفيد هو الإشارة لا المبنى."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Practising the doorway repeatedly without a cue",
+                "ar": "تكرار التدريب على الباب دون إشارة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Practice without a strategy rehearses the freeze.",
+                "ar": "التدريب دون استراتيجية يعيد تمثيل التجمد."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "rehab",
+          "prompt": {
+            "en": "Which programme addresses his falls over the next months?",
+            "ar": "أي برنامج يعالج سقوطه في الأشهر القادمة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Balance and turning practice, step length work, strength, and dual-task training",
+                "ar": "تدريب التوازن والدوران وطول الخطوة والقوة والمهام المزدوجة"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Both falls happened while turning, and turning plus a second task is where Parkinson's falls occur.",
+                "ar": "كل السقطات حدثت أثناء الدوران، والدوران مع مهمة ثانية هو موضع سقوط مريض باركنسون."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Stretching only",
+                "ar": "الشد فقط"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Flexibility alone does not change fall risk.",
+                "ar": "المرونة وحدها لا تغيّر خطر السقوط."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Treadmill walking at a fixed speed",
+                "ar": "المشي على مشاية بسرعة ثابتة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Fixed-speed walking does not train the turning and dual-task demands where he falls.",
+                "ar": "المشي بسرعة ثابتة لا يدرب متطلبات الدوران والمهام المزدوجة التي يسقط فيها."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Advice to hold furniture at home",
+                "ar": "نصيحة بالإمساك بالأثاث في المنزل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That reduces activity and does not build the control he needs.",
+                "ar": "هذا يقلل النشاط ولا يبني التحكم الذي يحتاجه."
+              }
+            }
+          ]
         }
       ]
     },
@@ -1056,6 +1520,238 @@
               "evidence": {
                 "en": "Heat and delay both worsen it.",
                 "ar": "الحرارة والتأخير يزيدان المشكلة."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "kind": "assessment",
+          "prompt": {
+            "en": "His blood pressure is coming down. Which trigger do you check first, and why?",
+            "ar": "انخفض ضغط دمه. أي مسبب تفحصه أولاً، ولماذا؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Bladder distension",
+                "ar": "احتباس البول"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "A distended bladder is the commonest trigger of autonomic dysreflexia, and it is the quickest to check and relieve.",
+                "ar": "احتباس البول هو أشيع مسببات عسر المقوية الذاتية وأسرعها في الفحص والإزالة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A pressure area over the sacrum",
+                "ar": "تقرح ضغط على العجز"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Pressure sores trigger it too, but they are checked after the bladder and bowel.",
+                "ar": "تقرحات الضغط تسببه أيضاً، لكنها تُفحص بعد المثانة والأمعاء."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "An ingrown toenail",
+                "ar": "ظفر ناشب"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A possible trigger, but far less common than a full bladder.",
+                "ar": "مسبب محتمل لكنه أقل شيوعاً بكثير من امتلاء المثانة."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "The room temperature",
+                "ar": "درجة حرارة الغرفة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Heat discomfort is not a recognised trigger of the reflex.",
+                "ar": "الانزعاج من الحرارة ليس مسبباً معروفاً لهذا المنعكس."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "plan",
+          "prompt": {
+            "en": "What is the immediate management while you look for the cause?",
+            "ar": "ما التدبير الفوري أثناء البحث عن السبب؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Sit him upright, loosen tight clothing, and check the catheter and bowel",
+                "ar": "أجلسه منتصباً، وأرخِ الملابس الضيقة، وافحص القسطرة والأمعاء"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Sitting upright lowers the pressure by postural means and removing the stimulus ends the reflex.",
+                "ar": "الجلوس منتصباً يخفض الضغط وضعياً وإزالة المسبب تنهي المنعكس."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Lay him flat and give a hot drink",
+                "ar": "أنيمه مستلقياً وأعطيه مشروباً ساخناً"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Lying flat raises the pressure further and heat adds a stimulus.",
+                "ar": "الاستلقاء يرفع الضغط أكثر والحرارة تضيف مسبباً."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Wait twenty minutes and recheck",
+                "ar": "الانتظار عشرين دقيقة وإعادة القياس"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Untreated dysreflexia can cause stroke or seizure; waiting is not safe.",
+                "ar": "عسر المقوية غير المعالج قد يسبب جلطة أو اختلاجاً، والانتظار غير آمن."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Give an antihypertensive and send him home",
+                "ar": "إعطاء خافض ضغط وإرساله للمنزل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Drugs treat the number, not the cause; the stimulus must be found and removed.",
+                "ar": "الأدوية تعالج الرقم لا السبب، ويجب إيجاد المسبب وإزالته."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "plan",
+          "prompt": {
+            "en": "What does he need before his next transfer?",
+            "ar": "ما الذي يحتاجه قبل النقل التالي؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Teaching him and his carers the warning signs and to check the catheter first",
+                "ar": "تعليمه هو ومقدمي رعايته علامات التحذير وفحص القسطرة أولاً"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Recognition plus a written plan is what prevents the next episode, and he is the first responder.",
+                "ar": "التمييز مع خطة مكتوبة هو ما يمنع النوبة التالية، وهو أول المستجيبين."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Advice to avoid all transfers",
+                "ar": "نصيحة بتجنب كل أنواع النقل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Avoiding transfers removes independence without removing the trigger.",
+                "ar": "تجنب النقل يزيل الاستقلالية دون إزالة المسبب."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A permanent indwelling catheter for everyone with a T6 injury",
+                "ar": "قسطرة دائمة لكل مصاب بإصابة T6"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The decision is individual and depends on bladder assessment.",
+                "ar": "القرار فردي ويعتمد على تقييم المثانة."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Nothing; it settles on its own",
+                "ar": "لا شيء؛ تهدأ من تلقاء نفسها"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "It settles only when the stimulus is removed, and it can be dangerous meanwhile.",
+                "ar": "تهدأ فقط بإزالة المسبب، وقد تكون خطيرة في الأثناء."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "rehab",
+          "prompt": {
+            "en": "Which follow-up shows the plan is working?",
+            "ar": "أي متابعة تُظهر أن الخطة تعمل؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A bladder routine and a symptom diary, reviewed with him at the next visit",
+                "ar": "روتين للمثانة ومذكرات أعراض تُراجع معه في الزيارة التالية"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "The outcome is fewer episodes, and that is measured by the diary and the routine he follows.",
+                "ar": "النتيجة هي نوبات أقل، وتُقاس بالمذكرات والروتين الذي يتبعه."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A repeat MRI of the whole spine",
+                "ar": "رنين مغناطيسي متكرر للعمود كله"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The injury is complete and known; the problem is the reflex, not new imaging.",
+                "ar": "الإصابة كاملة ومعروفة، والمشكلة في المنعكس لا في تصوير جديد."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "His resting blood pressure in clinic only",
+                "ar": "ضغط دمه في العيادة فقط"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Clinic pressure alone will not catch episodes that happen at home.",
+                "ar": "ضغط العيادة وحده لا يلتقط النوبات التي تحدث في المنزل."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Whether he can transfer faster",
+                "ar": "هل يستطيع النقل بسرعة أكبر"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Speed is not the outcome; fewer triggered episodes is.",
+                "ar": "السرعة ليست النتيجة، بل نوبات أقل إثارة."
               }
             }
           ]
@@ -1164,6 +1860,180 @@
               }
             }
           ]
+        },
+        {
+          "id": "s3",
+          "kind": "differential",
+          "prompt": {
+            "en": "Which alternative would you exclude before settling on a common peroneal nerve palsy?",
+            "ar": "أي بديل تستبعده قبل الاستقرار على شلل العصب الشظوي المشترك؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "An L5 radiculopathy",
+                "ar": "اعتلال جذر L5"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "An L5 root gives weakness of dorsiflexion and eversion too, but with back pain and a positive root tension sign, and it spares sensation over the dorsum of the foot in a different pattern.",
+                "ar": "جذر L5 يعطي ضعفاً في بسط الظهر والقلب أيضاً، لكن مع ألم ظهر وعلامة شد جذرية، ويتجنب الحس على ظهر القدم بنمط مختلف."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Achilles tendinopathy",
+                "ar": "التهاب وتر أخيل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A tendon problem gives pain, not weakness and numbness.",
+                "ar": "مشكلة الوتر تعطي ألماً لا ضعفاً وتنميلاً."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Plantar fasciitis",
+                "ar": "التهاب اللفافة الأخمصية"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Heel pain does not cause foot drop.",
+                "ar": "ألم الكعب لا يسبب القدم الساقطة."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Ankle osteoarthritis",
+                "ar": "خشونة الكاحل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Joint disease restricts range; it does not remove dorsiflexion power.",
+                "ar": "مرض المفصل يحد المدى ولا يزيل قوة البسط."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "tests",
+          "prompt": {
+            "en": "Which examination finding localises the lesion to the fibular neck?",
+            "ar": "أي نتيجة في الفحص تحدد الآفة عند عنق الشظية؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Weakness of dorsiflexion and eversion with sensory loss over the dorsum of the foot",
+                "ar": "ضعف بسط الظهر والقلب مع فقد حس على ظهر القدم"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "The common peroneal nerve supplies both compartments and the dorsum of the foot before it divides.",
+                "ar": "العصب الشظوي المشترك يغذي الحيّزين وظهر القدم قبل أن ينقسم."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Weakness of plantarflexion with a normal gait",
+                "ar": "ضعف ثني أخمصي مع مشية طبيعية"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Plantarflexion is tibial nerve territory.",
+                "ar": "الثني الأخمصي من مجال العصب الظنبوبي."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Loss of the ankle reflex",
+                "ar": "غياب منعكس الكاحل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The ankle reflex is S1 and unaffected by a peroneal lesion.",
+                "ar": "منعكس الكاحل هو S1 ولا يتأثر بآفة شظوية."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Weakness of hip abduction",
+                "ar": "ضعف تبعيد الورك"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Hip abduction is superior gluteal, far above the lesion.",
+                "ar": "تبعيد الورك عصب أليوي علوي، أعلى بكثير من الآفة."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "rehab",
+          "prompt": {
+            "en": "What does recovery depend on most in the first weeks?",
+            "ar": "على أي شيء يعتمد التعافي أكثر في الأسابيع الأولى؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Removing the compression and keeping the ankle safe while the nerve recovers",
+                "ar": "إزالة الضغط وحماية الكاحل أثناء تعافي العصب"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "A compressive lesion recovers slowly over months, and the ankle needs support and range work meanwhile.",
+                "ar": "الآفة الضاغطة تتعافى ببطء على مدى أشهر، ويحتاج الكاحل دعماً وتمارين مدى في الأثناء."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Aggressive strengthening of the weak muscles from day one",
+                "ar": "تقوية قوية للعضلات الضعيفة من اليوم الأول"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A nerve that cannot conduct will not strengthen, and overwork delays recovery.",
+                "ar": "العصب غير القادر على التوصيل لن يقوى، والإفراط يؤخر التعافي."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Electrical stimulation alone",
+                "ar": "تنبيه كهربائي فقط"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Stimulation may support tone but does not replace protection and graded activity.",
+                "ar": "التنبيه قد يدعم النغمة لكنه لا يغني عن الحماية والنشاط المتدرج."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Waiting without any support for the ankle",
+                "ar": "الانتظار دون أي دعم للكاحل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "An unsupported foot drops and the ankle can be injured.",
+                "ar": "القدم غير المدعومة تسقط وقد يُصاب الكاحل."
+              }
+            }
+          ]
         }
       ]
     },
@@ -1223,6 +2093,238 @@
               }
             }
           ]
+        },
+        {
+          "id": "s2",
+          "kind": "assessment",
+          "prompt": {
+            "en": "His voice is quieter and he is tiring. What do you measure now?",
+            "ar": "صوته أهدأ وهو يتعب. ما الذي تقيسه الآن؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Forced vital capacity, and the trend over hours",
+                "ar": "السعة الحيوية القسرية واتجاهها خلال ساعات"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Respiratory failure comes before the patient feels breathless in Guillain-Barre, so the number and its trend decide escalation.",
+                "ar": "الفشل التنفسي يسبق شعور المريض بضيق النفس في جيلان-باري، فالرقم واتجاهه يحددان التصعيد."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Peak cough flow once",
+                "ar": "ذروة تدفق السعال مرة واحدة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A single value without a trend misses the decline that matters.",
+                "ar": "قيمة واحدة دون اتجاه تفوّت التدهور المهم."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Oxygen saturation only",
+                "ar": "تشبع الأكسجين فقط"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Saturation can stay normal while ventilation is already failing.",
+                "ar": "التشبع قد يبقى طبيعياً بينما التهوية تفشل بالفعل."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Grip strength",
+                "ar": "قوة القبضة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Useful for function, not for the decision to escalate.",
+                "ar": "مفيدة للوظيفة لا لقرار التصعيد."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "differential",
+          "prompt": {
+            "en": "Which alternative mimics this picture closely enough that it must be excluded today?",
+            "ar": "أي بديل يحاكي هذه الصورة بما يستوجب استبعاده اليوم؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A spinal cord lesion compressing from below",
+                "ar": "آفة نخاعية ضاغطة من الأسفل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A cord lesion gives a sensory level and usually brisk reflexes below it, not absent ones.",
+                "ar": "آفة النخاع تعطي مستوى حسياً ومنعكسات سريعة أسفلها عادة، لا غياباً."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Myasthenia gravis",
+                "ar": "الوهن العضلي الوبيل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Myasthenia fatigues with use and keeps the reflexes; it does not ascend symmetrically with areflexia.",
+                "ar": "الوهن العضلي يتعب مع الاستخدام ويحفظ المنعكسات، ولا يصعد متماثلاً مع غيابها."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A severe electrolyte disturbance such as hypokalaemia",
+                "ar": "اضطراب شديد في الشوارد مثل نقص البوتاسيوم"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Hypokalaemia can mimic this and is reversible in hours; it must be excluded at once.",
+                "ar": "نقص البوتاسيوم قد يحاكي هذا ويُعالج في ساعات، ويجب استبعاده فوراً."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A lumbar disc herniation",
+                "ar": "انزلاق غضروفي قطني"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A disc gives a radicular, asymmetrical picture in one or two roots, not symmetrical ascending weakness.",
+                "ar": "الانزلاق يعطي صورة جذرية غير متماثلة في جذر أو جذرين، لا ضعفاً صاعداً متماثلاً."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "plan",
+          "prompt": {
+            "en": "Which monitoring plan fits him today?",
+            "ar": "أي خطة مراقبة تناسبه اليوم؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Admit for serial vital capacity, bulbar and autonomic monitoring",
+                "ar": "إدخال المستشفى لقياس السعة الحيوية المتكرر ومراقبة البصلة والجهاز الذاتي"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "The trajectory over the next days decides ventilation, and the autonomic involvement can cause arrhythmia.",
+                "ar": "المسار في الأيام القادمة يحدد الحاجة للتهوية، ومشاركة الجهاز الذاتي قد تسبب اضطراب نظم."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Home exercises and review in two weeks",
+                "ar": "تمارين منزلية ومراجعة بعد أسبوعين"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Two weeks is long enough for respiratory failure to develop.",
+                "ar": "أسبوعان مدة كافية لتطور فشل تنفسي."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Outpatient physiotherapy twice a week",
+                "ar": "علاج فيزيائي خارجي مرتين أسبوعياً"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The risk today is respiratory, not deconditioning.",
+                "ar": "الخطر اليوم تنفسي لا ضمور حركي."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Discharge when the tingling settles",
+                "ar": "الخروج عند هدوء التنميل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Tingling settling says nothing about respiratory reserve.",
+                "ar": "هدوء التنميل لا يقول شيئاً عن الاحتياط التنفسي."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "rehab",
+          "prompt": {
+            "en": "Once he is medically stable, what does rehabilitation focus on first?",
+            "ar": "بعد استقراره طبياً، على أي شيء يركز التأهيل أولاً؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Preventing contracture and pressure injury while strength returns, then graded activity",
+                "ar": "منع التقفع وتقرحات الضغط أثناء عودة القوة، ثم نشاط متدرج"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "The recovery window is months, and the losses that become permanent are joint range and skin integrity.",
+                "ar": "نافذة التعافي أشهر، والخسائر التي تصبح دائمة هي مدى المفاصل وسلامة الجلد."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "High-intensity strength training from day one",
+                "ar": "تدريب قوة عالي الشدة من اليوم الأول"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Overwork during the acute phase worsens fatigue without building strength.",
+                "ar": "الإجهاد الزائد في المرحلة الحادة يزيد التعب دون بناء قوة."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Balance training on a wobble board",
+                "ar": "تدريب التوازن على لوح متحرك"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "He is not yet safe to stand and the priority is prevention of complications.",
+                "ar": "لم يصر آمناً للوقوف والأولوية منع المضاعفات."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Nothing until strength is fully back",
+                "ar": "لا شيء حتى تعود القوة كاملة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Waiting loses range and skin integrity that are hard to recover.",
+                "ar": "الانتظار يفقد المدى وسلامة الجلد ويصعب استعادتهما."
+              }
+            }
+          ]
         }
       ]
     },
@@ -1279,6 +2381,238 @@
               "evidence": {
                 "en": "Pushing through heat worsens symptoms and fatigue.",
                 "ar": "الاستمرار رغم الحرارة يزيد الأعراض والإجهاد."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "kind": "tests",
+          "prompt": {
+            "en": "Which finding on examination would most support a central cause rather than a peripheral one?",
+            "ar": "أي نتيجة في الفحص تدعم سبباً مركزياً أكثر من محيطي؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Hyperreflexia and an extensor plantar response on the symptomatic side",
+                "ar": "فرط المنعكسات واستجابة باطن قدم باسطة في الجانب المصاب"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Upper motor neuron signs place the lesion in the central nervous system, which is where MS acts.",
+                "ar": "علامات العصبون الحركي العلوي تضع الآفة في الجهاز العصبي المركزي، وهو موضع المرض في التصلب المتعدد."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Absent ankle reflexes",
+                "ar": "غياب منعكس الكاحل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Absent reflexes point to a peripheral process such as neuropathy.",
+                "ar": "غياب المنعكسات يشير إلى عملية محيطية مثل الاعتلال العصبي."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Distal symmetrical sensory loss in both feet",
+                "ar": "فقد حس متناظر في القدمين"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A symmetrical distal pattern is a polyneuropathy picture, not a central one.",
+                "ar": "النمط المتناظر البعيد صورة اعتلال أعصاب متعددة لا صورة مركزية."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Fasciculation in the calf",
+                "ar": "ارتجاف ليفي في السمانة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Fasciculation suggests a lower motor neuron or nerve problem.",
+                "ar": "الارتجاف الليفي يوحي بمشكلة عصبون حركي سفلي أو عصب."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "differential",
+          "prompt": {
+            "en": "Heat-related worsening that resolves on cooling is typical of which phenomenon?",
+            "ar": "التدهور مع الحرارة والتحسن بالتبريد نمط لظاهرة أي مما يلي؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Uhthoff phenomenon",
+                "ar": "ظاهرة Uhthoff"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Conduction block in a demyelinated pathway worsens with a small rise in temperature and recovers as it cools.",
+                "ar": "الحصار التوصيلي في مسار منزوع الميالين يزداد بارتفاع بسيط في الحرارة ويتحسن بالتبريد."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A new relapse",
+                "ar": "نوبة جديدة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A relapse lasts days to weeks and does not resolve within an hour of cooling.",
+                "ar": "النوبة تستمر أياماً إلى أسابيع ولا تتحسن خلال ساعة من التبريد."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A pseudo-relapse from infection",
+                "ar": "نوبة كاذبة بسبب عدوى"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Infection can worsen symptoms, but the clean relation to heat and cooling is the distinguishing feature.",
+                "ar": "العدوى قد تفاقم الأعراض، لكن العلاقة الواضحة بالحرارة والتبريد هي المميز."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Progressive disability independent of temperature",
+                "ar": "عجز متزايد مستقل عن الحرارة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Progression does not resolve on cooling within the hour.",
+                "ar": "التدهور المتزايد لا يتحسن بالتبريد في غضون ساعة."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "plan",
+          "prompt": {
+            "en": "What is the right response to this episode?",
+            "ar": "ما الاستجابة الصحيحة لهذه النوبة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Explain the mechanism, teach cooling strategies, and report it at the next review",
+                "ar": "شرح الآلية وتعليم استراتيجيات التبريد وإبلاغها في المراجعة التالية"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "It is a temperature effect, not new damage, and the plan is management of heat rather than steroids.",
+                "ar": "هو تأثير حراري لا تلف جديد، والخطة إدارة الحرارة لا الكورتيزون."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Refer for high-dose steroids immediately",
+                "ar": "إحالة فورية لجرعات عالية من الكورتيزون"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Steroids treat a relapse, and this is not one.",
+                "ar": "الكورتيزون يعالج النوبة، وهذه ليست نوبة."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Advise avoiding all exercise",
+                "ar": "نصيحة بتجنب كل تمرين"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Avoiding activity causes deconditioning; cooling and timing exercise is the better advice.",
+                "ar": "تجنب النشاط يسبب ضموراً، والتبريد وتوقيت التمرين نصيحة أفضل."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Increase the disease-modifying drug dose",
+                "ar": "زيادة جرعة الدواء المعدل للمرض"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The dose is not changed for a temperature effect.",
+                "ar": "الجرعة لا تُغيَّر من أجل تأثير حراري."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "rehab",
+          "prompt": {
+            "en": "Which exercise approach fits her best?",
+            "ar": "أي مقاربة تمرينية تناسبها أكثر؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Short bouts with cooling and fatigue management, progressed by tolerance",
+                "ar": "جلسات قصيرة مع تبريد وإدارة التعب، تتقدم حسب التحمل"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Fatigue is the limiting factor in MS, and short frequent bouts preserve function without provoking symptoms.",
+                "ar": "التعب هو العامل المحدد في التصلب المتعدد، والجلسات القصيرة المتكررة تحفظ الوظيفة دون استثارة الأعراض."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Long continuous sessions in a warm room",
+                "ar": "جلسات طويلة متصلة في غرفة دافئة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Heat provokes her symptoms and long sessions add fatigue.",
+                "ar": "الحرارة تستثير أعراضها والجلسات الطويلة تضيف تعباً."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Strength training only, no aerobic work",
+                "ar": "تدريب قوة فقط دون هوائي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Aerobic work at a tolerable temperature improves fatigue and endurance.",
+                "ar": "العمل الهوائي في حرارة محتملة يحسن التعب والتحمل."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Rest until she feels completely well",
+                "ar": "الراحة حتى تشعر بتحسن كامل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Waiting for complete recovery loses function that training preserves.",
+                "ar": "انتظار التحسن الكامل يفقد وظيفة يحفظها التدريب."
               }
             }
           ]
