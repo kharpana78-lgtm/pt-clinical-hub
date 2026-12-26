@@ -1577,8 +1577,9 @@
     "action": [
       "Moves eyes up and toward nose; rotates eyes from 1 o’clock to 3 o’clock"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+    "nerve": "Superior division of the oculomotor nerve",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back",
+    "nerveSource": "Wikipedia, Superior rectus muscle, revision 1387367638 (2026-11-23), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1387367638"
   },
   "Inferior rectus": {
     "origin": [
@@ -1590,8 +1591,9 @@
     "action": [
       "Moves eyes down and toward nose; rotates eyes from 6 o’clock to 3 o’clock"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+    "nerve": "Inferior branch of the oculomotor nerve",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back",
+    "nerveSource": "Wikipedia, Inferior rectus muscle, revision 1387367642 (2026-11-23), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1387367642"
   },
   "Lateral rectus": {
     "origin": [
@@ -1603,8 +1605,9 @@
     "action": [
       "Moves eyes away from nose"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+    "nerve": "Abducens nerve (CN VI)",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back",
+    "nerveSource": "Wikipedia, Lateral rectus muscle, revision 1387367646 (2026-11-23), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1387367646"
   },
   "Medial rectus": {
     "origin": [
@@ -1616,8 +1619,9 @@
     "action": [
       "Moves eyes toward nose"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+    "nerve": "Inferior division of the oculomotor nerve",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back",
+    "nerveSource": "Wikipedia, Medial rectus muscle, revision 1387375493 (2026-11-23), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1387375493"
   },
   "Inferior oblique": {
     "origin": [
@@ -1629,8 +1633,9 @@
     "action": [
       "Moves eyes up and away from nose; rotates eyeball from 12 o’clock to 9 o’clock"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+    "nerve": "Inferior branch of the oculomotor nerve",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back",
+    "nerveSource": "Wikipedia, Inferior oblique muscle, revision 1387367657 (2026-11-23), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1387367657"
   },
   "Superior oblique": {
     "origin": [
@@ -1642,8 +1647,9 @@
     "action": [
       "Moves eyes down and away from nose; rotates eyeball from 6 o’clock to 9 o’clock"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+    "nerve": "Trochlear nerve (CN IV)",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back",
+    "nerveSource": "Wikipedia, Superior oblique muscle, revision 1387367350 (2026-11-23), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1387367350"
   },
   "Levator palpabrae superioris": {
     "origin": [
@@ -1655,8 +1661,9 @@
     "action": [
       "Opens eyes"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+    "nerve": "Superior division of the oculomotor nerve",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back",
+    "nerveSource": "Wikipedia, Levator palpebrae superioris muscle, revision 1387367633 (2026-11-23), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1387367633"
   },
   "Orbicularis oculi": {
     "origin": [
@@ -1682,8 +1689,9 @@
     "action": [
       "Closes mouth; aids chewing"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+    "nerve": "Mandibular nerve (V3)",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back",
+    "nerveSource": "Wikipedia, Masseter muscle, revision 1314488567 (2025-10-01), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1314488567"
   },
   "Temporalis": {
     "origin": [
@@ -1695,8 +1703,9 @@
     "action": [
       "Closes mouth; pulls lower jaw in under upper jaw"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+    "nerve": "Deep temporal nerves from the anterior division of the mandibular nerve (V3)",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back",
+    "nerveSource": "Wikipedia, Temporalis muscle, revision 1380879793 (2026-10-18), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1380879793"
   },
   "Lateral pterygoid": {
     "origin": [
@@ -1708,8 +1717,9 @@
     "action": [
       "Opens mouth; pushes lower jaw out under upper jaw; moves lower jaw side-to-side"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+    "nerve": "Lateral pterygoid nerve from the mandibular nerve (V3)",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back",
+    "nerveSource": "Wikipedia, Lateral pterygoid muscle, revision 1291880834 (2025-05-23), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1291880834"
   },
   "Medial pterygoid": {
     "origin": [
@@ -1721,8 +1731,9 @@
     "action": [
       "Closes mouth; pushes lower jaw out under upper jaw; moves lower jaw side-to-side"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+    "nerve": "Mandibular nerve, through the nerve to medial pterygoid",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back",
+    "nerveSource": "Wikipedia, Medial pterygoid muscle, revision 1292248156 (2025-05-26), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1292248156"
   },
   "Longissimus capitis": {
     "origin": [
@@ -1747,8 +1758,9 @@
     "action": [
       "Forced exhalation"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.4 Axial Muscles of the Abdominal Wall and Thorax"
+    "nerve": "Intercostal nerves",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.4 Axial Muscles of the Abdominal Wall and Thorax",
+    "nerveSource": "Wikipedia, Internal intercostal muscles, revision 1387369310 (2026-11-23), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1387369310"
   },
   "Subclavius": {
     "origin": [
@@ -1760,8 +1772,9 @@
     "action": [
       "Stabilizes clavicle during movement by depressing it"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
+    "nerve": "Nerve to subclavius (C5, C6)",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+    "nerveSource": "Wikipedia, Subclavius muscle, revision 1292233586 (2025-05-25), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1292233586"
   },
   "Opponens pollicis": {
     "origin": [
@@ -1800,8 +1813,9 @@
     "action": [
       "Moves little finger across palm to touch thumb"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
+    "nerve": "Deep branch of ulnar nerve",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+    "nerveSource": "Wikipedia, Opponens digiti minimi muscle of hand, revision 1353446721 (2026-05-10), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1353446721"
   },
   "Lumbricals of hand": {
     "origin": [
@@ -1813,8 +1827,9 @@
     "action": [
       "Flexes each finger at metacarpo-phalangeal joints; extends each finger at interphalangeal joints"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
+    "nerve": "First and second: median nerve; third and fourth: deep branch of the ulnar nerve",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+    "nerveSource": "Wikipedia, Lumbricals of the hand, revision 1386352654 (2026-11-18), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1386352654"
   },
   "Palmar interossei of hand": {
     "origin": [
@@ -1826,8 +1841,9 @@
     "action": [
       "Adducts and flexes each finger at metacarpo-phalangeal joints; extends each finger at interphalangeal joints"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
+    "nerve": "Deep branch of ulnar nerve",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+    "nerveSource": "Wikipedia, Palmar interossei muscles, revision 1368456966 (2026-08-09), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1368456966"
   },
   "Dorsal interossei of hand": {
     "origin": [
@@ -1839,7 +1855,8 @@
     "action": [
       "Abducts and flexes the three middle fingers at metacarpo-phalangeal joints; extends the three middle fingers at interphalangeal joints"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
+    "nerve": "Deep branch of ulnar nerve",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+    "nerveSource": "Wikipedia, Dorsal interossei of the hand, revision 1368456595 (2026-08-09), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1368456595"
   }
 }
