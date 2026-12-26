@@ -73,6 +73,17 @@ const NORMALISE = (value: string) =>
     .replace(/\s+/g, ' ')
     .trim()
 
+/**
+ * The atlas and the detail table do not always agree on a muscle's full name.
+ * Each pair below is the same muscle under two names, checked by hand; a fuzzy
+ * match is not good enough here (orbicularis oris is not orbicularis oculi).
+ */
+const MUSCLE_ALIASES: Record<string, string> = {
+  'flexor digiti minimi of hand': 'flexor digiti minimi brevis of hand',
+  bucinator: 'buccinator',
+  'levator palpebrae superioris': 'levator palpabrae superioris',
+}
+
 let muscleTable: Record<string, MuscleDetail> | null = null
 
 /** Keys the raw table by its normalised name, so lookups are shape-insensitive. */
@@ -88,7 +99,8 @@ export async function loadMuscleDetails(): Promise<Record<string, MuscleDetail>>
 }
 
 export function lookupMuscle(table: Record<string, MuscleDetail>, name: string): MuscleDetail | null {
-  const key = NORMALISE(name)
+  const raw = NORMALISE(name)
+  const key = MUSCLE_ALIASES[raw] ?? raw
   const direct = table[key] ?? table[key.replace(QUALIFIER, '')]
   if (direct) return direct
   // "Acromial part of deltoid muscle" and its relatives: strip any qualifier,
