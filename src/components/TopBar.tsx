@@ -48,13 +48,13 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
         <div className="flex h-16 flex-nowrap items-center gap-6 px-5 sm:px-8 lg:pe-[72px] lg:ps-[72px]">
           <span className="shrink-0 whitespace-nowrap text-[15px] font-semibold tracking-tight text-white">{t('appName')}</span>
           <nav className="hidden items-center gap-6 text-[15px] text-white/70 lg:flex">
-            <button type="button" onClick={() => onNavigate({ view: 'region', region: 'knee', tab: 'anatomy' })} className="min-h-11 py-3 hover:text-white">
+            <button type="button" onClick={() => onNavigate({ view: 'region', region: 'knee', tab: 'anatomy' })} className="min-h-[44px] py-3 hover:text-white">
               {t('tabAnatomy')}
             </button>
-            <button type="button" onClick={() => onNavigate({ view: 'sources' })} className="min-h-11 py-3 hover:text-white">
+            <button type="button" onClick={() => onNavigate({ view: 'sources' })} className="min-h-[44px] py-3 hover:text-white">
               {t('sourcesNav')}
             </button>
-            <button type="button" onClick={() => onNavigate({ view: 'case', caseId: 'case-neuro-stroke' })} className="min-h-11 py-3 hover:text-white">
+            <button type="button" onClick={() => onNavigate({ view: 'case', caseId: 'case-neuro-stroke' })} className="min-h-[44px] py-3 hover:text-white">
               {t('caseBank')}
             </button>
           </nav>
@@ -66,8 +66,8 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
                 onClick={() => setLang(code)}
                 className={
                   lang === code
-                    ? 'min-h-11 rounded-md bg-white px-3 py-2 font-semibold text-[#0a0b0d]'
-                    : 'min-h-11 rounded-md px-3 py-2 text-white/70 hover:text-white'
+                    ? 'min-h-[44px] rounded-md bg-white px-3 py-2 font-semibold text-[#0a0b0d]'
+                    : 'min-h-[44px] rounded-md px-3 py-2 text-white/70 hover:text-white'
                 }
               >
                 {code.toUpperCase()}
@@ -90,8 +90,8 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
                   onClick={() => setLang(code)}
                   className={
                     lang === code
-                      ? 'min-h-11 rounded-md bg-white px-3 py-2 font-semibold text-[#0a0b0d]'
-                      : 'min-h-11 rounded-md px-3 py-2 text-white/70 hover:text-white'
+                      ? 'min-h-[44px] rounded-md bg-white px-3 py-2 font-semibold text-[#0a0b0d]'
+                      : 'min-h-[44px] rounded-md px-3 py-2 text-white/70 hover:text-white'
                   }
                 >
                   {code.toUpperCase()}
@@ -164,7 +164,7 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
               type="button"
               onClick={() => setLang('en')}
               className={cx(
-                'min-h-11 rounded-full px-3 text-[12px] font-semibold transition-colors',
+                'min-h-[44px] rounded-full px-3 text-[12px] font-semibold transition-colors',
                 lang === 'en' ? 'bg-accent text-accentink' : 'text-muted',
               )}
               aria-pressed={lang === 'en'}
@@ -176,7 +176,7 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
               onClick={() => setLang('ar')}
               title={t('termLockLabel')}
               className={cx(
-                'min-h-11 rounded-full px-3 text-[12px] font-semibold transition-colors',
+                'min-h-[44px] rounded-full px-3 text-[12px] font-semibold transition-colors',
                 lang === 'ar' ? 'bg-accent text-accentink' : 'text-muted',
               )}
               aria-pressed={lang === 'ar'}

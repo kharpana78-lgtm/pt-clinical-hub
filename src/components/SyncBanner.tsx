@@ -62,7 +62,7 @@ export function SyncBanner() {
         ) : null}
         <div className="ms-auto flex items-center gap-1.5">
           {status.configured && status.hasCode ? (
-            <SecondaryButton className="!min-h-11 text-[11px]" disabled={busy} onClick={runSync}>
+            <SecondaryButton className="!min-h-[44px] text-[11px]" disabled={busy} onClick={runSync}>
               {busy ? t('syncing') : t('syncNow')}
             </SecondaryButton>
           ) : null}
@@ -79,7 +79,7 @@ export function SyncBanner() {
             <div className="flex flex-wrap items-center gap-2">
               <code className="rounded-lg border border-line bg-surface px-2 py-1 font-mono text-[12px] tracking-wider text-ink">{code}</code>
               <SecondaryButton
-                className="!min-h-11 text-[11px]"
+                className="!min-h-[44px] text-[11px]"
                 onClick={async () => {
                   try {
                     await navigator.clipboard.writeText(code)
@@ -94,7 +94,7 @@ export function SyncBanner() {
             </div>
           ) : (
             <PrimaryButton
-              className="!min-h-11 text-[11px]"
+              className="!min-h-[44px] text-[11px]"
               onClick={async () => {
                 setCode(await ensureSyncCode())
                 setStatus(await readStatus())
@@ -111,7 +111,7 @@ export function SyncBanner() {
               onChange={(event) => setDraft(event.target.value)}
             />
             <SecondaryButton
-              className="!min-h-11 text-[11px]"
+              className="!min-h-[44px] text-[11px]"
               disabled={!draft.trim()}
               onClick={async () => {
                 setCode(await setSyncCode(draft))
