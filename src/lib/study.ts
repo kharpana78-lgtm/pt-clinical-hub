@@ -162,7 +162,7 @@ export function chunkSectionText(text: string, maxChars = CHUNK_CHARS): string[]
 export function estimateWork(section: PdfSection, parts: StudyPart[] = ALL_STUDY_PARTS): { chunks: number; groups: number; tasks: number } {
   const chunks = Math.max(1, chunkSectionText(section.text).length)
   const wanted = parts.length ? parts : ALL_STUDY_PARTS
-  const groups = Math.max(1, Math.ceil(wanted.length / 2))
+  const groups = Math.max(1, Math.ceil(wanted.length / 3))
   return { chunks, groups, tasks: chunks * groups }
 }
 
@@ -460,8 +460,11 @@ export async function studySection(
   // rather than one long JSON object: a single big answer is what a slow model
   // spends minutes on and then cuts off mid-object, and a truncated pack is
   // worse than four small ones. mergeStudies joins the groups.
+  // Three parts per request, not two. The nine parts are the fixed cost of every
+  // chunk, so pairing them made a 46-section deck cost 460 requests; three at a
+  // time cuts that by 40% and changes nothing else about the pack.
   const GROUPS: StudyPart[][] = []
-  for (let index = 0; index < wanted.length; index += 2) GROUPS.push(wanted.slice(index, index + 2))
+  for (let index = 0; index < wanted.length; index += 3) GROUPS.push(wanted.slice(index, index + 3))
   const tasks = chunks.flatMap((text, chunkIndex) =>
     GROUPS.map((group) => ({ text, chunkIndex, group })),
   )
@@ -493,7 +496,7 @@ export async function studySection(
     // The output cap is the ask, and the ask is what makes a request slow: the
     // same model answered a summary in 1,228 tokens and 19 seconds where a
     // 6,000-token multi-part answer took 143. Only the questions need the room.
-    let budget = task.group.includes('questions') ? 6000 : 2500
+    let budget = task.group.includes('questions') ? 6000 : 3000
     let prompt = messages[1].content
     for (;;) {
       try {
@@ -552,7 +555,7 @@ export async function studySection(
   // endpoint rate-limits per model, so a burst of ten is what would draw a 429
   // rather than the ten calls themselves. Three shortens a ten-part section from
   // five waves to four, and from eight waves to three when the chunks double it.
-  const MAX_PARALLEL = 3
+  const MAX_PARALLEL = 5
   let next = 0
   const workers = Array.from({ length: Math.min(MAX_PARALLEL, tasks.length) }, async () => {
     for (;;) {

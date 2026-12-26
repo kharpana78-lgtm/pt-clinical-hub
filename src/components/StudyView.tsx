@@ -224,10 +224,21 @@ export function StudyView() {
     // Only what he asked for: the section he is reading, or the ones he ticked.
     // Generating a whole deck in one press is what made a lecture cost hundreds
     // of requests, so the default target is one section.
-    const targets = chosen.length ? chosen : lecture.sections.filter((section) => section.id === openSection)
+    let targets = chosen.length ? chosen : lecture.sections.filter((section) => section.id === openSection)
     if (!targets.length) {
       setError(t('studyNoSection'))
       return
+    }
+    // A whole 121-page deck is ~276 requests and more than half the day's
+    // allowance. That is allowed, but never without being asked in a sentence that
+    // carries the number.
+    const planned = targets.reduce((sum, section) => sum + estimateWork(section, parts).tasks, 0)
+    if (planned > 150 && targets.length > 1) {
+      const message =
+        lang === 'ar'
+          ? `ده هيستهلك حوالي ${planned} طلب، وهو أكتر من نص حصة اليوم. تحب تولّد الجزء المفتوح بس (${estimateWork(targets[0], parts).tasks} طلب)؟`
+          : `This will spend about ${planned} requests, more than half the daily allowance. Generate only the open section instead (${estimateWork(targets[0], parts).tasks} requests)?`
+      if (window.confirm(message)) targets = targets.slice(0, 1)
     }
     const failed: string[] = []
     let current = lecture
