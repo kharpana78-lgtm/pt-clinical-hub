@@ -81,6 +81,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
     setSide: (side: 'both' | 'left' | 'right') => void
     reset: () => void
     isolate: (id: string, layer?: Layer) => Promise<number>
+    probe: (id: string) => Array<Record<string, unknown>>
     clearIsolation: () => void
     preset: (site: string) => number
     debug: () => Record<string, unknown>
@@ -616,6 +617,29 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             controls.maxDistance = radius * 12
             controls.update()
             return counted
+          },
+          probe: (id) => {
+            const out: Array<Record<string, unknown>> = []
+            for (const item of LAYERS) {
+              groups[item.id].traverse((child) => {
+                const mesh = child as import('three').Mesh
+                if (!mesh.isMesh || !mesh.geometry) return
+                const info = structureOf.get(mesh)
+                if (info?.id !== id) return
+                if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
+                const bb = mesh.geometry.boundingBox
+                const wp = mesh.getWorldPosition(new THREE.Vector3())
+                const boxCentre = bb ? bb.getCenter(new THREE.Vector3()).applyMatrix4(mesh.matrixWorld) : null
+                out.push({
+                  name: mesh.name,
+                  visible: mesh.visible,
+                  skinned: (mesh as unknown as { isSkinnedMesh?: boolean }).isSkinnedMesh === true,
+                  world: wp.toArray().map((v) => Number(v.toFixed(2))),
+                  boxCentre: boxCentre ? boxCentre.toArray().map((v) => Number(v.toFixed(2))) : null,
+                })
+              })
+            }
+            return out
           },
           debug: () => {
             const groupsInfo: Record<string, number> = {}
