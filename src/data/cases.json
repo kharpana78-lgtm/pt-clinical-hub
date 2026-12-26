@@ -511,37 +511,37 @@
             {
               "id": "b",
               "text": {
-                "en": "Rotator cuff tendinopathy",
-                "ar": "التهاب وتر الكفة المدورة"
+                "en": "Hip osteoarthritis referring to the knee",
+                "ar": "خشونة الورك المحيلة إلى الركبة"
               },
               "correct": false,
               "evidence": {
-                "en": "A shoulder diagnosis.",
-                "ar": "تشخيص في الكتف."
+                "en": "Hip pain refers to the groin and anterior thigh and reproduces on rotation, not to the medial knee line.",
+                "ar": "ألم الورك يُحال إلى الأربية وأمام الفخذ ويتكرر بالتدوير، لا إلى خط المفصل الإنسي."
               }
             },
             {
               "id": "c",
               "text": {
-                "en": "Carpal tunnel syndrome",
-                "ar": "متلازمة النفق الرسغي"
+                "en": "Lumbar radiculopathy at L3 or L4",
+                "ar": "اعتلال جذر L3 أو L4"
               },
               "correct": false,
               "evidence": {
-                "en": "A hand nerve problem.",
-                "ar": "مشكلة عصب في اليد."
+                "en": "A root gives dermatomal pain, weakness and a positive tension sign, not isolated joint-line tenderness.",
+                "ar": "الجذر يعطي ألماً بتوزيع Dermatomal وضعفاً وعلامة شد، لا إيلاماً موضعياً على خط المفصل."
               }
             },
             {
               "id": "d",
               "text": {
-                "en": "Achilles tendinopathy",
-                "ar": "التهاب وتر أخيل"
+                "en": "Patellofemoral pain syndrome",
+                "ar": "ألم المفصل الرضفي الفخذي"
               },
               "correct": false,
               "evidence": {
-                "en": "Pain at the heel, not the knee.",
-                "ar": "ألم في الكعب لا في الركبة."
+                "en": "Patellofemoral pain is anterior, on stairs and squatting, and the joint line is not tender.",
+                "ar": "ألم المفصل الرضفي الفخذي أمامي ومع السلالم والقرفصاء ولا إيلام على خط المفصل."
               }
             }
           ]
@@ -550,56 +550,56 @@
           "id": "k5",
           "kind": "plan",
           "prompt": {
-            "en": "What does the evidence support as first-line management?",
-            "ar": "ما الذي تدعمه الأدلة كتدبير أولي؟"
+            "en": "At the six-week review, which measure tells you the programme is working?",
+            "ar": "في مراجعة الأسبوع السادس، أي قياس يخبرك أن البرنامج يعمل؟"
           },
           "options": [
             {
               "id": "a",
               "text": {
-                "en": "Exercise and weight management, with imaging only if the picture changes",
-                "ar": "التمرين وإدارة الوزن، والتصوير فقط إذا تغيرت الصورة"
+                "en": "Walking distance and the thirty-second chair stand, repeated the same way",
+                "ar": "مسافة المشي واختبار الوقوف من الكرسي 30 ثانية، ويعادان بالطريقة نفسها"
               },
               "correct": true,
               "evidence": {
-                "en": "Exercise and weight are the interventions with the best evidence in knee osteoarthritis, and imaging does not change the first-line plan.",
-                "ar": "التمرين والوزن هما التدخلان الأفضل دليلاً في خشونة الركبة، والتصوير لا يغيّر الخطة الأولية."
+                "en": "Function measured the same way twice is what shows change, and both tests are feasible in a clinic.",
+                "ar": "الوظيفة المقاسة بالطريقة نفسها مرتين هي ما يظهر التغير، والاختباران قابلان للتطبيق في العيادة."
               }
             },
             {
               "id": "b",
               "text": {
-                "en": "Arthroscopy to wash the joint",
-                "ar": "منظار لغسل المفصل"
+                "en": "The size of the effusion on ultrasound",
+                "ar": "حجم الانصباب بالموجات فوق الصوتية"
               },
               "correct": false,
               "evidence": {
-                "en": "Arthroscopic lavage has not shown benefit over sham in osteoarthritis.",
-                "ar": "غسل المفصل بالمنظار لم يُظهر فائدة على الإجراء الوهمي في الخشونة."
+                "en": "Effusion does not track function in osteoarthritis.",
+                "ar": "الانصباب لا يتبع الوظيفة في الخشونة."
               }
             },
             {
               "id": "c",
               "text": {
-                "en": "Rest until the pain is gone",
-                "ar": "راحة حتى زوال الألم"
+                "en": "Whether she can touch her toes",
+                "ar": "هل تستطيع لمس أصابع قدميها"
               },
               "correct": false,
               "evidence": {
-                "en": "Rest reduces strength and increases stiffness.",
-                "ar": "الراحة تقلل القوة وتزيد التيبس."
+                "en": "Toe touching is not the limitation she came with.",
+                "ar": "لمس الأصابع ليس المحدودية التي جاءت بها."
               }
             },
             {
               "id": "d",
               "text": {
-                "en": "Immediate referral for replacement",
-                "ar": "إحالة فورية لتبديل المفصل"
+                "en": "A repeat radiograph to see the joint space",
+                "ar": "صورة شعاعية متكررة لرؤية المسافة المفصلية"
               },
               "correct": false,
               "evidence": {
-                "en": "Replacement follows a trial of exercise unless the disability is severe.",
-                "ar": "التبديل يأتي بعد تجربة التمرين إلا إذا كان العجز شديداً."
+                "en": "Radiographic change does not follow symptoms over six weeks.",
+                "ar": "تغير الصورة لا يتبع الأعراض في ستة أسابيع."
               }
             }
           ]
@@ -614,7 +614,7 @@
       },
       "summary": {
         "en": "A 22-year-old footballer planted his right foot to change direction, felt a pop and was on the ground within seconds. The knee swelled within three hours. Three days later he walks with a limp and says the knee \"gives\" when he turns.",
-        "ar": "لاعب كرة قدم 22 عامًا غرز قدمه اليمنى وهو يغيّر اتجاهه، وأحس بـ pop ووقع على الأرض في ثوانٍ. ورمت الركبة في أقل من ثلاث ساعات. وبعد ثلاثة أيام يمشي بعرج ويقول إن الركبة \"تخونه\" عند اللف."
+        "ar": "لاعب كرة قدم عمره 22 عاماً قلب قدمه اليمنى وهو يغيّر اتجاهه، وأحس بفرقعة (pop) ووقع على الأرض في ثوانٍ. تورمت الركبة في أقل من ثلاث ساعات. وبعد ثلاثة أيام يمشي بعرج ويقول إن الركبة تخونه عند اللف."
       },
       "steps": [
         {
@@ -622,38 +622,38 @@
           "kind": "history",
           "prompt": {
             "en": "Which history detail raises suspicion of an ACL rupture rather than a meniscal tear?",
-            "ar": "أي تفصيلة في التاريخ المرضي ترفع الشك في ACL rupture أكثر من Meniscal tear؟"
+            "ar": "أي تفصيلة في التاريخ المرضي ترفع الشك في تمزق الرباط الصليبي الأمامي أكثر من تمزق هلالي؟"
           },
           "options": [
             {
               "id": "a",
               "text": {
                 "en": "A pop at the moment of injury, swelling within a few hours, and giving way when turning",
-                "ar": "سماع pop وقت الإصابة، ورم في خلال ساعات، وخيانة الركبة عند اللف"
+                "ar": "سماع فرقعة وقت الإصابة، وتورم في خلال ساعات، وخيانة الركبة عند اللف"
               },
               "correct": true,
               "evidence": {
                 "en": "A pop with a fast haemarthrosis and pivot instability is the classic acute ACL picture. The swelling is blood inside the joint, which fills quickly; a meniscal tear usually swells slowly over a day or more.",
-                "ar": "الـ pop مع haemarthrosis سريع وعدم ثبات عند اللف هو الصورة الكلاسيكية للـ acute ACL. الورم دم داخل المفصل ويتجمع بسرعة؛ والـ meniscal tear عادةً يتورم ببطء على مدار يوم أو أكثر."
+                "ar": "الفرقعة مع انصباب دموي سريع وعدم ثبات عند اللف هي الصورة الكلاسيكية للتمزق الحاد للرباط الصليبي الأمامي. الورم دم داخل المفصل يتجمع بسرعة، أما التمزق الهلالي فيتورم عادة ببطء."
               }
             },
             {
               "id": "b",
               "text": {
                 "en": "Swelling that appeared the next morning",
-                "ar": "ورم ظهر تاني يوم الصبح"
+                "ar": "تورم ظهر في صباح اليوم التالي"
               },
               "correct": false,
               "evidence": {
                 "en": "Slow swelling suggests a reactive effusion, more in keeping with meniscal or chondral irritation than an acute haemarthrosis.",
-                "ar": "الورم البطيء يوحي بـ reactive effusion، أقرب لتهيج meniscal أو chondral من haemarthrosis حاد."
+                "ar": "الورم البطيء يوحي بانصباب تفاعلي، وهو أقرب إلى تهيّج هلالي أو غضروفي من الانصباب الدموي الحاد."
               }
             },
             {
               "id": "c",
               "text": {
                 "en": "Pain exactly on the joint line with true locking",
-                "ar": "ألم بالظبط على خط المفصل مع locking حقيقي"
+                "ar": "ألم محدد على خط المفصل مع إقفال حقيقي"
               },
               "correct": false,
               "evidence": {
@@ -665,12 +665,12 @@
               "id": "d",
               "text": {
                 "en": "Pain only at the end of full flexion",
-                "ar": "ألم فقط في آخر الثني الكامل"
+                "ar": "ألم في آخر الثني الكامل فقط"
               },
               "correct": false,
               "evidence": {
                 "en": "End-range pain is non-specific and appears in patellofemoral pain, fat-pad irritation and meniscal tears alike.",
-                "ar": "ألم آخر المدى غير نوعي ويظهر في patellofemoral pain و fat-pad irritation و meniscal tears بالدرجة نفسها."
+                "ar": "ألم آخر المدى غير نوعي ويظهر في ألم المفصل الرضفي الفخذي وتهيّج الوسادة الدهنية والتمزقات الهلالية بالدرجة نفسها."
               }
             }
           ]
@@ -680,55 +680,55 @@
           "kind": "tests",
           "prompt": {
             "en": "Which clinical test gives you the most information in this first visit?",
-            "ar": "أي اختبار في العيادة يعطيك أكبر معلومة في أول زيارة؟"
+            "ar": "أي اختبار في العيادة يعطي أكبر معلومة في الزيارة الأولى؟"
           },
           "options": [
             {
               "id": "a",
               "text": {
                 "en": "Lachman test at about 20-30 degrees of flexion",
-                "ar": "Lachman test عند 20-30 درجة ثني"
+                "ar": "اختبار Lachman عند 20-30 درجة ثني"
               },
               "correct": true,
               "evidence": {
                 "en": "Lachman is the most sensitive test for an anterior cruciate ligament rupture and stays reliable in the acutely swollen, guarded knee, because the hamstrings cannot hold the tibia at that angle.",
-                "ar": "اختبار Lachman هو الأكثر حساسية لتمزق الرباط الصليبي الأمامي ويبقى موثوقًا في الركبة الحادة المتورمة المتحفظة، لأن المأبضية لا تستطيع تثبيت الظنبوب في هذه الزاوية."
+                "ar": "اختبار Lachman هو الأكثر حساسية لتمزق الرباط الصليبي الأمامي ويبقى موثوقاً في الركبة الحادة المتورمة المتحفظة، لأن المأبضية لا تستطيع تثبيت الظنبوب في هذه الزاوية."
               }
             },
             {
               "id": "b",
               "text": {
                 "en": "Anterior drawer at 90 degrees of flexion",
-                "ar": "Anterior drawer عند 90 درجة ثني"
+                "ar": "اختبار السحب الأمامي عند 90 درجة ثني"
               },
               "correct": false,
               "evidence": {
                 "en": "It tests the same ligament but hamstring guarding and the effusion make it less reliable in the acute knee.",
-                "ar": "يختبر نفس الرباط، لكن الـ hamstring guarding والـ effusion يقللان دقته في الركبة الحادة."
+                "ar": "يختبر الرباط نفسه، لكن تحفظ المأبضية والانصباب يقللان دقته في الركبة الحادة."
               }
             },
             {
               "id": "c",
               "text": {
                 "en": "Pivot shift test in the first week",
-                "ar": "Pivot shift test في أول أسبوع"
+                "ar": "اختبار Pivot shift في الأسبوع الأول"
               },
               "correct": false,
               "evidence": {
                 "en": "Pivot shift is highly specific but painful and hard to elicit while the knee is swollen and the patient is guarding. It is more useful once swelling settles or under anaesthesia.",
-                "ar": "الـ Pivot shift عالي الـ specificity لكنه مؤلم وصعب استثارته والركبة متورمة والمريض متحفظ. أنفع بعد ما الورم يهدى أو تحت التخدير."
+                "ar": "اختبار Pivot shift عالي النوعية لكنه مؤلم ويصعب استثارته والركبة متورمة والمريض متحفظ. يكون أنفع بعد هدوء الورم أو تحت التخدير."
               }
             },
             {
               "id": "d",
               "text": {
                 "en": "McMurray test as the only test",
-                "ar": "McMurray test كاختبار وحيد"
+                "ar": "اختبار McMurray كاختبار وحيد"
               },
               "correct": false,
               "evidence": {
                 "en": "McMurray looks for a meniscal tear and says nothing about the ligament, which is the question here.",
-                "ar": "اختبار McMurray يبحث عن تمزق هلالي ولا يقول شيئًا عن الرباط، وهو السؤال الأساسي هنا."
+                "ar": "اختبار McMurray يبحث عن تمزق هلالي ولا يقول شيئاً عن الرباط، وهو السؤال الأساسي هنا."
               }
             }
           ]
@@ -745,19 +745,19 @@
               "id": "a",
               "text": {
                 "en": "The lateral meniscus",
-                "ar": "الـ Lateral meniscus"
+                "ar": "الهلالي الوحشي"
               },
               "correct": true,
               "evidence": {
                 "en": "In acute anterior cruciate ligament ruptures the lateral meniscus is the usual companion; the medial meniscus becomes the common one later, in the chronically unstable knee.",
-                "ar": "في التمزقات الحادة للرباط الصليبي الأمامي يكون الهلالي الوحشي هو الرفيق المعتاد، ويصبح الهلالي الإنسي الأشيع لاحقًا في الركبة المزمنة غير المستقرة."
+                "ar": "في التمزقات الحادة للرباط الصليبي الأمامي يكون الهلالي الوحشي هو الرفيق المعتاد، ويصبح الهلالي الإنسي الأشيع لاحقاً في الركبة المزمنة غير المستقرة."
               }
             },
             {
               "id": "b",
               "text": {
                 "en": "The medial meniscus, always",
-                "ar": "الـ Medial meniscus دايماً"
+                "ar": "الهلالي الإنسي في كل الحالات"
               },
               "correct": false,
               "evidence": {
@@ -769,19 +769,19 @@
               "id": "c",
               "text": {
                 "en": "The patellar tendon",
-                "ar": "الـ Patellar tendon"
+                "ar": "وتر الرضفة"
               },
               "correct": false,
               "evidence": {
                 "en": "Patellar tendon rupture follows a different mechanism: a strong quadriceps contraction against a loaded, flexed knee, with a high patella and inability to straight-leg raise.",
-                "ar": "تمزق الـ patellar tendon ميكانيزم مختلف: انقباض quadriceps قوي على ركبة مثنية ومحمّلة، مع patella عالية وعدم قدرة على رفع الساق المستقيم."
+                "ar": "تمزق وتر الرضفة ميكانيزم مختلف: انقباض قوي للعضلة الرباعية على ركبة مثنية ومحمّلة، مع رضفة عالية وعدم القدرة على رفع الساق المستقيمة."
               }
             },
             {
               "id": "d",
               "text": {
                 "en": "The posterior cruciate ligament",
-                "ar": "الـ Posterior cruciate ligament"
+                "ar": "الرباط الصليبي الخلفي"
               },
               "correct": false,
               "evidence": {
@@ -803,7 +803,7 @@
               "id": "a",
               "text": {
                 "en": "Plain radiographs now to exclude a fracture, then MRI to confirm the ligament and look for meniscal and chondral damage",
-                "ar": "أشعة عادية الآن لاستبعاد الكسر، ثم MRI لتأكيد الرباط والبحث عن إصابة meniscal و chondral"
+                "ar": "أشعة عادية الآن لاستبعاد الكسر، ثم رنين مغناطيسي لتأكيد الرباط والبحث عن إصابة هلالية أو غضروفية"
               },
               "correct": true,
               "evidence": {
@@ -815,19 +815,19 @@
               "id": "b",
               "text": {
                 "en": "MRI in the emergency department on day one",
-                "ar": "MRI في الطوارئ في أول يوم"
+                "ar": "رنين مغناطيسي في الطوارئ في اليوم الأول"
               },
               "correct": false,
               "evidence": {
                 "en": "An MRI in the first days is readable but the haemarthrosis and pain make the examination difficult, and it delays nothing that cannot wait for a clinic appointment.",
-                "ar": "الـ MRI في أول أيام يكون مقروءًا، لكن الـ haemarthrosis والألم يصعّبان الفحص، ولا يوفر وقتًا في أمر مستعجل."
+                "ar": "الرنين في الأيام الأولى يكون مقروءاً، لكن الانصباب الدموي والألم يصعّبان الفحص، ولا يوفر وقتاً في أمر غير مستعجل."
               }
             },
             {
               "id": "c",
               "text": {
                 "en": "Ultrasound of the knee",
-                "ar": "Ultrasound على الركبة"
+                "ar": "موجات فوق صوتية على الركبة"
               },
               "correct": false,
               "evidence": {
@@ -844,7 +844,7 @@
               "correct": false,
               "evidence": {
                 "en": "Rehabilitation planning, the meniscal question and the athlete's own decisions all need the diagnosis confirmed first.",
-                "ar": "خطة الـ rehabilitation وسؤال الـ meniscus وقرار اللاعب نفسه كلهم محتاجين تشخيص مؤكد الأول."
+                "ar": "خطة التأهيل وسؤال الهلالي وقرار اللاعب نفسه كلها تحتاج تشخيصاً مؤكداً أولاً."
               }
             }
           ]
@@ -854,55 +854,55 @@
           "kind": "rehab",
           "prompt": {
             "en": "What is the first target of rehabilitation in the first two weeks?",
-            "ar": "ما أول هدف في الـ rehabilitation في أول أسبوعين؟"
+            "ar": "ما أول هدف في التأهيل في الأسبوعين الأولين؟"
           },
           "options": [
             {
               "id": "a",
               "text": {
                 "en": "Control the effusion and get full passive extension with a quadriceps that fires",
-                "ar": "السيطرة على الـ effusion والوصول إلى بسط سلبي كامل مع عمل الـ quadriceps"
+                "ar": "السيطرة على الانصباب والوصول إلى بسط سلبي كامل مع تفعيل العضلة الرباعية"
               },
               "correct": true,
               "evidence": {
                 "en": "Effusion inhibits the quadriceps, and lost extension is the deficit that is hardest to win back later. Both come before strength and before any running.",
-                "ar": "الـ effusion يثبّط الـ quadriceps، وفقدان البسط هو النقص الأصعب في استرجاعه لاحقًا. والاثنان قبل القوة وقبل أي جري."
+                "ar": "الانصباب يثبّط العضلة الرباعية، وفقدان البسط هو النقص الأصعب في استرجاعه لاحقاً. والاثنان قبل القوة وقبل أي جري."
               }
             },
             {
               "id": "b",
               "text": {
                 "en": "Cutting and agility drills as soon as pain allows",
-                "ar": "تدريبات الـ cutting والـ agility أول ما الألم يسمح"
+                "ar": "تدريبات تغيير الاتجاه والرشاقة بمجرد سماح الألم"
               },
               "correct": false,
               "evidence": {
                 "en": "Plyometric and cutting work needs a quiet knee, full extension and near-symmetrical quadriceps strength first.",
-                "ar": "شغل الـ plyometric والـ cutting محتاج ركبة هادية وبسط كامل وقوة quadriceps شبه متساوية الأول."
+                "ar": "العمل البليومتري وتغيير الاتجاه يحتاج ركبة هادئة وبسطاً كاملاً وقوة رباعية شبه متساوية أولاً."
               }
             },
             {
               "id": "c",
               "text": {
                 "en": "Heavy open-chain resisted extension from 90 degrees in week one",
-                "ar": "Open-chain resisted extension تقيل من 90 درجة في الأسبوع الأول"
+                "ar": "تمديد مقاوم مفتوح السلسلة بثقل من 90 درجة في الأسبوع الأول"
               },
               "correct": false,
               "evidence": {
                 "en": "Heavy open-chain work from deep flexion loads the graft and the patellofemoral joint early; it is introduced later and in a controlled range.",
-                "ar": "الشغل الـ open-chain التقيل من ثني عميق يحمّل الـ graft والـ patellofemoral joint مبكرًا؛ يُؤجل ويبدأ بمدى محدد."
+                "ar": "العمل المفتوح السلسلة بثقل من ثني عميق يحمّل الطعم والمفصل الرضفي الفخذي مبكراً، ويُؤجل ويُبدأ بمدى محدد."
               }
             },
             {
               "id": "d",
               "text": {
                 "en": "Return to play when the knee is pain-free",
-                "ar": "العودة للملعب عندما تصبح الركبة بدون ألم"
+                "ar": "العودة للملعب عندما تصبح الركبة بلا ألم"
               },
               "correct": false,
               "evidence": {
                 "en": "Being pain-free is not a criterion. Return needs full range, symmetrical strength, symmetrical hop tests and a psychological readiness screen, and it is usually nine months or more after reconstruction.",
-                "ar": "خلوّها من الألم ليس معيارًا. العودة تحتاج مدى كاملًا وتماثل قوة وتماثل اختبارات القفز وفحص الجاهزية النفسية، وغالبًا بعد تسعة أشهر أو أكثر من إعادة البناء."
+                "ar": "خلوّها من الألم ليس معياراً. العودة تحتاج مدى كاملًا وتماثل قوة وتماثل اختبارات القفز وفحص الجاهزية النفسية، وغالباً بعد تسعة أشهر أو أكثر من إعادة البناء."
               }
             }
           ]
@@ -912,8 +912,8 @@
     {
       "id": "case-neuro-stroke",
       "title": {
-        "en": "Case 1: Right hemiplegia on day three",
-        "ar": "الحالة 1: شلل نصفي أيمن في اليوم الثالث"
+        "en": "Case 4: Right hemiplegia on day three",
+        "ar": "الحالة 4: شلل نصفي أيمن في اليوم الثالث"
       },
       "summary": {
         "en": "A 62-year-old man with left middle cerebral artery stroke, day three. He sits with the right arm hanging and complains of shoulder pain when the nurse moves him.",
@@ -1191,8 +1191,8 @@
     {
       "id": "case-neuro-parkinson",
       "title": {
-        "en": "Case 2: Freezing at the doorway",
-        "ar": "الحالة 2: تجمّد عند الباب"
+        "en": "Case 5: Freezing at the doorway",
+        "ar": "الحالة 5: تجمّد عند الباب"
       },
       "summary": {
         "en": "A 71-year-old with Parkinson's freezes in doorways and has fallen twice in the last month, both times while turning.",
@@ -1307,44 +1307,44 @@
               },
               "correct": true,
               "evidence": {
-                "en": "Blood pressure drops on standing and dopaminergic medication cause falls that look like freezing but need a different fix.",
-                "ar": "هبوط الضغط عند الوقوف وأدوية الدوبامين تسبب سقوطاً يشبه التجمد لكنه يحتاج حلاً مختلفاً."
+                "en": "Blood pressure drops on standing and dopaminergic medication both cause falls that look like freezing but need a different fix.",
+                "ar": "هبوط الضغط عند الوقوف وأدوية الدوبامين تسببان سقوطاً يشبه التجمد لكنه يحتاج حلاً مختلفاً."
               }
             },
             {
               "id": "b",
               "text": {
-                "en": "A meniscal tear",
-                "ar": "تمزق هلالي"
+                "en": "Cervical spondylotic myelopathy",
+                "ar": "اعتلال نخاعي عنقي ضاغط"
               },
               "correct": false,
               "evidence": {
-                "en": "A knee injury does not explain freezing in doorways.",
-                "ar": "إصابة الركبة لا تفسر التجمد عند الأبواب."
+                "en": "Myelopathy gives a stiff, broad-based gait with brisk reflexes and hand clumsiness, which is not his picture.",
+                "ar": "الاعتلال النخاعي يعطي مشية متيبسة واسعة مع منعكسات سريعة وضعف مهارة اليد، وهي ليست صورته."
               }
             },
             {
               "id": "c",
               "text": {
-                "en": "Carpal tunnel syndrome",
-                "ar": "متلازمة النفق الرسغي"
+                "en": "Normal pressure hydrocephalus",
+                "ar": "استسقاء دماغي طبيعي الضغط"
               },
               "correct": false,
               "evidence": {
-                "en": "A hand nerve problem unrelated to gait.",
-                "ar": "مشكلة عصب في اليد لا علاقة لها بالمشية."
+                "en": "The triad is gait apraxia, incontinence and cognitive decline; he has none of the last two.",
+                "ar": "الثلاثي هو تعذر الأداء المشي وسلس البول وتدهور معرفي، وليس لديه الآخران."
               }
             },
             {
               "id": "d",
               "text": {
-                "en": "Plantar fasciitis",
-                "ar": "التهاب اللفافة الأخمصية"
+                "en": "Peripheral neuropathy of the feet",
+                "ar": "اعتلال أعصاب محيطي في القدمين"
               },
               "correct": false,
               "evidence": {
-                "en": "Heel pain is not a cause of sudden freezing.",
-                "ar": "ألم الكعب ليس سبباً للتجمد المفاجئ."
+                "en": "Neuropathy reduces sensation and ankle reflexes, which would show on examination.",
+                "ar": "الاعتلال يقلل الحس ومنعكسات الكاحل، ويظهر في الفحص."
               }
             }
           ]
@@ -1353,56 +1353,56 @@
           "id": "s4",
           "kind": "plan",
           "prompt": {
-            "en": "Which cue is most likely to break the freeze at the doorway?",
-            "ar": "أي إشارة أكثر احتمالاً لكسر التجمد عند الباب؟"
+            "en": "Before changing his programme, which medication question matters?",
+            "ar": "قبل تغيير برنامجه، أي سؤال دوائي يهم؟"
           },
           "options": [
             {
               "id": "a",
               "text": {
-                "en": "An external rhythmic cue such as counting or a laser line to step over",
-                "ar": "إشارة إيقاعية خارجية كالعدّ أو خط ليزر يتجاوزه"
+                "en": "When he takes his levodopa and whether he has on-off periods",
+                "ar": "متى يتناول الليفودوبا وهل لديه فترات تشغيل وإيقاف"
               },
               "correct": true,
               "evidence": {
-                "en": "Freezing is a failure of internally generated movement, and an external rhythm bypasses it.",
-                "ar": "التجمد فشل في توليد الحركة داخلياً، والإيقاع الخارجي يتجاوزه."
+                "en": "Exercise in an off period is a different task, and the timing of the dose explains falls that cluster at certain hours.",
+                "ar": "التمرين في فترة الإيقاف مهمة مختلفة، وتوقيت الجرعة يفسر سقوطاً يتجمع في ساعات معينة."
               }
             },
             {
               "id": "b",
               "text": {
-                "en": "Telling him to try harder",
-                "ar": "أن تقول له حاول أكثر"
+                "en": "Whether he prefers tablets to capsules",
+                "ar": "هل يفضل الأقراص أم الكبسولات"
               },
               "correct": false,
               "evidence": {
-                "en": "Effort increases freezing; the problem is not motivation.",
-                "ar": "الجهد يزيد التجمد، والمشكلة ليست في الدافع."
+                "en": "The formulation matters less than the timing and the response.",
+                "ar": "الشكل الدوائي أقل أهمية من التوقيت والاستجابة."
               }
             },
             {
               "id": "c",
               "text": {
-                "en": "Widening the doorway",
-                "ar": "توسيع المدخل"
+                "en": "Whether his blood pressure is normal at rest",
+                "ar": "هل ضغطه طبيعي في الراحة"
               },
               "correct": false,
               "evidence": {
-                "en": "Narrow spaces are a trigger, but the useful change is the cue, not the building.",
-                "ar": "الأماكن الضيقة مسبب، لكن التغيير المفيد هو الإشارة لا المبنى."
+                "en": "Resting pressure is not the issue; the change on standing is.",
+                "ar": "الضغط في الراحة ليس المسألة، بل تغيره عند الوقوف."
               }
             },
             {
               "id": "d",
               "text": {
-                "en": "Practising the doorway repeatedly without a cue",
-                "ar": "تكرار التدريب على الباب دون إشارة"
+                "en": "Whether he has had the flu vaccine",
+                "ar": "هل أخذ لقاح الإنفلونزا"
               },
               "correct": false,
               "evidence": {
-                "en": "Practice without a strategy rehearses the freeze.",
-                "ar": "التدريب دون استراتيجية يعيد تمثيل التجمد."
+                "en": "Relevant to general health, not to the freezing programme.",
+                "ar": "يهم للصحة العامة لا لبرنامج التجمد."
               }
             }
           ]
@@ -1470,8 +1470,8 @@
     {
       "id": "case-neuro-sci",
       "title": {
-        "en": "Case 3: Headache and sweating at T6",
-        "ar": "الحالة 3: صداع وعرق عند T6"
+        "en": "Case 6: Headache and sweating at T6",
+        "ar": "الحالة 6: صداع وعرق عند T6"
       },
       "summary": {
         "en": "A man with a complete T6 injury becomes sweaty with a pounding headache during a transfer. Blood pressure is 178/104, his usual is 110/70.",
@@ -1482,44 +1482,56 @@
           "id": "s1",
           "kind": "redflag",
           "prompt": {
-            "en": "What is happening?",
-            "ar": "ما الذي يحدث؟"
+            "en": "What is this, and how urgent is it?",
+            "ar": "ما هذه الحالة، وما مدى إلحاحها؟"
           },
           "options": [
             {
               "id": "a",
               "text": {
-                "en": "Autonomic dysreflexia: sit him up and find the trigger",
-                "ar": "خلل المنعكسات اللاإرادي: أجلس المريض وابحث عن السبب"
+                "en": "Autonomic dysreflexia, a medical emergency in a cord injury above T6",
+                "ar": "عسر المقوية الذاتية، وهي حالة طارئة في إصابة النخاع فوق T6"
               },
               "correct": true,
               "evidence": {
-                "en": "Above T6 a noxious stimulus below the lesion causes vasoconstriction and a hypertensive crisis. Sitting up lowers pressure while the cause is found (bladder, bowel, skin, tight clothing).",
-                "ar": "فوق T6 يُحدث أي منبّه مؤلم تحت مستوى الإصابة انقباضًا وعائيًا وأزمة ارتفاع في ضغط الدم. والجلوس يخفض الضغط ريثما يُحدَّد السبب (مثانة، أمعاء، جلد، ملابس ضيقة)."
+                "en": "A pounding headache with a sudden rise in blood pressure in a T6 injury is dysreflexia until proven otherwise, and it can cause a stroke.",
+                "ar": "صداع نابض مع ارتفاع مفاجئ في الضغط عند إصابة T6 هو عسر مقوية حتى يُثبت غيره، وقد يسبب جلطة."
               }
             },
             {
               "id": "b",
               "text": {
-                "en": "A panic attack, reassure and continue",
-                "ar": "نوبة هلع: طمئنه وأكمل"
+                "en": "A migraine, because of the headache",
+                "ar": "شقيقة بسبب الصداع"
               },
               "correct": false,
               "evidence": {
-                "en": "Treating this as anxiety misses a hypertensive emergency.",
-                "ar": "التعامل معها كقلق يُضيّع أزمة ارتفاع ضغط حقيقية."
+                "en": "Migraine does not raise the blood pressure by seventy points in minutes.",
+                "ar": "الشقيقة لا ترفع الضغط سبعين نقطة في دقائق."
               }
             },
             {
               "id": "c",
               "text": {
-                "en": "Give a hot drink and rest",
-                "ar": "أعطه مشروبًا ساخنًا واسترح"
+                "en": "A panic attack during the transfer",
+                "ar": "نوبة هلع أثناء النقل"
               },
               "correct": false,
               "evidence": {
-                "en": "Heat and delay both worsen it.",
-                "ar": "الحرارة والتأخير يزيدان المشكلة."
+                "en": "Anxiety does not produce this pressure rise with sweating above the lesion.",
+                "ar": "القلق لا ينتج هذا الارتفاع مع التعرق فوق مستوى الإصابة."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Sepsis from a urinary infection",
+                "ar": "إنتان من عدوى بولية"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Infection causes fever and a slower picture, not a reflex rise in minutes.",
+                "ar": "العدوى تسبب حمى وصورة أبطأ لا ارتفاعاً انعكاسياً في دقائق."
               }
             }
           ]
@@ -1761,8 +1773,8 @@
     {
       "id": "case-neuro-footdrop",
       "title": {
-        "en": "Case 4: The foot that slaps the floor",
-        "ar": "الحالة 4: القدم التي تصفع الأرض"
+        "en": "Case 7: The foot that slaps the floor",
+        "ar": "الحالة 7: القدم التي تصفع الأرض"
       },
       "summary": {
         "en": "Three weeks after a knee operation a patient drags the right foot. He cannot dorsiflex or evert it, and the top of the foot is numb.",
@@ -1877,44 +1889,44 @@
               },
               "correct": true,
               "evidence": {
-                "en": "An L5 root gives weakness of dorsiflexion and eversion too, but with back pain and a positive root tension sign, and it spares sensation over the dorsum of the foot in a different pattern.",
-                "ar": "جذر L5 يعطي ضعفاً في بسط الظهر والقلب أيضاً، لكن مع ألم ظهر وعلامة شد جذرية، ويتجنب الحس على ظهر القدم بنمط مختلف."
+                "en": "An L5 root gives the same weakness of dorsiflexion and eversion, and it also causes sensory loss over the dorsum of the foot and the big toe, so sensation does not separate the two. What does is the back pain, a positive root tension sign, and weakness in other L5 muscles such as gluteus medius.",
+                "ar": "جذر L5 يعطي الضعف نفسه في بسط الظهر والقلب، ويسبب أيضاً فقد الحس على ظهر القدم والإصبع الكبير، فالحس لا يفصل بينهما. الذي يفصل هو ألم الظهر وعلامة شد الجذر وضعف عضلات أخرى في قطاع L5 مثل الألوية المتوسطة."
               }
             },
             {
               "id": "b",
               "text": {
-                "en": "Achilles tendinopathy",
-                "ar": "التهاب وتر أخيل"
+                "en": "An L4 radiculopathy",
+                "ar": "اعتلال جذر L4"
               },
               "correct": false,
               "evidence": {
-                "en": "A tendon problem gives pain, not weakness and numbness.",
-                "ar": "مشكلة الوتر تعطي ألماً لا ضعفاً وتنميلاً."
+                "en": "L4 supplies the quadriceps and the knee reflex; foot drop is not its pattern.",
+                "ar": "L4 يغذي العضلة الرباعية ومنعكس الركبة، وسقوط القدم ليس نمطه."
               }
             },
             {
               "id": "c",
               "text": {
-                "en": "Plantar fasciitis",
-                "ar": "التهاب اللفافة الأخمصية"
+                "en": "A sciatic nerve lesion in the thigh",
+                "ar": "آفة العصب الوركي في الفخذ"
               },
               "correct": false,
               "evidence": {
-                "en": "Heel pain does not cause foot drop.",
-                "ar": "ألم الكعب لا يسبب القدم الساقطة."
+                "en": "A sciatic lesion affects the whole leg below the knee, including plantarflexion, not just the peroneal distribution.",
+                "ar": "آفة الوركي تؤثر في الساق كلها أسفل الركبة بما فيها الثني الأخمصي، لا في توزيع الشظوي وحده."
               }
             },
             {
               "id": "d",
               "text": {
-                "en": "Ankle osteoarthritis",
-                "ar": "خشونة الكاحل"
+                "en": "Tarsal tunnel syndrome",
+                "ar": "متلازمة النفق الرسغي في الكاحل"
               },
               "correct": false,
               "evidence": {
-                "en": "Joint disease restricts range; it does not remove dorsiflexion power.",
-                "ar": "مرض المفصل يحد المدى ولا يزيل قوة البسط."
+                "en": "Tarsal tunnel gives burning and numbness in the sole, not weakness of dorsiflexion.",
+                "ar": "النفق الرسغي في الكاحل يعطي حرقاناً وتنميلاً في الأخمص لا ضعفاً في بسط الظهر."
               }
             }
           ]
@@ -2040,8 +2052,8 @@
     {
       "id": "case-neuro-gbs",
       "title": {
-        "en": "Case 5: Weakness that climbs",
-        "ar": "الحالة 5: ضعف يصعد تدريجيًا"
+        "en": "Case 8: Weakness that climbs",
+        "ar": "الحالة 8: ضعف يصعد تدريجيًا"
       },
       "summary": {
         "en": "Two weeks after diarrhoea a 34-year-old has symmetrical leg weakness, absent ankle reflexes and tingling in both feet. Today he says he feels fine but his voice is quieter.",
@@ -2060,7 +2072,7 @@
               "id": "a",
               "text": {
                 "en": "Vital capacity and bulbar signs",
-                "ar": "السعة الحيوية وعلامات إصابة الأعصاب البصلية (bulbar)"
+                "ar": "السعة الحيوية وعلامات إصابة الأعصاب البصليّة (bulbar)"
               },
               "correct": true,
               "evidence": {
@@ -2098,56 +2110,56 @@
           "id": "s2",
           "kind": "assessment",
           "prompt": {
-            "en": "His voice is quieter and he is tiring. What do you measure now?",
-            "ar": "صوته أهدأ وهو يتعب. ما الذي تقيسه الآن؟"
+            "en": "His oxygen saturation is still 97%. Which result today changes the decision?",
+            "ar": "تشبع الأكسجين ما زال 97%. أي نتيجة اليوم تغيّر القرار؟"
           },
           "options": [
             {
               "id": "a",
               "text": {
-                "en": "Forced vital capacity, and the trend over hours",
-                "ar": "السعة الحيوية القسرية واتجاهها خلال ساعات"
+                "en": "A forced vital capacity falling toward 20 mL/kg, or a rising carbon dioxide",
+                "ar": "سعة حيوية قسرية تنخفض نحو 20 مل/كغ، أو ارتفاع ثاني أكسيد الكربون"
               },
               "correct": true,
               "evidence": {
-                "en": "Respiratory failure comes before the patient feels breathless in Guillain-Barre, so the number and its trend decide escalation.",
-                "ar": "الفشل التنفسي يسبق شعور المريض بضيق النفس في جيلان-باري، فالرقم واتجاهه يحددان التصعيد."
+                "en": "Ventilation fails before saturation does in Guillain-Barre, and those two numbers are the trigger for elective ventilation.",
+                "ar": "التهوية تفشل قبل التشبع في جيلان-باري، وهذان الرقمان هما مفتاح التهوية الاختيارية."
               }
             },
             {
               "id": "b",
               "text": {
-                "en": "Peak cough flow once",
-                "ar": "ذروة تدفق السعال مرة واحدة"
+                "en": "A saturation that stays above 95% all day",
+                "ar": "تشبع يبقى فوق 95% طوال اليوم"
               },
               "correct": false,
               "evidence": {
-                "en": "A single value without a trend misses the decline that matters.",
-                "ar": "قيمة واحدة دون اتجاه تفوّت التدهور المهم."
+                "en": "A normal saturation is what makes this case dangerous; it is not reassuring.",
+                "ar": "التشبع الطبيعي هو ما يجعل الحالة خطرة، وليس مطمئناً."
               }
             },
             {
               "id": "c",
               "text": {
-                "en": "Oxygen saturation only",
-                "ar": "تشبع الأكسجين فقط"
+                "en": "A temperature of 37.5",
+                "ar": "حرارة 37.5"
               },
               "correct": false,
               "evidence": {
-                "en": "Saturation can stay normal while ventilation is already failing.",
-                "ar": "التشبع قد يبقى طبيعياً بينما التهوية تفشل بالفعل."
+                "en": "A mild temperature matters for other reasons but does not decide ventilation.",
+                "ar": "الحرارة الخفيفة تهم لأسباب أخرى ولا تحدد التهوية."
               }
             },
             {
               "id": "d",
               "text": {
-                "en": "Grip strength",
-                "ar": "قوة القبضة"
+                "en": "Grip strength falling by half",
+                "ar": "انخفاض قوة القبضة إلى النصف"
               },
               "correct": false,
               "evidence": {
-                "en": "Useful for function, not for the decision to escalate.",
-                "ar": "مفيدة للوظيفة لا لقرار التصعيد."
+                "en": "Grip tracks function, not the respiratory reserve that decides escalation.",
+                "ar": "القبضة تقيس الوظيفة لا الاحتياط التنفسي الذي يحدد التصعيد."
               }
             }
           ]
@@ -2331,8 +2343,8 @@
     {
       "id": "case-neuro-ms",
       "title": {
-        "en": "Case 6: Worse in the heat",
-        "ar": "الحالة 6: أسوأ في الحر"
+        "en": "Case 9: Worse in the heat",
+        "ar": "الحالة 9: أسوأ في الحر"
       },
       "summary": {
         "en": "A woman with relapsing-remitting MS reports that her leg weakness and blurred vision worsen after a hot shower and settle within an hour of cooling.",
@@ -2447,56 +2459,56 @@
           "id": "s3",
           "kind": "differential",
           "prompt": {
-            "en": "Heat-related worsening that resolves on cooling is typical of which phenomenon?",
-            "ar": "التدهور مع الحرارة والتحسن بالتبريد نمط لظاهرة أي مما يلي؟"
+            "en": "Which finding would make this a relapse rather than a temperature effect?",
+            "ar": "أي نتيجة تجعل هذه نوبة حقيقية لا تأثيراً حرارياً؟"
           },
           "options": [
             {
               "id": "a",
               "text": {
-                "en": "Uhthoff phenomenon",
-                "ar": "ظاهرة Uhthoff"
+                "en": "Symptoms that persist beyond 24 hours and do not settle with cooling",
+                "ar": "أعراض تستمر أكثر من 24 ساعة ولا تهدأ بالتبريد"
               },
               "correct": true,
               "evidence": {
-                "en": "Conduction block in a demyelinated pathway worsens with a small rise in temperature and recovers as it cools.",
-                "ar": "الحصار التوصيلي في مسار منزوع الميالين يزداد بارتفاع بسيط في الحرارة ويتحسن بالتبريد."
+                "en": "A relapse is new or worsening deficit lasting more than a day, independent of temperature.",
+                "ar": "النوبة عجز جديد أو متزايد يستمر أكثر من يوم ومستقل عن الحرارة."
               }
             },
             {
               "id": "b",
               "text": {
-                "en": "A new relapse",
-                "ar": "نوبة جديدة"
+                "en": "Symptoms that return every time she showers",
+                "ar": "أعراض تعود في كل مرة تستحم"
               },
               "correct": false,
               "evidence": {
-                "en": "A relapse lasts days to weeks and does not resolve within an hour of cooling.",
-                "ar": "النوبة تستمر أياماً إلى أسابيع ولا تتحسن خلال ساعة من التبريد."
+                "en": "Reproducible with heat and reversible is the definition of the temperature effect.",
+                "ar": "التكرار مع الحرارة والزوال بعدها هو تعريف التأثير الحراري."
               }
             },
             {
               "id": "c",
               "text": {
-                "en": "A pseudo-relapse from infection",
-                "ar": "نوبة كاذبة بسبب عدوى"
+                "en": "Blurred vision that clears within the hour",
+                "ar": "زغللة بصرية تزول خلال ساعة"
               },
               "correct": false,
               "evidence": {
-                "en": "Infection can worsen symptoms, but the clean relation to heat and cooling is the distinguishing feature.",
-                "ar": "العدوى قد تفاقم الأعراض، لكن العلاقة الواضحة بالحرارة والتبريد هي المميز."
+                "en": "Rapid clearing points away from a relapse.",
+                "ar": "الزوال السريع يبعد احتمال النوبة."
               }
             },
             {
               "id": "d",
               "text": {
-                "en": "Progressive disability independent of temperature",
-                "ar": "عجز متزايد مستقل عن الحرارة"
+                "en": "Weakness that is worse in the afternoon",
+                "ar": "ضعف يزداد بعد الظهر"
               },
               "correct": false,
               "evidence": {
-                "en": "Progression does not resolve on cooling within the hour.",
-                "ar": "التدهور المتزايد لا يتحسن بالتبريد في غضون ساعة."
+                "en": "Diurnal fatigue is common and does not define a relapse.",
+                "ar": "التعب اليومي شائع ولا يحدد النوبة."
               }
             }
           ]
@@ -2622,8 +2634,8 @@
     {
       "id": "case-hip-oa",
       "title": {
-        "en": "Case 1: Groin pain in an older walker",
-        "ar": "الحالة 1: ألم في الأربية عند مسنّ يمشي"
+        "en": "Case 10: Groin pain in an older walker",
+        "ar": "الحالة 10: ألم في الأربية عند مسنّة تمشي"
       },
       "summary": {
         "en": "A 68-year-old retired teacher reports eight months of groin pain that is worse after walking two blocks and eases with rest. She has stopped her daily walk.",
@@ -2700,12 +2712,12 @@
               "id": "a",
               "text": {
                 "en": "A joint-driven restriction in a capsular pattern",
-                "ar": "تحديد مصدره المفصل بنمط محفظي"
+                "ar": "تحديد مصدره المفصل بنمط محفظي: الثني ثم التبعيد ثم التدوير الداخلي"
               },
               "correct": true,
               "evidence": {
                 "en": "Internal rotation limited first, then flexion, is the capsular pattern of the hip and points to the joint itself.",
-                "ar": "تحديد التدوير الداخلي أولاً ثم الثني هو النمط المحفظي للورك ويشير إلى المفصل نفسه."
+                "ar": "تحديد الثني أولاً ثم التبعيد ثم التدوير الداخلي هو النمط المحفظي للورك ويشير إلى المفصل نفسه."
               }
             },
             {
@@ -2717,7 +2729,7 @@
               "correct": false,
               "evidence": {
                 "en": "Short flexors limit extension, not internal rotation, and do not reproduce groin pain on rotation.",
-                "ar": "قصر المثنيات يحد البسط لا التدوير الداخلي، ولا يعيد إنتاج ألم الأربية بالتدوير."
+                "ar": "قصر المثنيات يحد البسط لا الثني والتبعيد، ولا يعيد إنتاج ألم الأربية بالتدوير."
               }
             },
             {
@@ -2925,12 +2937,12 @@
     {
       "id": "case-hip-gtps",
       "title": {
-        "en": "Case 2: Lateral hip pain in a runner",
-        "ar": "الحالة 2: ألم وحشي في الورك عند عدّاء"
+        "en": "Case 11: Lateral hip pain in a runner",
+        "ar": "الحالة 11: ألم وحشي في الورك عند عدّاءة"
       },
       "summary": {
         "en": "A 55-year-old recreational runner has six months of lateral hip pain. It is worse lying on that side, on stairs and after long runs. She has been stretching it daily, which makes it sharper.",
-        "ar": "عدّاء للترفيه عمره 55 عاماً يشكو منذ ستة أشهر من ألم في الجانب الوحشي للورك. يزداد عند النوم على ذلك الجانب وعند الدرج وبعد الجري الطويل. يمارس شد العضلة يومياً ويزداد الألم حدة بذلك."
+        "ar": "عدّاءة للترفيه عمرها 55 عاماً تشكو منذ ستة أشهر من ألم في الجانب الوحشي للورك. يزداد عند النوم على ذلك الجانب وعند الدرج وبعد الجري الطويل. تمارس شد العضلة يومياً ويزداد الألم حدة بذلك."
       },
       "steps": [
         {
@@ -3228,8 +3240,8 @@
     {
       "id": "case-lumbar-radiculopathy",
       "title": {
-        "en": "Case 1: Leg pain after lifting",
-        "ar": "الحالة 1: ألم في الساق بعد رفع شيء ثقيل"
+        "en": "Case 12: Leg pain after lifting",
+        "ar": "الحالة 12: ألم في الساق بعد رفع شيء ثقيل"
       },
       "summary": {
         "en": "A 38-year-old warehouse worker felt a sharp low back pain while lifting a box four weeks ago. Since then the pain has moved into the left buttock and the back of the calf, and sitting is now the worst position.",
@@ -3323,7 +3335,7 @@
               "correct": false,
               "evidence": {
                 "en": "S1 gives plantarflexion weakness, an absent ankle reflex and sensation on the lateral foot.",
-                "ar": "S1 يعطي ضعف Plantarflexion وغیاب منعكس الكاحل وحساً على الجانب الوحشي للقدم."
+                "ar": "S1 يعطي ضعف Plantarflexion وغياب منعكس الكاحل وحساً على الجانب الوحشي للقدم."
               }
             },
             {
@@ -3531,8 +3543,8 @@
     {
       "id": "case-lumbar-stenosis",
       "title": {
-        "en": "Case 2: Walking distance that keeps shrinking",
-        "ar": "الحالة 2: مسافة مشي تتقلص باستمرار"
+        "en": "Case 13: Walking distance that keeps shrinking",
+        "ar": "الحالة 13: مسافة مشي تتقلص باستمرار"
       },
       "summary": {
         "en": "A 72-year-old man reports two years of buttock and thigh aching that appears after about 200 metres of walking and forces him to sit. Standing still does not help much, but leaning forward on a shopping trolley does.",
@@ -3834,8 +3846,8 @@
     {
       "id": "case-cervical-radiculopathy",
       "title": {
-        "en": "Case 1: Arm pain in the thumb",
-        "ar": "الحالة 1: ألم في الذراع والإبهام"
+        "en": "Case 14: Arm pain in the thumb",
+        "ar": "الحالة 14: ألم في الذراع والإبهام"
       },
       "summary": {
         "en": "A 45-year-old accountant has three weeks of right arm pain that reaches the thumb and index finger. Turning his head to the right and looking up makes it shoot into the arm. His brachioradialis reflex is reduced.",
@@ -4137,8 +4149,8 @@
     {
       "id": "case-cervical-myelopathy",
       "title": {
-        "en": "Case 2: Clumsy hands and a heavy walk",
-        "ar": "الحالة 2: يدان غير ماهرتين ومشية ثقيلة"
+        "en": "Case 15: Clumsy hands and a heavy walk",
+        "ar": "الحالة 15: يدان غير ماهرتين ومشية ثقيلة"
       },
       "summary": {
         "en": "A 68-year-old retired carpenter reports six months of dropping screws and buttons he cannot do up. His wife says his walk has become stiff and he has started to shuffle. He came for neck pain.",
@@ -4440,8 +4452,8 @@
     {
       "id": "case-ankle-sprain",
       "title": {
-        "en": "Case 1: A rolled ankle before the season",
-        "ar": "الحالة 1: كاحل ملتوٍ قبل بداية الموسم"
+        "en": "Case 16: A rolled ankle before the season",
+        "ar": "الحالة 16: كاحل ملتوٍ قبل بداية الموسم"
       },
       "summary": {
         "en": "A 22-year-old footballer inverted his right ankle during training two days ago. It is swollen over the lateral malleolus and he walks with a limp, but he can take four steps and there is no bone tenderness.",
@@ -4743,8 +4755,8 @@
     {
       "id": "case-achilles-tendinopathy",
       "title": {
-        "en": "Case 2: Morning Achilles pain in a runner",
-        "ar": "الحالة 2: ألم Achilles صباحي عند عدّاء"
+        "en": "Case 17: Morning Achilles pain in a runner",
+        "ar": "الحالة 17: ألم Achilles صباحي عند عدّاء"
       },
       "summary": {
         "en": "A 41-year-old runner has eight weeks of pain in the middle of the Achilles tendon that is worst on the first steps in the morning and after long runs. There is a tender, thickened area 3 cm above the heel.",

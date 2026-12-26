@@ -307,7 +307,7 @@
           "correctId": "a",
           "explanation": {
             "en": "Most ACL ruptures are non-contact: deceleration, landing or a pivot with the knee close to extension and the tibia rotating on the femur. A blow to the front of the bent knee is the PCL mechanism.",
-            "ar": "أغلب تمزقات الـ ACL غير احتكاكية: deceleration أو landing أو pivot والركبة قريبة من البسط والـ tibia بتلف على الـ femur. الضربة على مقدمة الركبة المثنية هي ميكانيزم الـ PCL."
+            "ar": "أغلب تمزقات الـ ACL غير احتكاكية: deceleration أو landing أو pivot والركبة قريبة من البسط ويدور الظنبوب على عظم الفخذ. الضربة على مقدمة الركبة المثنية هي ميكانيزم الـ PCL."
           }
         },
         {
@@ -1422,15 +1422,15 @@
             {
               "id": "a",
               "text": {
-                "en": "Internal rotation, then flexion, then abduction",
-                "ar": "التدوير الداخلي ثم الثني ثم التبعيد"
+                "en": "Flexion, then abduction, then internal rotation",
+                "ar": "الثني ثم التبعيد ثم التدوير الداخلي"
               }
             },
             {
               "id": "b",
               "text": {
-                "en": "Abduction, then extension, then flexion",
-                "ar": "التبعيد ثم البسط ثم الثني"
+                "en": "Internal rotation, then flexion, then abduction",
+                "ar": "التدوير الداخلي ثم الثني ثم التبعيد"
               }
             },
             {
@@ -1450,8 +1450,8 @@
           ],
           "correctId": "a",
           "explanation": {
-            "en": "The hip capsule restricts internal rotation first, then flexion, then abduction. A range that follows that order points to the joint rather than to a muscle.",
-            "ar": "محفظة الورك تحدّ التدوير الداخلي أولاً ثم الثني ثم التبعيد. والمدى الذي يتبع هذا الترتيب يشير إلى المفصل لا إلى العضلة."
+            "en": "The hip capsule restricts flexion first, then abduction, then internal rotation. A range that follows that order points to the joint rather than to a muscle.",
+            "ar": "محفظة الورك تحدّ الثني أولاً ثم التبعيد ثم التدوير الداخلي. والمدى الذي يتبع هذا الترتيب يشير إلى المفصل لا إلى العضلة."
           }
         },
         {
@@ -1895,8 +1895,8 @@
         {
           "id": "q1",
           "stem": {
-            "en": "A 45-year-old has right arm pain in the thumb and index finger with reduced biceps reflex. Spurling reproduces the pain. Which root fits?",
-            "ar": "مريض 45 عاماً يشكو من ألم في الذراع اليمنى في الإبهام والسبابة مع نقص منعكس Biceps. Spurling يعيد إنتاج الألم. أي جذر يناسب؟"
+            "en": "A 45-year-old has right arm pain in the thumb and index finger with a reduced brachioradialis reflex. Spurling reproduces the pain. Which root fits?",
+            "ar": "مريض 45 عاماً يشكو من ألم في الذراع اليمنى في الإبهام والسبابة مع نقص منعكس العضدية الكعبرية. Spurling يعيد إنتاج الألم. أي جذر يناسب؟"
           },
           "options": [
             {
