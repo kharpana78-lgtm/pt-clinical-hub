@@ -1861,5 +1861,95 @@
     "nerve": "Deep branch of ulnar nerve",
     "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs",
     "nerveSource": "Wikipedia, Dorsal interossei of the hand, revision 1368456595 (2026-08-09), CC BY-SA 4.0, https://en.wikipedia.org/w/index.php?oldid=1368456595"
+  },
+  "Palmaris longus": {
+    "origin": [
+      "Medial epicondyle of the humerus, by the common flexor tendon",
+      "Intermuscular septa between it and the adjacent muscles",
+      "Antibrachial fascia"
+    ],
+    "insertion": [
+      "Central part of the transverse carpal ligament and the lower part of the palmar aponeurosis"
+    ],
+    "action": [
+      "Flexes the wrist",
+      "Assists in flexing the elbow"
+    ],
+    "nerve": "Median nerve (C6)",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Muscles and Fasciæ of the Forearm"
+  },
+  "Palmaris brevis": {
+    "origin": [
+      "Transverse carpal ligament",
+      "Palmar aponeurosis"
+    ],
+    "insertion": [
+      "Skin on the ulnar border of the palm of the hand"
+    ],
+    "action": [
+      "Corrugates the skin on the ulnar side of the palm"
+    ],
+    "nerve": "Ulnar nerve (C8)",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Muscles and Fasciæ of the Hand"
+  },
+  "Pronator teres": {
+    "origin": [
+      "Medial epicondyle of the humerus, by the common flexor tendon (humeral head)",
+      "Medial side of the coronoid process of the ulna (ulnar head)"
+    ],
+    "insertion": [
+      "Rough impression at the middle of the lateral surface of the body of the radius"
+    ],
+    "action": [
+      "Rotates the radius upon the ulna, rendering the hand prone",
+      "Assists in flexing the forearm"
+    ],
+    "nerve": "Median nerve (C6)",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Muscles and Fasciæ of the Forearm"
+  },
+  "Pronator quadratus": {
+    "origin": [
+      "Pronator ridge on the lower part of the volar surface of the ulna",
+      "Medial part of the volar surface of the lower fourth of the ulna"
+    ],
+    "insertion": [
+      "Lower fourth of the lateral border and the volar surface of the body of the radius"
+    ],
+    "action": [
+      "Pronates the forearm"
+    ],
+    "nerve": "Anterior interosseous branch of the median nerve",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Muscles and Fasciæ of the Forearm"
+  },
+  "Supinator": {
+    "origin": [
+      "Lateral epicondyle of the humerus",
+      "Radial collateral ligament of the elbow and the annular ligament",
+      "Ridge and triangular depression on the ulna below the radial notch"
+    ],
+    "insertion": [
+      "Lateral edge of the radial tuberosity and the oblique line of the radius"
+    ],
+    "action": [
+      "Supinates the forearm",
+      "Assists the biceps in bringing the hand into the supine position"
+    ],
+    "nerve": "Deep branch of the radial nerve (C6)",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Muscles and Fasciæ of the Forearm"
+  },
+  "Teres major": {
+    "origin": [
+      "Oval area on the dorsal surface of the inferior angle of the scapula",
+      "Fibrous septa between it and the teres minor and infraspinatus"
+    ],
+    "insertion": [
+      "Crest of the lesser tubercle of the humerus"
+    ],
+    "action": [
+      "Adducts and medially rotates the arm",
+      "Extends the arm"
+    ],
+    "nerve": "Lower subscapular nerve (C5, C6)",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Muscles and Fasciæ of the Forearm"
   }
 }

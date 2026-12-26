@@ -82,6 +82,8 @@ const MUSCLE_ALIASES: Record<string, string> = {
   'flexor digiti minimi of hand': 'flexor digiti minimi brevis of hand',
   bucinator: 'buccinator',
   'levator palpebrae superioris': 'levator palpabrae superioris',
+  'internal intercostal': 'internal intercostals',
+  'palmar interossei': 'palmar interossei of hand',
 }
 
 let muscleTable: Record<string, MuscleDetail> | null = null
