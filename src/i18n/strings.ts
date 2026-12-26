@@ -229,6 +229,10 @@ export const S = {
     en: 'Your PDF was read on this device and its text is safe above - nothing was uploaded. The summaries, questions and tables are written by a model that is not connected yet, so they cannot be produced here today. Everything else on the site works without it.',
     ar: 'تمت قراءة ملف PDF على جهازك ونصه محفوظ بالأعلى، ولم يُرفع أي شيء. الملخصات والأسئلة والجداول يكتبها نموذج غير موصول بعد، لذلك لا يمكن إنتاجها هنا اليوم. وبقية الموقع تعمل دونها.',
   },
+  studyDropped: {
+    en: 'Questions dropped because their answer key could not be read exactly',
+    ar: 'أسئلة استُبعدت لأن مفتاح إجابتها لم يُقرأ بدقة',
+  },
   studyModel: { en: 'Model', ar: 'الموديل' },
   studyFree: { en: 'free', ar: 'مجاني' },
   studyRequests: { en: 'requests', ar: 'طلب' },

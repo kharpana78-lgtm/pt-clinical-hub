@@ -33,6 +33,8 @@ export interface LecturePack {
   requests: number
   model?: string
   provider?: string
+  /** Questions dropped because their answer key could not be read exactly. */
+  droppedQuestions?: number
   costUsd?: number | null
   tokens?: { prompt?: number; completion?: number }
 }

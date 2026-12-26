@@ -54,6 +54,8 @@ export interface StudyResult {
   requests?: number
   /** Questions thrown away because their answer key could not be read exactly. */
   droppedQuestions?: number
+  /** False when the fast cache refused the pack: the lecture store still has it. */
+  cached?: boolean
 }
 
 /** One model call never carries more than this much section text. */
@@ -551,8 +553,8 @@ export async function studySection(
     }
   })
   await Promise.all(workers)
-  const study = mergeStudies(section, answers.filter(Boolean))
-  await writeCachedStudy(cacheKey, study)
+  const study = mergeStudies(section, answers.filter((answer): answer is SectionStudy => Boolean(answer)))
+  const cacheWritten = await writeCachedStudy(cacheKey, study)
   await clearPartialPack(cacheKey)
   return {
     sectionId: section.id,
@@ -561,6 +563,7 @@ export async function studySection(
     usage,
     requests: cost.requests,
     droppedQuestions: cost.dropped,
+    cached: cacheWritten,
   }
 }
 

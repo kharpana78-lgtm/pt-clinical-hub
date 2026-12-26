@@ -268,6 +268,7 @@ export function StudyView() {
           model: result.usage?.model,
           provider: result.usage?.provider,
           costUsd: result.usage?.cost ?? null,
+          droppedQuestions: result.droppedQuestions ?? 0,
           tokens: { prompt: result.usage?.promptTokens, completion: result.usage?.completionTokens },
         })
         current = saved.lecture
@@ -660,6 +661,11 @@ export function StudyView() {
                   ) : null}
                 </div>
 
+                {lecture?.packs[openSection]?.droppedQuestions ? (
+                  <p className="mt-3 text-[11px] text-bad">
+                    {t('studyDropped')}: {lecture.packs[openSection].droppedQuestions}
+                  </p>
+                ) : null}
                 {lecture?.packs[openSection] ? (
                   <p className="mt-3 text-[11px] text-muted">
                     {t('studyModel')}: {lecture.packs[openSection].model || '—'}
