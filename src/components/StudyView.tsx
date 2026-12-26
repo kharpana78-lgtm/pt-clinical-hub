@@ -160,8 +160,15 @@ export function StudyView() {
     for (const [position, section] of targets.entries()) {
       setBusy(section.id)
       setProgress(`${position + 1}/${targets.length}`)
+      // Without a deadline a request to a model that is not answering leaves the
+      // reader on "Working..." for as long as the network keeps the socket open.
+      // A minute is far longer than a real answer takes and short enough that the
+      // honest state below arrives while they are still on the page.
+      const deadline = new AbortController()
+      const timer = setTimeout(() => deadline.abort(), 60000)
       try {
         const result = await studySection(section as PdfSection, lecture.title, {
+          signal: deadline.signal,
           parts,
           onPart: (partial) => {
             setStudies((current) => ({ ...current, [section.id]: partial }))
@@ -173,12 +180,14 @@ export function StudyView() {
             setProgress(`${position + 1}/${targets.length}${parts}${retry}`)
           },
         })
+        clearTimeout(timer)
         setStudies((current) => {
           const next = { ...current, [section.id]: result.study }
           void persist({ ...lecture, studies: next })
           return next
         })
       } catch (err) {
+        clearTimeout(timer)
         const raw = err instanceof Error ? err.message : 'failed'
         const timedOut = /abort|timeout|timed out/i.test(raw)
         const reason = timedOut ? t('studyTimeout') : raw
