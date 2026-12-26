@@ -13,6 +13,7 @@ import {
   lectureId,
   lectureRows,
   migrateLegacyLectures,
+  repairStoredLectures,
   displayTitle,
   packIsThin,
   readLecture,
@@ -80,6 +81,8 @@ export function StudyView() {
       // object per lecture before anything is listed, so nothing already saved
       // disappears when the store changes shape.
       await migrateLegacyLectures()
+      // The splitter fix has to reach lectures saved before it existed.
+      await repairStoredLectures()
       setRows(await lectureRows())
     })()
   }, [refresh])

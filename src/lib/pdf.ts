@@ -169,6 +169,46 @@ function perPageSections(pages: PdfPage[], furniture: Set<string> = new Set()): 
     })
 }
 
+/**
+ * Re-splits sections that were stored before the splitter was fixed.
+ *
+ * The old merge folded a whole deck into one section, and the text is still there
+ * even though the page boundaries were merged away - so a lecture he already has
+ * can be repaired in place. Re-uploading must never be the answer.
+ */
+export function resplitStoredSections(sections: PdfSection[]): PdfSection[] {
+  const out: PdfSection[] = []
+  for (const section of sections) {
+    const text = section.text ?? ''
+    if (text.length <= MAX_SECTION_CHARS) {
+      out.push(section)
+      continue
+    }
+    let buffer = ''
+    const pieces: string[] = []
+    const flush = () => {
+      if (buffer.trim()) pieces.push(buffer.trim())
+      buffer = ''
+    }
+    for (const line of text.split(/\r?\n/)) {
+      const heading = looksLikeHeading(line)
+      if (heading && buffer.trim().length > MAX_SECTION_CHARS * 0.35) flush()
+      if (buffer.length + line.length + 1 > MAX_SECTION_CHARS) flush()
+      buffer += `${line}\n`
+    }
+    flush()
+    pieces.forEach((piece, index) => {
+      out.push({
+        id: '',
+        title: `${section.title.slice(0, 56)} · ${index + 1}`,
+        text: piece,
+        pages: section.pages,
+      })
+    })
+  }
+  return out.map((section, index) => ({ ...section, id: `s${index + 1}` }))
+}
+
 /** Group page text into sections using heading-shaped lines, else fixed pages. */
 export function sectionise(pages: PdfPage[]): PdfSection[] {
   const furniture = furnitureLines(pages)

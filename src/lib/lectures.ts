@@ -16,7 +16,7 @@
  * attempt beside the good pack, not on top of it.
  */
 import { deleteKV, getKV, setKV } from './storage'
-import type { PdfSection } from './pdf'
+import { resplitStoredSections, type PdfSection } from './pdf'
 import type { SectionStudy, StudyPart } from './study'
 
 const PREFIX = 'lecture:'
@@ -223,6 +223,33 @@ export async function lectureRows(): Promise<LectureRow[]> {
  * a single key, capped at twenty. They are moved into one object per lecture so
  * nothing already saved is lost when the store changes shape.
  */
+/**
+ * Repairs lectures already on the device: any section longer than the cap is
+ * re-split in place, because the splitter fix must reach what he has saved, not
+ * only what he uploads next.
+ */
+export async function repairStoredLectures(): Promise<number> {
+  const lectures = await listLectures()
+  let repaired = 0
+  for (const lecture of lectures) {
+    const oversized = (lecture.sections ?? []).some((section) => (section.text ?? '').length > 8000)
+    if (!oversized) continue
+    const sections = resplitStoredSections(lecture.sections ?? [])
+    const ids = new Set(sections.map((section) => section.id))
+    const packs = Object.fromEntries(Object.entries(lecture.packs ?? {}).filter(([id]) => ids.has(id)))
+    await writeLecture({
+      ...lecture,
+      sections,
+      packs,
+      sectionCount: sections.length,
+      charCount: sections.reduce((sum, section) => sum + (section.text ?? '').length, 0),
+      partCount: sections.reduce((sum, section) => sum + Math.max(1, Math.ceil((section.text ?? '').length / 4000)), 0),
+    })
+    repaired += 1
+  }
+  return repaired
+}
+
 export async function migrateLegacyLectures(): Promise<number> {
   const legacy = await getKV<Array<{
     id: string
