@@ -514,8 +514,10 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             const freeHeight = Math.max(freeBottom - freeTop, 60)
             const ndcCx = ((freeLeft + freeWidth / 2) / hostRect.width) * 2 - 1
             const ndcCy = 1 - ((freeTop + freeHeight / 2) / hostRect.height) * 2
-            const ndcHalfW = freeWidth / hostRect.width
-            const ndcHalfH = freeHeight / hostRect.height
+            // The panel costs width, not height: the model keeps the size it has
+            // in the full canvas and only shifts into the width the panel leaves.
+            const ndcHalfW = 1
+            const ndcHalfH = 1
             const corners: import('three').Vector3[] = []
             for (const x of [bounds.min.x, bounds.max.x]) {
               for (const y of [bounds.min.y, bounds.max.y]) {
