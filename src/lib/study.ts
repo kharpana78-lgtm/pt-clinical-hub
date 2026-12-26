@@ -387,7 +387,7 @@ export async function studySection(
       },
     ]
     let attempt = 0
-    let budget = 2500
+    let budget = 6000
     let prompt = messages[1].content
     for (;;) {
       try {

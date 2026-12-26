@@ -86,6 +86,25 @@ Deno.serve(async (req: Request) => {
   }
 
   const providers: Provider[] = []
+  // The ladder is ordered cheapest first and the order here is the order tried:
+  // NVIDIA's free endpoint, then OpenRouter's free models, then the paid keys.
+  // Escalation is the loop below - a rung that empties, truncates or rate-limits
+  // hands the request to the next one, and the reply says which rung answered.
+  const NVIDIA_FREE_MODELS = [
+    'thinkingmachines/inkling-2-mini',
+  ]
+  const nvidiaKey = Deno.env.get('NVIDIA_API_KEY') ?? ''
+  if (nvidiaKey) {
+    NVIDIA_FREE_MODELS.forEach((model, index) => {
+      providers.push({
+        name: index === 0 ? 'nvidia-free' : `nvidia-free-${index + 1}`,
+        url: 'https://integrate.api.nvidia.com/v1/chat/completions',
+        key: nvidiaKey,
+        model,
+        openrouter: true,
+      })
+    })
+  }
   const arenaKey = Deno.env.get('ARENA_API_KEY') ?? ''
   if (arenaKey) {
     providers.push({ name: 'arena', url: 'https://api.arena.ai/v1/chat/completions', key: arenaKey, model: payload.model || 'arena-auto' })
@@ -203,6 +222,12 @@ Deno.serve(async (req: Request) => {
       const choice = parsed.choices?.[0]
       const content = choice?.message?.content
       const joined = Array.isArray(content) ? content.map((part) => part?.text ?? '').join('') : (content ?? '')
+      // A reasoning model can spend the whole budget thinking and return no
+      // content at all; finish_reason "length" then means "not finished", not
+      // "empty answer", so the rung is skipped rather than parsed.
+      if (!joined.trim() && choice?.finish_reason === 'length') {
+        return { ok: false as const, error: `${provider.name} ran out of budget while reasoning`, detail: '' }
+      }
       const text = joined.trim() ? joined : (choice?.message?.reasoning_content ?? '')
       return { ok: true as const, text, model: parsed.model ?? provider.model, usage: parsed.usage ?? {}, finish: choice?.finish_reason }
     } catch {
