@@ -932,8 +932,8 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <div className="flex flex-nowrap items-center gap-2 overflow-x-auto border-b border-line px-3 py-2 [scrollbar-width:none]">
+    <div className="flex h-full min-h-0 w-full min-w-0 flex-col">
+      <div className="flex w-full min-w-0 flex-nowrap items-center gap-2 overflow-x-auto border-b border-line px-3 py-2 [scrollbar-width:none]">
         <span className="text-[12px] font-semibold text-ink">{t('threeDTitle')}</span>
         {LAYERS.map((layer) => (
           <button
