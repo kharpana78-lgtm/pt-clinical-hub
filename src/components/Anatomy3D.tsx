@@ -1070,7 +1070,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           </div>
         ) : null}
         {selection ? (
-          <div data-anatomy-panel className="absolute bottom-2 start-2 z-20">
+          <div data-anatomy-panel className="absolute bottom-2 start-2 z-20 max-h-[56%] overflow-y-auto">
             <StructureDetail
               info={selection}
               record={isolated ?? structureById(selection.id)}
@@ -1195,7 +1195,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
         ) : null}
 
         {selection ? (
-          <div data-anatomy-panel className="absolute end-2 top-2">
+          <div data-anatomy-panel className="absolute end-2 top-2 max-h-[56%] overflow-y-auto">
             <StructureDetail
               info={selection}
               record={isolated ?? structureById(selection.id)}
