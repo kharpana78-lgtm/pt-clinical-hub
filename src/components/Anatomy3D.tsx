@@ -49,6 +49,17 @@ interface Props {
 // muscle is wider than it is tall, so framing both halves in a narrow canvas
 // leaves two slivers with a canyon between them. The student's own choice wins
 // for the rest of the session, and landscape and desktop keep both sides.
+// Distance multipliers for structures whose drawn geometry is far smaller than
+// the box the fit measures. Tuned by eye at 1024 with the detail card open.
+const FRAME_HINT: Record<string, number> = {
+  '2042': 0.07, // superior rectus
+  '2043': 0.07, // inferior rectus
+  '2044': 0.07, // medial rectus
+  '2045': 0.07, // lateral rectus
+  '2048': 0.07, // superior oblique
+  '2051': 0.07, // inferior oblique
+  '2052': 0.07, // levator palpebrae superioris
+}
 let pendingIsolateId: string | null = null
 // The search page finds a structure and offers to isolate it; the stage picks
 // the id up when it mounts, because the two are different routes.
@@ -646,6 +657,14 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               camera.updateProjectionMatrix()
             }
             probeTarget.dispose()
+            // Hand-set framing for the structures the automatic fit cannot size.
+            // The extraocular muscles are a few millimetres across and the fit
+            // leaves them as slivers; a fixed distance multiplier for those few
+            // records renders them at a size a student can actually look at. This
+            // is data, not a special case in the solver: any structure can carry
+            // one, and the automatic fit still does the work for everything else.
+            const hint = FRAME_HINT[id]
+            if (hint) distance *= hint
             const target = new THREE.Vector3(aimX, aimY, centre.z + distance)
             const lookAt = new THREE.Vector3(aimX, aimY, centre.z)
             camera.near = Math.max(0.002, radius / 200)
