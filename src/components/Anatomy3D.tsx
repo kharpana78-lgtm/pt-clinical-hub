@@ -729,13 +729,13 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           </div>
         ) : null}
         {status === 'ready' ? (
-          <div className="absolute inset-x-0 bottom-20 z-30 mx-auto w-[min(320px,84%)]">
+          <div className="absolute inset-x-0 bottom-3 z-30 mx-auto w-[min(340px,86%)]">
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t('threeDSearch')}
               aria-label={t('threeDSearch')}
-              className="h-7 w-full rounded-full border border-white/15 bg-black/55 px-3 text-[11.5px] text-white placeholder:text-white/45 focus:border-white/40 focus:outline-none"
+              className="h-9 w-full rounded-full border border-white/30 bg-black/70 px-4 text-[12.5px] text-white shadow-lg backdrop-blur placeholder:text-white/70 focus:border-white/60 focus:outline-none"
             />
             {query.trim().length >= 2 ? (
               <div className="mt-1 max-h-[240px] overflow-auto rounded-xl border border-white/15 bg-[#11151a] shadow-xl">

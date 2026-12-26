@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { LanguageProvider } from './i18n/LanguageProvider'
 import { PanelProvider } from './lib/panel'
 import { parseRoute, routeToHash, type Route, type View } from './lib/router'
-import { seedIfEmpty } from './lib/storage'
 import { TopBar } from './components/TopBar'
 import { LeftRail } from './components/LeftRail'
 import { RightPanel } from './components/RightPanel'
@@ -64,7 +63,6 @@ function Shell() {
   }, [theme])
 
   useEffect(() => {
-    void seedIfEmpty()
   }, [])
 
   useEffect(() => {
