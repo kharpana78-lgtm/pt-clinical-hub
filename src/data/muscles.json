@@ -1994,5 +1994,45 @@
     ],
     "nerve": "Lateral plantar nerve",
     "source": "Gray's Anatomy, 20th ed. (1918), The Muscles and Fasciæ of the Foot"
+  },
+  "Innermost intercostals": {
+    "origin": [
+      "Infero-posterior border of each rib above"
+    ],
+    "insertion": [
+      "Supero-posterior border of the rib below"
+    ],
+    "action": [
+      "Narrows the intercostal slits and diminishes the volume of the thorax"
+    ],
+    "nerve": "Intercostal nerves",
+    "source": "Wikipedia, Innermost intercostal muscles, revision 657014956 (18 Apr 2015), CC BY-SA 4.0, https://en.wikipedia.org/wiki/Innermost_intercostal_muscles"
+  },
+  "Subcostalis": {
+    "origin": [
+      "Inner surface of one rib, near its angle"
+    ],
+    "insertion": [
+      "Inner surface of the second or third rib below"
+    ],
+    "action": [
+      "Depresses the ribs"
+    ],
+    "nerve": "Intercostal nerves",
+    "source": "Wikipedia, Subcostalis muscle, revision 1263738576 (18 Dec 2024), CC BY-SA 4.0, https://en.wikipedia.org/wiki/Subcostalis_muscle"
+  },
+  "Transversus thoracis": {
+    "origin": [
+      "Costal cartilages of the last three or four true ribs",
+      "Body of the sternum and the xiphoid process"
+    ],
+    "insertion": [
+      "Ribs and costal cartilages 2 to 6"
+    ],
+    "action": [
+      "Depresses the ribs"
+    ],
+    "nerve": "Intercostal nerves",
+    "source": "Wikipedia, Transversus thoracis muscle, revision 1380881213 (18 Oct 2026), CC BY-SA 4.0, https://en.wikipedia.org/wiki/Transversus_thoracis_muscle"
   }
 }
