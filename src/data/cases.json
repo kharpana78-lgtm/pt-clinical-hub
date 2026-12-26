@@ -5054,6 +5054,915 @@
           ]
         }
       ]
+    },
+    {
+      "id": "case-shoulder-stiff",
+      "title": {
+        "en": "Case 2: The shoulder that will not move after a fall",
+        "ar": "الحالة 2: كتف لا يتحرك بعد سقوط"
+      },
+      "summary": {
+        "en": "A 58-year-old woman fell onto her outstretched hand four months ago. The pain has settled but she cannot reach a seat belt or fasten her bra, and the loss has got worse rather than better.",
+        "ar": "سيدة 58 عاماً سقطت على يدها الممدودة قبل أربعة أشهر. خف الألم لكنها لا تستطيع الوصول إلى حزام الأمان ولا إغلاق ملابسها، والنقص ازداد لا تحسن."
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "history",
+          "prompt": {
+            "en": "Which history detail most changes the plan?",
+            "ar": "أي تفصيل في التاريخ يغيّر الخطة أكثر؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The fall itself",
+                "ar": "السقوط نفسه"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A fall explains the onset but not a four-month progressive loss of movement.",
+                "ar": "السقوط يفسر البداية لا الفقدان التدريجي للحركة على مدى أربعة أشهر."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Progressive loss of movement in every direction",
+                "ar": "فقدان تدريجي للحركة في كل الاتجاهات"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "A global, progressive loss of range after a trivial injury is the pattern of a capsular problem, not a tendon one.",
+                "ar": "الفقدان الكلي التدريجي للمدى بعد إصابة بسيطة هو نمط مشكلة محفظية لا وترية."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Pain on the outside of the arm",
+                "ar": "ألم في الخارج الجانبي للذراع"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Pain location helps localise but does not separate the two conditions in this age group.",
+                "ar": "موضع الألم يساعد في التحديد لكنه لا يفرّق بين الحالتين في هذا العمر."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "She is right-handed",
+                "ar": "أنها يمينية"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Hand dominance changes the demands of the plan, not the diagnosis.",
+                "ar": "سيادة اليد تغيّر متطلبات الخطة لا التشخيص."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "kind": "exam",
+          "prompt": {
+            "en": "On examination, active and passive elevation are both 95 degrees, external rotation 10 degrees, internal rotation to the buttock. What does this pattern mean?",
+            "ar": "عند الفحص: الرفع النشط والسلبي 95 درجة لكل منهما، والدوران الخارجي 10 درجات، والدوران الداخلي إلى الأرداف. ماذا يعني هذا النمط؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A full-thickness rotator cuff tear",
+                "ar": "تمزق كامل السماكة في Rotator cuff"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A cuff tear loses active movement and keeps passive range; here both are lost.",
+                "ar": "تمزق الكفة يفقد الحركة النشطة ويحفظ السلبية، وهنا الاثنان مفقودان."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Adhesive capsulitis with a capsular pattern",
+                "ar": "Adhesive capsulitis بنمط محفظي"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Equal loss of active and passive range with external rotation worst is the capsular pattern.",
+                "ar": "فقدان متساوٍ للنشط والسلبي مع أسوأ دوران خارجي هو النمط المحفظي."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Acromioclavicular joint osteoarthritis",
+                "ar": "خشونة المفصل الأخرمي الترقوي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The acromioclavicular joint limits the end of elevation, not external rotation at the side.",
+                "ar": "المفصل الأخرمي الترقوي يحد نهاية الرفع لا الدوران الخارجي بجانب الجسم."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Cervical radiculopathy at C5",
+                "ar": "Cervical radiculopathy عند C5"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A C5 root gives deltoid weakness and a reduced biceps reflex, not a capsular pattern.",
+                "ar": "جذر C5 يعطي ضعف Deltoid ونقص منعكس Biceps لا نمطاً محفظياً."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "exam",
+          "prompt": {
+            "en": "Which additional finding would make you doubt adhesive capsulitis?",
+            "ar": "أي نتيجة إضافية تجعلك تشك في Adhesive capsulitis؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Pain at the end of every range",
+                "ar": "ألم في نهاية كل مدى"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "End-range pain is expected when the capsule is the limit.",
+                "ar": "ألم نهاية المدى متوقع عندما تكون المحفظة هي الحد."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A painful arc in the middle of elevation with full passive range on the other side",
+                "ar": "قوس مؤلم في وسط الرفع مع مدى سلبي كامل في الجهة الأخرى"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "A mid-range arc with preserved passive range points to the subacromial space, so the two sides are not the same problem.",
+                "ar": "قوس في وسط المدى مع مدى سلبي محفوظ يشير إلى المسافة تحت الأخرم، فالجهتان ليستا المشكلة نفسها."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Night pain",
+                "ar": "ألم ليلي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Night pain occurs in both capsular and subacromial problems.",
+                "ar": "الألم الليلي يحدث في المشكلتين المحفظية وتحت الأخرمية."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Difficulty with overhead reach",
+                "ar": "صعوبة الوصول فوق الرأس"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That is a consequence of the lost range, not a competing diagnosis.",
+                "ar": "هذه نتيجة فقدان المدى لا تشخيص منافس."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "plan",
+          "prompt": {
+            "en": "What is the first-line treatment?",
+            "ar": "ما هو العلاج الأول؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Immediate manipulation under anaesthesia",
+                "ar": "تحريك تحت التخدير فوراً"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Manipulation is reserved for a shoulder that has not responded to a course of rehabilitation.",
+                "ar": "التحريك يُحفظ لكتف لم يستجب لبرنامج تأهيل."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Stretching within a pain-monitoring model, daily, with a measured range at each visit",
+                "ar": "الإطالة داخل نموذج مراقبة الألم يومياً مع قياس المدى في كل زيارة"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Sustained low-load stretching to the end of range, repeated daily, is the core of treatment; the measurement is what shows it is working.",
+                "ar": "الإطالة المستمرة بقوة منخفضة إلى نهاية المدى، يومياً، هي جوهر العلاج؛ والقياس هو ما يثبت أنها تعمل."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Strengthening the cuff before range is restored",
+                "ar": "تقوية الكفة قبل استعادة المدى"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Loading a capsule that cannot move increases pain and does not restore range.",
+                "ar": "تحميل محفظة لا تتحرك يزيد الألم ولا يعيد المدى."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Reassurance and review in three months",
+                "ar": "الطمأنة ومراجعة بعد ثلاثة أشهر"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Adhesive capsulitis resolves over months but responds better to early guided movement than to waiting.",
+                "ar": "Adhesive capsulitis يتحسن على مدى أشهر لكنه يستجيب للحركة الموجهة المبكرة أكثر من الانتظار."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "plan",
+          "prompt": {
+            "en": "At eight weeks the range has improved by 15 degrees in elevation and nothing in external rotation. What is the next step?",
+            "ar": "بعد ثمانية أسابيع تحسن المدى 15 درجة في الرفع ولا شيء في الدوران الخارجي. ما الخطوة التالية؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Continue the same programme for another eight weeks",
+                "ar": "الاستمرار في البرنامج نفسه ثمانية أسابيع أخرى"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "No change in external rotation over eight weeks means the programme is not reaching the capsule and should change.",
+                "ar": "عدم تغير الدوران الخارجي خلال ثمانية أسابيع يعني أن البرنامج لا يصل إلى المحفظة ويجب تغييره."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Change the dose and technique, and consider referral for a guided injection to unlock the stretch",
+                "ar": "تغيير الجرعة والتقنية، والنظر في تحويل لحقن موجّه لفتح الإطالة"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Escalating the stretch with an adjunct that reduces pain enough to allow it is reasonable when the capsule has not responded; the decision is shared with the patient.",
+                "ar": "تصعيد الإطالة مع مساعد يقلل الألم بما يسمح بها معقول عندما لا تستجيب المحفظة؛ والقرار مشترك مع المريض."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Discharge, because the plateau is permanent",
+                "ar": "إخراجها لأن الثبات دائم"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A plateau at eight weeks is common and does not mean the capsule will not respond.",
+                "ar": "الثبات عند ثمانية أسابيع شائع ولا يعني أن المحفظة لن تستجيب."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Order an MRI to look for a cuff tear",
+                "ar": "طلب رنين للبحث عن تمزق كفة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The capsular pattern explains the presentation; imaging would not change the first-line plan.",
+                "ar": "النمط المحفظي يفسر الصورة، والتصوير لن يغيّر خطة الخط الأول."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "case-shoulder-slap",
+      "title": {
+        "en": "Case 3: Deep posterior pain in a throwing athlete",
+        "ar": "الحالة 3: ألم خلفي عميق عند رياضي رمي"
+      },
+      "summary": {
+        "en": "A 24-year-old handball player has six weeks of deep posterior shoulder pain at the end of a throw, worse with the arm cocked back, with no instability and a full range.",
+        "ar": "لاعب كرة يد 24 عاماً يشكو منذ ستة أسابيع من ألم خلفي عميق في الكتف عند نهاية الرمي، يزداد مع سحب الذراع للخلف، دون عدم استقرار ومدى كامل."
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "history",
+          "prompt": {
+            "en": "Which detail in the history points away from a rotator cuff problem?",
+            "ar": "أي تفصيل في التاريخ يبعد التشخيص عن مشكلة Rotator cuff؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Pain only at the end of a throw, with a full pain-free range otherwise",
+                "ar": "ألم فقط في نهاية الرمي مع مدى كامل بلا ألم في بقية الأوقات"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "A pain that appears only at the end range of a fast movement, with a normal range otherwise, points to a labral or biceps anchor problem rather than a cuff load problem.",
+                "ar": "ألم يظهر فقط في نهاية مدى حركة سريعة مع مدى طبيعي في غيرها يشير إلى مشكلة Labral أو مثبت Biceps لا إلى مشكلة تحميل الكفة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Pain with overhead work",
+                "ar": "ألم مع العمل فوق الرأس"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Overhead pain is common in cuff and subacromial problems as well.",
+                "ar": "ألم فوق الرأس شائع في مشاكل الكفة وتحت الأخرم أيضاً."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Pain at night",
+                "ar": "ألم ليلي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Night pain does not localise the lesion.",
+                "ar": "الألم الليلي لا يحدد موضع الآفة."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A previous ankle sprain",
+                "ar": "التواء كاحل سابق"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Unrelated to the shoulder problem.",
+                "ar": "لا علاقة له بمشكلة الكتف."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "kind": "exam",
+          "prompt": {
+            "en": "Speed test reproduces the deep anterior pain and O'Brien is worse with the forearm pronated. What do these two together suggest?",
+            "ar": "Speed test يعيد إنتاج الألم الأمامي العميق و O'Brien أسوأ مع كبّ الساعد. إلى ماذا يشير الاختباران معاً؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Acromioclavicular joint pathology",
+                "ar": "مرض المفصل الأخرمي الترقوي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Acromioclavicular pain is on top of the shoulder and hurts in both O'Brien positions.",
+                "ar": "ألم المفصل الأخرمي الترقوي في أعلى الكتف ويؤلم في وضعي O'Brien."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A superior labral lesion at the biceps anchor",
+                "ar": "آفة Labral علوية عند مثبت Biceps"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Two tests that load the biceps anchor and reproduce deep anterior pain together raise the probability of a SLAP lesion; neither is specific alone.",
+                "ar": "اختباران يحمّلان مثبت Biceps ويعيدان الألم الأمامي العميق يرفعان احتمال آفة SLAP؛ ولا أحدهما نوعي وحده."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Subacromial bursitis",
+                "ar": "التهاب الجراب تحت الأخرم"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Subacromial pain is provoked by elevation and rotation, not by resisted elbow flexion.",
+                "ar": "ألم تحت الأخرم يُستثار بالرفع والدوران لا بثني الكوع ضد مقاومة."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Cervical radiculopathy at C6",
+                "ar": "Cervical radiculopathy عند C6"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A C6 root gives biceps weakness and thumb numbness, not deep posterior pain at end range.",
+                "ar": "جذر C6 يعطي ضعف Biceps وتنميل الإبهام لا ألماً خلفياً عميقاً في نهاية المدى."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "exam",
+          "prompt": {
+            "en": "Which examination finding would change the diagnosis to instability?",
+            "ar": "أي نتيجة فحص تغيّر التشخيص إلى عدم استقرار؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Apprehension in abduction and external rotation, relieved by a posterior push on the head",
+                "ar": "خوف في التبعيد والدوران الخارجي يزول بدفع الرأس للخلف"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Apprehension relieved by relocation is the sign of anterior instability and changes the whole plan.",
+                "ar": "الخوف الذي يزيله Relocation علامة عدم استقرار أمامي ويغيّر الخطة كلها."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A painful arc between 60 and 120 degrees",
+                "ar": "قوس مؤلم بين 60 و120 درجة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A painful arc points to the subacromial space, not to instability.",
+                "ar": "القوس المؤلم يشير إلى المساحة تحت الأخرم لا إلى عدم الاستقرار."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Weakness of external rotation",
+                "ar": "ضعف الدوران الخارجي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That suggests a cuff problem rather than instability.",
+                "ar": "هذا يشير إلى مشكلة كفة لا إلى عدم استقرار."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A positive sulcus sign",
+                "ar": "Sulcus sign إيجابي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A sulcus sign shows inferior laxity and is often present in healthy athletes without instability.",
+                "ar": "Sulcus sign يُظهر ارتخاء سفلياً ويوجد كثيراً في رياضيين أصحاء دون عدم استقرار."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "plan",
+          "prompt": {
+            "en": "What is the first-line plan for a SLAP lesion in a throwing athlete with no instability?",
+            "ar": "ما خطة الخط الأول لآفة SLAP عند رياضي رمي دون عدم استقرار؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Immediate arthroscopic repair",
+                "ar": "إصلاح بالمنظار فوراً"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Surgery is considered after a supervised rehabilitation programme fails, and the evidence for repair over rehabilitation in this group is not clear.",
+                "ar": "الجراحة تُنظر بعد فشل برنامج تأهيل مُشرف، والدليل على تفوق الإصلاح على التأهيل في هذه المجموعة غير واضح."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Rehabilitation of scapular control, cuff endurance and throwing mechanics, with a graded return",
+                "ar": "تأهيل تحكم لوح الكتف وتحمل الكفة وميكانيكا الرمي مع عودة متدرجة"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "The load that caused the lesion is the load that has to be retrained: scapular control, cuff endurance and the throwing pattern.",
+                "ar": "الحمل الذي أحدث الآفة هو الحمل الذي يجب إعادة تدريبه: تحكم لوح الكتف وتحمل الكفة ونمط الرمي."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Rest from all activity for six weeks",
+                "ar": "راحة تامة من كل نشاط ستة أسابيع"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Rest alone loses the capacity the athlete needs and does not change the mechanics that caused the pain.",
+                "ar": "الراحة وحدها تفقد الرياضي القدرة التي يحتاجها ولا تغيّر الميكانيكا التي سببت الألم."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Corticosteroid injection and return to play",
+                "ar": "حقن كورتيزون وعودة للعب"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "An injection may settle pain but does not restore the anchor or the mechanics.",
+                "ar": "الحقن قد يهدئ الألم لكنه لا يعيد المثبت ولا الميكانيكا."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "plan",
+          "prompt": {
+            "en": "Twelve weeks later he is pain-free with daily activity but still cannot throw at full speed. What decides the return?",
+            "ar": "بعد اثني عشر أسبوعاً صار بلا ألم في نشاطه اليومي لكنه لا يستطيع الرمي بكامل السرعة. ما الذي يحسم العودة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Pain score during the session",
+                "ar": "درجة الألم أثناء الجلسة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Pain during a session is a poor guide because the response can arrive the next day.",
+                "ar": "الألم أثناء الجلسة دليل ضعيف لأن الاستجابة قد تظهر في اليوم التالي."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A staged throwing programme with measured velocity and next-day response",
+                "ar": "برنامج رمي متدرج مع قياس السرعة والاستجابة في اليوم التالي"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "The criterion is tolerance of the actual demand, progressed by distance and velocity, with the next-day response as the check.",
+                "ar": "المعيار هو تحمل المتطلب الفعلي، متدرجاً بالمسافة والسرعة، مع الاستجابة في اليوم التالي كفحص."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Full passive range alone",
+                "ar": "المدى السلبي الكامل وحده"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "He already has full passive range; it is not the limiting factor.",
+                "ar": "لديه مدى سلبي كامل بالفعل، وهو ليس العامل المحدد."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "An MRI showing the labrum healed",
+                "ar": "رنين يُظهر شفاء الـ Labrum"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Imaging does not predict throwing tolerance and is not needed to progress.",
+                "ar": "التصوير لا يتنبأ بتحمل الرمي ولا يلزم للتقدم."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "case-shoulder-ac",
+      "title": {
+        "en": "Case 4: Fall onto the point of the shoulder",
+        "ar": "الحالة 4: سقوط على نقطة الكتف"
+      },
+      "summary": {
+        "en": "A 31-year-old cyclist fell onto the point of his right shoulder two days ago. There is a visible step at the end of the collarbone, pain on reaching across his body, and no weakness in the arm.",
+        "ar": "درّاج 31 عاماً سقط على نقطة كتفه اليمنى قبل يومين. توجد درجة مرئية عند نهاية الترقوة، وألم عند مد الذراع عبر الجسم، ولا ضعف في الذراع."
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "exam",
+          "prompt": {
+            "en": "What is the first thing to establish on examination?",
+            "ar": "ما أول ما يجب تثبيته في الفحص؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Whether the skin over the joint is intact and the clavicle is tender at one point",
+                "ar": "هل الجلد فوق المفصل سليم والترقوة مؤلمة في نقطة واحدة"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "An open injury over the joint and point tenderness at the clavicle decide whether this is a joint injury or a fracture, and an open joint is a different pathway.",
+                "ar": "إصابة مفتوحة فوق المفصل وألم نقطي في الترقوة يحسمان هل الإصابة مفصلية أم كسر، والمفصل المفتوح مسار مختلف."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Grip strength",
+                "ar": "قوة القبضة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Grip strength is relevant later and does not change the first decision.",
+                "ar": "قوة القبضة تهم لاحقاً ولا تغيّر القرار الأول."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Cervical range of motion",
+                "ar": "مدى الفقرات العنقية"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Worth checking, but it does not decide what this injury is.",
+                "ar": "يجدر فحصه لكنه لا يحسم ماهية الإصابة."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "The opposite shoulder for comparison",
+                "ar": "الكتف المقابل للمقارنة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Useful for the step, but not the first question.",
+                "ar": "مفيد للدرجة، لكنه ليس السؤال الأول."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "kind": "exam",
+          "prompt": {
+            "en": "The pain is reproduced by crossing the arm over the chest at shoulder height, and there is no pain with resisted elbow flexion. Which structure is involved?",
+            "ar": "يتكرر الألم بجلب الذراع عبر الصدر على ارتفاع الكتف، ولا ألم مع ثني الكوع ضد مقاومة. أي تركيب مصاب؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The acromioclavicular joint",
+                "ar": "المفصل الأخرمي الترقوي"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Crossed-arm adduction loads the acromioclavicular joint; the negative biceps test argues against the biceps anchor.",
+                "ar": "Crossed-arm adduction يحمّل المفصل الأخرمي الترقوي، واختبار Biceps السلبي يبعد مثبت Biceps."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The long head of biceps",
+                "ar": "الرأس الطويل لـ Biceps"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Resisted elbow flexion would be painful if the biceps were the source.",
+                "ar": "ثني الكوع ضد مقاومة كان سيؤلم لو كان Biceps هو المصدر."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The subacromial bursa",
+                "ar": "الجراب تحت الأخرم"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Subacromial pain is provoked by elevation, not by crossing the arm.",
+                "ar": "ألم تحت الأخرم يُستثار بالرفع لا بجلب الذراع عبر الصدر."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "The labrum",
+                "ar": "الـ Labrum"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Labral pain is deep and provoked by flexion with internal rotation and resistance, not by adduction alone.",
+                "ar": "ألم Labrum عميق ويُستثار بالثني مع الدوران الداخلي والمقاومة لا بالتبعيد وحده."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "plan",
+          "prompt": {
+            "en": "What is the role of imaging here?",
+            "ar": "ما دور التصوير هنا؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "None; the diagnosis is clinical",
+                "ar": "لا دور؛ التشخيص سريري"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A visible step and a widened joint space change management, and a plain film settles whether the clavicle is fractured.",
+                "ar": "الدرجة المرئية واتساع المسافة المفصلية يغيّران الإدارة، والصورة البسيطة تحسم هل الترقوة مكسورة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A plain radiograph, including a weight-bearing view when the joint looks wide",
+                "ar": "صورة شعاعية بسيطة، مع وضع يحمل وزناً إذا بدا المفصل واسعاً"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "A radiograph excludes a distal clavicle fracture and grades the displacement; the weight-bearing view shows the vertical displacement that decides conservative versus surgical referral.",
+                "ar": "الصورة تستبعد كسر الترقوة البعيد وتصنّف الإزاحة؛ وصورة الحمل تُظهر الإزاحة الرأسية التي تحسم المحافظ أم الجراحي."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "An MRI of the shoulder",
+                "ar": "رنين للكتف"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "An MRI is not needed for an acromioclavicular injury at this stage.",
+                "ar": "الرنين غير لازم لإصابة المفصل الأخرمي الترقوي في هذه المرحلة."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "An ultrasound of the rotator cuff",
+                "ar": "موجات فوق صوتية للكفة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The cuff is not the question here.",
+                "ar": "الكفة ليست السؤال هنا."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "plan",
+          "prompt": {
+            "en": "The radiograph shows the clavicle displaced upward by less than one clavicle width, with no fracture. What is the first-line management?",
+            "ar": "تُظهر الصورة ارتفاع الترقوة أقل من عرض ترقوة واحدة دون كسر. ما الخط الأول في الإدارة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Immediate surgical referral",
+                "ar": "تحويل جراحي فوري"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Displacement under one clavicle width is usually managed without surgery.",
+                "ar": "الإزاحة أقل من عرض ترقوة تُدار عادة دون جراحة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Sling for comfort, early gentle range, and isometric cuff work as pain allows",
+                "ar": "حمالة للراحة، ومدى لطيف مبكر، وعمل ثابت للكفة حسب الألم"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Comfort in a sling for a short period, with early gentle motion and isometrics, prevents stiffness while the ligaments settle.",
+                "ar": "الراحة في حمالة لفترة قصيرة مع حركة لطيفة مبكرة وتمارين ثابتة تمنع التيبس بينما تستقر الأربطة."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Immobilisation for six weeks",
+                "ar": "تثبيت ستة أسابيع"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Prolonged immobilisation stiffens a joint that can be moved early within comfort.",
+                "ar": "التثبيت الطويل ييبّس مفصلاً يمكن تحريكه مبكراً ضمن حدود الألم."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Return to cycling as soon as the pain allows",
+                "ar": "عودة للدراجة بمجرد أن يسمح الألم"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Direct pressure on the joint and falls are the mechanism, so return needs protection and a graded load.",
+                "ar": "الضغط المباشر على المفصل والسقوط هما الميكانيكا، فالعودة تحتاج حماية وحملاً متدرجاً."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "plan",
+          "prompt": {
+            "en": "At six weeks he is pain-free at rest but the joint still hurts on a bench press. What is the right progression?",
+            "ar": "بعد ستة أسابيع صار بلا ألم في الراحة لكن المفصل ما زال يؤلم في تمرين الضغط. ما التدرج الصحيح؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Avoid all upper-body loading for three months",
+                "ar": "تجنب كل حمل للجزء العلوي ثلاثة أشهر"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Avoidance loses capacity and does not build tolerance of the load he needs.",
+                "ar": "التجنب يفقد القدرة ولا يبني تحمل الحمل الذي يحتاجه."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Load the joint progressively through a pain-monitoring model, starting with pressing angles that do not hurt",
+                "ar": "تحميل المفصل تدريجياً وفق نموذج مراقبة الألم، بدءاً بزوايا ضغط لا تؤلم"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "The joint that hurts at end range needs graded loading in the range it tolerates, progressed by the next-day response.",
+                "ar": "المفصل الذي يؤلم في نهاية المدى يحتاج تحميلاً متدرجاً في المدى الذي يتحمله، متقدماً حسب استجابة اليوم التالي."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Inject and press through the pain",
+                "ar": "حقن والضغط عبر الألم"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Masking the pain and loading through it removes the feedback the progression depends on.",
+                "ar": "إخفاء الألم والتحميل عبره يزيل التغذية الراجعة التي يعتمد عليها التدرج."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Operate now that conservative care has failed",
+                "ar": "الجراحة الآن بعد فشل العلاج المحافظ"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Six weeks with a painful bench press is not failure; the load has simply not been graded yet.",
+                "ar": "ستة أسابيع مع ألم في تمرين الضغط ليست فشلاً؛ الحمل لم يُدرَّج بعد."
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

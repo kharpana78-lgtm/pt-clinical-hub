@@ -258,6 +258,384 @@
             "en": "Statistical significance and clinical importance are different questions. A 6-point change below an MCID of 10 is unlikely to be noticed by patients.",
             "ar": "الدلالة الإحصائية والأهمية السريرية سؤالان مختلفان. تغير 6 نقاط أقل من MCID البالغ 10 لا يلاحظه المريض عادة."
           }
+        },
+        {
+          "stem": {
+            "en": "A 55-year-old has six months of lateral shoulder pain, a painful arc from 60 to 120 degrees and full passive range. Hawkins-Kennedy reproduces the pain. What is the most likely diagnosis?",
+            "ar": "مريض 55 عاماً يشكو منذ ستة أشهر من ألم جانبي في الكتف، وقوس مؤلم من 60 إلى 120 درجة، ومدى سلبي كامل. و Hawkins-Kennedy يعيد إنتاج الألم. ما التشخيص الأرجح؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Subacromial pain syndrome",
+                "ar": "Subacromial pain syndrome"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Adhesive capsulitis",
+                "ar": "Adhesive capsulitis"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Acromioclavicular osteoarthritis",
+                "ar": "خشونة المفصل الأخرمي الترقوي"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Cervical radiculopathy at C5",
+                "ar": "Cervical radiculopathy عند C5"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Full passive range with pain in the middle of elevation and a positive subacromial provocation fits subacromial pain syndrome. Adhesive capsulitis loses passive range, acromioclavicular pain is localised to the joint, and a C5 root gives weakness and reflex change rather than a painful arc.",
+            "ar": "المدى السلبي الكامل مع ألم في وسط الرفع واختبار تحفيز تحت الأخرم إيجابي يوافق Subacromial pain syndrome. أما Adhesive capsulitis فيفقد المدى السلبي، وألم المفصل الأخرمي الترقوي موضعي في المفصل، وجذر C5 يعطي ضعفاً وتغيراً في المنعكس لا قوساً مؤلماً."
+          },
+          "id": "q7"
+        },
+        {
+          "stem": {
+            "en": "Which finding separates adhesive capsulitis from subacromial pain syndrome at the first visit?",
+            "ar": "أي نتيجة تفرّق بين Adhesive capsulitis و Subacromial pain syndrome في الزيارة الأولى؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Pain at night",
+                "ar": "ألم ليلي"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Global loss of passive external rotation",
+                "ar": "فقدان كلي للدوران الخارجي السلبي"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A painful arc on elevation",
+                "ar": "قوس مؤلم عند الرفع"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A positive Neer test",
+                "ar": "Neer test إيجابي"
+              }
+            }
+          ],
+          "correctId": "b",
+          "explanation": {
+            "en": "The capsule is what is lost in adhesive capsulitis, and external rotation is the first and most limited movement. Night pain, a painful arc and a positive Neer test all occur in subacromial pain as well.",
+            "ar": "المحفظة هي المفقودة في Adhesive capsulitis، والدوران الخارجي أول وأكثر حركة محدودة. أما الألم الليلي والقوس المؤلم و Neer الإيجابي فكلها تحدث في ألم تحت الأخرم أيضاً."
+          },
+          "id": "q8"
+        },
+        {
+          "stem": {
+            "en": "A patient holds the arm at the side after you passively rotate it to 40 degrees of external rotation; it drifts back into internal rotation. Which structure is failing?",
+            "ar": "مريض لا يحتفظ بالذراع بعد أن أدرتها سلبياً إلى 40 درجة دوراناً خارجياً، فتعود إلى الدوران الداخلي. أي تركيب هو المتأثر؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Subscapularis",
+                "ar": "Subscapularis"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Infraspinatus",
+                "ar": "Infraspinatus"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Supraspinatus",
+                "ar": "Supraspinatus"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Long head of biceps",
+                "ar": "الرأس الطويل لـ Biceps"
+              }
+            }
+          ],
+          "correctId": "b",
+          "explanation": {
+            "en": "That is the external rotation lag sign. Infraspinatus and teres minor hold external rotation; subscapularis does the opposite movement and is tested by belly-press or lift-off.",
+            "ar": "هذه هي علامة External rotation lag. Infraspinatus و Teres minor يحفظان الدوران الخارجي، و Subscapularis يقوم بالحركة المعاكسة ويُختبر بـ Belly-press أو Lift-off."
+          },
+          "id": "q9"
+        },
+        {
+          "stem": {
+            "en": "A 19-year-old with recurrent anterior dislocations has apprehension at 90 degrees of abduction and external rotation, and the apprehension goes when the examiner pushes the humeral head posteriorly. What does this confirm?",
+            "ar": "شاب 19 عاماً لديه خلع أمامي متكرر، يشعر بخوف عند 90 درجة تبعيد ودوران خارجي، ويزول الخوف عندما يدفع الفاحص رأس العضد للخلف. ماذا يؤكد ذلك؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A SLAP lesion",
+                "ar": "آفة SLAP"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Anterior glenohumeral instability",
+                "ar": "عدم استقرار أمامي في المفصل الحقاني العضدي"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Acromioclavicular sprain",
+                "ar": "التواء المفصل الأخرمي الترقوي"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Subacromial bursitis",
+                "ar": "التهاب الجراب تحت الأخرم"
+              }
+            }
+          ],
+          "correctId": "b",
+          "explanation": {
+            "en": "Apprehension relieved by relocation is the paired test for anterior instability. A SLAP lesion gives deep pain with the arm in flexion and internal rotation, not apprehension in abduction and external rotation.",
+            "ar": "الخوف الذي يزيله Relocation هو الاختبار المزاوج لعدم الاستقرار الأمامي. أما آفة SLAP فتعطي ألماً عميقاً بالذراع في الثني والدوران الداخلي لا خوفاً في التبعيد والدوران الخارجي."
+          },
+          "id": "q10"
+        },
+        {
+          "stem": {
+            "en": "Which test points most specifically to the acromioclavicular joint?",
+            "ar": "أي اختبار يشير بأكبر خصوصية إلى المفصل الأخرمي الترقوي؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Speed test",
+                "ar": "Speed test"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Hawkins-Kennedy test",
+                "ar": "Hawkins-Kennedy test"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Crossed-arm adduction",
+                "ar": "Crossed-arm adduction"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Sulcus sign",
+                "ar": "Sulcus sign"
+              }
+            }
+          ],
+          "correctId": "c",
+          "explanation": {
+            "en": "Bringing the arm across the chest loads the acromioclavicular joint directly. Speed test loads the biceps, Hawkins-Kennedy the subacromial space, and the sulcus sign tests inferior laxity.",
+            "ar": "جلب الذراع عبر الصدر يحمّل المفصل الأخرمي الترقوي مباشرة. و Speed test يحمّل Biceps، و Hawkins-Kennedy المسافة تحت الأخرم، و Sulcus sign يختبر الارتخاء السفلي."
+          },
+          "id": "q11"
+        },
+        {
+          "stem": {
+            "en": "A 62-year-old cannot actively elevate either arm above 90 degrees but passive elevation is full and painless. What is the most likely explanation?",
+            "ar": "مريض 62 عاماً لا يستطيع رفع ذراعيه نشطاً فوق 90 درجة، لكن الرفع السلبي كامل وغير مؤلم. ما التفسير الأرجح؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Adhesive capsulitis",
+                "ar": "Adhesive capsulitis"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A large full-thickness rotator cuff tear",
+                "ar": "تمزق كبير كامل السماكة في Rotator cuff"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Acromioclavicular osteoarthritis",
+                "ar": "خشونة المفصل الأخرمي الترقوي"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Cervical radiculopathy at C5",
+                "ar": "Cervical radiculopathy عند C5"
+              }
+            }
+          ],
+          "correctId": "b",
+          "explanation": {
+            "en": "Active loss with full passive range is the signature of a cuff that cannot hold the arm, which in this age group usually means a large tear. Adhesive capsulitis would lose the passive range too.",
+            "ar": "فقدان النشط مع مدى سلبي كامل هو بصمة كفة لا تستطيع حمل الذراع، وغالباً تعني في هذا العمر تمزقاً كبيراً. أما Adhesive capsulitis فيفقد المدى السلبي أيضاً."
+          },
+          "id": "q12"
+        },
+        {
+          "stem": {
+            "en": "The belly-press is weak and the wrist flexes during it. Which muscle is affected?",
+            "ar": "Belly-press ضعيف وينثني الرسغ أثناءه. أي عضلة متأثرة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Supraspinatus",
+                "ar": "Supraspinatus"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Infraspinatus",
+                "ar": "Infraspinatus"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Subscapularis",
+                "ar": "Subscapularis"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Teres minor",
+                "ar": "Teres minor"
+              }
+            }
+          ],
+          "correctId": "c",
+          "explanation": {
+            "en": "Subscapularis is the main internal rotator and the muscle the belly-press isolates. A wrist that flexes means the patient is substituting with the long flexors because the shoulder cannot hold the position.",
+            "ar": "Subscapularis هو المدور الداخلي الرئيسي والعضلة التي يعزلها Belly-press. وانثناء الرسغ يعني تعويضاً بالعضلات المثنية الطويلة لأن الكتف لا يحتفظ بالوضع."
+          },
+          "id": "q13"
+        },
+        {
+          "stem": {
+            "en": "What is the first-line management of subacromial pain syndrome in a patient with no tear on imaging?",
+            "ar": "ما هو الخط الأول في علاج Subacromial pain syndrome لمريض لا تمزق لديه في التصوير؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Rest until the pain settles",
+                "ar": "الراحة حتى يستقر الألم"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Progressive exercise therapy with load management",
+                "ar": "تمارين متدرجة مع إدارة الحمل"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Corticosteroid injection alone",
+                "ar": "حقن كورتيزون وحده"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Subacromial decompression surgery",
+                "ar": "جراحة تفريغ تحت الأخرم"
+              }
+            }
+          ],
+          "correctId": "b",
+          "explanation": {
+            "en": "Progressive loading with attention to what provokes the pain is the intervention with the best evidence; rest loses capacity and injection alone does not rebuild it. Surgery is not first line for a shoulder without a structural tear.",
+            "ar": "التحميل المتدرج مع الانتباه لما يثير الألم هو التدخل الأفضل دليلاً؛ والراحة تفقد القدرة والحقن وحده لا يعيد بناءها. والجراحة ليست خطاً أولاً لكتف بلا تمزق بنيوي."
+          },
+          "id": "q14"
+        },
+        {
+          "stem": {
+            "en": "Which feature in a patient with shoulder pain requires urgent referral rather than a physiotherapy plan?",
+            "ar": "أي علامة عند مريض بألم كتف تستوجب تحويلاً عاجلاً لا خطة علاج طبيعي؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A painful arc on elevation",
+                "ar": "قوس مؤلم عند الرفع"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Night pain that eases with position change",
+                "ar": "ألم ليلي يخف بتغيير الوضع"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Unexplained weight loss with a visible mass or a history of cancer",
+                "ar": "نزول وزن غير مبرر مع كتلة مرئية أو تاريخ سرطان"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A positive Neer test",
+                "ar": "Neer test إيجابي"
+              }
+            }
+          ],
+          "correctId": "c",
+          "explanation": {
+            "en": "A mass, unexplained weight loss or a cancer history raises the question of a bone or soft tissue tumour and belongs to urgent referral. The other three are ordinary musculoskeletal findings.",
+            "ar": "الكتلة أو نزول الوزن غير المبرر أو تاريخ السرطان يطرح سؤال ورم عظمي أو رخوي ويستوجب تحويلاً عاجلاً. والثلاثة الأخرى نتائج عضلية هيكلية معتادة."
+          },
+          "id": "q15"
         }
       ]
     },

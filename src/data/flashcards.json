@@ -94,6 +94,138 @@
             "en": "Global loss of passive ROM, with external rotation lost first, in a painful then stiff shoulder.",
             "ar": "فقدان شامل للـ ROM السلبي مع فقدان الدوران الخارجي أولاً في كتف مؤلم ثم متيبس."
           }
+        },
+        {
+          "id": "c9",
+          "front": {
+            "en": "What does the external rotation lag sign test, and how is it done?",
+            "ar": "إلى ماذا يشير External rotation lag sign وكيف يُجرى؟"
+          },
+          "back": {
+            "en": "Infraspinatus and teres minor integrity, and therefore a large rotator cuff tear. The examiner passively rotates the relaxed arm to near full external rotation, releases it, and a lag of more than five to ten degrees means the muscle cannot hold the position it was given.",
+            "ar": "سلامة Infraspinatus و Teres minor، وبالتالي وجود تمزق كبير في Rotator cuff. يُدير الفاحص الذراع المسترخية سلبياً إلى قرب أقصى دوران خارجي ثم يتركها، وفجوة أكثر من خمس إلى عشر درجات تعني أن العضلة لا تستطيع الاحتفاظ بالوضع الذي وُضعت فيه."
+          }
+        },
+        {
+          "id": "c10",
+          "front": {
+            "en": "Drop arm test: what does a positive result mean?",
+            "ar": "Drop arm test: ماذا تعني النتيجة الإيجابية؟"
+          },
+          "back": {
+            "en": "A full-thickness supraspinatus tear. The arm is passively elevated to about ninety degrees in the scapular plane and the patient is asked to lower it slowly; the arm drops suddenly instead.",
+            "ar": "تمزق كامل السماكة في Supraspinatus. يُرفع الذراع سلبياً إلى نحو تسعين درجة في المستوى الكتفي ويُطلب من المريض إنزاله ببطء، فيسقط الذراع فجأة بدلاً من ذلك."
+          }
+        },
+        {
+          "id": "c11",
+          "front": {
+            "en": "How is the belly-press test performed for subscapularis?",
+            "ar": "كيف يُجرى Belly-press test لعضلة Subscapularis؟"
+          },
+          "back": {
+            "en": "The patient places the palm on the belly with the wrist neutral and the elbow not past ninety degrees, then presses while the examiner pulls the hand away. If the wrist flexes or the elbow lifts, subscapularis cannot hold the position and the test is positive.",
+            "ar": "يضع المريض راحته على بطنه مع حياد الرسغ وألا يتجاوز الكوع تسعين درجة، ثم يضغط بينما يسحب الفاحص اليد. فإذا انثنى الرسغ أو ارتفع الكوع فالعضلة لا تحتفظ بالوضع والاختبار إيجابي."
+          }
+        },
+        {
+          "id": "c12",
+          "front": {
+            "en": "Lift-off test: position and meaning?",
+            "ar": "Lift-off test: الوضعية والمعنى؟"
+          },
+          "back": {
+            "en": "Hand behind the back on the lumbar spine, patient lifts it off against resistance; it tests subscapularis. It cannot be used when internal rotation is too limited to get the hand there, which is why the belly-press exists.",
+            "ar": "اليد خلف الظهر على الفقرات القطنية ويرفعها المريض ضد مقاومة؛ وهو اختبار Subscapularis. لا يصلح إذا كان الدوران الداخلي محدوداً فلا تصل اليد، ولهذا يوجد Belly-press."
+          }
+        },
+        {
+          "id": "c13",
+          "front": {
+            "en": "Speed test: what does it suggest?",
+            "ar": "Speed test: إلى ماذا يشير؟"
+          },
+          "back": {
+            "en": "Long head of biceps tendinopathy or a SLAP lesion. The shoulder is flexed to ninety degrees with the elbow extended and the forearm supinated, and resisted shoulder flexion produces anterior pain.",
+            "ar": "التهاب وتر الرأس الطويل لـ Biceps أو آفة SLAP. الكتف مثني تسعين درجة والكوع ممدود والساعد مستلقٍ، ومقاومة ثني الكتف تُنتج ألماً أمامياً."
+          }
+        },
+        {
+          "id": "c14",
+          "front": {
+            "en": "O'Brien active compression test: how is it interpreted?",
+            "ar": "O'Brien active compression test: كيف يُفسَّر؟"
+          },
+          "back": {
+            "en": "Deep pain with the forearm pronated that eases with the forearm supinated points to a labral lesion; pain on top of the shoulder in both positions points to the acromioclavicular joint.",
+            "ar": "الألم العميق مع كبّ الساعد الذي يخف مع استلقائه يشير إلى آفة Labral؛ والألم في أعلى الكتف في الوضعين يشير إلى المفصل الأخرمي الترقوي."
+          }
+        },
+        {
+          "id": "c15",
+          "front": {
+            "en": "Apprehension and relocation tests: what do they detect?",
+            "ar": "Apprehension و Relocation: ماذا تكشفان؟"
+          },
+          "back": {
+            "en": "Anterior glenohumeral instability. With the patient supine and the arm abducted to ninety degrees, external rotation produces apprehension, and a posterior force on the humeral head relieves it.",
+            "ar": "عدم استقرار أمامي في المفصل الحقاني العضدي. والمريض مستلقٍ والذراع مبعّدة تسعين درجة، فيُنتج الدوران الخارجي خوفاً من الخلع، ويزيله دفع رأس العضد للخلف."
+          }
+        },
+        {
+          "id": "c16",
+          "front": {
+            "en": "Sulcus sign: what does it mean?",
+            "ar": "Sulcus sign: ماذا يعني؟"
+          },
+          "back": {
+            "en": "Inferior capsular laxity, as in multidirectional instability. Downward traction on the arm produces a dimple below the acromion; it is a sign of laxity, not of an acute injury on its own.",
+            "ar": "ارتخاء المحفظة السفلي كما في عدم الاستقرار متعدد الاتجاهات. الشد للأسفل يُنتج انخفاضاً تحت الأخرم؛ وهو علامة ارتخاء لا إصابة حادة بذاته."
+          }
+        },
+        {
+          "id": "c17",
+          "front": {
+            "en": "Crossed-arm adduction test: what does it test?",
+            "ar": "Crossed-arm adduction test: ماذا يختبر؟"
+          },
+          "back": {
+            "en": "The acromioclavicular joint. The arm is brought across the chest at shoulder height and pain localised to the acromioclavicular joint is positive.",
+            "ar": "المفصل الأخرمي الترقوي. يُجلب الذراع عبر الصدر على ارتفاع الكتف، وألم موضعي في المفصل الأخرمي الترقوي نتيجة إيجابية."
+          }
+        },
+        {
+          "id": "c18",
+          "front": {
+            "en": "What does a painful arc between sixty and one hundred and twenty degrees suggest?",
+            "ar": "ماذا يشير إليه القوس المؤلم بين ستين ومئة وعشرين درجة؟"
+          },
+          "back": {
+            "en": "Subacromial pain syndrome, when passive range is full and the pain sits in the middle of elevation rather than at the end of it.",
+            "ar": "Subacromial pain syndrome، عندما يكون المدى السلبي كاملاً والألم في وسط الرفع لا في نهايته."
+          }
+        },
+        {
+          "id": "c19",
+          "front": {
+            "en": "What is the capsular pattern at the shoulder, and what does it suggest?",
+            "ar": "ما هو النمط المحفظي في الكتف وإلى ماذا يشير؟"
+          },
+          "back": {
+            "en": "External rotation is lost most, then abduction, then internal rotation. That pattern with a global loss of passive range is adhesive capsulitis, not a tendon problem.",
+            "ar": "الدوران الخارجي هو الأكثر فقداناً ثم التبعيد ثم الدوران الداخلي. هذا النمط مع فقدان كلي للمدى السلبي هو Adhesive capsulitis وليس مشكلة وتر."
+          }
+        },
+        {
+          "id": "c20",
+          "front": {
+            "en": "At the bedside, what separates a full-thickness cuff tear from tendinopathy?",
+            "ar": "ما الذي يفرّق سريرياً بين تمزق كامل السماكة في Rotator cuff و Tendinopathy؟"
+          },
+          "back": {
+            "en": "Preserved passive range with active weakness and a positive lag sign. Night pain and a painful arc occur in both and do not separate them.",
+            "ar": "مدى سلبي محفوظ مع ضعف نشط وعلامة Lag إيجابية. أما الألم الليلي والقوس المؤلم فيحدثان في الحالتين ولا يفرقان بينهما."
+          }
         }
       ]
     },
