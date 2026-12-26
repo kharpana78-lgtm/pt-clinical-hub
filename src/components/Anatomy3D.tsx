@@ -20,8 +20,8 @@ import { StructureDetail } from './StructureDetail'
 
 const LAYERS: Array<{ id: Layer; en: string; ar: string; file: string; lazy?: boolean }> = [
   { id: 'bones', en: 'Bones', ar: 'العظام', file: 'anatomy/bones.glb' },
-  { id: 'muscles', en: 'Muscles', ar: 'العضلات', file: 'anatomy/muscles.glb' },
-  { id: 'ligaments', en: 'Ligaments', ar: 'الأربطة', file: 'anatomy/ligaments.glb' },
+  { id: 'muscles', en: 'Muscles', ar: 'العضلات', file: 'anatomy/muscles.glb', lazy: true },
+  { id: 'ligaments', en: 'Ligaments', ar: 'الأربطة', file: 'anatomy/ligaments.glb', lazy: true },
   { id: 'nerves', en: 'Nerves', ar: 'الأعصاب', file: 'anatomy/nerves.glb', lazy: true },
   { id: 'vessels', en: 'Vessels', ar: 'الأوعية', file: 'anatomy/vessels.glb', lazy: true },
 ]
