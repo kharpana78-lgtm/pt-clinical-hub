@@ -282,6 +282,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
         let userMoved = false
         // Diagnostics for the screen-space fit: what the probe actually measured.
         let lastFit: Record<string, unknown> | null = null
+        let lastCheck: Record<string, unknown> | null = null
         controls.addEventListener('start', () => {
           userMoved = true
         })
@@ -514,10 +515,10 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             const freeHeight = Math.max(freeBottom - freeTop, 60)
             const ndcCx = ((freeLeft + freeWidth / 2) / hostRect.width) * 2 - 1
             const ndcCy = 1 - ((freeTop + freeHeight / 2) / hostRect.height) * 2
-            // The panel costs width, not height: the model keeps the size it has
-            // in the full canvas and only shifts into the width the panel leaves.
-            const ndcHalfW = 1
-            const ndcHalfH = 1
+            // Contain inside the free area, with margin on every side. The corner
+            // projection is the fit; the pixel measurement below is only a check.
+            const ndcHalfW = freeWidth / hostRect.width
+            const ndcHalfH = freeHeight / hostRect.height
             const corners: import('three').Vector3[] = []
             for (const x of [bounds.min.x, bounds.max.x]) {
               for (const y of [bounds.min.y, bounds.max.y]) {
@@ -589,8 +590,8 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             // silhouette and therefore cannot recover; starting far enough that the
             // whole structure is inside the probe makes the first measurement true,
             // and the need ratio then lands the frame in one or two passes.
-            distance = Math.max(distance, radius * 8)
-            for (let pass = 0; pass < 4; pass += 1) {
+            distance = Math.max(distance, radius * 0.9)
+            for (let pass = 0; pass < 1; pass += 1) {
               const seen = measure()
               if (!seen) break
               const cxNdc = ((seen.minX + seen.maxX) / 2 / probeSize) * 2 - 1
@@ -602,6 +603,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               aimX += (cxNdc - ndcCx) * halfWidth
               aimY += (cyNdc - ndcCy) * halfHeight
               const need = Math.max(halfXNdc / Math.max(ndcHalfW * pad, 0.05), halfYNdc / Math.max(ndcHalfH * pad, 0.05))
+              const clipped0 = false
               lastFit = {
                 pass,
                 probeSize,
@@ -618,17 +620,23 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
                 distance: Number(distance.toFixed(3)),
                 box: { x: Number(seen.minX), y: Number(seen.minY), mx: Number(seen.maxX), my: Number(seen.maxY) },
               }
-              // A silhouette that touches the edge of the probe is not measured,
-              // it is cut off: its size is the frame's, not the model's. Zooming in
-              // on a clipped measurement is how the fit ran away to a sliver.
-              const clipped =
-                seen.minX <= 0 || seen.minY <= 0 || seen.maxX >= probeSize - 1 || seen.maxY >= probeSize - 1
-              if (clipped) {
-                distance *= 1.5
-              } else if (need > 1.02 || need < 0.85) {
-                distance *= need
+              // Reported, never acted on: this pass is the check that the corner
+              // fit put the drawn silhouette inside the free area with margin.
+              const px = (v: number) => Math.round((v / probeSize) * 1000) / 1000
+              lastCheck = {
+                boxPx: { x: seen.minX, y: seen.minY, right: seen.maxX, bottom: seen.maxY },
+                boxNdc: { left: px(seen.minX) * 2 - 1, right: px(seen.maxX) * 2 - 1, top: px(seen.minY) * 2 - 1, bottom: px(seen.maxY) * 2 - 1 },
+                freePx: {
+                  left: Math.round((freeLeft / hostRect.width) * probeSize),
+                  right: Math.round((freeRight / hostRect.width) * probeSize),
+                  top: Math.round((freeTop / hostRect.height) * probeSize),
+                  bottom: Math.round((freeBottom / hostRect.height) * probeSize),
+                },
+                canvas: { w: Math.round(hostRect.width), h: Math.round(hostRect.height) },
+                need: Number(need.toFixed(3)),
+                clipped: seen.minX <= 0 || seen.minY <= 0 || seen.maxX >= probeSize - 1 || seen.maxY >= probeSize - 1,
               }
-              distance = Math.max(distance, radius * 0.9)
+              void clipped0
               camera.position.set(aimX, aimY, centre.z + distance)
               camera.lookAt(aimX, aimY, centre.z)
               camera.updateMatrixWorld(true)
@@ -812,6 +820,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               side: sideRef.current,
               sideLog: sideLog.slice(-12),
               fit: lastFit,
+              check: lastCheck,
             }
           },
           clearIsolation: () => {
