@@ -339,6 +339,7 @@ Deno.serve(async (req: Request) => {
   }
 
   const attempts: Array<{ provider: string; error: string }> = []
+  let emptyStreak = 0
   for (const provider of providers) {
     // A rung that has already come back with nothing in this session is skipped
     // for the rest of it. Reaching a rung that answers with an empty string is
@@ -378,6 +379,16 @@ Deno.serve(async (req: Request) => {
       }
       if (result.ok && !result.text.trim()) deadRungs.add(provider.name)
       if (!result.ok && /ran out of budget while reasoning/i.test(result.error)) deadRungs.add(provider.name)
+      // The free rungs are one upstream behind five names: when two of them in a
+      // row come back with nothing at all, the rest of that lane is out too, and
+      // walking it costs a minute of the caller's time for a guaranteed empty
+      // answer. Measured: a five-rung walk took 52-61 seconds for a one-word ask.
+      const emptyRung =
+        (result.ok && !result.text.trim()) || (!result.ok && /empty answer|budget while reasoning/i.test(result.error))
+      emptyStreak = emptyRung ? emptyStreak + 1 : 0
+      if (emptyStreak >= 2 && provider.name.startsWith('nvidia-free')) {
+        for (const rest of providers) if (rest.name.startsWith('nvidia-free')) deadRungs.add(rest.name)
+      }
       attempts.push({
         provider: provider.name,
         error: result.ok ? (looksUsable(result.text) ? 'unusable answer (quality)' : 'unusable answer') : result.error,

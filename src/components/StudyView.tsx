@@ -738,12 +738,22 @@ export function StudyView() {
                 ) : null}
                 {lecture?.packs[openSection] ? (
                   <p className="mt-3 text-[11px] text-muted">
-                    {t('studyModel')}: {lecture.packs[openSection].model || '—'}
-                    {lecture.packs[openSection].provider ? ` · ${lecture.packs[openSection].provider}` : ''}
+                    {t('studyModel')}:{' '}
+                    {lecture.packs[openSection].model === 'cache'
+                      ? t('studyFromCache')
+                      : lecture.packs[openSection].model || '—'}
+                    {lecture.packs[openSection].model !== 'cache' && lecture.packs[openSection].provider
+                      ? ` · ${lecture.packs[openSection].provider}`
+                      : ''}
                     {' · '}
                     {lecture.packs[openSection].costUsd == null ? t('studyFree') : `$${lecture.packs[openSection].costUsd.toFixed(4)}`}
                     {' · '}
-                    {lecture.packs[openSection].requests} {t('studyRequests')}
+                    {/* What the section cost in total, including the runs that failed:
+                        a pack assembled from earlier parts spent nothing now, and
+                        "0 طلب" would be the wrong number to leave him with. */}
+                    {lecture.packs[openSection].requests +
+                      (lecture.attempts?.[openSection] ?? []).reduce((sum, item) => sum + (item.requests ?? 0), 0)}{' '}
+                    {t('studyRequests')}
                   </p>
                 ) : null}
 
