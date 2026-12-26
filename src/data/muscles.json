@@ -2087,5 +2087,172 @@
     ],
     "nerve": "Posterior primary division of the spinal nerves",
     "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Multifidus": {
+    "origin": [
+      "Back of the sacrum as low as the fourth sacral foramen, and the aponeurosis of origin of the sacrospinalis",
+      "Posterior superior iliac spine and the posterior sacroiliac ligaments",
+      "Mamillary processes in the lumbar region",
+      "Transverse processes in the thoracic region",
+      "Articular processes of the lower four cervical vertebrae"
+    ],
+    "insertion": [
+      "Spinous processes of the vertebrae above, from the sacrum to the axis"
+    ],
+    "action": [
+      "Extends the vertebral column",
+      "Rotates the column so that the front of the trunk turns to the opposite side"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Rotatores": {
+    "origin": [
+      "Upper and back part of the transverse process"
+    ],
+    "insertion": [
+      "Lower border and lateral surface of the lamina of the vertebra above, as far as the root of the spinous process"
+    ],
+    "action": [
+      "Extends the vertebral column",
+      "Rotates the column so that the front of the trunk turns to the opposite side"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Semispinalis thoracis": {
+    "origin": [
+      "Transverse processes of the sixth to the tenth thoracic vertebrae"
+    ],
+    "insertion": [
+      "Spinous processes of the upper four thoracic and lower two cervical vertebrae"
+    ],
+    "action": [
+      "Extends the vertebral column",
+      "Rotates the column so that the front of the trunk turns to the opposite side"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Semispinalis colli": {
+    "origin": [
+      "Transverse processes of the upper five or six thoracic vertebrae"
+    ],
+    "insertion": [
+      "Cervical spinous processes from the axis to the fifth"
+    ],
+    "action": [
+      "Extends the vertebral column",
+      "Rotates the column so that the front of the trunk turns to the opposite side"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Spinalis thoracis": {
+    "origin": [
+      "Spinous processes of the first two lumbar and the last two thoracic vertebrae"
+    ],
+    "insertion": [
+      "Spinous processes of the upper thoracic vertebrae, four to eight in number"
+    ],
+    "action": [
+      "Extends the vertebral column"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Spinalis colli": {
+    "origin": [
+      "Lower part of the ligamentum nuchae and the spinous process of the seventh cervical vertebra",
+      "Sometimes the spinous processes of the first and second thoracic vertebrae"
+    ],
+    "insertion": [
+      "Spinous process of the axis, and occasionally the two vertebrae below it"
+    ],
+    "action": [
+      "Extends the vertebral column"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Iliocostalis colli": {
+    "origin": [
+      "Angles of the third, fourth, fifth and sixth ribs"
+    ],
+    "insertion": [
+      "Posterior tubercles of the transverse processes of the fourth, fifth and sixth cervical vertebrae"
+    ],
+    "action": [
+      "Extends the neck",
+      "Bends the neck to its own side"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Interspinales": {
+    "origin": [
+      "Apices of the spinous processes of the contiguous vertebrae, one on either side of the interspinal ligament"
+    ],
+    "insertion": [
+      "Apices of the spinous processes of the vertebrae above"
+    ],
+    "action": [
+      "Approximates the spinous processes and helps to extend the column"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Intertransversarii": {
+    "origin": [
+      "Transverse processes of the vertebrae, between the anterior and posterior tubercles in the cervical region"
+    ],
+    "insertion": [
+      "Transverse processes of the contiguous vertebra above"
+    ],
+    "action": [
+      "Approximates the transverse processes and helps to bend the column to one side"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Levatores breves costarum": {
+    "origin": [
+      "Ends of the transverse processes of the seventh cervical and upper eleven thoracic vertebrae"
+    ],
+    "insertion": [
+      "Outer surface of the rib immediately below the vertebra of origin, between the tubercle and the angle"
+    ],
+    "action": [
+      "Assists in elevation of the thoracic rib cage"
+    ],
+    "nerve": "Dorsal rami C8 to T11 (intercostal nerves)",
+    "source": "Wikipedia, Levatores costarum muscles, revision 1353005564 (7 May 2026), CC BY-SA 4.0, https://en.wikipedia.org/wiki/Levatores_costarum_muscles"
+  },
+  "Levatores longi costarum": {
+    "origin": [
+      "Ends of the transverse processes of the four lowest of the twelve levatores costarum"
+    ],
+    "insertion": [
+      "Second rib below the vertebra of origin"
+    ],
+    "action": [
+      "Assists in elevation of the thoracic rib cage"
+    ],
+    "nerve": "Dorsal rami C8 to T11 (intercostal nerves)",
+    "source": "Wikipedia, Levatores costarum muscles, revision 1353005564 (7 May 2026), CC BY-SA 4.0, https://en.wikipedia.org/wiki/Levatores_costarum_muscles"
+  },
+  "Serratus posterior superior": {
+    "origin": [
+      "Lower part of the ligamentum nuchae and the spinous processes of the seventh cervical and upper two or three thoracic vertebrae",
+      "Supraspinal ligament"
+    ],
+    "insertion": [
+      "Upper borders of the second, third, fourth and fifth ribs, a little beyond their angles"
+    ],
+    "action": [
+      "Elevates ribs 2 to 5"
+    ],
+    "nerve": "Second to fifth intercostal nerves",
+    "source": "Wikipedia, Serratus posterior superior muscle, revision 1387369431 (23 Nov 2026), CC BY-SA 4.0, https://en.wikipedia.org/wiki/Serratus_posterior_superior_muscle"
   }
 }

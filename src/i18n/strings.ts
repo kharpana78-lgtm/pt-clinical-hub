@@ -259,7 +259,14 @@ export const S = {
   threeDInsertion: { en: 'Insertion', ar: 'المدخل' },
   threeDAction: { en: 'Action', ar: 'العمل' },
   threeDNerve: { en: 'Nerve', ar: 'التعصيب' },
-  threeDNoDetail: { en: 'Origin, insertion, action and nerve for this muscle are being written.', ar: 'بيانات الأصل والمدخل والعمل والتعصيب لهذه العضلة قيد الإعداد.' },
+  threeDNoDetail: {
+    en: 'This reference carries no origin, insertion, action or nerve for this structure. It is named and placed, and that is all this index can say about it.',
+    ar: 'لا يحمل هذا المرجع بيانات أصل أو مدخل أو عمل أو تعصيب لهذا التركيب. اسمه وموضعه فقط، وهذا كل ما يستطيع الفهرس قوله عنه.',
+  },
+  threeDNoDetailTissue: {
+    en: 'This is connective tissue, not a muscle belly: it has no origin, insertion, action or nerve of its own.',
+    ar: 'هذا تركيب ضامّ وليس بطن عضلة، فلا أصل له ولا مدخل ولا عمل ولا تعصيب خاص به.',
+  },
   threeDSideNote: { en: 'Other side:', ar: 'الجانب الآخر:' },
   threeDSearch: { en: 'Find a structure', ar: 'ابحث عن تركيب' },
   threeDSearchHint: { en: 'Muscle, bone or ligament, in English, Latin or Arabic', ar: 'عضلة أو عظمة أو رباط، بالعربي أو الإنجليزي أو اللاتيني' },

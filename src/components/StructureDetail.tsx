@@ -101,7 +101,11 @@ export function StructureDetail({ info, record, detail, isolated, tone = 'light'
           {field(t('threeDNerve'), detail.nerve)}
         </dl>
       ) : info.layer === 'muscles' ? (
-        <p className={`mt-2 text-[11.5px] ${muted}`}>{t('threeDNoDetail')}</p>
+        <p className={`mt-2 text-[11.5px] ${muted}`}>
+          {/\b(trochlea|tendon|aponeurosis|tract|ring|arch|retinaculum|bursa|septum|raphe)\b/i.test(info.name)
+            ? t('threeDNoDetailTissue')
+            : t('threeDNoDetail')}
+        </p>
       ) : null}
 
       {notes.specific.length ? (
