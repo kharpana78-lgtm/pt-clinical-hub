@@ -417,6 +417,10 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               group.traverse((child) => {
                 const mesh = child as import('three').Mesh
                 if (!mesh.isMesh || !mesh.visible || !mesh.geometry) return
+                // Only the structure being isolated: a leftover visible mesh from
+                // another record drags the fit's centre off the thing on screen,
+                // which is what parked the deltoid in a corner at 820.
+                if (structureOf.get(mesh)?.id !== id) return
                 if (mesh.matrixWorld.determinant() < 0) return
                 if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox()
                 const box = mesh.geometry.boundingBox?.clone()
