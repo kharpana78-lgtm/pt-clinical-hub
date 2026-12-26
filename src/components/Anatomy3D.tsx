@@ -436,8 +436,17 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             // (the geometry box is the bind pose, not the drawn pose), so the
             // distance is solved by projecting the box corners and pulling back
             // until every corner sits inside the canvas with a 12% margin.
-            const canvasWidth = hostRef.current?.clientWidth ?? 1000
-            const panelFraction = Math.min(0.38, 320 / Math.max(canvasWidth, 1))
+            const hostRect = hostRef.current?.getBoundingClientRect()
+            const canvasWidth = hostRect?.width ?? hostRef.current?.clientWidth ?? 1000
+            // The canvas can have been resized by the layout since the last frame
+            // (the stage now fills the height, and opening the panel shrinks it),
+            // so refresh the aspect before fitting or the fit is computed for a
+            // canvas that no longer exists.
+            if (hostRect && hostRect.height > 0) {
+              camera.aspect = hostRect.width / hostRect.height
+              camera.updateProjectionMatrix()
+            }
+            const panelFraction = Math.min(0.45, 320 / Math.max(canvasWidth, 1))
             const freeFraction = 1 - panelFraction
             const corners: import('three').Vector3[] = []
             for (const x of [bounds.min.x, bounds.max.x]) {
