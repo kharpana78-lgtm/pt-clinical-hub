@@ -267,7 +267,10 @@ export const S = {
   structureCases: { en: 'Cases on it', ar: 'حالات عليه' },
   structureNoRelated: { en: 'No question or case names this structure yet.', ar: 'لا يوجد سؤال أو حالة تذكر هذا التركيب حتى الآن.' },
   structureOnlyThis: { en: 'Show only this', ar: 'اعرضه وحده' },
-  muscleDataAttribution: { en: 'Muscle origin, insertion, action and nerve: Humanome OIA dataset, CC BY-SA 4.0', ar: 'أصل العضلة ومدخلها وعملها وعصبها: مجموعة Humanome، رخصة CC BY-SA 4.0' },
+  muscleDataAttribution: {
+    en: 'Muscle origin, insertion, action and nerve: Humanome OIA dataset, CC BY-SA 4.0. Where a muscle comes from OpenStax Anatomy and Physiology 2e, the table is the source and the innervation is left empty because that table does not give one.',
+    ar: 'أصل العضلة ومدخلها وعملها وعصبها: مجموعة Humanome، رخصة CC BY-SA 4.0. وحيث تكون العضلة من كتاب OpenStax Anatomy and Physiology 2e فالجدول هو المصدر، والعصب متروك فارغًا لأن الجدول لا يذكره.',
+  },
   threeDAttribution: { en: 'Meshes: Z-Anatomy and BodyParts3D, licence', ar: 'المجسمات: Z-Anatomy و BodyParts3D، الرخصة' },
   studyExplainPlaceholder: { en: 'Paste any line or slide sentence and explain it', ar: 'الصق أي سطر أو جملة من السلايد واشرحها' },
   syncReady: { en: 'Sync on - tap Sync now', ar: 'المزامنة جاهزة - اضغط زامن الآن' },

@@ -1018,15 +1018,16 @@
   },
   "Abductor digiti minimi of hand": {
     "origin": [
-      "Pisiform bone, the pisohamate ligament, and the flexor retinaculum"
+      "Pisiform bone"
     ],
     "insertion": [
-      "Base of the proximal phalanx of the 5th digit on the ulnar or medial side"
+      "Medial side of proximal phalanx of little finger"
     ],
     "action": [
-      "Abducts little finger"
+      "Moves little finger away from body"
     ],
-    "nerve": "Deep branch of ulnar nerve"
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
   },
   "Abductor hallucis": {
     "origin": [
@@ -1523,5 +1524,317 @@
       "Unilaterally: laterally flex the vertebral column to the same side. Bilaterally: Extend the vertebral column."
     ],
     "nerve": "Posterior branch of spinal nerve"
+  },
+  "Superior rectus": {
+    "origin": [
+      "Common tendinous ring (ring attaches to optic foramen)"
+    ],
+    "insertion": [
+      "Superior surface of eyeball"
+    ],
+    "action": [
+      "Moves eyes up and toward nose; rotates eyes from 1 o’clock to 3 o’clock"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+  },
+  "Inferior rectus": {
+    "origin": [
+      "Common tendinous ring (ring attaches to optic foramen)"
+    ],
+    "insertion": [
+      "Inferior surface of eyeball"
+    ],
+    "action": [
+      "Moves eyes down and toward nose; rotates eyes from 6 o’clock to 3 o’clock"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+  },
+  "Lateral rectus": {
+    "origin": [
+      "Common tendinous ring (ring attaches to optic foramen)"
+    ],
+    "insertion": [
+      "Lateral surface of eyeball"
+    ],
+    "action": [
+      "Moves eyes away from nose"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+  },
+  "Medial rectus": {
+    "origin": [
+      "Common tendinous ring (ring attaches to optic foramen)"
+    ],
+    "insertion": [
+      "Medial surface of eyeball"
+    ],
+    "action": [
+      "Moves eyes toward nose"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+  },
+  "Inferior oblique": {
+    "origin": [
+      "Floor of orbit (maxilla)"
+    ],
+    "insertion": [
+      "Surface of eyeball between inferior rectus and lateral rectus"
+    ],
+    "action": [
+      "Moves eyes up and away from nose; rotates eyeball from 12 o’clock to 9 o’clock"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+  },
+  "Superior oblique": {
+    "origin": [
+      "Sphenoid bone"
+    ],
+    "insertion": [
+      "Surface of eyeball between superior rectus and lateral rectus"
+    ],
+    "action": [
+      "Moves eyes down and away from nose; rotates eyeball from 6 o’clock to 9 o’clock"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+  },
+  "Levator palpabrae superioris": {
+    "origin": [
+      "Roof of orbit (sphenoid bone)"
+    ],
+    "insertion": [
+      "Skin of upper eyelids"
+    ],
+    "action": [
+      "Opens eyes"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+  },
+  "Orbicularis oculi": {
+    "origin": [
+      "Medial bones composing the orbit"
+    ],
+    "insertion": [
+      "Circumference of orbit"
+    ],
+    "action": [
+      "Closes eyelids"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+  },
+  "Masseter": {
+    "origin": [
+      "Maxilla arch; zygomatic arch (for masseter)"
+    ],
+    "insertion": [
+      "Mandible"
+    ],
+    "action": [
+      "Closes mouth; aids chewing"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+  },
+  "Temporalis": {
+    "origin": [
+      "Temporal bone"
+    ],
+    "insertion": [
+      "Mandible"
+    ],
+    "action": [
+      "Closes mouth; pulls lower jaw in under upper jaw"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+  },
+  "Lateral pterygoid": {
+    "origin": [
+      "Pterygoid process of sphenoid bone"
+    ],
+    "insertion": [
+      "Mandible"
+    ],
+    "action": [
+      "Opens mouth; pushes lower jaw out under upper jaw; moves lower jaw side-to-side"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+  },
+  "Medial pterygoid": {
+    "origin": [
+      "Sphenoid bone; maxilla"
+    ],
+    "insertion": [
+      "Mandible; temporo-mandibular joint"
+    ],
+    "action": [
+      "Closes mouth; pushes lower jaw out under upper jaw; moves lower jaw side-to-side"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+  },
+  "Longissimus capitis": {
+    "origin": [
+      "Transverse and articular processes of cervical and thoracic vertebra"
+    ],
+    "insertion": [
+      "Temporal bone (mastoid process)"
+    ],
+    "action": [
+      "Rotates and tilts head to the side; tilts head backward"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+  },
+  "External obliques": {
+    "origin": [
+      "Ribs 5–12; ilium"
+    ],
+    "insertion": [
+      "Ribs 7–10; linea alba; ilium"
+    ],
+    "action": [
+      "Twisting at waist; also bending to the side"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.4 Axial Muscles of the Abdominal Wall and Thorax"
+  },
+  "internal obliques": {
+    "origin": [
+      "Ribs 5–12; ilium"
+    ],
+    "insertion": [
+      "Ribs 7–10; linea alba; ilium"
+    ],
+    "action": [
+      "Twisting at waist; also bending to the side"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.4 Axial Muscles of the Abdominal Wall and Thorax"
+  },
+  "External intercostals": {
+    "origin": [
+      "Rib superior to each intercostal muscle"
+    ],
+    "insertion": [
+      "Rib inferior to each intercostal muscle"
+    ],
+    "action": [
+      "Inhalation;exhalation"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.4 Axial Muscles of the Abdominal Wall and Thorax"
+  },
+  "Internal intercostals": {
+    "origin": [
+      "Rib inferior to each intercostal muscle"
+    ],
+    "insertion": [
+      "Rib superior to each intercostal muscle"
+    ],
+    "action": [
+      "Forced exhalation"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.4 Axial Muscles of the Abdominal Wall and Thorax"
+  },
+  "Subclavius": {
+    "origin": [
+      "First rib"
+    ],
+    "insertion": [
+      "Inferior surface of clavicle"
+    ],
+    "action": [
+      "Stabilizes clavicle during movement by depressing it"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
+  },
+  "Opponens pollicis": {
+    "origin": [
+      "Flexor retinaculum; trapezium"
+    ],
+    "insertion": [
+      "Anterior of first metacarpal"
+    ],
+    "action": [
+      "Moves thumb across palm to touch other fingers"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
+  },
+  "Flexor digiti minimi brevis of hand": {
+    "origin": [
+      "Hamate bone; flexor retinaculum"
+    ],
+    "insertion": [
+      "Medial side of proximal phalanx of little finger"
+    ],
+    "action": [
+      "Flexes little finger"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
+  },
+  "Opponens digiti minimi of hand": {
+    "origin": [
+      "Hamate bone; flexor retinaculum"
+    ],
+    "insertion": [
+      "Medial side of fifth metacarpal"
+    ],
+    "action": [
+      "Moves little finger across palm to touch thumb"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
+  },
+  "Lumbricals of hand": {
+    "origin": [
+      "Palm (lateral sides of tendons in flexor digitorum profundus)"
+    ],
+    "insertion": [
+      "Fingers 2–5 (lateral edges of extensional expansions on first phalanges)"
+    ],
+    "action": [
+      "Flexes each finger at metacarpo-phalangeal joints; extends each finger at interphalangeal joints"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
+  },
+  "Palmar interossei of hand": {
+    "origin": [
+      "Side of each metacarpal that faces metacarpal 3 (absent from metacarpal 3)"
+    ],
+    "insertion": [
+      "Extensor expansion on first phalanx of each finger (except finger 3) on side facing finger 3"
+    ],
+    "action": [
+      "Adducts and flexes each finger at metacarpo-phalangeal joints; extends each finger at interphalangeal joints"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
+  },
+  "Dorsal interossei of hand": {
+    "origin": [
+      "Sides of metacarpals"
+    ],
+    "insertion": [
+      "Both sides of finger 3; for each other finger, extensor expansion over first phalanx on side opposite finger 3"
+    ],
+    "action": [
+      "Abducts and flexes the three middle fingers at metacarpo-phalangeal joints; extends the three middle fingers at interphalangeal joints"
+    ],
+    "nerve": "",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
   }
 }

@@ -92,6 +92,10 @@ export function lookupMuscle(table: Record<string, MuscleDetail>, name: string):
   // the name contains. A part of a muscle inherits the muscle's anatomy.
   const generic = key.replace(/^.*?\s(?:head|part|portion|slip)\s+of\s+/, '')
   if (table[generic]) return table[generic]
+  // Connective-tissue structures carry a muscle's name without having a belly:
+  // the trochlea of the superior oblique is a pulley, not the muscle, and giving
+  // it the muscle's origin reads as a mistake. They inherit nothing.
+  if (/\b(trochlea|tendon|aponeurosis|tract|ring|arch|retinaculum|bursa|septum|raphe)\b/.test(key)) return null
   const contained = Object.keys(table)
     .filter((candidate) => candidate.length >= 4 && key.includes(candidate))
     .sort((a, b) => b.length - a.length)[0]
