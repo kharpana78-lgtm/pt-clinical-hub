@@ -530,8 +530,8 @@ export function SearchView({ route, onNavigate }: Props) {
             structureHits.map((row) => ({
               id: row.id,
               title: lang === 'ar' && row.ar ? row.ar : row.en,
-              meta: `${row.en}${row.la ? ` · ${row.la}` : ''}`,
-              body: lang === 'ar' ? row.ar || row.en : row.en,
+              meta: lang === 'ar' ? `${row.en}${row.la ? ` · ${row.la}` : ''}` : row.la || row.en,
+              body: '',
               action: t('threeDIsolate'),
               onOpen: () => {
                 requestIsolate(row.id)
