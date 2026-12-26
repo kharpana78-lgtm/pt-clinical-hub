@@ -489,8 +489,18 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             let freeRight = hostRect.width
             let freeTop = 0
             let freeBottom = hostRect.height
-            const panelEl = document.querySelector('[data-anatomy-panel]')
-            const panelRect = panelEl?.getBoundingClientRect()
+            // Two detail cards can exist in the stage, one at each corner; the
+            // fit cares about the one that is actually showing.
+            let panelRect: DOMRect | undefined
+            let panelArea = 0
+            for (const el of Array.from(document.querySelectorAll('[data-anatomy-panel]'))) {
+              const box = el.getBoundingClientRect()
+              const area = box.width * box.height
+              if (box.width > 1 && area > panelArea) {
+                panelArea = area
+                panelRect = box
+              }
+            }
             if (panelRect && panelRect.width > 1) {
               const overlapY = Math.min(hostRect.bottom, panelRect.bottom) - Math.max(hostRect.top, panelRect.top)
               if (overlapY > hostRect.height * 0.3) {
@@ -1115,7 +1125,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
         ) : null}
 
         {selection ? (
-          <div className="absolute end-2 top-2">
+          <div data-anatomy-panel className="absolute end-2 top-2">
             <StructureDetail
               info={selection}
               record={isolated ?? structureById(selection.id)}
