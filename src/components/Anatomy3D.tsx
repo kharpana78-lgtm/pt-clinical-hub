@@ -440,46 +440,74 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             // (the geometry box is the bind pose, not the drawn pose), so the
             // distance is solved by projecting the box corners and pulling back
             // until every corner sits inside the canvas with a 12% margin.
+            // Framing waits two frames: the panel that the fit measures is a React
+            // child of this state change and is not in the DOM yet.
+            const frame = () => {
             const hostRect = hostRef.current?.getBoundingClientRect()
-            const canvasWidth = hostRect?.width ?? hostRef.current?.clientWidth ?? 1000
+            if (!hostRect || hostRect.width < 2 || hostRect.height < 2) return
             // The canvas can have been resized by the layout since the last frame
-            // (the stage now fills the height, and opening the panel shrinks it),
-            // so refresh the aspect before fitting or the fit is computed for a
-            // canvas that no longer exists.
-            if (hostRect && hostRect.height > 0) {
-              camera.aspect = hostRect.width / hostRect.height
-              camera.updateProjectionMatrix()
+            // (the stage fills the height and the panel overlays it), so the aspect
+            // is refreshed before fitting.
+            camera.aspect = hostRect.width / hostRect.height
+            camera.updateProjectionMatrix()
+            // The panel is an overlay card, not a column: subtract its real
+            // rectangle where it actually covers the canvas, then centre in what
+            // is left. A fixed 320px column was pushing the fit down and sideways.
+            let freeLeft = 0
+            let freeRight = hostRect.width
+            let freeTop = 0
+            let freeBottom = hostRect.height
+            const panelEl = document.querySelector('[data-anatomy-panel]')
+            const panelRect = panelEl?.getBoundingClientRect()
+            if (panelRect && panelRect.width > 1) {
+              const overlapY = Math.min(hostRect.bottom, panelRect.bottom) - Math.max(hostRect.top, panelRect.top)
+              if (overlapY > hostRect.height * 0.3) {
+                const cutLeft = Math.min(Math.max(0, panelRect.right - hostRect.left), hostRect.width)
+                const cutRight = Math.min(Math.max(0, hostRect.right - panelRect.left), hostRect.width)
+                if (cutLeft <= cutRight) freeLeft = cutLeft
+                else freeRight = hostRect.width - cutRight
+              }
             }
-            const panelFraction = Math.min(0.45, 320 / Math.max(canvasWidth, 1))
-            const freeFraction = 1 - panelFraction
+            const freeWidth = Math.max(freeRight - freeLeft, 60)
+            const freeHeight = Math.max(freeBottom - freeTop, 60)
+            const ndcCx = ((freeLeft + freeWidth / 2) / hostRect.width) * 2 - 1
+            const ndcCy = 1 - ((freeTop + freeHeight / 2) / hostRect.height) * 2
+            const ndcHalfW = freeWidth / hostRect.width
+            const ndcHalfH = freeHeight / hostRect.height
             const corners: import('three').Vector3[] = []
             for (const x of [bounds.min.x, bounds.max.x]) {
               for (const y of [bounds.min.y, bounds.max.y]) {
                 for (const z of [bounds.min.z, bounds.max.z]) corners.push(new THREE.Vector3(x, y, z))
               }
             }
-            const pad = 0.88
+            const pad = 0.9
             const aspect = Math.max(camera.aspect, 0.2)
-            let distance = Math.max(size.y / 2, size.x / 2 / freeFraction) / Math.tan(vertical)
-            let shift = 0
-            for (let pass = 0; pass < 6; pass += 1) {
-              camera.position.set(centre.x - shift, centre.y, centre.z + distance)
-              camera.lookAt(centre.x - shift, centre.y, centre.z)
+            let distance = Math.max(size.y, size.x / aspect) * 1.4 + radius
+            let aimX = centre.x
+            let aimY = centre.y
+            for (let pass = 0; pass < 8; pass += 1) {
+              const halfHeight = Math.tan(vertical) * distance
+              const halfWidth = halfHeight * aspect
+              aimX = centre.x - ndcCx * halfWidth
+              aimY = centre.y - ndcCy * halfHeight
+              camera.position.set(aimX, aimY, centre.z + distance)
+              camera.lookAt(aimX, aimY, centre.z)
               camera.updateMatrixWorld(true)
               camera.updateProjectionMatrix()
-              let worstY = 0
-              let worstX = 0
+              let worst = 0
               for (const corner of corners) {
                 const p = corner.clone().project(camera)
-                worstY = Math.max(worstY, Math.abs(p.y))
-                worstX = Math.max(worstX, Math.abs(p.x))
+                worst = Math.max(
+                  worst,
+                  Math.abs(p.x - ndcCx) / Math.max(ndcHalfW, 0.05),
+                  Math.abs(p.y - ndcCy) / Math.max(ndcHalfH, 0.05),
+                )
               }
-              const need = Math.max(worstY / pad, worstX / pad)
-              if (need <= 1) break
-              distance *= need
-              shift = (panelFraction / 2) * Math.tan(vertical) * distance * aspect
+              if (worst <= pad) break
+              distance *= worst / pad
             }
-            const target = new THREE.Vector3(centre.x - shift, centre.y, centre.z + distance)
+            const target = new THREE.Vector3(aimX, aimY, centre.z + distance)
+            const lookAt = new THREE.Vector3(aimX, aimY, centre.z)
             camera.near = Math.max(0.002, radius / 200)
             camera.far = Math.max(distance * 40, radius * 200)
             camera.updateProjectionMatrix()
@@ -490,11 +518,13 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               const p = Math.min(1, (performance.now() - started) / 420)
               const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2
               camera.position.lerpVectors(fromPos, target, e)
-              controls.target.lerpVectors(fromTarget, centre, e)
+              controls.target.lerpVectors(fromTarget, lookAt, e)
               controls.update()
               if (p < 1) requestAnimationFrame(glide)
             }
             glide()
+            }
+            requestAnimationFrame(() => requestAnimationFrame(frame))
             let drawn = 0
             for (const item of LAYERS) {
               groups[item.id].traverse((child) => {
@@ -780,7 +810,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           </div>
         ) : null}
         {selection ? (
-          <div className="absolute bottom-2 start-2 z-20">
+          <div data-anatomy-panel className="absolute bottom-2 start-2 z-20">
             <StructureDetail
               info={selection}
               record={isolated ?? structureById(selection.id)}
