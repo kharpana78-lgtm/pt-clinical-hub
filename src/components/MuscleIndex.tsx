@@ -45,23 +45,36 @@ export function MuscleIndex({ onNavigate }: { onNavigate: (next: { view: View } 
       const arabic = arabicModule.default as Record<string, string>
       // One structure per muscle row: the model's own mesh, so the index links
       // into the stage rather than to a name nobody can tap.
-      const byKey = new Map<string, StructureRow>()
+      const normalise = (value: string) =>
+        value
+          .toLowerCase()
+          .replace(/[()]/g, ' ')
+          .replace(/\bmuscles?\b/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+      // A structure that is the muscle itself, not one of its heads. The Latin
+      // and Arabic names are only shown when they belong to the whole muscle:
+      // labelling biceps brachii with a long head's Latin name is a small lie.
+      const exact = new Map<string, StructureRow>()
+      const anyMatch = new Map<string, StructureRow>()
       for (const structure of structures) {
         const detail = lookupMuscle(table, structure.en)
         if (!detail) continue
         const key = Object.keys(table).find((k) => table[k] === detail) ?? ''
         if (!key) continue
-        const current = byKey.get(key)
-        if (!current || (!current.site && structure.site)) byKey.set(key, structure)
+        if (normalise(structure.en) === key) exact.set(key, structure)
+        const current = anyMatch.get(key)
+        if (!current || (!current.site && structure.site)) anyMatch.set(key, structure)
       }
       const next: Row[] = Object.entries(table).map(([key, detail]) => {
-        const structure = byKey.get(key)
-        const structureAr = structure ? arabic[structure.en] ?? '' : ''
+        const whole = exact.get(key)
+        const structure = whole ?? anyMatch.get(key)
+        const label = whole ? whole.en.replace(/\s+muscles?$/i, '') : key.charAt(0).toUpperCase() + key.slice(1)
         return {
           key,
-          en: key,
-          la: structure?.la ?? '',
-          ar: structureAr,
+          en: label,
+          la: whole?.la ?? '',
+          ar: whole ? arabic[whole.en] ?? '' : '',
           detail,
           site: structure?.site ?? '',
           structureId: structure?.id ?? '',
