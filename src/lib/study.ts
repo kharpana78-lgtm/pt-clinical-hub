@@ -541,10 +541,20 @@ export async function studySection(
     }
   }
 
-  // Two parts at a time: the wait is the model thinking, so overlapping two
-  // calls roughly halves it without hammering the proxy.
+  // Parts run together, not one after another: the wait is the model thinking,
+  // so the section's wall time should be the slowest part rather than the sum.
+  //
+  // Three at a time, not ten, and the ceiling is set by three real limits:
+  // the function gives one provider 90 seconds per attempt, so a call that runs
+  // long holds its slot for a minute and a half; the project's own limiter allows
+  // 30 requests a minute from the site's origin, and at 20-60 seconds a response
+  // three in flight is roughly 3-9 a minute, well inside it; and the free NVIDIA
+  // endpoint rate-limits per model, so a burst of ten is what would draw a 429
+  // rather than the ten calls themselves. Three shortens a ten-part section from
+  // five waves to four, and from eight waves to three when the chunks double it.
+  const MAX_PARALLEL = 3
   let next = 0
-  const workers = Array.from({ length: Math.min(2, tasks.length) }, async () => {
+  const workers = Array.from({ length: Math.min(MAX_PARALLEL, tasks.length) }, async () => {
     for (;;) {
       const index = next
       next += 1
