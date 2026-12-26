@@ -613,7 +613,17 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
                 distance: Number(distance.toFixed(3)),
                 box: { x: Number(seen.minX), y: Number(seen.minY), mx: Number(seen.maxX), my: Number(seen.maxY) },
               }
-              if (need > 1.02 || need < 0.85) distance *= need
+              // A silhouette that touches the edge of the probe is not measured,
+              // it is cut off: its size is the frame's, not the model's. Zooming in
+              // on a clipped measurement is how the fit ran away to a sliver.
+              const clipped =
+                seen.minX <= 0 || seen.minY <= 0 || seen.maxX >= probeSize - 1 || seen.maxY >= probeSize - 1
+              if (clipped) {
+                distance *= Math.max(need, 1.3)
+              } else if (need > 1.02 || need < 0.85) {
+                distance *= need
+              }
+              distance = Math.max(distance, radius * 0.9)
               camera.position.set(aimX, aimY, centre.z + distance)
               camera.lookAt(aimX, aimY, centre.z)
               camera.updateMatrixWorld(true)
