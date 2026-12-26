@@ -204,8 +204,12 @@ export function MuscleIndex({ onNavigate }: { onNavigate: (next: { view: View } 
                       {lang === 'ar' && row.ar ? row.ar : row.en}
                     </button>
                     <span className="text-[11.5px] text-muted" dir="ltr">
-                      {row.en}
-                      {row.la ? ` · ${row.la}` : ''}
+                      {[
+                        lang === 'ar' && row.ar ? row.en : '',
+                        row.la && row.la.toLowerCase() !== row.en.toLowerCase() ? row.la : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
                     </span>
                     <span className="ms-auto text-[11.5px] text-ink">
                       <span className="text-muted">{t('muscleNerveLabel')}: </span>
