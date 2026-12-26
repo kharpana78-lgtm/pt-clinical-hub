@@ -393,7 +393,9 @@ export async function studySection(
       try {
         const reply = await aiChat(
           [{ role: 'system', content: messages[0].content }, { role: 'user', content: prompt }],
-          { maxTokens: budget, signal: options.signal },
+          // A pack part asks for a large structured answer; marking it heavy is what
+          // gives it the long provider cap on the function and the long deadline here.
+          { maxTokens: budget, signal: options.signal, heavy: true },
         )
         usage = reply.usage
         answers[taskIndex] = parseStudyJson(reply.text)
