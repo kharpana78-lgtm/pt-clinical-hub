@@ -281,6 +281,7 @@ export const S = {
   },
   sourcesLine: { en: 'Sources', ar: 'المصادر' },
   muscleRowSource: { en: 'This muscle', ar: 'هذه العضلة' },
+  muscleNerveSource: { en: 'Nerve line', ar: 'سطر العصب' },
 
   threeDAttribution: { en: 'Meshes: Z-Anatomy and BodyParts3D, licence', ar: 'المجسمات: Z-Anatomy و BodyParts3D، الرخصة' },
   studyExplainPlaceholder: { en: 'Paste any line or slide sentence and explain it', ar: 'الصق أي سطر أو جملة من السلايد واشرحها' },

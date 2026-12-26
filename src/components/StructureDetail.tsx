@@ -172,6 +172,11 @@ export function StructureDetail({ info, record, detail, isolated, tone = 'light'
                 {t('muscleRowSource')}: {detail.source}
               </p>
             ) : null}
+            {detail.nerveSource ? (
+              <p>
+                {t('muscleNerveSource')}: {detail.nerveSource}
+              </p>
+            ) : null}
             <p>
               <a className="underline" href="https://doi.org/10.5281/zenodo.25195288" target="_blank" rel="noreferrer">
                 {t('muscleDataAttribution')}

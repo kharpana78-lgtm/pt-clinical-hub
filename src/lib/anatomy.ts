@@ -52,6 +52,8 @@ export interface MuscleDetail {
   nerve: string
   /** Where this row's anatomy came from, when it came from a published dataset. */
   source?: string
+  /** Where the nerve line alone came from, when it is not the row's own source. */
+  nerveSource?: string
 }
 
 /**

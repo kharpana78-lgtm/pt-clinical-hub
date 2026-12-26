@@ -1668,8 +1668,9 @@
     "action": [
       "Closes eyelids"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+    "nerve": "Facial nerve",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back",
+    "nerveSource": "Gray's Anatomy, 20th ed. (1918), The Muscles of the Eyelid"
   },
   "Masseter": {
     "origin": [
@@ -1772,8 +1773,9 @@
     "action": [
       "Moves thumb across palm to touch other fingers"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
+    "nerve": "Median nerve",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+    "nerveSource": "Gray's Anatomy, 20th ed. (1918), The Muscles and Fasciæ of the Hand"
   },
   "Flexor digiti minimi brevis of hand": {
     "origin": [
