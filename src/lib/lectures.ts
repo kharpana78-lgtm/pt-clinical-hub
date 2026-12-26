@@ -161,12 +161,21 @@ export async function recordAttempt(lecture: SavedLecture, sectionId: string, re
  * preferred whenever there is one, and the stored title only when it reads like a
  * name rather than a sentence.
  */
+const NOT_A_NAME = /will be able to|by the end of|^page \d+$|[:.]$|^[\d\s.,·-]+$/i
+
 export function displayTitle(lecture: SavedLecture): string {
   const fromFile = (lecture.fileName ?? '').replace(/\.pdf$/i, '').trim()
   const stored = (lecture.title ?? '').trim()
-  const readsLikeSentence = /will be able to|by the end of|^page \d+$|[:.]$/.test(stored) || stored.length > 70
-  if (fromFile && (!stored || readsLikeSentence)) return fromFile
-  return stored || fromFile || 'Lecture'
+  if (fromFile) return fromFile
+  // No file name - a lecture migrated from the first version of the page. The
+  // stored title is a heading it happened to start on, often a learning
+  // objective, so the first heading inside the lecture that reads like a name is
+  // a better name than nothing.
+  if (stored && !NOT_A_NAME.test(stored) && stored.length <= 70) return stored
+  const fromSections = (lecture.sections ?? [])
+    .map((section) => (section.title ?? '').trim())
+    .find((title) => title.length >= 3 && title.length <= 70 && !NOT_A_NAME.test(title))
+  return fromSections || stored || 'Lecture'
 }
 
 /** How much of a lecture has a pack, for the list: 3 of 7 sections. */
@@ -232,13 +241,23 @@ export async function repairStoredLectures(): Promise<number> {
   const lectures = await listLectures()
   let repaired = 0
   for (const lecture of lectures) {
+    // Retitling costs nothing and it is the first thing he sees, so it runs on
+    // every lecture; only the re-split is limited to the oversized ones.
+    const better = displayTitle(lecture)
     const oversized = (lecture.sections ?? []).some((section) => (section.text ?? '').length > 8000)
-    if (!oversized) continue
+    if (!oversized) {
+      if (better && better !== lecture.title) {
+        await writeLecture({ ...lecture, title: better })
+        repaired += 1
+      }
+      continue
+    }
     const sections = resplitStoredSections(lecture.sections ?? [])
     const ids = new Set(sections.map((section) => section.id))
     const packs = Object.fromEntries(Object.entries(lecture.packs ?? {}).filter(([id]) => ids.has(id)))
     await writeLecture({
       ...lecture,
+      title: better || lecture.title,
       sections,
       packs,
       sectionCount: sections.length,

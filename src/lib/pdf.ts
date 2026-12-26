@@ -47,6 +47,11 @@ function looksLikeHeading(line: string): boolean {
   const trimmed = line.replace(/\s+/g, ' ').trim()
   if (!trimmed || trimmed.length > HEADING_MAX_CHARS) return false
   if (NOT_A_HEADING.test(trimmed)) return false
+  // A row of numbers is a table row, not a title. Two sections of his big deck
+  // were named "12 ... 12" and "2 ... 2" because any line starting with a digit
+  // and a space counted as a heading, and one of them was the largest section in
+  // the deck - so the slowest section to generate was named "12 12".
+  if (!/[A-Za-z\u0600-\u06FF]/.test(trimmed)) return false
   if (/[.:;]$/.test(trimmed)) return false
   const words = trimmed.split(/\s+/)
   if (words.length > 12) return false
