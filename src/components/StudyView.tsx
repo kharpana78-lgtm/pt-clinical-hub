@@ -627,7 +627,11 @@ export function StudyView() {
             ) : !currentStudy ? (
               <EmptyState
                 title={currentSection ? currentSection.title : t('studyEmptyTitle')}
-                body={currentSection ? t('studySectionNotGenerated') : t('studyEmptyBody')}
+                body={
+                  currentSection
+                    ? `${t('studySectionNotGenerated')}${plannedRequests ? ` — ${t('studyWillSpend')} ${plannedRequests} ${t('studyRequests')}` : ''}`
+                    : t('studyEmptyBody')
+                }
               />
             ) : (
               <Card className="p-4">
