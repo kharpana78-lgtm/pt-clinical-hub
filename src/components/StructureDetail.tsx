@@ -162,16 +162,23 @@ export function StructureDetail({ info, record, detail, isolated, tone = 'light'
       </div>
 
       {detail ? (
-        <p className={`mt-2 text-[10.5px] leading-4 ${muted}`}>
-          <a
-            className="underline"
-            href="https://doi.org/10.5281/zenodo.25195287"
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t('muscleDataAttribution')}
-          </a>
-        </p>
+        // Four lines of provenance above the card pushed the anatomy off the
+        // screen. One word stays, and the detail opens when someone asks for it.
+        <details className={`mt-2 text-[10.5px] leading-4 ${muted}`}>
+          <summary className="cursor-pointer underline">{t('sourcesLine')}</summary>
+          <div className="mt-1 space-y-1">
+            {detail.source ? (
+              <p>
+                {t('muscleRowSource')}: {detail.source}
+              </p>
+            ) : null}
+            <p>
+              <a className="underline" href="https://doi.org/10.5281/zenodo.25195288" target="_blank" rel="noreferrer">
+                {t('muscleDataAttribution')}
+              </a>
+            </p>
+          </div>
+        </details>
       ) : null}
 
       <p className={`mt-2 text-[10.5px] ${muted}`}>

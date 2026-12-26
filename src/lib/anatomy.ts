@@ -50,6 +50,8 @@ export interface MuscleDetail {
   insertion: string[]
   action: string[]
   nerve: string
+  /** Where this row's anatomy came from, when it came from a published dataset. */
+  source?: string
 }
 
 /**

@@ -1014,7 +1014,8 @@
     "action": [
       "Flexion and abduction of the fifth toe"
     ],
-    "nerve": "Lateral plantar nerve"
+    "nerve": "Lateral plantar nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Abductor digiti minimi of hand": {
     "origin": [
@@ -1039,7 +1040,8 @@
     "action": [
       "Abducts hallux"
     ],
-    "nerve": "Medial plantar nerve"
+    "nerve": "Medial plantar nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Abductor pollicis brevis": {
     "origin": [
@@ -1051,7 +1053,8 @@
     "action": [
       "Abduction of the thumb by acting across the carpometacarpal joint and the metacarpophalangeal joint. It also assists in opposition and extension of the thumb."
     ],
-    "nerve": "Recurrent branch of the median nerve"
+    "nerve": "Recurrent branch of the median nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Abductor pollicis longus": {
     "origin": [
@@ -1063,7 +1066,8 @@
     "action": [
       "Abduction, extension of thumb"
     ],
-    "nerve": "Radial nerve; C8, T1"
+    "nerve": "Radial nerve; C8, T1",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Adductor brevis": {
     "origin": [
@@ -1075,7 +1079,8 @@
     "action": [
       "Adduction of hip"
     ],
-    "nerve": "Obturator nerve"
+    "nerve": "Obturator nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Adductor hallucis": {
     "origin": [
@@ -1089,7 +1094,8 @@
     "action": [
       "Adducts hallux"
     ],
-    "nerve": "Lateral plantar nerve"
+    "nerve": "Lateral plantar nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Adductor minimus": {
     "origin": [
@@ -1101,7 +1107,8 @@
     "action": [
       "Adduction and lateral rotation of thigh"
     ],
-    "nerve": "Obturator and tibial nerves"
+    "nerve": "Obturator and tibial nerves",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Adductor pollicis": {
     "origin": [
@@ -1114,7 +1121,8 @@
     "action": [
       "Adducts the thumb at the carpometacarpal joint"
     ],
-    "nerve": "Deep branch of the ulnar nerve (T1)"
+    "nerve": "Deep branch of the ulnar nerve (T1)",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Anconeus": {
     "origin": [
@@ -1126,7 +1134,8 @@
     "action": [
       "It is partly blended in with the triceps, which it assists in extension of the elbow. It also stabilizes the elbow during pronation and supination and pulls slack out of the elbow joint capsule during extension to prevent impingement."
     ],
-    "nerve": "Radial nerve (C5, C6, C7, C8, and T1)"
+    "nerve": "Radial nerve (C5, C6, C7, C8, and T1)",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Brachialis": {
     "origin": [
@@ -1138,7 +1147,8 @@
     "action": [
       "Flexion at elbow joint"
     ],
-    "nerve": "Musculocutaneous nerve (C5-C7) and radial nerve (C5, C6)"
+    "nerve": "Musculocutaneous nerve (C5-C7) and radial nerve (C5, C6)",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Brachioradialis": {
     "origin": [
@@ -1150,7 +1160,8 @@
     "action": [
       "Flexion of elbow, supination and pronation of the radioulnar joint to 90"
     ],
-    "nerve": "Radial nerve (C5-C8 & T1)"
+    "nerve": "Radial nerve (C5-C8 & T1)",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Buccinator": {
     "origin": [
@@ -1162,7 +1173,8 @@
     "action": [
       "The buccinator compresses the cheeks against the teeth and is used in acts such as blowing. It is an assistant muscle of mastication (chewing) and in neonates it is used to suckle."
     ],
-    "nerve": "Buccal branch of the facial nerve (VII cranial nerve)"
+    "nerve": "Buccal branch of the facial nerve (VII cranial nerve)",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Corrugator supercilii": {
     "origin": [
@@ -1174,7 +1186,8 @@
     "action": [
       "Wrinkles forehead"
     ],
-    "nerve": "Facial nerve"
+    "nerve": "Facial nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Cricothyroid": {
     "origin": [
@@ -1186,7 +1199,8 @@
     "action": [
       "Tension and elongation of the vocal folds"
     ],
-    "nerve": "External branch of superior laryngeal nerve (branch of the vagus nerve)"
+    "nerve": "External branch of superior laryngeal nerve (branch of the vagus nerve)",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Depressor anguli oris": {
     "origin": [
@@ -1198,7 +1212,8 @@
     "action": [
       "Depresses angle of mouth"
     ],
-    "nerve": "Marginal mandibular branch of the facial nerve"
+    "nerve": "Marginal mandibular branch of the facial nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Depressor labii inferioris": {
     "origin": [
@@ -1210,7 +1225,8 @@
     "action": [
       "Depression of the lower lip"
     ],
-    "nerve": "Marginal mandibular branch of the facial nerve"
+    "nerve": "Marginal mandibular branch of the facial nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Depressor septi nasi": {
     "origin": [
@@ -1222,7 +1238,8 @@
     "action": [
       "Depresses nasal septum, constricts nostril, moves apex of nose during movement of upper lip (e.g. talking)"
     ],
-    "nerve": "Buccal branch of the facial nerve"
+    "nerve": "Buccal branch of the facial nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Diaphragm": {
     "origin": [
@@ -1234,7 +1251,8 @@
     "action": [
       "assists inspiration, depresses costal cartilages"
     ],
-    "nerve": "Phrenic and lower intercostal nerves"
+    "nerve": "Phrenic and lower intercostal nerves",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Digastric": {
     "origin": [
@@ -1247,7 +1265,8 @@
     "action": [
       "Opens the jaw when the masseter and the temporalis are relaxed."
     ],
-    "nerve": "Anterior belly - mandibular division (V3) of the trigeminal (CN V) via the mylohyoid nerve; posterior belly - facial nerve (CN VII)"
+    "nerve": "Anterior belly - mandibular division (V3) of the trigeminal (CN V) via the mylohyoid nerve; posterior belly - facial nerve (CN VII)",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Extensor carpi radialis brevis": {
     "origin": [
@@ -1259,7 +1278,8 @@
     "action": [
       "Extensor and abductor of the hand at the wrist joint"
     ],
-    "nerve": "Deep branch of the radial nerve"
+    "nerve": "Deep branch of the radial nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Extensor carpi radialis longus": {
     "origin": [
@@ -1271,7 +1291,8 @@
     "action": [
       "Extensor at the wrist joint, abducts the hand at the wrist"
     ],
-    "nerve": "Radial nerve"
+    "nerve": "Radial nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Extensor carpi ulnaris": {
     "origin": [
@@ -1283,7 +1304,8 @@
     "action": [
       "Extends and adducts the wrist"
     ],
-    "nerve": "Posterior interosseous nerve"
+    "nerve": "Posterior interosseous nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Extensor digiti minimi": {
     "origin": [
@@ -1295,7 +1317,8 @@
     "action": [
       "Extends the wrist and the little finger at all joints"
     ],
-    "nerve": "Posterior interosseous nerve (C7, 8)"
+    "nerve": "Posterior interosseous nerve (C7, 8)",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Extensor digitorum": {
     "origin": [
@@ -1307,7 +1330,8 @@
     "action": [
       "Extension of hand, wrist and fingers"
     ],
-    "nerve": "Posterior interosseous nerve"
+    "nerve": "Posterior interosseous nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Extensor hallucis brevis": {
     "origin": [
@@ -1319,7 +1343,8 @@
     "action": [
       "Extend hallux"
     ],
-    "nerve": "Deep fibular nerve"
+    "nerve": "Deep fibular nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Extensor indicis": {
     "origin": [
@@ -1331,7 +1356,8 @@
     "action": [
       "Extends index finger, wrist"
     ],
-    "nerve": "Posterior interosseous nerve"
+    "nerve": "Posterior interosseous nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Extensor pollicis brevis": {
     "origin": [
@@ -1343,7 +1369,8 @@
     "action": [
       "Extension of thumb at metacarpophalangeal joint"
     ],
-    "nerve": "Posterior interosseous nerve"
+    "nerve": "Posterior interosseous nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Extensor pollicis longus": {
     "origin": [
@@ -1355,7 +1382,8 @@
     "action": [
       "Extension of the thumb (metacarpophalangeal and interphalangeal)"
     ],
-    "nerve": "Posterior interosseous nerve (branching from the radial nerve)"
+    "nerve": "Posterior interosseous nerve (branching from the radial nerve)",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "External intercostal muscles": {
     "origin": [
@@ -1367,7 +1395,8 @@
     "action": [
       "Inhalation"
     ],
-    "nerve": "Intercostal nerves"
+    "nerve": "Intercostal nerves",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Flexor carpi radialis": {
     "origin": [
@@ -1379,7 +1408,8 @@
     "action": [
       "Flexion and abduction at wrist"
     ],
-    "nerve": "Median nerve"
+    "nerve": "Median nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Flexor carpi ulnaris": {
     "origin": [
@@ -1391,7 +1421,8 @@
     "action": [
       "Flexion and adduction of wrist"
     ],
-    "nerve": "Muscular branches of ulnar nerve (from C8 and T1)"
+    "nerve": "Muscular branches of ulnar nerve (from C8 and T1)",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Flexor digitorum brevis": {
     "origin": [
@@ -1403,7 +1434,8 @@
     "action": [
       "Flexion of the lateral four digits"
     ],
-    "nerve": "Medial plantar nerve"
+    "nerve": "Medial plantar nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Flexor digitorum profundus": {
     "origin": [
@@ -1415,7 +1447,8 @@
     "action": [
       "Flex hand and both interphalangeal joints"
     ],
-    "nerve": "Lateral part of the muscle by median (anterior interosseous), medial (ulnar) part of the muscle by muscular branches of ulnar"
+    "nerve": "Lateral part of the muscle by median (anterior interosseous), medial (ulnar) part of the muscle by muscular branches of ulnar",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Flexor digitorum superficialis": {
     "origin": [
@@ -1427,7 +1460,8 @@
     "action": [
       "Flexor of fingers (primarily at proximal interphalangeal joints)"
     ],
-    "nerve": "Median nerve"
+    "nerve": "Median nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Flexor hallucis brevis": {
     "origin": [
@@ -1439,7 +1473,8 @@
     "action": [
       "Flex hallux"
     ],
-    "nerve": "Medial plantar nerve"
+    "nerve": "Medial plantar nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Flexor pollicis brevis": {
     "origin": [
@@ -1451,7 +1486,8 @@
     "action": [
       "Flexes the thumb at the first metacarpophalangeal joint"
     ],
-    "nerve": "Recurrent branch of the median nerve, deep branch of ulnar nerve (medial head)"
+    "nerve": "Recurrent branch of the median nerve, deep branch of ulnar nerve (medial head)",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Flexor pollicis longus": {
     "origin": [
@@ -1463,7 +1499,8 @@
     "action": [
       "Flexion of the thumb"
     ],
-    "nerve": "Anterior interosseous nerve (branch of median nerve) (C8, T1)"
+    "nerve": "Anterior interosseous nerve (branch of median nerve) (C8, T1)",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Frontalis": {
     "origin": [
@@ -1475,7 +1512,8 @@
     "action": [
       "Raises eyebrows and wrinkles forehead"
     ],
-    "nerve": "Facial nerve; Temporal branch"
+    "nerve": "Facial nerve; Temporal branch",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Genioglossus": {
     "origin": [
@@ -1487,7 +1525,8 @@
     "action": [
       "Inferior fibers protrude the tongue, middle fibers depress the tongue, and its superior fibers draw the tip back and down"
     ],
-    "nerve": "Hypoglossal nerve"
+    "nerve": "Hypoglossal nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Geniohyoid": {
     "origin": [
@@ -1499,7 +1538,8 @@
     "action": [
       "Carry hyoid bone and the tongue upward during deglutition"
     ],
-    "nerve": "C1 via the hypoglossal nerve"
+    "nerve": "C1 via the hypoglossal nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Hyoglossus": {
     "origin": [
@@ -1511,7 +1551,8 @@
     "action": [
       "Depresses and retracts the tongue"
     ],
-    "nerve": "Hypoglossal (CN XII)"
+    "nerve": "Hypoglossal (CN XII)",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Iliocostalis thoracis": {
     "origin": [
@@ -1523,7 +1564,8 @@
     "action": [
       "Unilaterally: laterally flex the vertebral column to the same side. Bilaterally: Extend the vertebral column."
     ],
-    "nerve": "Posterior branch of spinal nerve"
+    "nerve": "Posterior branch of spinal nerve",
+    "source": "Humanome, 2027 Muscular System OIA Master Dataset (CC BY-SA 4.0), Zenodo 10.5281/zenodo.25195288"
   },
   "Superior rectus": {
     "origin": [
