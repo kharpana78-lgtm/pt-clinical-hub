@@ -998,13 +998,13 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             {side === 'both' ? t('threeDBoth') : side === 'left' ? t('threeDLeft') : t('threeDRight')}
           </button>
         ))}
-        <div className="relative">
+        <div className="relative min-w-0 flex-1 xl:flex-none">
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t('threeDSearchHint')}
             aria-label={t('threeDSearch')}
-            className="h-11 w-[190px] rounded-full border border-line bg-surface px-3 text-[11.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none sm:w-[230px]"
+            className="h-11 w-full rounded-full border border-line bg-surface px-3 text-[11.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none xl:w-[230px]"
           />
           {query.trim().length >= 2 ? (
             <div className="absolute start-0 top-8 z-20 max-h-[300px] w-[320px] overflow-auto rounded-xl border border-line bg-surface shadow-lg">
