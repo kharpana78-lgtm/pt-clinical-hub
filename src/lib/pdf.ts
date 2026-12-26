@@ -80,7 +80,30 @@ function furnitureLines(pages: PdfPage[]): Set<string> {
     }
   }
   const threshold = Math.max(3, Math.ceil(pages.length * 0.5))
-  return new Set([...counts.entries()].filter(([, count]) => count >= threshold).map(([line]) => line))
+  const repeated = new Set([...counts.entries()].filter(([, count]) => count >= threshold).map(([line]) => line))
+
+  // A footer or a running header does not have to be on every page to be
+  // furniture: anything that keeps turning up in the first two or last two lines
+  // of a page is a position, not a title. That is the rule the repetition count
+  // alone missed - the university's name on a third of the slides was still being
+  // taken as a section heading.
+  const edgeCounts = new Map<string, number>()
+  for (const page of pages) {
+    const lines = page.text
+      .split(/\r?\n/)
+      .map((line) => normaliseLine(line))
+      .filter(Boolean)
+    if (!lines.length) continue
+    const edges = new Set([...lines.slice(0, 2), ...lines.slice(-2)])
+    for (const line of edges) {
+      if (line.length > 60) continue
+      edgeCounts.set(line, (edgeCounts.get(line) ?? 0) + 1)
+    }
+  }
+  for (const [line, count] of edgeCounts) {
+    if (count >= Math.max(3, Math.ceil(pages.length * 0.25))) repeated.add(line)
+  }
+  return repeated
 }
 
 const normaliseLine = (line: string): string => line.trim().replace(/\s+/g, ' ')
