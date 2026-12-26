@@ -111,7 +111,7 @@ function Shell() {
         return <SourcesView />
       case 'anatomy3d':
         return (
-          <div className="h-full px-3 py-3">
+          <div className="flex h-full min-h-0 flex-col px-3 py-3">
             <Anatomy3D regionSite={route.region ?? null} />
           </div>
         )

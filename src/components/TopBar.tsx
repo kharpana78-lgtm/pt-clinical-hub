@@ -34,7 +34,9 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
     setQuery(route.q)
   }, [route.q])
 
-  const showChips = route.view !== 'search'
+  // The chips are landing navigation; the stage has its own rail and needs the
+  // height more than it needs a second header row.
+  const showChips = route.view !== 'search' && route.view !== 'anatomy3d'
 
   return (
     <header

@@ -791,8 +791,8 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
   }
 
   return (
-    <div className="flex h-full min-h-[520px] flex-col">
-      <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2">
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="flex flex-nowrap items-center gap-2 overflow-x-auto border-b border-line px-3 py-2 [scrollbar-width:none]">
         <span className="text-[12px] font-semibold text-ink">{t('threeDTitle')}</span>
         {LAYERS.map((layer) => (
           <button
@@ -883,7 +883,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
         </div>
       </div>
 
-      <div className="relative flex-1">
+      <div className="relative min-h-0 flex-1">
         <div ref={hostRef} className="absolute inset-0" />
         {status === 'loading' ? (
           <div className="absolute inset-0 grid place-items-center text-[12px] text-muted">{t('threeDLoading')}</div>
