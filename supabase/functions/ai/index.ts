@@ -111,24 +111,6 @@ Deno.serve(async (req: Request) => {
     // The same provider with a different route: used when the first route fails.
     providers.push({ name: 'arena-alt', url: 'https://api.arena.ai/v1/chat/completions', key: arenaKey, model: payload.model || 'arena-auto' })
   }
-  const openRouterKey = Deno.env.get('OPENROUTER_API_KEY') ?? ''
-  if (openRouterKey) {
-    // Free models come and go, and any one of them can be rate-limited upstream
-    // at any moment, so the fallback is a short queue rather than a single name.
-    const requested = payload.model?.startsWith('openrouter/') ? [payload.model.slice('openrouter/'.length)] : []
-    const freeModels = requested.length
-      ? requested
-      : ['nvidia/nemotron-3.5-super-vl:free', 'particle-ai/particle-1:free', 'openrouter/free']
-    freeModels.forEach((model, index) => {
-      providers.push({
-        name: index === 0 ? 'openrouter' : `openrouter-${index + 1}`,
-        url: 'https://openrouter.ai/api/v1/chat/completions',
-        key: openRouterKey,
-        model,
-        openrouter: true,
-      })
-    })
-  }
   // Each of these is a separate service with its own free quota, so the chain
   // buys headroom that no single provider can give. A provider is skipped when
   // its key is absent, and dropped when it rate-limits, empties or returns junk.
@@ -282,15 +264,17 @@ Deno.serve(async (req: Request) => {
 
   const attempts: Array<{ provider: string; error: string }> = []
   for (const provider of providers) {
-    // Heavy outputs retry the primary once before dropping to a fallback, so a
-    // momentary hiccup does not quietly cost question quality.
-    const tries = heavy && provider === providers[0] ? 2 : 1
-    for (let attempt = 0; attempt < tries; attempt += 1) {
+    {
+      // One attempt per rung, on purpose. A retry costs the same quota as a good
+      // call, so a failed rung hands the request to the next one instead of
+      // asking the same service twice.
+      // Two attempts per rung at most: one retry for a transient failure, then the
+      // request moves on. A quality rejection is not retried here, because asking
+      // the same model again spends quota without a reason to expect a better answer.
       let result = await call(provider, budget)
-      if (result.ok && !looksUsable(result.text) && budget < 16000) {
-        // An answer cut off or spent entirely on reasoning: one more try with room.
-        result = await call(provider, 16000)
-      }
+      const transient = (r: typeof result) =>
+        !r.ok && /429|timed out|unreachable|non-JSON/i.test(r.error)
+      if (transient(result)) result = await call(provider, budget)
       if (result.ok && looksUsable(result.text) && looksHealthy(result.text, askedInArabic)) {
         return json({
           text: result.text,
@@ -308,5 +292,8 @@ Deno.serve(async (req: Request) => {
     }
   }
 
-  return json({ error: 'every model provider failed', attempts }, 502)
+  // The page shows this sentence, so it names what actually happened on each rung
+  // rather than a generic failure: with one free lane there is no silent recovery.
+  const reasons = attempts.map((a) => `${a.provider}: ${a.error}`).join(' · ')
+  return json({ error: `no model answered (${reasons})`, attempts }, 502)
 })
