@@ -538,7 +538,7 @@ export async function studySection(
         const message = error instanceof Error ? error.message : 'failed'
         // "ran out of budget while reasoning" belongs here: the rung was wrong for
         // this ask, so the next one is asked the same thing, not a bigger thing.
-        const truncated = /JSON|no text back|empty|cut off|budget while reasoning/i.test(message)
+        const truncated = /JSON|no text back|empty|cut off|budget while reasoning|did not answer in time/i.test(message)
         // Retrying the expensive failures is the one thing not to do: a 429 or a
         // rejected key spends quota and will answer the same way the second time.
         const permanent = /429|401|403|quota|rate.?limit|unauthori[sz]ed|invalid api key|too many requests/i.test(message)

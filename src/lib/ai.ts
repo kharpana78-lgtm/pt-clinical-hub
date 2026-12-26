@@ -88,22 +88,32 @@ async function proxyChat(
   const timeout = AbortSignal.timeout(options.heavy ? 150000 : 45000)
   const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout
   const started = Date.now()
-  const response = await fetch(`${supabaseUrl}/functions/v1/ai`, {
-    method: 'POST',
-    headers: {
-      apikey: supabaseAnonKey,
-      Authorization: `Bearer ${supabaseAnonKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      messages,
-      maxTokens: options.maxTokens ?? 4000,
-      temperature: options.temperature ?? 0.2,
-      json: options.json === true,
-      heavy: options.heavy === true,
-    }),
-    signal,
-  })
+  // A request that never answers still spends the day's allowance, so it is
+  // recorded like any other failure. Without this the attempt line reads
+  // "requests 0" while quota was spent, which is the one number he trusts.
+  let response: Response
+  try {
+    response = await fetch(`${supabaseUrl}/functions/v1/ai`, {
+      method: 'POST',
+      headers: {
+        apikey: supabaseAnonKey,
+        Authorization: `Bearer ${supabaseAnonKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        messages,
+        maxTokens: options.maxTokens ?? 4000,
+        temperature: options.temperature ?? 0.2,
+        json: options.json === true,
+        heavy: options.heavy === true,
+      }),
+      signal,
+    })
+  } catch (error) {
+    void recordUsage({ ok: false, ms: Date.now() - started })
+    const aborted = /abort/i.test(String(error))
+    throw new Error(aborted ? 'The model did not answer in time' : 'The model proxy could not be reached')
+  }
 
   const body = (await response.json().catch(() => null)) as
     | {
