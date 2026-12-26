@@ -172,10 +172,22 @@ export function displayTitle(lecture: SavedLecture): string {
   // objective, so the first heading inside the lecture that reads like a name is
   // a better name than nothing.
   if (stored && !NOT_A_NAME.test(stored) && stored.length <= 70) return stored
-  const fromSections = (lecture.sections ?? [])
-    .map((section) => (section.title ?? '').trim())
-    .find((title) => title.length >= 3 && title.length <= 70 && !NOT_A_NAME.test(title))
-  return fromSections || stored || 'Lecture'
+  const usable = (candidate: string): boolean =>
+    candidate.length >= 3 && candidate.length <= 70 && !NOT_A_NAME.test(candidate) && /[A-Za-z\u0600-\u06FF]/.test(candidate)
+
+  const fromSections = (lecture.sections ?? []).map((section) => (section.title ?? '').trim()).find(usable)
+  if (fromSections) return fromSections
+
+  // A single-section record has no other title to borrow, so the first name-like
+  // line inside its own text is used. That is how a deck whose only stored heading
+  // is a learning objective still ends up called something he recognises.
+  for (const section of lecture.sections ?? []) {
+    for (const raw of (section.text ?? '').split(/\r?\n/)) {
+      const line = raw.replace(/\s+/g, ' ').trim()
+      if (usable(line) && line.split(' ').length <= 12 && !/^\d/.test(line)) return line
+    }
+  }
+  return stored || 'Lecture'
 }
 
 /** How much of a lecture has a pack, for the list: 3 of 7 sections. */
