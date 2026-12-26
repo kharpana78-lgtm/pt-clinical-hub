@@ -488,7 +488,10 @@ export async function studySection(
       },
     ]
     let attempt = 0
-    let budget = 6000
+    // The output cap is the ask, and the ask is what makes a request slow: the
+    // same model answered a summary in 1,228 tokens and 19 seconds where a
+    // 6,000-token multi-part answer took 143. Only the questions need the room.
+    let budget = task.group.includes('questions') ? 6000 : 2500
     let prompt = messages[1].content
     for (;;) {
       try {
