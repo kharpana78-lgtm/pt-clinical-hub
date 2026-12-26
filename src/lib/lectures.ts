@@ -178,16 +178,38 @@ export function displayTitle(lecture: SavedLecture): string {
   const fromSections = (lecture.sections ?? []).map((section) => (section.title ?? '').trim()).find(usable)
   if (fromSections) return fromSections
 
-  // A single-section record has no other title to borrow, so the first name-like
-  // line inside its own text is used. That is how a deck whose only stored heading
-  // is a learning objective still ends up called something he recognises.
+  // A single-section record has no other title to borrow, so a line inside its own
+  // text is used - but only one that survives the same furniture test the splitter
+  // applies. The first attempt took the first line with letters in it, which on his
+  // deck was the university's running header, so the lecture was named after the
+  // institution.
+  const counts = new Map<string, number>()
   for (const section of lecture.sections ?? []) {
     for (const raw of (section.text ?? '').split(/\r?\n/)) {
       const line = raw.replace(/\s+/g, ' ').trim()
-      if (usable(line) && line.split(' ').length <= 12 && !/^\d/.test(line)) return line
+      if (!line || line.length > 60) continue
+      counts.set(line, (counts.get(line) ?? 0) + 1)
     }
   }
-  return stored || 'Lecture'
+  const repeated = (line: string): boolean => (counts.get(line) ?? 0) >= 3
+
+  for (const section of lecture.sections ?? []) {
+    const lines = (section.text ?? '')
+      .split(/\r?\n/)
+      .map((raw) => raw.replace(/\s+/g, ' ').trim())
+      .filter(Boolean)
+    // The first and last line of a stored section are where a header and a footer
+    // sit, so they are skipped by position as well as by repetition.
+    for (const line of [...lines.slice(1, -1), ...lines]) {
+      if (!usable(line) || line.split(' ').length > 12 || /^\d/.test(line)) continue
+      if (repeated(line)) continue
+      return line
+    }
+  }
+  // Nothing survives: an honest label beats a wrong name.
+  const pages = lecture.pageCount ? ` · ${lecture.pageCount} ${lecture.pageCount === 1 ? 'page' : 'pages'}` : ''
+  const when = lecture.createdAt ? new Date(lecture.createdAt).toLocaleDateString() : ''
+  return `Lecture${pages}${when ? ` · ${when}` : ''}`
 }
 
 /** How much of a lecture has a pack, for the list: 3 of 7 sections. */
