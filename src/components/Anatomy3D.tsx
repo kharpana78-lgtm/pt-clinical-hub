@@ -664,7 +664,13 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             // is data, not a special case in the solver: any structure can carry
             // one, and the automatic fit still does the work for everything else.
             const hint = FRAME_HINT[id]
-            if (hint) distance *= hint
+            if (hint) {
+              distance *= hint
+              // OrbitControls clamps the camera to minDistance on every update,
+              // so a hand-set distance below the default floor was being pulled
+              // straight back out again.
+              controls.minDistance = Math.min(controls.minDistance, distance * 0.8)
+            }
             const target = new THREE.Vector3(aimX, aimY, centre.z + distance)
             const lookAt = new THREE.Vector3(aimX, aimY, centre.z)
             camera.near = Math.max(0.002, radius / 200)
