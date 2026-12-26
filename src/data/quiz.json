@@ -1860,6 +1860,696 @@
           }
         }
       ]
+    },
+    {
+      "id": "cervical-basics",
+      "title": {
+        "en": "Cervical spine: roots, cord and headache",
+        "ar": "الفقرة العنقية: الجذور والنخاع والصداع"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": {
+            "en": "A 45-year-old has right arm pain in the thumb and index finger with reduced biceps reflex. Spurling reproduces the pain. Which root fits?",
+            "ar": "مريض 45 عاماً يشكو من ألم في الذراع اليمنى في الإبهام والسبابة مع نقص منعكس Biceps. Spurling يعيد إنتاج الألم. أي جذر يناسب؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "C6",
+                "ar": "C6"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "C8",
+                "ar": "C8"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "T1",
+                "ar": "T1"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "C4",
+                "ar": "C4"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "C6 supplies the thumb and index finger and the biceps reflex. C8 and T1 affect the little finger and the intrinsic hand muscles.",
+            "ar": "C6 يغذي الإبهام والسبابة ومنعكس Biceps. أما C8 و T1 فيؤثران في الإصبع الصغير وعضلات اليد الداخلية."
+          }
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "en": "Which finding most suggests cervical myelopathy rather than radiculopathy?",
+            "ar": "أي نتيجة ترجّح Cervical myelopathy أكثر من Radiculopathy؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Clumsy hands and a positive Hoffman sign",
+                "ar": "ضعف مهارة اليدين و Hoffman إيجابي"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Pain in one arm in a dermatomal pattern",
+                "ar": "ألم في ذراع واحدة بتوزيع Dermatomal"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Reduced triceps reflex on one side",
+                "ar": "نقص منعكس Triceps في جانب واحد"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Neck pain on extension",
+                "ar": "ألم عنقي مع البسط"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Bilateral hand clumsiness with hyperreflexia or a Hoffman sign points to cord involvement, which needs referral.",
+            "ar": "ضعف مهارة اليدين مع فرط المنعكسات أو Hoffman يشير إلى مشاركة النخاع ويستوجب الإحالة."
+          }
+        },
+        {
+          "id": "q3",
+          "stem": {
+            "en": "What does relief of arm pain with cervical distraction suggest?",
+            "ar": "إلى أي شيء توحي خفّة ألم الذراع مع Cervical distraction؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A compressive radicular source",
+                "ar": "مصدر جذري ضاغط"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A cord lesion",
+                "ar": "آفة في النخاع"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A shoulder problem",
+                "ar": "مشكلة في الكتف"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A normal examination",
+                "ar": "فحص طبيعي"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Traction unloads the root; relief supports compression as the mechanism.",
+            "ar": "الشد يخفف الحمل عن الجذر، والخفّة تدعم الضغط كآلية."
+          }
+        },
+        {
+          "id": "q4",
+          "stem": {
+            "en": "Which feature is typical of a cervicogenic headache?",
+            "ar": "أي سمة نمطية في Cervicogenic headache؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Unilateral pain starting in the neck and provoked by neck rotation",
+                "ar": "ألم أحادي يبدأ في العنق ويُستثار بتدوير العنق"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Pulsating pain with nausea and photophobia",
+                "ar": "ألم نابض مع غثيان ورهاب ضوء"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Pain that always shifts sides during an attack",
+                "ar": "ألم يتبدل جانبه دائماً خلال النوبة"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Pain that begins in the hand",
+                "ar": "ألم يبدأ في اليد"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Neck-origin headache is side-locked, provoked by neck movement, and comes with restricted rotation. Nausea and photophobia belong to migraine.",
+            "ar": "صداع المنشأ العنقي ثابت الجانب ويُستثار بحركة العنق ويأتي مع تحديد التدوير. أما الغثيان ورهاب الضوء فيخصان الـ Migraine."
+          }
+        },
+        {
+          "id": "q5",
+          "stem": {
+            "en": "A patient 48 hours after a rear-end collision has neck pain, restricted rotation and point tenderness, with no neurological signs. What is the grade?",
+            "ar": "مريض بعد 48 ساعة من تصادم خلفي يشكو من ألم عنقي وتحديد تدوير وإيلام موضعي، دون علامات عصبية. ما الدرجة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "WAD grade 2",
+                "ar": "WAD grade 2"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "WAD grade 1",
+                "ar": "WAD grade 1"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "WAD grade 3",
+                "ar": "WAD grade 3"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "WAD grade 4",
+                "ar": "WAD grade 4"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Reduced range and point tenderness without neurological signs is grade 2. Grade 1 has symptoms but no signs, grade 3 adds neurological signs.",
+            "ar": "تحديد المدى والإيلام الموضعي دون علامات عصبية هي الدرجة 2. والدرجة 1 أعراض دون علامات، والدرجة 3 تضيف علامات عصبية."
+          }
+        },
+        {
+          "id": "q6",
+          "stem": {
+            "en": "Which symptom during a vascular screen before manual therapy means you do not proceed with high-velocity manipulation?",
+            "ar": "أي عرض في الفحص الوعائي قبل العلاج اليدوي يعني عدم المتابعة بمناورة سريعة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Diplopia and dysarthria on sustained neck rotation",
+                "ar": "شفع وتعثر كلام مع تدوير العنق المستمر"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Local tenderness over the upper cervical joints",
+                "ar": "إيلام موضعي في المفاصل العنقية العليا"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Reduced cervical rotation to the left",
+                "ar": "تحديد تدوير العنق يساراً"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A history of neck pain for six weeks",
+                "ar": "تاريخ ألم عنقي لستة أسابيع"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Diplopia, dysarthria, dizziness or drop attacks with rotation are vascular warning signs and rule out high-velocity manipulation.",
+            "ar": "الشفع وتعثر الكلام والدوار أو السقوط المفاجئ مع التدوير علامات وعائية تحذيرية تنفي المناورة السريعة."
+          }
+        },
+        {
+          "id": "q7",
+          "stem": {
+            "en": "Which exercise target is most appropriate in chronic neck pain with forward head posture?",
+            "ar": "أي هدف تمريني أنسب في ألم العنق المزمن مع الوضع الأمامي للرأس؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Endurance of the deep neck flexors plus scapular and postural muscles",
+                "ar": "تحمل مثنيات العنق العميقة مع عضلات الكتف والوضعية"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Maximum neck extension strengthening only",
+                "ar": "تقوية البسط الأقصى للعنق فقط"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Daily sustained stretching of the neck into flexion",
+                "ar": "شد يومي مستمر للعنق في الثني"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Cervical traction at home for an hour daily",
+                "ar": "شد عنقي منزلي لساعة يومياً"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "The deficit is endurance of the deep flexors and the scapular stabilisers, so training targets those with posture varied through the day.",
+            "ar": "القصور في تحمل المثنيات العميقة ومثبتات الكتف، لذا يستهدف التدريب تلك العضلات مع تنويع الوضعية خلال اليوم."
+          }
+        },
+        {
+          "id": "q8",
+          "stem": {
+            "en": "What does a positive upper limb neural tension test suggest in a patient with neck and arm pain?",
+            "ar": "إلى أي شيء توحي نتيجة Upper limb neural tension الإيجابية عند مريض بألم عنق وذراع؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Increased mechanosensitivity of the neural tissue",
+                "ar": "حساسية ميكانيكية متزايدة للنسيج العصبي"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A fracture of the clavicle",
+                "ar": "كسر في الترقوة"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A rotator cuff tear",
+                "ar": "Rotator cuff tear"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A normal variant with no meaning",
+                "ar": "تنويع طبيعي بلا معنى"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "A side difference over about 10 degrees with symptom reproduction indicates neural mechanosensitivity, and treatment is graded loading of the nerve, not aggressive stretching.",
+            "ar": "فرق بين الجانبين نحو 10 درجات مع إعادة إنتاج الأعراض يشير إلى حساسية ميكانيكية عصبية، والعلاج تحميل تدريجي للعصب لا شد قوي."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ankle-basics",
+      "title": {
+        "en": "Ankle: sprains, tendons and fractures",
+        "ar": "الكاحل: الالتواءات والأوتار والكسور"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": {
+            "en": "A footballer rolls his ankle 24 hours ago. There is tenderness over the anterior talofibular ligament but no bone tenderness, and he can take four steps. What is the best first step?",
+            "ar": "لاعب كرة قدم التوى كاحله قبل 24 ساعة. يوجد إيلام على الرباط الأمامي الظنبوبي الشظوي دون إيلام عظمي، ويستطيع المشي أربع خطوات. ما أفضل خطوة أولى؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Protected loading, then range, strength and balance progression",
+                "ar": "تحميل محمي ثم تدرج في المدى والقوة والتوازن"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Immediate X-ray before any movement",
+                "ar": "صورة شعاعية فورية قبل أي حركة"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Cast immobilisation for six weeks",
+                "ar": "تجبير لستة أسابيع"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Return to play the same day if pain allows",
+                "ar": "العودة للملعب في اليوم نفسه إذا سمح الألم"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Ottawa rules are negative, so imaging is not needed. Early protected loading and a staged progression gives the best function.",
+            "ar": "قواعد Ottawa سلبية فلا حاجة للتصوير. التحميل المحمي المبكر والتدرج المرحلي يعطيان أفضل وظيفة."
+          }
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "en": "Which test is most specific for an Achilles tendon rupture?",
+            "ar": "أي اختبار أكثر نوعية لتمزق وتر Achilles؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Thompson test",
+                "ar": "Thompson test"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Anterior drawer",
+                "ar": "Anterior drawer"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Talar tilt",
+                "ar": "Talar tilt"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Windlass test",
+                "ar": "Windlass test"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "No plantarflexion on calf squeeze means the tendon is not continuous.",
+            "ar": "عدم حدوث Plantarflexion عند ضغط السمانة يعني انقطاع الوتر."
+          }
+        },
+        {
+          "id": "q3",
+          "stem": {
+            "en": "A runner has morning heel pain on the first steps that eases with walking, and pain on the windlass test. What is the likely diagnosis?",
+            "ar": "عدّاء يشكو من ألم كعب صباحي في الخطوات الأولى يخف بالمشي، وألم مع Windlass test. ما التشخيص الأرجح؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Plantar fasciopathy",
+                "ar": "Plantar fasciopathy"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Achilles rupture",
+                "ar": "Achilles rupture"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Ankle fracture",
+                "ar": "كسر الكاحل"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Tarsal tunnel syndrome",
+                "ar": "Tarsal tunnel syndrome"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "First-step pain with a positive windlass test is the classic picture of plantar fasciopathy.",
+            "ar": "ألم الخطوة الأولى مع Windlass إيجابي هو الصورة الكلاسيكية لـ Plantar fasciopathy."
+          }
+        },
+        {
+          "id": "q4",
+          "stem": {
+            "en": "What is a reasonable target for weight-bearing ankle dorsiflexion in a lunge test?",
+            "ar": "ما الهدف المعقول لـ Dorsiflexion الكاحل تحت الحمل في اختبار الاندفاع؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "About 10 cm from the toe to the wall",
+                "ar": "نحو 10 سم من الإصبع إلى الحائط"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "About 2 cm from the toe to the wall",
+                "ar": "نحو 2 سم من الإصبع إلى الحائط"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Touching the wall with the heel lifted",
+                "ar": "لمس الحائط مع رفع الكعب"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "There is no measurable target",
+                "ar": "لا يوجد هدف قابل للقياس"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Around 10 cm, or 38 to 40 degrees, is the usual functional target, and the other side is the best comparison.",
+            "ar": "نحو 10 سم أو 38 إلى 40 درجة هو الهدف الوظيفي المعتاد، والجانب الآخر أفضل مقارنة."
+          }
+        },
+        {
+          "id": "q5",
+          "stem": {
+            "en": "Which finding after an ankle sprain means the patient needs imaging before treatment?",
+            "ar": "أي نتيجة بعد التواء الكاحل تعني أن المريض يحتاج تصويراً قبل العلاج؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Bone tenderness at the base of the fifth metatarsal",
+                "ar": "إيلام عظمي عند قاعدة المشط الخامس"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Swelling over the lateral malleolus",
+                "ar": "تورم فوق الكعب الوحشي"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Pain on inversion",
+                "ar": "ألم مع القلب للداخل"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Reduced balance on one leg",
+                "ar": "نقص التوازن على ساق واحدة"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Tenderness at the fifth metatarsal base is an Ottawa rule criterion and requires an X-ray.",
+            "ar": "الإيلام عند قاعدة المشط الخامس معيار من قواعد Ottawa ويستوجب صورة شعاعية."
+          }
+        },
+        {
+          "id": "q6",
+          "stem": {
+            "en": "Why is balance training essential after a lateral ankle sprain?",
+            "ar": "لماذا تدريب التوازن ضروري بعد Lateral ankle sprain؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Ligament injury reduces joint position sense and reflex protection",
+                "ar": "إصابة الرباط تقلل حس وضع المفصل والحماية الانعكاسية"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "It increases ankle range only",
+                "ar": "يزيد مدى الكاحل فقط"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "It replaces strength training",
+                "ar": "يغني عن تدريب القوة"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "It prevents all future injuries",
+                "ar": "يمنع كل الإصابات المستقبلية"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Mechanoreceptor damage is the mechanism behind recurrent sprains, and balance work restores that control.",
+            "ar": "تلف المستقبلات الميكانيكية هو آلية تكرار الالتواء، وتدريب التوازن يعيد ذلك التحكم."
+          }
+        },
+        {
+          "id": "q7",
+          "stem": {
+            "en": "Which loading programme fits mid-portion Achilles tendinopathy?",
+            "ar": "أي برنامج تحميل يناسب Achilles tendinopathy للجزء الأوسط؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Progressive heavy slow resistance with pain settling within 24 hours",
+                "ar": "مقاومة ثقيلة بطيئة متدرجة مع ألم يهدأ خلال 24 ساعة"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Daily aggressive stretching only",
+                "ar": "شد قوي يومي فقط"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Complete rest until pain-free",
+                "ar": "راحة تامة حتى زوال الألم"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Running through pain to build tolerance",
+                "ar": "الجري مع الألم لبناء التحمل"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Tendon capacity is built by progressive load, monitored by the 24-hour response.",
+            "ar": "قدرة الوتر تُبنى بالتحميل المتدرج ويُراقب باستجابة 24 ساعة."
+          }
+        },
+        {
+          "id": "q8",
+          "stem": {
+            "en": "A patient cannot bear weight four steps after an inversion injury and has tenderness over the posterior edge of the lateral malleolus. What next?",
+            "ar": "مريض لا يستطيع تحمل الوزن أربع خطوات بعد إصابة بالقلب للداخل ولديه إيلام على الحافة الخلفية للكعب الوحشي. ما التالي؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Refer for an X-ray before starting treatment",
+                "ar": "إحالته لصورة شعاعية قبل بدء العلاج"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Start strengthening today",
+                "ar": "بدء التقوية اليوم"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Apply a compression bandage and review in a week",
+                "ar": "رباط ضاغط والمراجعة بعد أسبوع"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Begin balance training immediately",
+                "ar": "بدء تدريب التوازن فوراً"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Both criteria are met, so a fracture must be excluded first.",
+            "ar": "المعياران متحققان، فيجب استبعاد الكسر أولاً."
+          }
+        }
+      ]
     }
   ]
 }

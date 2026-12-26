@@ -623,6 +623,244 @@
           }
         }
       ]
+    },
+    {
+      "id": "cervical-tests",
+      "title": {
+        "en": "Cervical spine: tests, myelopathy and headache",
+        "ar": "الفقرة العنقية: الاختبارات والـ Myelopathy والصداع"
+      },
+      "cards": [
+        {
+          "id": "c1",
+          "front": {
+            "en": "How is the Spurling test performed, and what does a positive result mean?",
+            "ar": "كيف يُجرى Spurling test، وماذا تعني نتيجته الإيجابية؟"
+          },
+          "back": {
+            "en": "The neck is extended, side-bent and rotated toward the painful side, then a gentle axial compression is added. Reproduction of the arm pain in a dermatomal pattern suggests cervical nerve root compression. It is specific but not sensitive.",
+            "ar": "يُمدد العنق ويُميل ويُدار نحو الجانب المؤلم ثم يُضاف ضغط محوري لطيف. إعادة إنتاج ألم الذراع بتوزيع Dermatomal توحي بضغط جذر عصبي عنقي. الاختبار نوعي لكنه غير حساس."
+          }
+        },
+        {
+          "id": "c2",
+          "front": {
+            "en": "What does the cervical distraction test add to the examination?",
+            "ar": "ماذا يضيف Cervical distraction test إلى الفحص؟"
+          },
+          "back": {
+            "en": "Gentle axial traction reduces the load on the nerve root and the facet joints. Relief of arm pain supports a compressive radicular source, and it is often used alongside Spurling rather than instead of it.",
+            "ar": "الشد المحوري اللطيف يقلل الحمل على الجذر العصبي والمفاصل الوجيهية. خفّة ألم الذراع تدعم مصدراً جذرياً ضاغطاً، ويُستخدم عادة مع Spurling لا بدلاً منه."
+          }
+        },
+        {
+          "id": "c3",
+          "front": {
+            "en": "Which findings raise suspicion of cervical myelopathy?",
+            "ar": "أي النتائج ترفع الشك في Cervical myelopathy؟"
+          },
+          "back": {
+            "en": "A clumsy gait, dropping objects, loss of hand dexterity, hyperreflexia, a positive Hoffman sign, and bladder change. Myelopathy is a referral: it does not respond to the same programme as a radiculopathy.",
+            "ar": "مشية متعثرة، وإسقاط الأشياء، وفقدان مهارة اليد، وفرط المنعكسات، و Hoffman إيجابي، وتغير في المثانة. الـ Myelopathy تستوجب الإحالة، ولا تستجيب لنفس برنامج الـ Radiculopathy."
+          }
+        },
+        {
+          "id": "c4",
+          "front": {
+            "en": "Which features suggest cervicogenic headache rather than migraine?",
+            "ar": "أي السمات توحي بـ Cervicogenic headache لا بالـ Migraine؟"
+          },
+          "back": {
+            "en": "Pain starts in the neck, is unilateral, is provoked by neck movement or sustained posture, and comes with restricted cervical rotation and palpable upper cervical tenderness. Migraine brings nausea, photophobia and pulsating pain.",
+            "ar": "يبدأ الألم في العنق، ويكون أحادياً، ويُستثار بحركة العنق أو وضعية ثابتة، مع تحديد في تدوير العنق وإيلام في الفقرات العنقية العليا. أما الـ Migraine فيأتي بغثيان ورهاب ضوء وألم نابض."
+          }
+        },
+        {
+          "id": "c5",
+          "front": {
+            "en": "What are the WAD grades after a whiplash injury?",
+            "ar": "ما درجات WAD بعد إصابة Whiplash؟"
+          },
+          "back": {
+            "en": "Grade 1 is neck symptoms with no physical sign, grade 2 adds reduced range and point tenderness, grade 3 adds neurological signs, and grade 4 adds fracture or dislocation. The grade sets the plan and the referral.",
+            "ar": "الدرجة 1 أعراض عنقية دون علامات جسدية، والدرجة 2 تضيف تحديد مدى وإيلاماً موضعياً، والدرجة 3 تضيف علامات عصبية، والدرجة 4 تضيف كسراً أو خلعاً. والدرجة تحدد الخطة والإحالة."
+          }
+        },
+        {
+          "id": "c6",
+          "front": {
+            "en": "What is the deep neck flexor test, and why does it matter?",
+            "ar": "ما هو Deep neck flexor test، ولماذا يهم؟"
+          },
+          "back": {
+            "en": "With the neck held in gentle craniocervical flexion, the patient holds the position while the pressure in a small cuff rises by 20 to 30 mmHg. It measures endurance of longus capitis and colli, which is reduced in neck pain and headache.",
+            "ar": "مع تثبيت العنق في Craniocervical flexion لطيف، يحفظ المريض الوضع بينما يرتفع الضغط في كفة صغيرة 20 إلى 30 ملم زئبق. يقيس تحمل Longus capitis و Colli، وهو منخفض في ألم العنق والصداع."
+          }
+        },
+        {
+          "id": "c7",
+          "front": {
+            "en": "Which tests screen for upper cervical arterial risk before manual therapy?",
+            "ar": "أي الاختبارات تفحص خطر الشرايين العنقية العليا قبل العلاج اليدوي؟"
+          },
+          "back": {
+            "en": "There is no single reliable test. You take a vascular history - recent trauma, dizziness, diplopia, dysarthria, drop attacks - and use the extension-rotation position test with caution. Symptoms that reproduce on sustained rotation mean no high-velocity manipulation.",
+            "ar": "لا يوجد اختبار واحد موثوق. تأخذ تاريخاً وعائياً - رضح حديث، دوار، شفع، تعثر كلام، سقوط مفاجئ - وتستخدم اختبار البسط والتدوير بحذر. الأعراض التي تتكرر مع التدوير المستمر تعني تجنب المناورة السريعة."
+          }
+        },
+        {
+          "id": "c8",
+          "front": {
+            "en": "What is the pattern of cervical facet joint pain?",
+            "ar": "ما نمط ألم المفصل الوجيهي العنقي؟"
+          },
+          "back": {
+            "en": "Unilateral neck pain, often with referred pain to the shoulder or head, worse on extension and rotation, and eased by rest. It is not dermatomal and there is no weakness.",
+            "ar": "ألم عنقي أحادي الجانب، غالباً مع ألم محال إلى الكتف أو الرأس، يزداد بالبسط والتدوير ويخف بالراحة. ليس Dermatomal ولا يوجد ضعف."
+          }
+        },
+        {
+          "id": "c9",
+          "front": {
+            "en": "Which postures and loads most commonly drive neck pain in students and desk workers?",
+            "ar": "أي الأوضاع والأحمال تسبب ألم العنق أكثر عند الطلاب والعاملين على المكتب؟"
+          },
+          "back": {
+            "en": "Sustained forward head posture, a screen placed low, and long unbroken periods without movement. The useful change is frequent position change and endurance work for the deep flexors and scapular muscles, not a single correct posture.",
+            "ar": "الوضع الأمامي المستمر للرأس، والشاشة المنخفضة، وفترات طويلة دون حركة. التغيير المفيد هو تغيير الوضع بشكل متكرر وتدريب تحمل المثنيات العميقة وعضلات الكتف، وليس وضعاً واحداً صحيحاً."
+          }
+        },
+        {
+          "id": "c10",
+          "front": {
+            "en": "How do you test and interpret upper limb neural tension in the cervical spine?",
+            "ar": "كيف تفحص وتفسر Upper limb neural tension في الفقرات العنقية؟"
+          },
+          "back": {
+            "en": "ULNT1 puts the median nerve under tension through shoulder abduction, elbow extension, forearm supination and wrist extension, then adds neck side-bend away. Reproduction of the patient's symptoms with a difference of more than 10 degrees from the other side suggests increased neural mechanosensitivity.",
+            "ar": "ULNT1 يضع العصب المتوسط تحت شد عبر تبعيد الكتف وامتداد المرفق وبسط الساعد وبسط الرسغ، ثم يضيف إمالة العنق للجانب الآخر. إعادة إنتاج أعراض المريض مع فرق يزيد على 10 درجات عن الجانب الآخر توحي بحساسية ميكانيكية عصبية متزايدة."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ankle-tests",
+      "title": {
+        "en": "Ankle and foot: tests, sprains and tendons",
+        "ar": "الكاحل والقدم: الاختبارات والالتواءات والأوتار"
+      },
+      "cards": [
+        {
+          "id": "a1",
+          "front": {
+            "en": "How is the anterior drawer test of the ankle performed and what does it test?",
+            "ar": "كيف يُجرى Anterior drawer test للكاحل وماذا يفحص؟"
+          },
+          "back": {
+            "en": "With the knee flexed and the ankle in about 10 degrees of plantarflexion, the calcaneus is drawn forward while the tibia is stabilised. A greater anterior shift than the other side indicates an anterior talofibular ligament injury.",
+            "ar": "مع ثني الركبة والكاحل في نحو 10 درجات Plantarflexion، يُسحب العقب للأمام مع تثبيت الظنبوب. زيادة الإزاحة الأمامية عن الجانب الآخر تشير إلى إصابة الرباط الأمامي الظنبوبي الشظوي (ATFL)."
+          }
+        },
+        {
+          "id": "a2",
+          "front": {
+            "en": "What does the talar tilt test assess?",
+            "ar": "ما الذي يقيّمه Talar tilt test؟"
+          },
+          "back": {
+            "en": "It tests the calcaneofibular ligament by inverting the calcaneus with the ankle in neutral. Increased tilt compared with the other side suggests a more extensive lateral ligament injury than the ATFL alone.",
+            "ar": "يفحص الرباط العقبي الشظوي (CFL) بقلب العقب للداخل والكاحل في الوضع المحايد. زيادة الميل مقارنة بالجانب الآخر توحي بإصابة أوسع في الأربطة الوحشية لا في ATFL وحده."
+          }
+        },
+        {
+          "id": "a3",
+          "front": {
+            "en": "What are the Ottawa ankle rules, and why do they matter in a physiotherapy clinic?",
+            "ar": "ما هي Ottawa ankle rules، ولماذا تهم في عيادة العلاج الفيزيائي؟"
+          },
+          "back": {
+            "en": "An X-ray is indicated if there is pain near the malleoli plus bone tenderness at the posterior edge of either malleolus, or inability to bear weight for four steps, or tenderness over the navicular or the base of the fifth metatarsal. They keep you from treating a fracture as a sprain.",
+            "ar": "تلزم الصورة الشعاعية إذا كان هناك ألم قرب الكعبين مع إيلام عظمي في الحافة الخلفية لأحدهما، أو عدم القدرة على تحمل الوزن أربع خطوات، أو إيلام على الزورقي أو قاعدة المشط الخامس. وهي تمنعك من علاج كسر كأنه التواء."
+          }
+        },
+        {
+          "id": "a4",
+          "front": {
+            "en": "How does the Thompson test work, and what does a positive result mean?",
+            "ar": "كيف يعمل Thompson test، وماذا تعني نتيجته الإيجابية؟"
+          },
+          "back": {
+            "en": "The patient lies prone with the foot over the end of the bed and the calf is squeezed. A normal foot plantarflexes; no movement means the Achilles tendon is not continuous and the patient needs urgent surgical assessment.",
+            "ar": "يستلقي المريض على بطنه والقدم خارج الطرف، ويُضغط على السمانة. القدم الطبيعية تتحرك نحو Plantarflexion، وعدم الحركة يعني انقطاع وتر Achilles ويحتاج تقييماً جراحياً عاجلاً."
+          }
+        },
+        {
+          "id": "a5",
+          "front": {
+            "en": "What is the windlass test and what does it indicate?",
+            "ar": "ما هو Windlass test وماذا يشير إليه؟"
+          },
+          "back": {
+            "en": "Dorsiflexing the great toe, or standing on the toes, tensions the plantar fascia through the windlass mechanism. Reproduction of heel pain under the medial calcaneal area suggests plantar fasciopathy rather than a nerve or fat-pad source.",
+            "ar": "بسط الإصبع الكبير، أو الوقوف على أطراف الأصابع، يشد اللفافة الأخمصية عبر آلية Windlass. إعادة إنتاج ألم الكعب تحت المنطقة الإنسية للعقب توحي بـ Plantar fasciopathy لا بمصدر عصبي أو وسادة دهنية."
+          }
+        },
+        {
+          "id": "a6",
+          "front": {
+            "en": "How do you measure weight-bearing ankle dorsiflexion, and what is a useful target?",
+            "ar": "كيف تقيس Dorsiflexion للكاحل تحت الحمل، وما الهدف المفيد؟"
+          },
+          "back": {
+            "en": "In the weight-bearing lunge test the knee moves forward over the second toe with the heel down, and the distance from the toe to the wall is measured. Around 10 cm, or about 38 to 40 degrees, is a common functional target; compare both sides.",
+            "ar": "في Weight-bearing lunge test تتقدم الركبة فوق الإصبع الثاني مع بقاء الكعب على الأرض، وتُقاس المسافة من الإصبع إلى الحائط. نحو 10 سم أو 38 إلى 40 درجة هدف وظيفي شائع، مع المقارنة بين الجانبين."
+          }
+        },
+        {
+          "id": "a7",
+          "front": {
+            "en": "What are the phases of rehabilitation after a lateral ankle sprain?",
+            "ar": "ما مراحل التأهيل بعد Lateral ankle sprain؟"
+          },
+          "back": {
+            "en": "Early protection and controlled loading, then restoring dorsiflexion and strength, then balance and proprioception, then return to sport with cutting and hopping. Skipping the balance phase is the usual reason a sprain becomes recurrent.",
+            "ar": "حماية أولية وتحميل مضبوط، ثم استعادة الـ Dorsiflexion والقوة، ثم التوازن والحس العميق، ثم العودة للرياضة بالقفز وتغيير الاتجاه. وتخطي مرحلة التوازن هو السبب المعتاد لتحول الالتواء إلى متكرر."
+          }
+        },
+        {
+          "id": "a8",
+          "front": {
+            "en": "What loading is effective for mid-portion Achilles tendinopathy?",
+            "ar": "أي تحميل فعّال في Achilles tendinopathy للجزء الأوسط؟"
+          },
+          "back": {
+            "en": "Progressive heavy slow resistance or eccentric loading, done at a pain level that settles within 24 hours, plus load management of running volume. Stretching alone and complete rest both fail to build tendon capacity.",
+            "ar": "مقاومة ثقيلة بطيئة متدرجة أو تحميل Eccentric، عند مستوى ألم يهدأ خلال 24 ساعة، مع إدارة حجم الجري. الشد وحده والراحة التامة لا يبنيان قدرة الوتر."
+          }
+        },
+        {
+          "id": "a9",
+          "front": {
+            "en": "Which findings in an acute ankle injury mean you must rule out a fracture first?",
+            "ar": "أي النتائج في إصابة كاحل حادة تعني أنه يجب استبعاد الكسر أولاً؟"
+          },
+          "back": {
+            "en": "Bone tenderness over the posterior malleolar edges, the navicular or the base of the fifth metatarsal, inability to take four steps, and marked swelling with deformity. Any of these sends the patient for imaging before treatment.",
+            "ar": "إيلام عظمي على الحواف الخلفية للكعبين أو الزورقي أو قاعدة المشط الخامس، وعدم القدرة على أربع خطوات، وتورم واضح مع تشوه. أي منها يوجّه المريض للتصوير قبل العلاج."
+          }
+        },
+        {
+          "id": "a10",
+          "front": {
+            "en": "Why does balance training matter after an ankle sprain?",
+            "ar": "لماذا يهم تدريب التوازن بعد التواء الكاحل؟"
+          },
+          "back": {
+            "en": "Lateral ligament injury damages the mechanoreceptors that report joint position, so the ankle loses reflex protection. Single-leg balance work restores that control and lowers the risk of another sprain.",
+            "ar": "إصابة الأربطة الوحشية تتلف المستقبلات الميكانيكية التي تنقل وضع المفصل، فيفقد الكاحل حمايته الانعكاسية. وتدريب التوازن على ساق واحدة يعيد ذلك التحكم ويقلل خطر التواء آخر."
+          }
+        }
+      ]
     }
   ]
 }

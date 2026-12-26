@@ -2463,6 +2463,1218 @@
           ]
         }
       ]
+    },
+    {
+      "id": "case-cervical-radiculopathy",
+      "title": {
+        "en": "Case 1: Arm pain in the thumb",
+        "ar": "الحالة 1: ألم في الذراع والإبهام"
+      },
+      "summary": {
+        "en": "A 45-year-old accountant has three weeks of right arm pain that reaches the thumb and index finger. Turning his head to the right and looking up makes it shoot into the arm. His biceps reflex is reduced.",
+        "ar": "محاسب عمره 45 عاماً يشكو منذ ثلاثة أسابيع من ألم في الذراع اليمنى يصل إلى الإبهام والسبابة. تحريك رأسه لليمين والنظر للأعلى يطلق الألم في الذراع. منعكس Biceps منخفض."
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "history",
+          "prompt": {
+            "en": "Which history feature is most consistent with a cervical nerve root?",
+            "ar": "أي عنصر في التاريخ أكثر اتساقاً مع جذر عصبي عنقي؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Pain that follows a strip down the arm to a specific finger",
+                "ar": "ألم يتبع شريطاً نازلاً في الذراع إلى إصبع محدد"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "A dermatomal strip to one or two fingers is the signature of root involvement.",
+                "ar": "الشريط الـ Dermatomal إلى إصبع أو إصبعين هو سمة مشاركة الجذر."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Pain that is worse at the end of the working day",
+                "ar": "ألم يزداد في نهاية يوم العمل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "End-of-day pain is more typical of postural or muscular pain.",
+                "ar": "ألم نهاية اليوم أقرب لألم وضعي أو عضلي."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Neck stiffness on waking",
+                "ar": "تصلب العنق عند الاستيقاظ"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Morning stiffness is nonspecific here.",
+                "ar": "الـ Stiffness الصباحية غير نوعية هنا."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Pain that changes with the weather",
+                "ar": "ألم يتغير بالطقس"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "No diagnostic value in this picture.",
+                "ar": "لا قيمة تشخيصية له في هذه الصورة."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "kind": "tests",
+          "prompt": {
+            "en": "Spurling to the right reproduces the arm pain at once, and distraction eases it. What do the two together tell you?",
+            "ar": "Spurling إلى اليمين يعيد إنتاج ألم الذراع فوراً، والشد يخففه. ماذا يعني ذلك؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A compressive radicular mechanism is likely",
+                "ar": "الآلية الضاغطة على الجذر محتملة"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Provocation with compression and relief with traction is the classic pair for root compression.",
+                "ar": "الاستثارة بالضغط والخفّة بالشد هما الزوج الكلاسيكي لضغط الجذر."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The cord is involved",
+                "ar": "النخاع مصاب"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Cord involvement shows as gait and hand changes with hyperreflexia, not as these tests.",
+                "ar": "مشاركة النخاع تظهر بتغيرات المشية واليد مع فرط المنعكسات لا بهذين الاختبارين."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "It is a shoulder problem",
+                "ar": "المشكلة في الكتف"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Neck movement provoking the arm pain localises it to the neck.",
+                "ar": "استثارة ألم الذراع بحركة العنق تحدده في العنق."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "The tests cancel each other out",
+                "ar": "الاختباران يلغيان بعضهما"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Together they strengthen rather than weaken the finding.",
+                "ar": "اجتماعهما يقوي النتيجة لا يضعفها."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "differential",
+          "prompt": {
+            "en": "Which other source should you clear before treating this as C6 radiculopathy?",
+            "ar": "أي مصدر آخر تستبعده قبل معالجته كـ C6 radiculopathy؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A shoulder or thoracic outlet source referring to the arm",
+                "ar": "مصدر في الكتف أو المخرج الصدري يحيل إلى الذراع"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Shoulder pathology and thoracic outlet compression both refer into the arm and must be cleared.",
+                "ar": "أمراض الكتف وضغط المخرج الصدري يحيلان الألم إلى الذراع ويجب استبعادهما."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Lumbar spinal stenosis",
+                "ar": "Lumbar spinal stenosis"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That affects the legs.",
+                "ar": "هذا يؤثر في الساقين."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Hip osteoarthritis",
+                "ar": "Hip osteoarthritis"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That refers to the groin.",
+                "ar": "هذا يحيل إلى الأربية."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Plantar fasciitis",
+                "ar": "Plantar fasciitis"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A foot diagnosis.",
+                "ar": "تشخيص في القدم."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "imaging",
+          "prompt": {
+            "en": "He has no red flags and a clear C6 picture. What is the right approach to imaging?",
+            "ar": "لا توجد علامات حمراء والصورة واضحة لـ C6. ما المقاربة الصحيحة للتصوير؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "No imaging now; review if he develops weakness, gait change or fails to improve",
+                "ar": "لا تصوير الآن؛ والمراجعة إذا ظهر ضعف أو تغير مشية أو لم يتحسن"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "In a clear radicular picture without red flags, early imaging rarely changes the first weeks of care.",
+                "ar": "في صورة جذرية واضحة دون علامات حمراء، نادراً ما يغيّر التصوير المبكر الأسابيع الأولى من الرعاية."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "MRI before the first treatment session",
+                "ar": "MRI قبل الجلسة الأولى"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That delays care without changing the plan.",
+                "ar": "هذا يؤخر الرعاية دون تغيير الخطة."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "X-ray of the shoulder instead",
+                "ar": "صورة شعاعية للكتف بدلاً من ذلك"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The shoulder is not the presenting source.",
+                "ar": "الكتف ليس المصدر المطروح."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "No imaging ever",
+                "ar": "لا تصوير أبداً"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Weakness or failure to improve does require it.",
+                "ar": "الضعف أو عدم التحسن يستوجبان التصوير."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "rehab",
+          "prompt": {
+            "en": "What belongs in the first two weeks of his programme?",
+            "ar": "ما الذي ينتمي إلى أول أسبوعين من برنامجه؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Positioning that unloads the root, gentle cervical retraction, and graded arm loading",
+                "ar": "أوضاع تخفف الحمل عن الجذر، و Retraction عنقي لطيف، وتحميل تدريجي للذراع"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Unload, restore movement, then load the arm progressively; that sequence matches an irritable root.",
+                "ar": "خفف الحمل، واستعد الحركة، ثم حمّل الذراع تدريجياً؛ هذا الترتيب يناسب جذراً متهيجاً."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Aggressive end-range rotation stretching",
+                "ar": "شد قوي للتدوير إلى نهاية المدى"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "End-range rotation compresses the root further.",
+                "ar": "التدوير إلى نهاية المدى يزيد ضغط الجذر."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Cervical manipulation on the first visit",
+                "ar": "مناورة عنقية في الزيارة الأولى"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "With an irritable root and no vascular screen completed, that is not the starting point.",
+                "ar": "مع جذر متهيج ودون إتمام الفحص الوعائي، ليست هذه نقطة البداية."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A soft collar for four weeks",
+                "ar": "طوق عنقي لأربعة أسابيع"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Prolonged collar use deconditions the neck muscles.",
+                "ar": "الاستخدام المطول للطوق يضعف عضلات العنق."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "case-cervical-myelopathy",
+      "title": {
+        "en": "Case 2: Clumsy hands and a heavy walk",
+        "ar": "الحالة 2: يدان غير ماهرتين ومشية ثقيلة"
+      },
+      "summary": {
+        "en": "A 68-year-old retired carpenter reports six months of dropping screws and buttons he cannot do up. His wife says his walk has become stiff and he has started to shuffle. He came for neck pain.",
+        "ar": "نجار متقاعد عمره 68 عاماً يشكو منذ ستة أشهر من إسقاط البراغي وعدم قدرته على تزرير أزراره. تقول زوجته إن مشيته أصبحت متيبسة وبدأ يجرّ قدميه. جاء بسبب ألم في العنق."
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "history",
+          "prompt": {
+            "en": "Which part of this history is the reason to stop and screen the cord?",
+            "ar": "أي جزء من هذا التاريخ هو سبب التوقف لفحص النخاع؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Loss of hand dexterity with a stiff, shuffling gait",
+                "ar": "فقدان مهارة اليد مع مشية متيبسة وجارّة"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Hand clumsiness and gait change are the two classic cord symptoms and they outrank the neck pain.",
+                "ar": "ضعف مهارة اليد وتغير المشية هما العلامتان الكلاسيكيتان لإصابة النخاع وتتجاوزان أهمية ألم العنق."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Neck pain for six months",
+                "ar": "ألم عنقي لستة أشهر"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Neck pain alone is common and does not point to the cord.",
+                "ar": "ألم العنق وحده شائع ولا يشير إلى النخاع."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Retirement two years ago",
+                "ar": "التقاعد قبل سنتين"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Not a clinical finding.",
+                "ar": "ليس نتيجة سريرية."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Age over 65",
+                "ar": "العمر فوق 65"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Age raises risk but the symptoms are what matter.",
+                "ar": "العمر يرفع الخطر لكن الأعراض هي المهمة."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "kind": "tests",
+          "prompt": {
+            "en": "Examination shows hyperreflexia in the legs, a positive Hoffman sign, and brisk reflexes in the arms. What do these mean together?",
+            "ar": "الفحص يظهر فرط منعكسات في الساقين و Hoffman إيجابي ومنعكسات سريعة في الذراعين. ماذا تعني مجتمعة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Upper motor neuron involvement, consistent with cervical myelopathy",
+                "ar": "مشاركة العصبون الحركي العلوي بما يتفق مع Cervical myelopathy"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Hyperreflexia and a Hoffman sign above the level of the arms indicate a cord lesion and require referral.",
+                "ar": "فرط المنعكسات و Hoffman فوق مستوى الذراعين يشيران إلى آفة نخاعية ويستوجبان الإحالة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A pure C6 radiculopathy",
+                "ar": "C6 radiculopathy صرفة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A root lesion lowers reflexes in its segment, it does not raise them.",
+                "ar": "آفة الجذر تخفض المنعكسات في قطعتها ولا ترفعها."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A peripheral neuropathy",
+                "ar": "اعتلال عصبي محيطي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Peripheral neuropathy reduces reflexes and usually affects the feet first.",
+                "ar": "الاعتلال المحيطي يخفض المنعكسات ويبدأ عادة في القدمين."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Normal findings for his age",
+                "ar": "نتائج طبيعية لعمره"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A Hoffman sign is never a normal finding.",
+                "ar": "Hoffman الإيجابي ليس نتيجة طبيعية أبداً."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "differential",
+          "prompt": {
+            "en": "Which alternative must be considered in a patient with a stiff gait at this age?",
+            "ar": "أي بديل يجب أخذه في الحسبان عند مريض بهذه المشية المتيبسة وفي هذا العمر؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Parkinsonism and lumbar stenosis, both of which can coexist",
+                "ar": "Parkinsonism و Lumbar stenosis وكلاهما قد يتواجد معاً"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Gait change has several causes, and more than one can be present; the examination separates them.",
+                "ar": "تغير المشية له أسباب عدة وقد يتواجد أكثر من واحد، والفحص يفصل بينها."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Rotator cuff tear",
+                "ar": "Rotator cuff tear"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A shoulder diagnosis.",
+                "ar": "تشخيص في الكتف."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Plantar fasciitis",
+                "ar": "Plantar fasciitis"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Heel pain does not cause a stiff shuffling gait.",
+                "ar": "ألم الكعب لا يسبب مشية متيبسة جارّة."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Carpal tunnel syndrome",
+                "ar": "Carpal tunnel syndrome"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A median nerve problem in the hand.",
+                "ar": "مشكلة في العصب المتوسط باليد."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "imaging",
+          "prompt": {
+            "en": "What is the correct next step?",
+            "ar": "ما الخطوة الصحيحة التالية؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Urgent referral for MRI of the cervical spine",
+                "ar": "إحالة عاجلة لـ MRI للفقرات العنقية"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Suspected myelopathy needs imaging and a specialist opinion; it is not a physiotherapy trial.",
+                "ar": "الاشتباه في Myelopathy يستوجب تصويراً ورأياً تخصصياً، وليس تجربة علاج فيزيائي."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Start a six-week strengthening programme",
+                "ar": "بدء برنامج تقوية لستة أسابيع"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Exercise does not address cord compression and delays care.",
+                "ar": "التمرين لا يعالج ضغط النخاع ويؤخر الرعاية."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Cervical manipulation to restore movement",
+                "ar": "مناورة عنقية لاستعادة الحركة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Manipulation in suspected myelopathy risks harm.",
+                "ar": "المناورة عند الاشتباه في Myelopathy خطر."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Reassure and review in three months",
+                "ar": "الطمأنة والمراجعة بعد ثلاثة أشهر"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A progressive cord picture cannot wait three months.",
+                "ar": "صورة نخاعية متزايدة لا تنتظر ثلاثة أشهر."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "rehab",
+          "prompt": {
+            "en": "What is physiotherapy's role once he has been assessed by a specialist?",
+            "ar": "ما دور العلاج الفيزيائي بعد تقييمه من مختص؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Gait and balance training, safety education, and maintaining function within the specialist's limits",
+                "ar": "تدريب المشية والتوازن، وتثقيف السلامة، والحفاظ على الوظيفة ضمن حدود المختص"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Rehabilitation supports function and safety; it does not replace the surgical decision.",
+                "ar": "التأهيل يدعم الوظيفة والسلامة ولا يحل محل القرار الجراحي."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "High-velocity manipulation of the upper cervical spine",
+                "ar": "مناورة سريعة للفقرات العنقية العليا"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That is contraindicated in cord compression.",
+                "ar": "هذا ممنوع في ضغط النخاع."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Heavy resisted neck extension",
+                "ar": "بسط عنقي مقاوم ثقيل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Loading a compressed cord is not appropriate.",
+                "ar": "تحميل نخاع مضغوط غير مناسب."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Nothing at all; physiotherapy has no role",
+                "ar": "لا شيء؛ لا دور للعلاج الفيزيائي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Function, balance and safety are exactly where physiotherapy helps.",
+                "ar": "الوظيفة والتوازن والسلامة هي بالضبط ما يساعد فيه العلاج الفيزيائي."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "case-ankle-sprain",
+      "title": {
+        "en": "Case 1: A rolled ankle before the season",
+        "ar": "الحالة 1: كاحل ملتوٍ قبل بداية الموسم"
+      },
+      "summary": {
+        "en": "A 22-year-old footballer inverted his right ankle during training two days ago. It is swollen over the lateral malleolus and he walks with a limp, but he can take four steps and there is no bone tenderness.",
+        "ar": "لاعب كرة قدم عمره 22 عاماً قلب كاحله الأيمن للداخل أثناء التدريب قبل يومين. يوجد تورم فوق الكعب الوحشي ويمشي بعرج، لكنه يستطيع المشي أربع خطوات ولا يوجد إيلام عظمي."
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "history",
+          "prompt": {
+            "en": "Which detail tells you a fracture is unlikely?",
+            "ar": "أي تفصيل يخبرك أن الكسر غير محتمل؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "He can bear weight for four steps and has no bone tenderness",
+                "ar": "يستطيع تحمل الوزن أربع خطوات ولا يوجد إيلام عظمي"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Those are the Ottawa ankle rule criteria; when they are absent, imaging is not indicated.",
+                "ar": "هذان معياران من قواعد Ottawa، وبغيابهما لا يُستطب التصوير."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The swelling over the lateral malleolus",
+                "ar": "التورم فوق الكعب الوحشي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Swelling is expected in a sprain and does not exclude a fracture.",
+                "ar": "التورم متوقع في الالتواء ولا ينفي الكسر."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The mechanism of inversion",
+                "ar": "آلية القلب للداخل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Inversion causes both sprains and some fractures.",
+                "ar": "القلب للداخل يسبب الالتواء وبعض الكسور."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "The limp",
+                "ar": "العرج"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A limp is common after any painful ankle injury.",
+                "ar": "العرج شائع بعد أي إصابة مؤلمة للكاحل."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "kind": "tests",
+          "prompt": {
+            "en": "The anterior drawer shows more anterior shift than the other side, and talar tilt is equal. Which ligament is most likely injured?",
+            "ar": "Anterior drawer يظهر إزاحة أمامية أكبر من الجانب الآخر، و Talar tilt متساوٍ. أي رباط هو الأرجح إصابة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Anterior talofibular ligament",
+                "ar": "الرباط الأمامي الظنبوبي الشظوي (ATFL)"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "A positive drawer with a normal tilt points to the ATFL alone.",
+                "ar": "Drawer إيجابي مع Tilt طبيعي يشير إلى ATFL وحده."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Calcaneofibular ligament",
+                "ar": "الرباط العقبي الشظوي (CFL)"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "CFL injury shows on the talar tilt test.",
+                "ar": "إصابة CFL تظهر في Talar tilt test."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Deltoid ligament",
+                "ar": "الرباط المثلثي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The deltoid is medial and injured by eversion.",
+                "ar": "المثلثي إنسي ويُصاب بالقلب للخارج."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Achilles tendon",
+                "ar": "وتر Achilles"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The Achilles is tested with the Thompson test.",
+                "ar": "Achilles يُفحص بـ Thompson test."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "differential",
+          "prompt": {
+            "en": "Which other structure should be examined in a lateral ankle injury?",
+            "ar": "أي بنية أخرى يجب فحصها في إصابة الكاحل الوحشية؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The proximal fibula and the syndesmosis",
+                "ar": "الشظية العلوية والارتباط الشظوي الظنبوبي"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "A high fibular fracture or syndesmosis injury changes the plan completely and is easily missed.",
+                "ar": "كسر الشظية العلوي أو إصابة الارتباط الشظوي تغيّر الخطة تماماً ويُغفل بسهولة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The shoulder",
+                "ar": "الكتف"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Not related to this injury.",
+                "ar": "لا علاقة لهذه الإصابة."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The cervical spine",
+                "ar": "الفقرة العنقية"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "No relation to an ankle inversion.",
+                "ar": "لا علاقة لها بالتواء الكاحل."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "The wrist",
+                "ar": "الرسغ"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Not part of this assessment.",
+                "ar": "ليس جزءاً من هذا التقييم."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "rehab",
+          "prompt": {
+            "en": "What does the first week look like?",
+            "ar": "كيف يبدو الأسبوع الأول؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Protected weight bearing, pain-free range, isometric strength, and no immobilisation beyond comfort",
+                "ar": "تحمل وزن محمي، ومدى دون ألم، وقوة Isometric، ودون تجبير يتجاوز الراحة"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Early controlled loading improves outcomes compared with immobilisation and rest.",
+                "ar": "التحميل المضبوط المبكر يحسن النتائج مقارنة بالتجبير والراحة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A cast and no weight bearing for two weeks",
+                "ar": "جبس ودون تحمل وزن لأسبوعين"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That deconditions the ankle without benefit for this grade.",
+                "ar": "هذا يضعف الكاحل دون فائدة في هذه الدرجة."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Full training with taping",
+                "ar": "تدريب كامل مع شريط لاصق"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The ligament needs protection in the first week.",
+                "ar": "الرباط يحتاج حماية في الأسبوع الأول."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Only ultrasound and massage",
+                "ar": "موجات فوق صوتية وتدليك فقط"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Passive treatment does not restore capacity.",
+                "ar": "العلاج السلبي لا يعيد القدرة."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "rehab",
+          "prompt": {
+            "en": "He wants to play in three weeks. What must be in the programme before return?",
+            "ar": "يريد اللعب بعد ثلاثة أسابيع. ما الذي يجب أن يكون في البرنامج قبل العودة؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Balance and hop tests plus cutting drills that match his sport",
+                "ar": "اختبارات توازن وقفز مع تدريبات تغيير الاتجاه تشبه رياضته"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Return criteria should mirror the demands of football, not just a pain-free walk.",
+                "ar": "معايير العودة يجب أن تحاكي متطلبات كرة القدم لا مجرد مشي بلا ألم."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A pain-free straight-line jog only",
+                "ar": "جري مستقيم بلا ألم فقط"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Straight-line running does not test the lateral ligaments under cutting load.",
+                "ar": "الجري المستقيم لا يختبر الأربطة الوحشية تحت حمل تغيير الاتجاه."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Full training as soon as swelling settles",
+                "ar": "تدريب كامل بمجرد زوال التورم"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Swelling settling is not a return criterion.",
+                "ar": "زوال التورم ليس معيار عودة."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A brace for the rest of the season without training",
+                "ar": "دعامة لبقية الموسم دون تدريب"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A brace does not replace rehabilitation.",
+                "ar": "الدعامة لا تغني عن التأهيل."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "case-achilles-tendinopathy",
+      "title": {
+        "en": "Case 2: Morning Achilles pain in a runner",
+        "ar": "الحالة 2: ألم Achilles صباحي عند عدّاء"
+      },
+      "summary": {
+        "en": "A 41-year-old runner has eight weeks of pain in the middle of the Achilles tendon that is worst on the first steps in the morning and after long runs. There is a tender, thickened area 3 cm above the heel.",
+        "ar": "عدّاء عمره 41 عاماً يشكو منذ ثمانية أسابيع من ألم في وسط وتر Achilles يبلغ ذروته في الخطوات الأولى صباحاً وبعد الجري الطويل. يوجد منطقة مؤلمة متسمكة على بعد 3 سم فوق العقب."
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "history",
+          "prompt": {
+            "en": "Which feature is typical of mid-portion Achilles tendinopathy?",
+            "ar": "أي سمة نمطية في Achilles tendinopathy للجزء الأوسط؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "First-step pain in the morning and a thickened, tender mid-tendon",
+                "ar": "ألم الخطوة الأولى صباحاً وتسمك وإيلام في وسط الوتر"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Morning stiffness and a palpable thickened area 2 to 6 cm above the insertion are the classic findings.",
+                "ar": "الـ Stiffness الصباحية ومنطقة متسمكة محسوسة 2 إلى 6 سم فوق الانغراس هما النتيجتان الكلاسيكيتان."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Sudden inability to push off with a gap in the tendon",
+                "ar": "عجز مفاجئ عن الدفع مع فجوة في الوتر"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That describes a rupture, not a tendinopathy.",
+                "ar": "هذا يصف تمزقاً لا Tendinopathy."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Pain on the lateral malleolus",
+                "ar": "ألم على الكعب الوحشي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That is a lateral ligament or peroneal picture.",
+                "ar": "هذه صورة رباط وحشي أو Peroneal."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Numbness in the sole of the foot",
+                "ar": "تنميل في أخمص القدم"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That suggests a nerve source such as tarsal tunnel.",
+                "ar": "هذا يوحي بمصدر عصبي مثل Tarsal tunnel."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "kind": "tests",
+          "prompt": {
+            "en": "The Thompson test is negative. What does that tell you?",
+            "ar": "Thompson test سلبي. ماذا يخبرك ذلك؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The tendon is continuous, so this is not a rupture",
+                "ar": "الوتر متصل، إذن ليست هذه حالة تمزق"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "A negative Thompson test means the calf squeeze still moves the foot.",
+                "ar": "Thompson السلبي يعني أن ضغط السمانة ما زال يحرك القدم."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The tendon is ruptured",
+                "ar": "الوتر متمزق"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A rupture gives a positive Thompson test.",
+                "ar": "التمزق يعطي Thompson إيجابياً."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The pain is coming from the ankle joint",
+                "ar": "الألم من مفصل الكاحل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "It only rules out rupture; the pain source is the tendon on examination.",
+                "ar": "هو ينفي التمزق فقط، ومصدر الألم هو الوتر بالفحص."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Nothing at all",
+                "ar": "لا شيء على الإطلاق"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "It is the key test that separates tendinopathy from rupture.",
+                "ar": "هو الاختبار الفاصل بين Tendinopathy والتمزق."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "differential",
+          "prompt": {
+            "en": "Which other sources of posterior ankle pain should be considered?",
+            "ar": "أي مصادر أخرى لألم الكاحل الخلفي يجب أخذها في الحسبان؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Insertional tendinopathy, retrocalcaneal bursitis and a nerve source",
+                "ar": "التهاب الوتر عند الانغراس و Retrocalcaneal bursitis ومصدر عصبي"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "The location of the pain - mid-tendon versus insertion versus bursa - changes the exercise and the load advice.",
+                "ar": "موضع الألم - وسط الوتر أو الانغراس أو الجراب - يغيّر التمرين ونصيحة الحمل."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Rotator cuff tendinopathy",
+                "ar": "Rotator cuff tendinopathy"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A shoulder diagnosis.",
+                "ar": "تشخيص في الكتف."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Carpal tunnel syndrome",
+                "ar": "Carpal tunnel syndrome"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A hand diagnosis.",
+                "ar": "تشخيص في اليد."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Cervical myelopathy",
+                "ar": "Cervical myelopathy"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A cord problem does not cause focal tendon pain.",
+                "ar": "مشكلة النخاع لا تسبب ألماً وتربياً موضعياً."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "rehab",
+          "prompt": {
+            "en": "What is the right loading programme?",
+            "ar": "ما برنامج التحميل الصحيح؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Heavy slow resistance two to three times a week, pain settling within 24 hours, running volume managed",
+                "ar": "مقاومة ثقيلة بطيئة مرتين إلى ثلاث أسبوعياً، وألم يهدأ خلال 24 ساعة، وإدارة حجم الجري"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Progressive load builds tendon capacity; the 24-hour response is the dose guide.",
+                "ar": "التحميل المتدرج يبني قدرة الوتر، واستجابة 24 ساعة هي دليل الجرعة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Daily stretching of the tendon",
+                "ar": "شد يومي للوتر"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Stretching does not build capacity and can provoke a reactive tendon.",
+                "ar": "الشد لا يبني القدرة وقد يستثير وتراً متهيجاً."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Complete rest for eight weeks",
+                "ar": "راحة تامة لثمانية أسابيع"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Rest reduces capacity and symptoms return on reloading.",
+                "ar": "الراحة تقلل القدرة وتعود الأعراض عند إعادة التحميل."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Cortisol injection and immediate return to running",
+                "ar": "حقن كورتيزول وعودة فورية للجري"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Injections may relieve symptoms briefly but raise rupture risk with early return.",
+                "ar": "الحقن قد تخفف الأعراض مؤقتاً لكنها ترفع خطر التمزق مع العودة المبكرة."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "rehab",
+          "prompt": {
+            "en": "How do you decide when he can increase running?",
+            "ar": "كيف تقرر متى يمكنه زيادة الجري؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "When pain stays at 3 of 10 or less and settles within 24 hours after a run",
+                "ar": "عندما يبقى الألم 3 من 10 أو أقل ويهدأ خلال 24 ساعة بعد الجري"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "The 24-hour response is the practical rule for progressing load in a tendon.",
+                "ar": "استجابة 24 ساعة هي القاعدة العملية للتقدم في تحميل الوتر."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "When he feels ready",
+                "ar": "عندما يشعر أنه جاهز"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Feeling ready does not measure tendon tolerance.",
+                "ar": "الشعور بالجاهزية لا يقيس تحمل الوتر."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Every week regardless of symptoms",
+                "ar": "كل أسبوع بغض النظر عن الأعراض"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Fixed progression ignores the tendon's response.",
+                "ar": "التقدم الثابت يتجاهل استجابة الوتر."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Only after an MRI",
+                "ar": "فقط بعد MRI"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Imaging is not needed to guide progression here.",
+                "ar": "التصوير غير مطلوب لتوجيه التقدم هنا."
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
