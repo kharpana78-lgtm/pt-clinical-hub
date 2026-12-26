@@ -2254,5 +2254,58 @@
     ],
     "nerve": "Second to fifth intercostal nerves",
     "source": "Wikipedia, Serratus posterior superior muscle, revision 1387369431 (23 Nov 2026), CC BY-SA 4.0, https://en.wikipedia.org/wiki/Serratus_posterior_superior_muscle"
+  },
+  "Longissimus colli": {
+    "origin": [
+      "Summits of the transverse processes of the upper four or five thoracic vertebrae"
+    ],
+    "insertion": [
+      "Posterior tubercles of the transverse processes of the second to the sixth cervical vertebrae"
+    ],
+    "action": [
+      "Bends the neck backward when both sides act"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Spinalis capitis": {
+    "origin": [
+      "Medial part of the semispinalis capitis, from the transverse processes of the upper thoracic and the seventh cervical vertebrae and the articular processes of the cervical vertebrae above"
+    ],
+    "insertion": [
+      "Between the superior and inferior nuchal lines of the occipital bone"
+    ],
+    "action": [
+      "Draws the head directly backward",
+      "Acting on one side, draws the head to that side and turns the face to the opposite side"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Rectus anterior capitis": {
+    "origin": [
+      "Anterior surface of the lateral mass of the atlas and the root of its transverse process"
+    ],
+    "insertion": [
+      "Inferior surface of the basilar part of the occipital bone, immediately in front of the foramen magnum"
+    ],
+    "action": [
+      "Flexes the head and, from its obliquity, rotates it so that the face turns to one side"
+    ],
+    "nerve": "Loop between the first and second cervical nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Anterior Vertebral Muscles"
+  },
+  "Rectus lateralis capitis": {
+    "origin": [
+      "Upper surface of the transverse process of the atlas"
+    ],
+    "insertion": [
+      "Under surface of the jugular process of the occipital bone"
+    ],
+    "action": [
+      "Acting on one side, bends the head laterally"
+    ],
+    "nerve": "Loop between the first and second cervical nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Anterior Vertebral Muscles"
   }
 }
