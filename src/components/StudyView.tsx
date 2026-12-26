@@ -48,6 +48,9 @@ export function StudyView() {
   const [parts, setParts] = useState<StudyPart[]>(ALL_STUDY_PARTS)
   const [scanned, setScanned] = useState<{ file: File; pages: number } | null>(null)
   const [error, setError] = useState('')
+  // The model that writes the pack is served from the backend. Until that is
+  // live, a failed generation is a state to explain, not an error to shout.
+  const [unavailable, setUnavailable] = useState(false)
   const [tab, setTab] = useState<Tab>('summary')
   const [openSection, setOpenSection] = useState<string>('')
   const [line, setLine] = useState('')
@@ -146,6 +149,7 @@ export function StudyView() {
   const generate = async () => {
     if (!lecture) return
     setError('')
+    setUnavailable(false)
     const chosen = lecture.sections.filter((s) => selected[s.id])
     const targets = chosen.length ? chosen : lecture.sections.filter((s) => s.id === openSection)
     if (!targets.length) {
@@ -183,7 +187,10 @@ export function StudyView() {
     }
     setBusy('')
     setProgress('')
-    if (failed.length) setError(`${t('studySomeFailed')} ${failed.join(' · ')}`)
+    // Every section that failed leaves its extracted text in place. Nothing the
+    // reader uploaded is lost, so the message says what is missing and why,
+    // instead of a red failure over a page that is still usable.
+    if (failed.length) setUnavailable(true)
   }
 
   const currentStudy = lecture ? studies[openSection] : undefined
@@ -424,6 +431,11 @@ export function StudyView() {
               <Card className="p-4">
                 <p className="text-[12.5px] font-medium text-ink">{t('studyWorking')} {progress}</p>
                 <p className="mt-1 text-[11.5px] text-muted">{currentSection?.title}</p>
+              </Card>
+            ) : !currentStudy && unavailable ? (
+              <Card className="p-4">
+                <p className="text-[12.5px] font-medium text-ink">{t('studyUnavailableTitle')}</p>
+                <p className="mt-1 text-[11.5px] leading-6 text-muted">{t('studyUnavailableBody')}</p>
               </Card>
             ) : !currentStudy ? (
               <EmptyState title={t('studyEmptyTitle')} body={t('studyEmptyBody')} />

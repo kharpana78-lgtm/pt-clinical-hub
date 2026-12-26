@@ -221,6 +221,14 @@ export const S = {
   studyTimeout: { en: 'The model did not answer in time. Try again, or generate one section at a time.', ar: 'الموديل ما ردّش في الوقت. جرّب تاني، أو ولّد قسم واحد في المرة.' },
   studySomeFailed: { en: 'Some sections did not finish:', ar: 'أجزاء لم تكتمل:' },
   studyNoSection: { en: 'Pick a section first', ar: 'اختار جزء الأول وبعدين ولّد' },
+  studyUnavailableTitle: {
+    en: 'The written pack is not switched on in this build',
+    ar: 'الحزمة المكتوبة غير مفعّلة في هذا الإصدار',
+  },
+  studyUnavailableBody: {
+    en: 'Your PDF was read on this device and its text is safe above - nothing was uploaded. The summaries, questions and tables are written by a model that is not connected yet, so they cannot be produced here today. Everything else on the site works without it.',
+    ar: 'تمت قراءة ملف PDF على جهازك ونصه محفوظ بالأعلى، ولم يُرفع أي شيء. الملخصات والأسئلة والجداول يكتبها نموذج غير موصول بعد، لذلك لا يمكن إنتاجها هنا اليوم. وبقية الموقع تعمل دونها.',
+  },
   studyEmptyTitle: { en: 'Pick a section', ar: 'اختار جزء' },
   studyEmptyBody: { en: 'Choose a section on the left, then generate its study pack.', ar: 'اختار جزء من الشمال وبعدين ولّد حزمة المذاكرة.' },
   studySummary: { en: 'Summary', ar: 'الملخص' },
