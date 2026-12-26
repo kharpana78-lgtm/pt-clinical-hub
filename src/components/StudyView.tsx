@@ -165,9 +165,15 @@ export function StudyView() {
       // A minute is far longer than a real answer takes and short enough that the
       // honest state below arrives while they are still on the page.
       const deadline = new AbortController()
-      const timer = setTimeout(() => deadline.abort(), 60000)
+      let timer = setTimeout(() => deadline.abort(), 60000)
+      // The abort alone is not enough: a retrying client can hold the promise
+      // open past it. Racing the call against a deadline guarantees the reader
+      // gets the honest state while they are still on the page.
+      const stop = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error('timeout')), 60000)
+      })
       try {
-        const result = await studySection(section as PdfSection, lecture.title, {
+        const result = await Promise.race([studySection(section as PdfSection, lecture.title, {
           signal: deadline.signal,
           parts,
           onPart: (partial) => {
@@ -179,7 +185,7 @@ export function StudyView() {
             const retry = step.retrying ? ` · ${t('studyRetrying')}` : ''
             setProgress(`${position + 1}/${targets.length}${parts}${retry}`)
           },
-        })
+        }), stop])
         clearTimeout(timer)
         setStudies((current) => {
           const next = { ...current, [section.id]: result.study }
