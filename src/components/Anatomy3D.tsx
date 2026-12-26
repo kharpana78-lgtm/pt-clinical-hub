@@ -415,7 +415,12 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
                 // winding is flipped, it never draws, and framing around it pushed
                 // the real mesh off centre. Keep it out of the picture entirely.
                 const mirrored = mesh.matrixWorld.determinant() < 0
-                mesh.visible = sameStructure && !mirrored
+                // The side chips have to reach the isolate too: isolating a
+                // shoulder muscle on a tablet in portrait should show one half,
+                // not two slivers with the body between them.
+                const sideNow = sideRef.current
+                const sideOk = sideNow === 'both' || !info || info.side === 'median' || info.side === sideNow
+                mesh.visible = sameStructure && !mirrored && sideOk
               })
             }
             // Frame what is left on screen. World matrices are refreshed first:
