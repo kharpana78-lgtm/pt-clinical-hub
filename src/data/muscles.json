@@ -1027,8 +1027,9 @@
     "action": [
       "Moves little finger away from body"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
+    "nerve": "Deep branch of ulnar nerve",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+    "nerveSource": "Wikipedia, Hypothenar eminence, revision 1387369783 (23 Nov 2026), CC BY-SA 4.0, https://en.wikipedia.org/wiki/Hypothenar_eminence"
   },
   "Abductor hallucis": {
     "origin": [
@@ -1745,8 +1746,9 @@
     "action": [
       "Rotates and tilts head to the side; tilts head backward"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
+    "nerve": "Posterior branch of spinal nerve",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back",
+    "nerveSource": "Wikipedia, Longissimus, revision 1387370582 (23 Nov 2026), CC BY-SA 4.0, https://en.wikipedia.org/wiki/Longissimus"
   },
   "Internal intercostals": {
     "origin": [
@@ -1800,8 +1802,9 @@
     "action": [
       "Flexes little finger"
     ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs"
+    "nerve": "Deep branch of ulnar nerve",
+    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.5 Muscles of the Pectoral Girdle and Upper Limbs",
+    "nerveSource": "Wikipedia, Hypothenar eminence, revision 1387369783 (23 Nov 2026), CC BY-SA 4.0, https://en.wikipedia.org/wiki/Hypothenar_eminence"
   },
   "Opponens digiti minimi of hand": {
     "origin": [
