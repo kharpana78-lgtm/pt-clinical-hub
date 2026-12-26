@@ -45,6 +45,19 @@ interface Props {
   onLayerApplied?: (layer: Layer) => void
 }
 
+// One side at a time is the right default on a tablet in portrait: a shoulder
+// muscle is wider than it is tall, so framing both halves in a narrow canvas
+// leaves two slivers with a canyon between them. The student's own choice wins
+// for the rest of the session, and landscape and desktop keep both sides.
+let sessionSideValue: 'both' | 'left' | 'right' | null = null
+function sessionSide(): 'both' | 'left' | 'right' | null {
+  return sessionSideValue
+}
+function portraitSide(): 'both' | 'left' | 'right' {
+  if (typeof window === 'undefined') return 'both'
+  return window.matchMedia('(max-width: 1023px)').matches ? 'left' : 'both'
+}
+
 export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, onLayerApplied, regionSite = null }: Props) {
   const { lang, t } = useLang()
   const hostRef = useRef<HTMLDivElement>(null)
@@ -53,7 +66,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
   const [visible, setVisible] = useState<Record<Layer, boolean>>(DEFAULT_VISIBLE)
   const [selection, setSelection] = useState<StructureInfo | null>(null)
   const [detail, setDetail] = useState<MuscleDetail | null>(null)
-  const [sideFilter, setSideFilter] = useState<'both' | 'left' | 'right'>('both')
+  const [sideFilter, setSideFilter] = useState<'both' | 'left' | 'right'>(() => sessionSide() ?? portraitSide())
   const [query, setQuery] = useState('')
   const [isolated, setIsolated] = useState<StructureRecord | null>(null)
   const visibleRef = useRef<Record<Layer, boolean>>(DEFAULT_VISIBLE)
@@ -75,7 +88,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
     presetApplied.current = regionSite
     window.setTimeout(() => api.current?.preset(regionSite), 120)
   }, [regionSite, status])
-  const sideRef = useRef<'both' | 'left' | 'right'>('both')
+  const sideRef = useRef<'both' | 'left' | 'right'>(sessionSide() ?? portraitSide())
   const api = useRef<{
     setLayer: (layer: Layer, on: boolean) => void
     setSide: (side: 'both' | 'left' | 'right') => void
@@ -841,6 +854,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
     setSelection(null)
     setDetail(null)
     setQuery('')
+    sessionSideValue = 'both'
     setSideFilter('both')
     sideRef.current = 'both'
     setVisible(DEFAULT_VISIBLE)
@@ -933,7 +947,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
 
   return (
     <div className="flex h-full min-h-0 w-full min-w-0 flex-col">
-      <div className="flex w-full min-w-0 flex-nowrap items-center gap-2 overflow-x-auto border-b border-line px-3 py-2 [scrollbar-width:none]">
+      <div className="flex w-full min-w-0 flex-wrap items-center gap-2 border-b border-line px-3 py-2 lg:flex-nowrap">
         <span className="text-[12px] font-semibold text-ink">{t('threeDTitle')}</span>
         {LAYERS.map((layer) => (
           <button
@@ -948,12 +962,14 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             {lang === 'ar' ? layer.ar : layer.en}
           </button>
         ))}
-        <span className="mx-1 h-4 w-px bg-line" />
+        <span className="hidden w-full basis-full lg:hidden" />
+        <span className="mx-1 hidden h-4 w-px bg-line lg:block" />
         {(['both', 'left', 'right'] as const).map((side) => (
           <button
             key={side}
             type="button"
             onClick={() => {
+              sessionSideValue = side
               setSideFilter(side)
               api.current?.setSide(side)
             }}

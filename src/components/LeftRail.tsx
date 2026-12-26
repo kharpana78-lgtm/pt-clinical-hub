@@ -84,20 +84,20 @@ export function LeftRail({ route, onNavigate }: Props) {
         type="button"
         onClick={() => onNavigate({ view })}
         className={cx(
-          'min-h-[44px] flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-start text-[13px] font-medium transition-colors',
+          'min-h-[44px] flex w-full items-center justify-center gap-2.5 rounded-xl px-2 py-2 text-start text-[13px] font-medium transition-colors lg:justify-start lg:px-2.5',
           active ? 'bg-accentsoft text-accent' : 'text-inksoft hover:bg-bg hover:text-ink',
         )}
       >
         <span className={cx('shrink-0', active ? 'text-accent' : 'text-muted')}>{icon}</span>
-        <span className="min-w-0 leading-4">{label}</span>
+        <span className="hidden min-w-0 leading-4 lg:inline">{label}</span>
       </button>
     )
   }
 
   return (
-    <nav className="hidden w-[172px] shrink-0 flex-col border-e border-line bg-panel sm:flex">
+    <nav className="hidden w-14 shrink-0 flex-col border-e border-line bg-panel sm:flex lg:w-[172px]">
       <div className="min-h-0 flex-1 overflow-y-auto scroll-area px-2.5 py-3">
-        <p className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted">{t('regions')}</p>
+        <p className="hidden px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted lg:block">{t('regions')}</p>
         <div className="space-y-0.5">
           {regions.map((region) => {
             const active = route.view === 'region' && route.region === region.id
@@ -107,23 +107,23 @@ export function LeftRail({ route, onNavigate }: Props) {
                 type="button"
                 onClick={() => onNavigate({ view: 'region', region: region.id, tab: 'anatomy' })}
                 className={cx(
-                  'min-h-[44px] flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-start text-[13px] font-medium transition-colors',
+                  'min-h-[44px] flex w-full items-center justify-center gap-2.5 rounded-xl px-2 py-2 text-start text-[13px] font-medium transition-colors lg:justify-start lg:px-2.5',
                   active ? 'bg-accentsoft text-accent' : 'text-inksoft hover:bg-bg hover:text-ink',
                 )}
               >
                 <span className={cx('shrink-0', active ? 'text-accent' : 'text-muted')}>
                   <RegionGlyph region={region.id} />
                 </span>
-                <span className="min-w-0 leading-4">{L(region.name)}</span>
+                <span className="hidden min-w-0 leading-4 lg:inline">{L(region.name)}</span>
                 {region.placeholder ? (
-                  <span className="ms-auto h-1.5 w-1.5 shrink-0 rounded-full bg-warn" title={t('placeholderBadge')} />
+                  <span className="ms-auto hidden h-1.5 w-1.5 shrink-0 rounded-full bg-warn lg:block" title={t('placeholderBadge')} />
                 ) : null}
               </button>
             )
           })}
         </div>
 
-        <p className="mt-5 px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted">{t('studyTools')}</p>
+        <p className="mt-5 hidden px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted lg:block">{t('studyTools')}</p>
         <div className="space-y-0.5">
           {tool('anatomy3d', t('threeDNav'), <CubeIcon className="h-[18px] w-[18px]" />)}
           {tool('study', t('studyNav'), <SparkIcon className="h-[18px] w-[18px]" />)}
