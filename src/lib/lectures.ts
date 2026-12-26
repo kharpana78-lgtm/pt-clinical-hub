@@ -175,7 +175,18 @@ export interface LectureRow {
 
 export async function lectureRows(): Promise<LectureRow[]> {
   const lectures = await listLectures()
-  return lectures.map((lecture) => {
+  // The first version of the study page stored a new entry every time the same
+  // deck was uploaded again, so identical lectures can exist more than once. The
+  // list shows one row per deck, keeping the copy that carries the most packs.
+  const seen = new Map<string, SavedLecture>()
+  for (const lecture of lectures) {
+    const fingerprint = `${lecture.title}|${lecture.pageCount}|${lecture.charCount}`
+    const kept = seen.get(fingerprint)
+    if (!kept || Object.keys(lecture.packs ?? {}).length > Object.keys(kept.packs ?? {}).length) {
+      seen.set(fingerprint, lecture)
+    }
+  }
+  return [...seen.values()].map((lecture) => {
     const progress = packProgress(lecture)
     return {
       id: lecture.id,
