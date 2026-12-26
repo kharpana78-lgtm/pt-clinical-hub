@@ -585,7 +585,12 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               }
               return maxX < 0 ? null : { minX, maxX, minY, maxY }
             }
-            for (let pass = 0; pass < 3; pass += 1) {
+            // Approach from outside. A fit that starts clipped cannot measure the
+            // silhouette and therefore cannot recover; starting far enough that the
+            // whole structure is inside the probe makes the first measurement true,
+            // and the need ratio then lands the frame in one or two passes.
+            distance = Math.max(distance, radius * 8)
+            for (let pass = 0; pass < 4; pass += 1) {
               const seen = measure()
               if (!seen) break
               const cxNdc = ((seen.minX + seen.maxX) / 2 / probeSize) * 2 - 1
@@ -619,7 +624,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               const clipped =
                 seen.minX <= 0 || seen.minY <= 0 || seen.maxX >= probeSize - 1 || seen.maxY >= probeSize - 1
               if (clipped) {
-                distance *= Math.max(need, 1.3)
+                distance *= 1.5
               } else if (need > 1.02 || need < 0.85) {
                 distance *= need
               }
