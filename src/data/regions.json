@@ -1338,6 +1338,21 @@
             "Return to work"
           ],
           "sourceId": "src-openstax-muscle-tissue"
+        },
+        {
+          "heading": {
+            "en": "Return to lifting: the progression that decides it",
+            "ar": "العودة للرفع: التدرج الذي يحسم الأمر"
+          },
+          "body": {
+            "en": "Start with the hip hinge unloaded and teach the pattern before the load: if the spine flexes under load, no amount of strength work protects it. Add load in steps the patient reports on the next day, not in the session, and keep the range that provoked the pain inside the programme rather than around it. A patient who can lift a 10 kg box from the floor with a neutral spine and no next-day increase has a criterion to build on; one who cannot needs the hinge, not more weight.",
+            "ar": "ابدأ بالثني من الورك دون حمل وعلّم النمط قبل الحمل: إذا انثنى العمود الفقري تحت الحمل فلا قوة تحميه. زد الحمل على خطوات يحكم عليها المريض في اليوم التالي لا في الجلسة، وأبقِ المدى الذي أثار الألم داخل البرنامج لا خارجه. من يستطيع رفع صندوق 10 كغ من الأرض بعمود محايد دون زيادة في اليوم التالي لديه معيار يبني عليه، ومن لا يستطيع يحتاج الثني من الورك لا وزنًا أكثر."
+          },
+          "tags": [
+            "Hip hinge",
+            "Graded loading",
+            "Next-day response"
+          ]
         }
       ]
     }
@@ -1610,6 +1625,21 @@
             "Lower trapezius"
           ],
           "sourceId": "src-openstax-upper-limb"
+        },
+        {
+          "heading": {
+            "en": "Cervicogenic headache: what to treat first",
+            "ar": "الصداع ذو المنشأ العنقي: ما يُعالج أولاً"
+          },
+          "body": {
+            "en": "Test the upper three cervical levels before treating anything else: a headache that reproduces with sustained end-range rotation or extension of the upper neck, and eases with the same movement in the other direction, is the one that responds to cervical treatment. Train the deep neck flexors to hold a gentle chin tuck for ten seconds in five positions, and treat the upper cervical joints by hand only as far as the headache responds within two sessions. A headache that is throbbing, bilateral, worse lying flat or comes with visual change is not this, and no amount of cervical treatment will make it so.",
+            "ar": "افحص المستويات العنقية الثلاثة العليا قبل علاج أي شيء آخر: الصداع الذي يتكرر مع دوران أو بسط مستمر لمدى العنق العلوي ويخف بالحركة المعاكسة هو الذي يستجيب للعلاج العنقي. درّب العضلات العميقة المثنية للعنق على إبقاء سحب الذقن اللطيف عشر ثوانٍ في خمسة أوضاع، وعالج المفاصل العنقية العليا باليد بقدر ما يستجيب الصداع خلال جلستين فقط. الصداع النابض الثنائي الذي يزداد بالاستلقاء أو يصحبه تغير بصري ليس هذا، ولا علاج عنقي يجعله كذلك."
+          },
+          "tags": [
+            "Cervicogenic headache",
+            "Upper cervical",
+            "Deep flexors"
+          ]
         }
       ]
     }
@@ -1879,6 +1909,21 @@
             "Heavy slow resistance"
           ],
           "sourceId": "src-pubmed-knee-tests"
+        },
+        {
+          "heading": {
+            "en": "Balance and re-injury once the sprain has settled",
+            "ar": "التوازن والإصابة المتكررة بعد استقرار الالتواء"
+          },
+          "body": {
+            "en": "Pain and swelling settle long before the ankle is safe again: the deficit that predicts a second sprain is balance on one leg with the eyes closed and the peroneal reaction to a sudden inversion. Train single-leg stance on a firm surface, then an unstable one, then with the eyes closed, and add a reaching task before adding speed. Test the hop for distance and the side hop against the other side; a side that is more than ten per cent behind is not ready for cutting or court sport, whatever the patient says about the pain.",
+            "ar": "يستقر الألم والتورم قبل أن يصبح الكاحل آمنًا بوقت طويل: العجز الذي يتنبأ بالتواء ثانٍ هو التوازن على ساق واحدة بعينين مغمضتين واستجابة العضلات الشظوية للانقلاب المفاجئ. درّب الوقوف على ساق على سطح ثابت ثم غير ثابت ثم بعينين مغمضتين، وأضف مهمة وصول قبل إضافة السرعة. اختبر حجل المسافة والحجل الجانبي مقابل الجهة الأخرى؛ الجهة المتأخرة أكثر من عشرة بالمئة غير جاهزة للتغيير المفاجئ أو رياضة الملعب، مهما قال المريض عن الألم."
+          },
+          "tags": [
+            "Single-leg balance",
+            "Peroneal reaction",
+            "Hop tests"
+          ]
         }
       ]
     }
@@ -2003,6 +2048,21 @@
             "ar": "انظر إلى أول انحراف: القدم المتدلية تعني خللًا في باسطات الكاحل، والركبة التي تنقفل بعنف عند التلامس تعني ضعف العضلة رباعية الرؤوس، وارتفاع الورك تعويض عن ضعف مثنيات الورك، ودوران الطرف في دائرة يعني تشنجًا مع طرف متيبس. اسأل المريض عمّا يفعله ليبقى واقفًا، فالتعويض يسمّي العجز أسرع من قياس كل عضلة."
           },
           "sources": []
+        },
+        {
+          "heading": {
+            "en": "Measuring tone without fooling yourself",
+            "ar": "قياس المقوية دون أن تخدع نفسك"
+          },
+          "body": {
+            "en": "Tone depends on the speed of the passive movement, the position of the patient and how the patient feels that day, so a single number from the Modified Ashworth scale is worth little on its own. Test at the same time of day, in the same position, at a steady speed, and record the joint you tested and the range at which resistance appeared. The Tardieu scale adds the angle of catch, which the Ashworth does not give you, and that angle is what changes when a patient improves. Report the two together and never let a tone score stand in for function: a limb can be stiff and useful, or soft and useless.",
+            "ar": "تعتمد المقوية على سرعة الحركة السلبية ووضع المريض وحالته في ذلك اليوم، فقياس واحد على مقياس آشوورث المعدل قليل القيمة وحده. اختبر في الوقت نفسه من اليوم والوضع نفسه وبسرعة ثابتة، وسجّل المفصل الذي اختبرته والمدى الذي ظهرت عنده المقاومة. ويضيف مقياس تارديو زاوية الإمساك التي لا يعطيها آشوورث، وهي الزاوية التي تتغير عندما يتحسن المريض. أبلغ عنهما معًا ولا تدع درجة المقوية تنوب عن الوظيفة: قد يكون الطرف متيبسًا ومفيدًا، أو لينًا وعديم الفائدة."
+          },
+          "tags": [
+            "Modified Ashworth",
+            "Tardieu",
+            "Angle of catch"
+          ]
         }
       ],
       "imaging": [
