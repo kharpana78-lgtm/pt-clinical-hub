@@ -66,8 +66,8 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
                 onClick={() => setLang(code)}
                 className={
                   lang === code
-                    ? 'rounded-md bg-white px-2 py-1 font-semibold text-[#0a0b0d]'
-                    : 'rounded-md px-2 py-1 text-white/70 hover:text-white'
+                    ? 'min-h-11 rounded-md bg-white px-3 py-2 font-semibold text-[#0a0b0d]'
+                    : 'min-h-11 rounded-md px-3 py-2 text-white/70 hover:text-white'
                 }
               >
                 {code.toUpperCase()}
@@ -90,8 +90,8 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
                   onClick={() => setLang(code)}
                   className={
                     lang === code
-                      ? 'rounded-md bg-white px-2 py-1 font-semibold text-[#0a0b0d]'
-                      : 'rounded-md px-2 py-1 text-white/70 hover:text-white'
+                      ? 'min-h-11 rounded-md bg-white px-3 py-2 font-semibold text-[#0a0b0d]'
+                      : 'min-h-11 rounded-md px-3 py-2 text-white/70 hover:text-white'
                   }
                 >
                   {code.toUpperCase()}
@@ -135,7 +135,7 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
           />
           <button
             type="submit"
-            className="absolute end-1.5 top-1/2 -translate-y-1/2 rounded-full bg-accent px-3 py-1.5 text-[12.5px] font-semibold text-accentink"
+            className="absolute bottom-0 end-0 top-0 rounded-full bg-accent px-4 text-[12.5px] font-semibold text-accentink"
           >
             {t('searchButton')}
           </button>
@@ -164,7 +164,7 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
               type="button"
               onClick={() => setLang('en')}
               className={cx(
-                'rounded-full px-2.5 py-1 text-[12px] font-semibold transition-colors',
+                'min-h-11 rounded-full px-3 text-[12px] font-semibold transition-colors',
                 lang === 'en' ? 'bg-accent text-accentink' : 'text-muted',
               )}
               aria-pressed={lang === 'en'}
@@ -176,7 +176,7 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
               onClick={() => setLang('ar')}
               title={t('termLockLabel')}
               className={cx(
-                'rounded-full px-2.5 py-1 text-[12px] font-semibold transition-colors',
+                'min-h-11 rounded-full px-3 text-[12px] font-semibold transition-colors',
                 lang === 'ar' ? 'bg-accent text-accentink' : 'text-muted',
               )}
               aria-pressed={lang === 'ar'}
