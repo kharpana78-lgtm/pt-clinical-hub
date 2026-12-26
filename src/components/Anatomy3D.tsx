@@ -639,6 +639,22 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             glide()
             }
             requestAnimationFrame(() => requestAnimationFrame(frame))
+            // The detail card grows when the muscle text finishes loading, and a
+            // card that was 90px tall when the fit ran is 460px a moment later.
+            // Watch it for a couple of seconds and re-fit when its size changes, so
+            // the model is never framed against a panel that no longer exists.
+            const card = document.querySelector('[data-anatomy-panel]')
+            if (card && typeof ResizeObserver !== 'undefined') {
+              let lastHeight = card.getBoundingClientRect().height
+              const watcher = new ResizeObserver(() => {
+                const height = card.getBoundingClientRect().height
+                if (Math.abs(height - lastHeight) < 4) return
+                lastHeight = height
+                frame()
+              })
+              watcher.observe(card)
+              window.setTimeout(() => watcher.disconnect(), 3000)
+            }
             let drawn = 0
             for (const item of LAYERS) {
               groups[item.id].traverse((child) => {
