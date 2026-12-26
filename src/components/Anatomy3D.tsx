@@ -50,6 +50,10 @@ interface Props {
 // leaves two slivers with a canyon between them. The student's own choice wins
 // for the rest of the session, and landscape and desktop keep both sides.
 let sessionSideValue: 'both' | 'left' | 'right' | null = null
+const sideLog: string[] = []
+function noteSide(what: string) {
+  sideLog.push(`${what}@${typeof window === 'undefined' ? 0 : window.innerWidth}`)
+}
 function sessionSide(): 'both' | 'left' | 'right' | null {
   return sessionSideValue
 }
@@ -384,6 +388,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             }
           },
           setSide: (side) => {
+            noteSide(`setSide:${side}`)
             sideRef.current = side
             applyVisibility(visibleRef.current, null, side)
           },
@@ -751,6 +756,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               samples,
               camera: camera.position.toArray().map((v) => Number(v.toFixed(2))),
               side: sideRef.current,
+              sideLog: sideLog.slice(-12),
               fit: lastFit,
             }
           },
@@ -850,8 +856,12 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
   // opens, so it is applied once the component is mounted rather than trusted
   // to the state initialiser alone.
   useEffect(() => {
-    if (sessionSideValue) return
+    if (sessionSideValue) {
+      noteSide(`effect-skip:${sessionSideValue}`)
+      return
+    }
     const preferred = portraitSide()
+    noteSide(`effect:${preferred}`)
     setSideFilter(preferred)
     sideRef.current = preferred
     api.current?.setSide(preferred)
@@ -871,6 +881,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
     setSelection(null)
     setDetail(null)
     setQuery('')
+    noteSide('reset')
     sessionSideValue = 'both'
     setSideFilter('both')
     sideRef.current = 'both'
@@ -979,13 +990,14 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             {lang === 'ar' ? layer.ar : layer.en}
           </button>
         ))}
-        <span className="hidden w-full basis-full xl:hidden" />
+        <span className="w-full basis-full xl:hidden" aria-hidden="true" />
         <span className="mx-1 hidden h-4 w-px bg-line lg:block" />
         {(['both', 'left', 'right'] as const).map((side) => (
           <button
             key={side}
             type="button"
             onClick={() => {
+              noteSide(`chip:${side}`)
               sessionSideValue = side
               setSideFilter(side)
               api.current?.setSide(side)
@@ -998,13 +1010,13 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             {side === 'both' ? t('threeDBoth') : side === 'left' ? t('threeDLeft') : t('threeDRight')}
           </button>
         ))}
-        <div className="relative">
+        <div className="relative min-w-[190px] flex-1 xl:flex-none">
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t('threeDSearchHint')}
             aria-label={t('threeDSearch')}
-            className="h-11 w-[190px] rounded-full border border-line bg-surface px-3 text-[11.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none sm:w-[230px]"
+            className="h-11 w-full rounded-full border border-line bg-surface px-3 text-[11.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none xl:w-[230px]"
           />
           {query.trim().length >= 2 ? (
             <div className="absolute start-0 top-8 z-20 max-h-[300px] w-[320px] overflow-auto rounded-xl border border-line bg-surface shadow-lg">
