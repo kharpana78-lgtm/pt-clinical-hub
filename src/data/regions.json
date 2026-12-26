@@ -1196,8 +1196,7 @@
             "Prone knee bend",
             "Femoral nerve",
             "L3-L4"
-          ],
-          "sourceId": "src-openstax-nervous"
+          ]
         },
         {
           "heading": {
@@ -1212,8 +1211,7 @@
             "Repeated movements",
             "Centralisation",
             "Directional preference"
-          ],
-          "sourceId": "src-openstax-nervous"
+          ]
         },
         {
           "heading": {
@@ -1228,8 +1226,7 @@
             "SIJ cluster",
             "Thigh thrust",
             "Gaenslen"
-          ],
-          "sourceId": "src-openstax-nervous"
+          ]
         }
       ],
       "imaging": [
@@ -2096,8 +2093,7 @@
             "MRI whole spine",
             "Cauda equina",
             "Same-day imaging"
-          ],
-          "sourceId": "src-openstax-nervous"
+          ]
         },
         {
           "heading": {
@@ -2112,8 +2108,7 @@
             "NCS/EMG",
             "Nerve ultrasound",
             "Plexus MRI"
-          ],
-          "sourceId": "src-openstax-nervous"
+          ]
         }
       ],
       "pathology": [
@@ -2359,8 +2354,7 @@
             "Task-specific practice",
             "10 m walk",
             "Sit-to-stand"
-          ],
-          "sourceId": "src-openstax-nervous"
+          ]
         },
         {
           "heading": {
@@ -2375,8 +2369,7 @@
             "Fatigue",
             "Pacing",
             "Cooling"
-          ],
-          "sourceId": "src-openstax-nervous"
+          ]
         },
         {
           "heading": {
@@ -2391,8 +2384,7 @@
             "Autonomic dysreflexia",
             "Inspiratory training",
             "Pressure relief"
-          ],
-          "sourceId": "src-openstax-nervous"
+          ]
         }
       ]
     }
