@@ -128,7 +128,10 @@
         },
         {
           "id": "kc3",
-          "front": "عن أي شيء يبحث الـ McMurray، وما الذي يعد إيجابيًا؟",
+          "front": {
+            "en": "What does the McMurray test look for, and what counts as a positive result?",
+            "ar": "عن أي شيء يبحث اختبار McMurray، وما الذي يُعد نتيجة إيجابية؟"
+          },
           "back": {
             "en": "A meniscal tear. Flex the knee fully, rotate the tibia and extend; a click or pain on the joint line is positive. External rotation loads the medial meniscus, internal rotation the lateral.",
             "ar": "Meniscal tear. اثني الركبة بالكامل، وأدر الـ tibia وافرد؛ طقطقة أو ألم على خط المفصل = إيجابي. الدوران الخارجي يحمّل الـ medial meniscus والداخلي الـ lateral."
@@ -149,7 +152,7 @@
           "id": "kc5",
           "front": {
             "en": "Why test valgus stress at both 0 and 30 degrees?",
-            "ar": "ليه بنختبر valgus stress عند 0 و30 درجة؟"
+            "ar": "لماذا نختبر الجهد الأفحج (valgus stress) عند 0 و30 درجة؟"
           },
           "back": {
             "en": "At 30 degrees the MCL is isolated. In full extension the capsule and cruciates are taut, so laxity there means a more severe, multi-ligament injury.",
@@ -173,11 +176,17 @@
             "en": "What does the patellar apprehension test look for?",
             "ar": "ما الذي يستهدفه الـ Patellar apprehension test؟"
           },
-          "back": "عدم ثبات الـ patella للخارج. والركبة مرتخية في ثني بسيط يدفع الفاحص الـ patella للخارج؛ فيتوتر المريض أو يمسك ساقه أو يقول إنه خائف من الخلع. والـ apprehension هو المعيار لا الألم وحده."
+          "back": {
+            "en": "Lateral patellar instability. With the knee relaxed in slight flexion the examiner pushes the patella laterally; the patient tenses, grabs the leg, or says he fears it will dislocate. Apprehension is the criterion, not pain alone.",
+            "ar": "عدم استقرار الرضفة نحو الجانب الوحشي. تكون الركبة مرتخية في ثني بسيط، فيدفع الفاحص الرضفة للخارج، فيشد المريض ساقه أو يمسكها أو يقول إنه يخشى الخلع. المعيار هو التهيّب وليس الألم وحده."
+          }
         },
         {
           "id": "kc8",
-          "front": "كيف تختبر وجود effusion في الركبة؟",
+          "front": {
+            "en": "How do you test for an effusion in the knee?",
+            "ar": "كيف تفحص وجود انصباب في الركبة؟"
+          },
           "back": {
             "en": "Ballottement: empty the suprapatellar pouch with one hand and tap the patella down with the other; a floating tap means a moderate effusion. A bulge sign appears with smaller amounts.",
             "ar": "Ballottement: افرّغ الـ suprapatellar pouch بيد واحدة واضرب الـ patella إلى أسفل بالثانية؛ والنقرة العائمة تعني effusion متوسطًا. والـ bulge sign يظهر مع كميات أقل."
@@ -211,7 +220,10 @@
             "en": "What does a positive Clarke patellofemoral grind test mean?",
             "ar": "ما معنى الـ Clarke grind test الإيجابي؟"
           },
-          "back": "تهيج الـ patellofemoral. والركبة مفرودة يدفع الفاحص الـ patella للأسفل ويطلب انقباض quadriceps؛ وألم تحت الـ patella يجعل المريض يتوقف = إيجابي. اختبار استثارة لا تشخيص وحده."
+          "back": {
+            "en": "Patellofemoral irritation. With the knee extended the examiner presses the patella downward and asks for a quadriceps contraction; pain under the patella that makes the patient stop is a positive test. It is a provocation test, not a diagnosis on its own.",
+            "ar": "تهيّج المفصل الرضفي الفخذي. تكون الركبة ممدودة، فيضغط الفاحص الرضفة للأسفل ويطلب انقباض العضلة الرباعية، وألم تحت الرضفة يجعل المريض يتوقف يعني نتيجة إيجابية. وهو اختبار استثارة لا تشخيص بذاته."
+          }
         },
         {
           "id": "kc12",
@@ -219,7 +231,10 @@
             "en": "Which test screens the posterolateral corner?",
             "ar": "أي اختبار يفحص الـ posterolateral corner؟"
           },
-          "back": "Dial test: على البطن والركبتان عند 90 درجة، تدوران خارجيًا. وزيادة أكثر من 10 درجات عن الناحية الأخرى توحي بإصابة posterolateral corner أو مع الـ PCL؛ ويُختبر عند 30 درجة أيضًا للتفريق."
+          "back": {
+            "en": "Dial test: prone with both knees at 90 degrees, the tibiae are rotated externally. More than 10 degrees beyond the other side suggests a posterolateral corner injury, alone or with the posterior cruciate ligament; it is repeated at 30 degrees to separate the two.",
+            "ar": "اختبار Dial: المريض على بطنه والركبتان في 90 درجة، ثم يُدار الظنبوب للخارج. زيادة تزيد على 10 درجات عن الجانب الآخر توحي بإصابة الزاوية الخلفية الوحشية، منفردة أو مع الرباط الصليبي الخلفي، ويُعاد عند 30 درجة للتفريق بينهما."
+          }
         }
       ]
     },

@@ -20,7 +20,9 @@
     "check:deps": "node scripts/check-deps.mjs",
     "check:source-secrets": "node scripts/check-source-secrets.mjs",
     "check:dist-secrets": "node scripts/check-dist-secrets.mjs",
-    "gen:headers": "node scripts/gen-headers.mjs"
+    "gen:headers": "node scripts/gen-headers.mjs",
+    "audit:i18n": "python3 scripts/content/audit_i18n.py src/data/flashcards.json src/data/quiz.json src/data/cases.json src/data/regions.json",
+    "prebuild": "npm run -s audit:i18n"
   },
   "dependencies": {
     "dompurify": "^3.5.2",

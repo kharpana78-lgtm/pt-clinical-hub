@@ -312,7 +312,10 @@
         },
         {
           "id": "kq2",
-          "stem": "مريض يشكو من طقطقة وألم على خط المفصل الإنسي، يزيد مع القرفصاء، ويعيد McMurray إنتاج الألم. إلى ماذا يوحي ذلك؟",
+          "stem": {
+            "en": "A patient reports clicking and pain along the medial joint line, worse on squatting, and the McMurray test reproduces the pain. What does this suggest?",
+            "ar": "مريض يشكو من طقطقة وألم على الخط المفصلي الإنسي، يزداد مع القرفصاء، ويعيد اختبار McMurray إنتاج الألم. إلى أي شيء يشير ذلك؟"
+          },
           "options": [
             {
               "id": "a",
@@ -344,7 +347,10 @@
             }
           ],
           "correctId": "a",
-          "explanation": "ألم خط المفصل والطقطقة و McMurray الإيجابي توجّه إلى الـ meniscus، والـ medial meniscus هو الذي يتحمل في القرفصاء العميق."
+          "explanation": {
+            "en": "Joint-line pain, clicking and a positive McMurray point to the meniscus, and the medial meniscus is the one loaded in a deep squat.",
+            "ar": "ألم الخط المفصلي والطقطقة ونتيجة McMurray الإيجابية تشير إلى الغضروف الهلالي، والهلالي الإنسي هو الذي يتحمل الحمل في القرفصاء العميق."
+          }
         },
         {
           "id": "kq3",
@@ -383,7 +389,10 @@
             }
           ],
           "correctId": "a",
-          "explanation": "الـ locking الحقيقي معناه عائق ميكانيكي: جزء meniscus متزحلق، غالبًا bucket-handle tear، محشور بين الـ condyles. ويحتاج تحويلًا عاجلًا إلى جراحة لا إلى تمارين."
+          "explanation": {
+            "en": "True locking means a mechanical block: a displaced meniscal fragment, usually a bucket-handle tear, caught between the condyles. It needs urgent surgical referral, not exercises.",
+            "ar": "الإقفال الحقيقي يعني انحصارًا ميكانيكيًا: جزء من الغضروف الهلالي، وغالبًا تمزق دلو المقبض، ينحشر بين اللقمتين. ويحتاج إحالة جراحية عاجلة لا تمارين."
+          }
         },
         {
           "id": "kq4",
@@ -422,7 +431,10 @@
             }
           ],
           "correctId": "a",
-          "explanation": "ألم الـ patellofemoral تشخيص سريري: ألم مع الثني المحمّل مثل السلالم والقرفصاء والجلوس، وغالبًا دون effusion ودون عائق ميكانيكي."
+          "explanation": {
+            "en": "Patellofemoral pain is a clinical diagnosis: pain on loaded flexion such as stairs, squatting and sitting, usually without effusion and without a mechanical block.",
+            "ar": "ألم المفصل الرضفي الفخذي تشخيص سريري: ألم مع الثني المحمّل كالسلالم والقرفصاء والجلوس، وغالبًا دون انصباب ودون انحصار ميكانيكي."
+          }
         },
         {
           "id": "kq5",
@@ -461,7 +473,10 @@
             }
           ],
           "correctId": "a",
-          "explanation": "الـ medial patellofemoral ligament هو المثبّت الأساسي ضد الانزياح للخارج. والـ apprehension مع lateral glide، لا الألم وحده، هو النتيجة؛ وهو الرباط نفسه الذي تجرى له reconstruction في الخلع المتكرر."
+          "explanation": {
+            "en": "The medial patellofemoral ligament is the main restraint against lateral displacement. Apprehension with lateral glide, not pain alone, is the finding; it is the same ligament reconstructed in recurrent dislocation.",
+            "ar": "الرباط الرضفي الفخذي الإنسي هو المثبّت الأساسي ضد الانزياح الوحشي. والنتيجة هي التهيّب مع الانزياح الوحشي لا الألم وحده، وهو الرباط نفسه الذي تُجرى له إعادة بناء في الخلع المتكرر."
+          }
         },
         {
           "id": "kq6",
@@ -507,7 +522,10 @@
         },
         {
           "id": "kq7",
-          "stem": "لماذا نختبر valgus stress عند 30 درجة ثني لا في البسط الكامل؟",
+          "stem": {
+            "en": "Why is the valgus stress test done at 30 degrees of flexion rather than in full extension?",
+            "ar": "لماذا يُجرى اختبار الجهد الأفحج عند 30 درجة من الثني لا في البسط الكامل؟"
+          },
           "options": [
             {
               "id": "a",
@@ -539,11 +557,17 @@
             }
           ],
           "correctId": "a",
-          "explanation": "في البسط الكامل تكون الكبسولة والـ cruciates مشدودة وتشارك في الحمل، فاختبار إيجابي يعني أكثر من MCL sprain. وعند 30 درجة يكون الـ MCL وحده هو المقاوم للـ valgus."
+          "explanation": {
+            "en": "In full extension the capsule and the cruciate ligaments are taut and share the load, so a positive test means more than a medial collateral ligament sprain. At 30 degrees the medial collateral ligament alone resists valgus.",
+            "ar": "في البسط الكامل تكون المحفظة والأربطة الصليبية مشدودة وتشارك في الحمل، فتصبح النتيجة الإيجابية أكثر من التواء الرباط الجانبي الإنسي. وعند 30 درجة يقاوم الرباط الجانبي الإنسي وحده الجهد الأفحج."
+          }
         },
         {
           "id": "kq8",
-          "stem": "مريض في حادثة سيارة أصاب فيها ركبته التابلوه، ولديه posterior sag و posterior drawer إيجابي. ما الذي تأذى؟",
+          "stem": {
+            "en": "A patient in a car accident struck the dashboard with his knee and has a posterior sag and a positive posterior drawer. What is injured?",
+            "ar": "مريض في حادث سيارة اصطدمت ركبته بلوحة القيادة، ولديه هبوط خلفي واختبار السحب الخلفي إيجابي. ما الذي أُصيب؟"
+          },
           "options": [
             {
               "id": "a",
@@ -576,8 +600,8 @@
           ],
           "correctId": "a",
           "explanation": {
-            "en": "A dashboard injury drives the tibia backwards and ruptures the PCL. The posterior sag sign is the tibia settling back; the posterior drawer confirms it.",
-            "ar": "إصابة التابلوه بتدفع الـ tibia للخلف وبتقطع الـ PCL. الـ posterior sag هو نزول الـ tibia للخلف؛ والـ posterior drawer بيأكد."
+            "en": "A dashboard injury drives the tibia backwards and loads the posterior cruciate ligament directly; that ligament is what stops posterior translation.",
+            "ar": "إصابة لوحة القيادة تدفع الظنبوب للخلف فتحمّل الرباط الصليبي الخلفي مباشرة، وهو البنية التي تمنع الانزياح الخلفي."
           }
         }
       ]
@@ -738,11 +762,11 @@
               "id": "c",
               "text": {
                 "en": "Sural",
-                "ar": "السمعي (Sural)"
+                "ar": "الربلي (Sural)"
               },
               "why": {
                 "en": "Wrong: the sural nerve is sensory only, over the lateral foot.",
-                "ar": "خطأ: العصب السمعي حسي فقط، على الجانب الوحشي للقدم."
+                "ar": "خطأ: العصب الربلي حسي فقط، على الجانب الوحشي للقدم."
               }
             },
             {
@@ -1017,11 +1041,11 @@
               "id": "b",
               "text": {
                 "en": "Heavy eccentric loading",
-                "ar": "أحمال عالية غريبة (Eccentric)"
+                "ar": "أحمال عالية لامركزية (Eccentric)"
               },
               "why": {
                 "en": "Wrong: heavy eccentric loading injures dystrophic muscle.",
-                "ar": "خطأ: الأحمال الغريبة العالية تؤذي العضلة المصابة بالضمور."
+                "ar": "خطأ: الأحمال اللامركزية العالية تؤذي العضلة المصابة بالضمور."
               }
             },
             {
@@ -1906,8 +1930,8 @@
           ],
           "correctId": "a",
           "explanation": {
-            "en": "C6 supplies the thumb and index finger and the biceps reflex. C8 and T1 affect the little finger and the intrinsic hand muscles.",
-            "ar": "C6 يغذي الإبهام والسبابة ومنعكس Biceps. أما C8 و T1 فيؤثران في الإصبع الصغير وعضلات اليد الداخلية."
+            "en": "C6 supplies the thumb and index finger and the brachioradialis reflex; the biceps jerk is C5. C8 and T1 affect the little finger and the intrinsic hand muscles.",
+            "ar": "العصب C6 يغذي الإبهام والسبابة ومنعكس العضدية الكعبرية، أما منعكس العضدية (biceps) فهو C5. و C8 و T1 يؤثران في الإصبع الصغير وعضلات اليد الداخلية."
           }
         },
         {

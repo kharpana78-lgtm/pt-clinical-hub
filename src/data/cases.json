@@ -540,7 +540,10 @@
                 "ar": "ألم بالظبط على خط المفصل مع locking حقيقي"
               },
               "correct": false,
-              "evidence": "ألم خط المفصل مع locking يوجّه إلى meniscal tear لا إلى الرباط نفسه."
+              "evidence": {
+                "en": "Joint-line pain with locking points to a meniscal tear, not to the ligament itself.",
+                "ar": "ألم الخط المفصلي مع الإقفال يشير إلى تمزق هلالي لا إلى الرباط نفسه."
+              }
             },
             {
               "id": "d",
@@ -571,7 +574,10 @@
                 "ar": "Lachman test عند 20-30 درجة ثني"
               },
               "correct": true,
-              "evidence": "Lachman أكثر اختبار حساسية للـ ACL rupture ويبقى موثوقًا في الركبة الحادة المتورمة والمتحفظة، لأن الـ hamstrings لا تستطيع تثبيت الـ tibia في هذه الزاوية."
+              "evidence": {
+                "en": "Lachman is the most sensitive test for an anterior cruciate ligament rupture and stays reliable in the acutely swollen, guarded knee, because the hamstrings cannot hold the tibia at that angle.",
+                "ar": "اختبار Lachman هو الأكثر حساسية لتمزق الرباط الصليبي الأمامي ويبقى موثوقًا في الركبة الحادة المتورمة المتحفظة، لأن المأبضية لا تستطيع تثبيت الظنبوب في هذه الزاوية."
+              }
             },
             {
               "id": "b",
@@ -604,14 +610,20 @@
                 "ar": "McMurray test كاختبار وحيد"
               },
               "correct": false,
-              "evidence": "يبحث McMurray عن meniscal tear ولا يقول شيئًا عن الرباط الذي هو السؤال الأساسي هنا."
+              "evidence": {
+                "en": "McMurray looks for a meniscal tear and says nothing about the ligament, which is the question here.",
+                "ar": "اختبار McMurray يبحث عن تمزق هلالي ولا يقول شيئًا عن الرباط، وهو السؤال الأساسي هنا."
+              }
             }
           ]
         },
         {
           "id": "k3",
           "kind": "differential",
-          "prompt": "في إصابة لف كهذه، أي تركيب يتأذى مع الـ ACL أكثر من غيره؟",
+          "prompt": {
+            "en": "In a twisting injury like this, which structure is injured together with the anterior cruciate ligament most often?",
+            "ar": "في إصابة لفّ كهذه، أي بنية تُصاب مع الرباط الصليبي الأمامي أكثر من غيرها؟"
+          },
           "options": [
             {
               "id": "a",
@@ -620,7 +632,10 @@
                 "ar": "الـ Lateral meniscus"
               },
               "correct": true,
-              "evidence": "في الـ acute ACL ruptures يكون الـ lateral meniscus هو الرفيق المعتاد؛ ويصبح الـ medial meniscus الأشهر بعد ذلك، في الركبة المزمنة غير المستقرة."
+              "evidence": {
+                "en": "In acute anterior cruciate ligament ruptures the lateral meniscus is the usual companion; the medial meniscus becomes the common one later, in the chronically unstable knee.",
+                "ar": "في التمزقات الحادة للرباط الصليبي الأمامي يكون الهلالي الوحشي هو الرفيق المعتاد، ويصبح الهلالي الإنسي الأشيع لاحقًا في الركبة المزمنة غير المستقرة."
+              }
             },
             {
               "id": "b",
@@ -629,7 +644,10 @@
                 "ar": "الـ Medial meniscus دايماً"
               },
               "correct": false,
-              "evidence": "تغلب تمزقات الـ medial meniscus في الـ chronic ACL deficiency لا في الإصابة الحادة."
+              "evidence": {
+                "en": "Medial meniscal tears dominate in chronic anterior cruciate ligament deficiency, not in the acute injury.",
+                "ar": "تغلب تمزقات الهلالي الإنسي في العجز المزمن للرباط الصليبي الأمامي لا في الإصابة الحادة."
+              }
             },
             {
               "id": "c",
@@ -650,7 +668,10 @@
                 "ar": "الـ Posterior cruciate ligament"
               },
               "correct": false,
-              "evidence": "تأتي إصابات الـ PCL من ضربة مباشرة على مقدمة الـ tibia مثل dashboard injury، لا من اللف."
+              "evidence": {
+                "en": "Posterior cruciate ligament injuries come from a direct blow to the front of the tibia, such as a dashboard injury, not from twisting.",
+                "ar": "إصابات الرباط الصليبي الخلفي تأتي من ضربة مباشرة على مقدمة الظنبوب مثل إصابة لوحة القيادة، لا من اللف."
+              }
             }
           ]
         },
@@ -669,7 +690,10 @@
                 "ar": "أشعة عادية الآن لاستبعاد الكسر، ثم MRI لتأكيد الرباط والبحث عن إصابة meniscal و chondral"
               },
               "correct": true,
-              "evidence": "الأشعة رخيصة وتستبعد الكسر أو Segond avulsion؛ بعدها يوضح الـ MRI الرباط والإصابات المصاحبة التي تغيّر الخطة. وفي لاعب صغير يستحق الـ MRI قبل الـ reconstruction."
+              "evidence": {
+                "en": "A radiograph is cheap and rules out a fracture or a Segond avulsion; after that MRI shows the ligament and the associated injuries that change the plan. In a young athlete it is worth doing before reconstruction.",
+                "ar": "الصورة الشعاعية رخيصة وتستبعد الكسر أو انقلاع Segond، وبعدها يوضح الرنين المغناطيسي الرباط والإصابات المصاحبة التي تغيّر الخطة. وفي رياضي شاب يستحق الرنين قبل إعادة البناء."
+              }
             },
             {
               "id": "b",
@@ -690,11 +714,17 @@
                 "ar": "Ultrasound على الركبة"
               },
               "correct": false,
-              "evidence": "يوضح الـ Ultrasound الـ effusion والأوتار والأربطة السطحية، لكنه لا يعرض الـ ACL داخل المفصل بشكل موثوق."
+              "evidence": {
+                "en": "Ultrasound shows effusion, tendons and superficial ligaments, but it does not display the intra-articular anterior cruciate ligament reliably.",
+                "ar": "الموجات فوق الصوتية توضح الانصباب والأوتار والأربطة السطحية، لكنها لا تعرض الرباط الصليبي الأمامي داخل المفصل بشكل موثوق."
+              }
             },
             {
               "id": "d",
-              "text": "لا تصوير إلا إذا كان يريد جراحة",
+              "text": {
+                "en": "No imaging unless he wants surgery",
+                "ar": "لا تصوير إلا إذا أراد الجراحة"
+              },
               "correct": false,
               "evidence": {
                 "en": "Rehabilitation planning, the meniscal question and the athlete's own decisions all need the diagnosis confirmed first.",
@@ -754,7 +784,10 @@
                 "ar": "العودة للملعب عندما تصبح الركبة بدون ألم"
               },
               "correct": false,
-              "evidence": "خلوّها من الألم ليس معيارًا. العودة تحتاج مدى كاملًا وتماثل قوة وتماثل hop tests وفحص جاهزية نفسية، وغالبًا تسعة أشهر أو أكثر بعد الـ reconstruction."
+              "evidence": {
+                "en": "Being pain-free is not a criterion. Return needs full range, symmetrical strength, symmetrical hop tests and a psychological readiness screen, and it is usually nine months or more after reconstruction.",
+                "ar": "خلوّها من الألم ليس معيارًا. العودة تحتاج مدى كاملًا وتماثل قوة وتماثل اختبارات القفز وفحص الجاهزية النفسية، وغالبًا بعد تسعة أشهر أو أكثر من إعادة البناء."
+              }
             }
           ]
         }
@@ -1103,7 +1136,7 @@
               "correct": true,
               "evidence": {
                 "en": "The splint prevents equinus and falls, range keeps the joint usable, and numb skin must be checked before it is injured.",
-                "ar": "الدعامة تمنع التسمك والسقوط، والمدى يحفظ المفصل صالحًا، والجلد المخدّر يجب فحصه قبل أن يتأذى."
+                "ar": "الدعامة تمنع تقفّع الكاحل (equinus) والسقوط، والمدى يحفظ المفصل صالحًا، والجلد المخدّر يجب فحصه قبل أن يتأذى."
               }
             },
             {
@@ -1157,12 +1190,12 @@
               "id": "a",
               "text": {
                 "en": "Vital capacity and bulbar signs",
-                "ar": "السعة الحيوية وعلامات إصابة الأعصاب البصلية"
+                "ar": "السعة الحيوية وعلامات إصابة الأعصاب البصلية (bulbar)"
               },
               "correct": true,
               "evidence": {
                 "en": "In Guillain-Barre respiratory failure comes before the patient feels breathless, and a quieter voice suggests bulbar involvement. Vital capacity decides escalation.",
-                "ar": "في جيلان-باري يأتي الفشل التنفسي قبل أن يشعر المريض بضيق النفس، وصوت أهدأ يشير إلى مشاركة بصلية. والسعة الحيوية هي التي تحدد قرار التصعيد."
+                "ar": "في جيلان-باري يأتي الفشل التنفسي قبل أن يشعر المريض بضيق النفس، وصوت أهدأ يشير إلى مشاركة بصليّة (bulbar). والسعة الحيوية هي التي تحدد قرار التصعيد."
               }
             },
             {
@@ -2471,8 +2504,8 @@
         "ar": "الحالة 1: ألم في الذراع والإبهام"
       },
       "summary": {
-        "en": "A 45-year-old accountant has three weeks of right arm pain that reaches the thumb and index finger. Turning his head to the right and looking up makes it shoot into the arm. His biceps reflex is reduced.",
-        "ar": "محاسب عمره 45 عاماً يشكو منذ ثلاثة أسابيع من ألم في الذراع اليمنى يصل إلى الإبهام والسبابة. تحريك رأسه لليمين والنظر للأعلى يطلق الألم في الذراع. منعكس Biceps منخفض."
+        "en": "A 45-year-old accountant has three weeks of right arm pain that reaches the thumb and index finger. Turning his head to the right and looking up makes it shoot into the arm. His brachioradialis reflex is reduced.",
+        "ar": "محاسب عمره 45 عاماً يشكو منذ ثلاثة أسابيع من ألم في الذراع اليمنى يصل إلى الإبهام والسبابة. تحريك رأسه لليمين والنظر للأعلى يطلق الألم في الذراع. منعكس العضدية الكعبرية منخفض."
       },
       "steps": [
         {
