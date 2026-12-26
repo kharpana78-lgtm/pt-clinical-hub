@@ -367,6 +367,94 @@
             "en": "Dial test: prone with both knees at 90 degrees, the tibiae are rotated externally. More than 10 degrees beyond the other side suggests a posterolateral corner injury, alone or with the posterior cruciate ligament; it is repeated at 30 degrees to separate the two.",
             "ar": "اختبار Dial: المريض على بطنه والركبتان في 90 درجة، ثم يُدار الظنبوب للخارج. زيادة تزيد على 10 درجات عن الجانب الآخر توحي بإصابة الزاوية الخلفية الوحشية، منفردة أو مع الرباط الصليبي الخلفي، ويُعاد عند 30 درجة للتفريق بينهما."
           }
+        },
+        {
+          "id": "c13",
+          "front": {
+            "en": "Lachman test: how is it done and what does a positive result mean?",
+            "ar": "Lachman test: كيف يُجرى وماذا تعني نتيجته الإيجابية؟"
+          },
+          "back": {
+            "en": "Knee flexed about thirty degrees, femur stabilised, tibia drawn forward. Increased translation with a soft end point means an anterior cruciate ligament tear; it is more sensitive than the anterior drawer because the drawer is done at ninety degrees where the hamstrings guard.",
+            "ar": "الركبة مثنية نحو ثلاثين درجة، وتُثبَّت الفخذ وتُسحب الظنبوب للأمام. زيادة الانتقال مع نهاية لينة تعني تمزق الرباط الصليبي الأمامي؛ وهو أكثر حساسية من Anterior drawer لأن الأخير يُجرى عند تسعين درجة حيث تعيق المأبضيات."
+          }
+        },
+        {
+          "id": "c14",
+          "front": {
+            "en": "Pivot shift test: what does it detect and when is it easiest to feel?",
+            "ar": "Pivot shift test: ماذا يكشف ومتى يسهل تحسسه؟"
+          },
+          "back": {
+            "en": "Rotational instability from an anterior cruciate ligament tear. It is a shift, not a pain, and it is easiest to feel under anaesthesia or in a relaxed patient; a negative pivot shift in clinic does not exclude a tear.",
+            "ar": "عدم استقرار دوراني من تمزق الرباط الصليبي الأمامي. وهو إزاحة لا ألم، وأسهل تحسساً تحت التخدير أو في مريض مسترخٍ؛ وسلبيته في العيادة لا تنفي التمزق."
+          }
+        },
+        {
+          "id": "c15",
+          "front": {
+            "en": "McMurray test: what does it detect, and what are its limits?",
+            "ar": "McMurray test: ماذا يكشف وما حدوده؟"
+          },
+          "back": {
+            "en": "A meniscal tear. With the knee flexed, the tibia is rotated and the knee extended; a click or pain at the joint line is positive. It is specific but not sensitive, so a negative test does not exclude a tear and the history and joint line tenderness carry as much weight.",
+            "ar": "تمزق الغضروف الهلالي. مع ثني الركبة يُدار الظنبوب ثم تُبسَط الركبة؛ والطقطقة أو الألم على خط المفصل نتيجة إيجابية. وهو نوعي لكنه ليس حساساً، فسلبيته لا تنفي التمزق، والتاريخ وألم خط المفصل لا يقلان أهمية."
+          }
+        },
+        {
+          "id": "c16",
+          "front": {
+            "en": "Thessaly test: how is it performed and what does it suggest?",
+            "ar": "Thessaly test: كيف يُجرى وإلى ماذا يشير؟"
+          },
+          "back": {
+            "en": "The patient stands on one leg with the knee flexed twenty degrees, holds the examiner's hands and rotates the body. Joint line pain or a click suggests a meniscal tear; it reproduces the load the meniscus takes in a weight-bearing twist.",
+            "ar": "يقف المريض على ساق واحدة والركبة مثنية عشرين درجة، ويمسك يدي الفاحص ويدير جسمه. ألم خط المفصل أو الطقطقة يشير إلى تمزق هلالي؛ فهو يعيد إنتاج الحمل الذي يحمله الهلال في الالتفاف مع تحميل الوزن."
+          }
+        },
+        {
+          "id": "c17",
+          "front": {
+            "en": "Valgus and varus stress tests: why test at thirty degrees and again at full extension?",
+            "ar": "Valgus و Varus stress: لماذا تُختبر عند ثلاثين درجة ثم في البسط الكامل؟"
+          },
+          "back": {
+            "en": "At thirty degrees the collateral ligament is tested in isolation; at full extension a positive test means the capsule or a cruciate is also involved, which is a different injury with a different plan.",
+            "ar": "عند ثلاثين درجة يُختبر الرباط الجانبي وحده؛ وفي البسط الكامل تعني الإيجابية أن المحفظة أو أحد الصليبيين مصاب أيضاً، وهي إصابة مختلفة بخطة مختلفة."
+          }
+        },
+        {
+          "id": "c18",
+          "front": {
+            "en": "Patellar apprehension test: what does it mean when positive?",
+            "ar": "Patellar apprehension test: ماذا تعني إيجابيته؟"
+          },
+          "back": {
+            "en": "A history of patellar instability. The examiner pushes the patella laterally with the knee slightly flexed and the patient catches the leg or shows apprehension; it is the apprehension, not the pain, that is the sign.",
+            "ar": "تاريخ عدم استقرار الصابونة. يدفع الفاحص الصابونة للخارج والركبة مثنية قليلاً فيمسك المريض ساقه أو يُظهر خوفاً؛ والعلامة هي الخوف لا الألم."
+          }
+        },
+        {
+          "id": "c19",
+          "front": {
+            "en": "Sweep or bulge test: what is it for and what counts as positive?",
+            "ar": "Sweep أو Bulge test: لماذا يُستخدم وما الذي يُعد إيجابياً؟"
+          },
+          "back": {
+            "en": "A knee effusion. The medial gutter is swept upward and a fluid wave appears on the lateral side; a small effusion shows a bulge, a large one a visible fullness. It is more sensitive than looking for a dimple.",
+            "ar": "انصباب الركبة. يُمسح الجيب الإنسي للأعلى فتظهر موجة سائل في الجهة الوحشية؛ فالانصباب الصغير يُظهر انتفاخاً والكبير امتلاءً مرئياً. وهو أكثر حساسية من البحث عن انخفاض."
+          }
+        },
+        {
+          "id": "c20",
+          "front": {
+            "en": "Ottawa knee rules: when does a knee need a radiograph?",
+            "ar": "Ottawa knee rules: متى تحتاج الركبة صورة؟"
+          },
+          "back": {
+            "en": "Age fifty-five or more, tenderness at the head of the fibula or at the patella, inability to flex to ninety degrees, and inability to bear weight four steps immediately and in clinic. One of these plus a knee injury means an image; without them, imaging adds nothing.",
+            "ar": "العمر خمسة وخمسون أو أكثر، أو ألم في رأس الشظية أو الصابونة، أو عدم القدرة على الثني إلى تسعين درجة، أو عدم القدرة على تحمل الوزن أربع خطوات فوراً وفي العيادة. وجود واحد منها مع إصابة ركبة يعني تصويراً؛ وبدونها لا يضيف التصوير شيئاً."
+          }
         }
       ]
     },

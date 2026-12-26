@@ -981,6 +981,300 @@
             "en": "A dashboard injury drives the tibia backwards and loads the posterior cruciate ligament directly; that ligament is what stops posterior translation.",
             "ar": "إصابة لوحة القيادة تدفع الظنبوب للخلف فتحمّل الرباط الصليبي الخلفي مباشرة، وهو البنية التي تمنع الانزياح الخلفي."
           }
+        },
+        {
+          "stem": {
+            "en": "A 22-year-old pivots on a fixed foot, feels a pop and the knee swells within two hours. What does the rapid swelling tell you?",
+            "ar": "شاب 22 عاماً لفّ على قدم ثابتة فأحس بفرقعة وتورمت الركبة خلال ساعتين. إلى ماذا يشير التورم السريع؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A haemarthrosis, most often an anterior cruciate ligament tear",
+                "ar": "Haemarthrosis، وغالباً تمزق الرباط الصليبي الأمامي"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A meniscal tear alone",
+                "ar": "تمزق هلالي وحده"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Patellofemoral pain",
+                "ar": "ألم الصابونة والفخذ"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A medial collateral ligament sprain",
+                "ar": "التواء الرباط الجانبي الإنسي"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Swelling within hours means blood in the joint, and a pivot injury with a haemarthrosis is an anterior cruciate ligament tear until proven otherwise. A meniscal tear alone swells slowly, if at all.",
+            "ar": "التورم خلال ساعات يعني دماً في المفصل، وإصابة التفاف مع Haemarthrosis تعني تمزق الرباط الصليبي الأمامي حتى يثبت العكس. أما التمزق الهلالي وحده فيتورّم ببطء إن تورّم."
+          },
+          "id": "q9"
+        },
+        {
+          "stem": {
+            "en": "Which examination finding is most useful for an anterior cruciate ligament tear in the first week?",
+            "ar": "أي نتيجة فحص هي الأنفع لتمزق الرباط الصليبي الأمامي في الأسبوع الأول؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "McMurray test",
+                "ar": "McMurray test"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Lachman test",
+                "ar": "Lachman test"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Patellar grind",
+                "ar": "Patellar grind"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Thessaly test",
+                "ar": "Thessaly test"
+              }
+            }
+          ],
+          "correctId": "b",
+          "explanation": {
+            "en": "Lachman has the best sensitivity of the bedside tests for the anterior cruciate ligament and is done at thirty degrees where guarding is less. McMurray and Thessaly test the meniscus.",
+            "ar": "Lachman هو الأفضل حساسية بين اختبارات السرير للرباط الصليبي الأمامي ويُجرى عند ثلاثين درجة حيث يقل التصلب الدفاعي. أما McMurray و Thessaly فيختبران الهلال."
+          },
+          "id": "q10"
+        },
+        {
+          "stem": {
+            "en": "A patient cannot fully extend the knee and describes a block rather than pain. What is the most likely cause?",
+            "ar": "مريض لا يستطيع بسط الركبة كاملاً ويصف إحساس انحصار لا ألم. ما السبب الأرجح؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A displaced bucket-handle meniscal tear",
+                "ar": "تمزق هلالي منزاح من نوع Bucket-handle"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Patellofemoral osteoarthritis",
+                "ar": "خشونة الصابونة والفخذ"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "An isolated medial collateral ligament sprain",
+                "ar": "التواء منفرد للرباط الجانبي الإنسي"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Pes anserine bursitis",
+                "ar": "التهاب جراب Pes anserine"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "A true block to extension is a mechanical block, and a displaced meniscal fragment is the common cause. The other three cause pain but not a block.",
+            "ar": "الانحصار الحقيقي في البسط انحصار ميكانيكي، والقطعة الهلالية المنزاحة هي السبب الشائع. والثلاثة الأخرى تسبب ألماً لا انحصاراً."
+          },
+          "id": "q11"
+        },
+        {
+          "stem": {
+            "en": "A valgus stress is positive at thirty degrees of flexion and negative at full extension. What does that mean?",
+            "ar": "Valgus stress إيجابي عند ثلاثين درجة وسلبي في البسط الكامل. ماذا يعني ذلك؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "An isolated medial collateral ligament injury",
+                "ar": "إصابة منفردة للرباط الجانبي الإنسي"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "An anterior cruciate ligament tear",
+                "ar": "تمزق الرباط الصليبي الأمامي"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A lateral meniscal tear",
+                "ar": "تمزق الهلال الوحشي"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A posterior cruciate ligament tear",
+                "ar": "تمزق الرباط الصليبي الخلفي"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "At thirty degrees the collateral ligament is isolated; a negative test at full extension means the capsule and cruciates are intact. Positivity at full extension would point to a more complex injury.",
+            "ar": "عند ثلاثين درجة يُختبر الرباط الجانبي وحده؛ وسلبية الاختبار في البسط الكامل تعني سلامة المحفظة والصليبيين. أما إيجابيته في البسط الكامل فتشير إلى إصابة أعقد."
+          },
+          "id": "q12"
+        },
+        {
+          "stem": {
+            "en": "A 17-year-old feels the knee give way when the examiner pushes the patella laterally and grabs the leg. What is the diagnosis?",
+            "ar": "شاب 17 عاماً يشعر أن الركبة تخونه عندما يدفع الفاحص الصابونة للخارج فيمسك ساقه. ما التشخيص؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Patellofemoral pain syndrome",
+                "ar": "متلازمة ألم الصابونة والفخذ"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Patellar instability",
+                "ar": "عدم استقرار الصابونة"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A meniscal tear",
+                "ar": "تمزق هلالي"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Osgood-Schlatter disease",
+                "ar": "مرض Osgood-Schlatter"
+              }
+            }
+          ],
+          "correctId": "b",
+          "explanation": {
+            "en": "Apprehension rather than pain on lateral patellar displacement is the sign of patellar instability. Patellofemoral pain gives pain on loading the patella, not apprehension.",
+            "ar": "الخوف لا الألم عند إزاحة الصابونة للخارج علامة عدم استقرار الصابونة. وألم الصابونة والفخذ يعطي ألماً عند تحميل الصابونة لا خوفاً."
+          },
+          "id": "q13"
+        },
+        {
+          "stem": {
+            "en": "Which patient with a knee injury needs a radiograph according to the Ottawa rules?",
+            "ar": "أي مريض بإصابة ركبة يحتاج صورة وفق قواعد أوتاوا؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A 20-year-old with a twisting injury who can bear weight and flex past ninety degrees",
+                "ar": "شاب 20 عاماً بإصابة التفاف يستطيع تحمل الوزن والثني أكثر من تسعين درجة"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A 60-year-old who cannot bear weight four steps",
+                "ar": "مريض 60 عاماً لا يستطيع تحمل الوزن أربع خطوات"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A 30-year-old with joint line tenderness alone",
+                "ar": "مريض 30 عاماً بألم خط المفصل وحده"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A 25-year-old with a positive Lachman test",
+                "ar": "شاب 25 عاماً بـ Lachman إيجابي"
+              }
+            }
+          ],
+          "correctId": "b",
+          "explanation": {
+            "en": "Age fifty-five or more, fibular head or patellar tenderness, inability to flex to ninety degrees, and inability to bear weight four steps are the criteria. A positive Lachman is a ligament diagnosis, not a fracture criterion.",
+            "ar": "العمر خمسة وخمسون أو أكثر، أو ألم رأس الشظية أو الصابونة، أو عدم القدرة على الثني إلى تسعين، أو عدم القدرة على تحمل الوزن أربع خطوات هي المعايير. و Lachman الإيجابي تشخيص رباطي لا معيار كسر."
+          },
+          "id": "q14"
+        },
+        {
+          "stem": {
+            "en": "What is the first-line management of a degenerative medial meniscal tear in a 58-year-old without a mechanical block?",
+            "ar": "ما الخط الأول في علاج تمزق هلالي إنسي تنكسي لمريض 58 عاماً دون انحصار ميكانيكي؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Arthroscopic partial meniscectomy",
+                "ar": "استئصال هلالي جزئي بالمنظار"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Exercise therapy with load management, and reassurance that most settle",
+                "ar": "علاج بالتمرين مع إدارة الحمل، وطمأنة بأن معظمها يستقر"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Immediate referral for meniscal repair",
+                "ar": "تحويل فوري لإصلاح الهلال"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A knee brace for six weeks",
+                "ar": "دعامة ركبة ستة أسابيع"
+              }
+            }
+          ],
+          "correctId": "b",
+          "explanation": {
+            "en": "In a degenerative tear without a block, exercise therapy performs as well as surgery in the trials and carries no surgical risk. Repair is for acute peripheral tears in younger knees.",
+            "ar": "في التمزق التنكسي دون انحصار، يأتي العلاج بالتمرين بنتائج مثل الجراحة في التجارب ودون مخاطرها. أما الإصلاح فللتمزقات الحادة المحيطية في الركب الأصغر."
+          },
+          "id": "q15"
         }
       ]
     },

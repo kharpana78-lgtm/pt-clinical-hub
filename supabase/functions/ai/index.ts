@@ -163,7 +163,10 @@ Deno.serve(async (req: Request) => {
   // actually hit: the browser sat on "retrying" for minutes with nothing to show.
   // Cap every attempt so a stalled upstream becomes a fast failure and the next
   // provider gets the turn.
-  const CALL_TIMEOUT_MS = 25_000
+  // A heavy study pack asks for a large JSON answer and the router can think for
+  // a minute before it writes; a 25s cap made every part fall through to the next
+  // provider and the browser gave up first. Light calls keep the short cap.
+  const CALL_TIMEOUT_MS = payload.heavy === true ? 90_000 : 25_000
   const call = async (provider: Provider, maxTokens: number) => {
     let response: Response
     try {

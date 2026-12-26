@@ -81,7 +81,7 @@ async function proxyChat(
 ): Promise<AiReply> {
   // A stalled upstream must not become a silent wait. The proxy holds its own
   // timeout per provider; this is the backstop for the whole call.
-  const timeout = AbortSignal.timeout(options.heavy ? 60000 : 45000)
+  const timeout = AbortSignal.timeout(options.heavy ? 150000 : 45000)
   const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout
   const response = await fetch(`${supabaseUrl}/functions/v1/ai`, {
     method: 'POST',
