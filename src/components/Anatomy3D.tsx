@@ -496,14 +496,10 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             for (const el of Array.from(document.querySelectorAll('[data-anatomy-panel]'))) {
               const box = el.getBoundingClientRect()
               const area = box.width * box.height
-              if (box.width <= 1 || area <= panelArea) continue
-              // Only the card that is really on top counts. A second card can sit
-              // in the DOM without showing, and measuring that one put the model
-              // on the wrong side of the panel.
-              const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
-              if (!hit || !el.contains(hit)) continue
-              panelArea = area
-              panelRect = box
+              if (box.width > 1 && area > panelArea) {
+                panelArea = area
+                panelRect = box
+              }
             }
             if (panelRect && panelRect.width > 1) {
               const overlapY = Math.min(hostRect.bottom, panelRect.bottom) - Math.max(hostRect.top, panelRect.top)
