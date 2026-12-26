@@ -64,6 +64,9 @@ export function StudyView() {
   // live, a failed generation is a state to explain, not an error to shout.
   const [unavailable, setUnavailable] = useState(false)
   const [failure, setFailure] = useState('')
+  // Sections whose panel is showing a half-finished pack. Without this the panel
+  // looks exactly like a saved one, and closing the tab loses it silently.
+  const [partials, setPartials] = useState<Record<string, boolean>>({})
   const [fileMeta, setFileMeta] = useState<FileMeta | null>(null)
   const [rows, setRows] = useState<LectureRow[]>([])
   const [refresh, setRefresh] = useState(0)
@@ -100,6 +103,7 @@ export function StudyView() {
     const opened = await writeLecture({ ...found, openedAt: Date.now() })
     setLecture(opened)
     setStudies(Object.fromEntries(Object.entries(opened.packs).map(([sectionId, pack]) => [sectionId, pack.study])))
+    setPartials({})
     const next = opened.sections.find((section) => !opened.packs[section.id]) ?? opened.sections[0]
     setOpenSection(next?.id ?? '')
     // Nothing is selected on purpose: opening a lecture must not queue any work.
@@ -266,6 +270,7 @@ export function StudyView() {
           parts,
           onPart: (partial) => {
             setStudies((now) => ({ ...now, [section.id]: partial }))
+            setPartials((now) => ({ ...now, [section.id]: true }))
             setOpenSection(section.id)
           },
           onProgress: (step) => {
@@ -290,6 +295,11 @@ export function StudyView() {
         current = saved.lecture
         setLecture(current)
         setStudies((now) => ({ ...now, [section.id]: result.study }))
+        setPartials((now) => {
+          const next = { ...now }
+          delete next[section.id]
+          return next
+        })
         if (saved.kept === 'kept-existing') failed.push(`${section.title}: ${saved.reason ?? ''}`)
       } catch (err) {
         clearTimeout(timer)
@@ -635,6 +645,12 @@ export function StudyView() {
               />
             ) : (
               <Card className="p-4">
+                {currentSection && partials[currentSection.id] ? (
+                  <div className="mb-3 rounded-xl border border-warn bg-panel p-2.5">
+                    <p className="text-[12px] font-semibold text-ink">{t('studyPartialTitle')}</p>
+                    <p className="mt-1 text-[11.5px] leading-5 text-inksoft">{t('studyPartialBody')}</p>
+                  </div>
+                ) : null}
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="max-w-[46ch] break-words text-[12px] leading-5 text-muted line-clamp-2">

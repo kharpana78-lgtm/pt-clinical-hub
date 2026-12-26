@@ -498,30 +498,39 @@ export async function studySection(
     // 6,000-token multi-part answer took 143. Only the questions need the room.
     let budget = task.group.includes('questions') ? 6000 : 3000
     let prompt = messages[1].content
+    // One request, one answer. Counted and parsed in one place so a retry can
+    // change the size of the ask without changing anything else about it.
+    const askGroup = async (group: typeof task.group, tokens: number, asked: string): Promise<SectionStudy> => {
+      const reply = await aiChat(
+        [{ role: 'system', content: messages[0].content }, { role: 'user', content: asked }],
+        // A pack part asks for a large structured answer; marking it heavy is what
+        // gives it the long provider cap on the function and the long deadline here.
+        { maxTokens: tokens, signal: options.signal, heavy: true },
+      )
+      cost.requests += 1
+      usage = reply.usage
+      const parsed = parseStudyJson(reply.text)
+      cost.dropped += Number((parsed as unknown as { droppedQuestions?: number }).droppedQuestions ?? 0)
+      return parsed
+    }
+    const settle = async (study: SectionStudy) => {
+      answers[taskIndex] = study
+      done.count += 1
+      await writePartialPack({ key: cacheKey, at: Date.now(), tasks: tasks.length, answers })
+      options.onProgress?.({ part: done.count, parts: tasks.length })
+      const soFar = answers.filter(Boolean)
+      if (soFar.length) {
+        try {
+          options.onPart?.(mergeStudies(section, soFar))
+        } catch {
+          /* a partial pack is a bonus, never a reason to fail the run */
+        }
+      }
+    }
     for (;;) {
       try {
-        const reply = await aiChat(
-          [{ role: 'system', content: messages[0].content }, { role: 'user', content: prompt }],
-          // A pack part asks for a large structured answer; marking it heavy is what
-          // gives it the long provider cap on the function and the long deadline here.
-          { maxTokens: budget, signal: options.signal, heavy: true },
-        )
-        cost.requests += 1
-        usage = reply.usage
-        const parsed = parseStudyJson(reply.text)
-        cost.dropped += Number((parsed as unknown as { droppedQuestions?: number }).droppedQuestions ?? 0)
-        answers[taskIndex] = parsed
-        done.count += 1
-        await writePartialPack({ key: cacheKey, at: Date.now(), tasks: tasks.length, answers })
-        options.onProgress?.({ part: done.count, parts: tasks.length })
-        const soFar = answers.filter(Boolean)
-        if (soFar.length) {
-          try {
-            options.onPart?.(mergeStudies(section, soFar))
-          } catch {
-            /* a partial pack is a bonus, never a reason to fail the run */
-          }
-        }
+        const parsed = await askGroup(task.group, budget, prompt)
+        await settle(parsed)
         break
       } catch (error) {
         attempt += 1
@@ -536,6 +545,19 @@ export async function studySection(
         if (permanent || attempt >= 2 || options.signal?.aborted) {
           const label = tasks.length > 1 ? ` (part ${part.index} of ${part.count})` : ''
           throw new Error(`${message}${label}`)
+        }
+        // A cut or late answer is the size of the ask, not the model: the same
+        // free rung that timed out at 150 s on a three-part chunk answers one part
+        // in 11-25 s. So a retry asks the group one part at a time and merges the
+        // answers, rather than repeating the ask that already failed.
+        if (truncated && task.group.length > 1) {
+          options.onProgress?.({ part: done.count + 1, parts: tasks.length, retrying: true })
+          const singles: SectionStudy[] = []
+          for (const one of task.group) {
+            singles.push(await askGroup([one], budget, buildUserPrompt(section, lectureTitle, options.questionCount ?? 6, part, [one])))
+          }
+          await settle(mergeStudies(section, singles))
+          break
         }
         if (truncated) {
           // Asking for more room is what turned a cut answer into a 546 from the
