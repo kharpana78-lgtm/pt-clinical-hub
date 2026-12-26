@@ -504,8 +504,11 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             const freeHeight = Math.max(freeBottom - freeTop, 60)
             const ndcCx = ((freeLeft + freeWidth / 2) / hostRect.width) * 2 - 1
             const ndcCy = 1 - ((freeTop + freeHeight / 2) / hostRect.height) * 2
-            const ndcHalfW = freeWidth / hostRect.width
-            const ndcHalfH = freeHeight / hostRect.height
+            // The panel is a width cost, not a height cost. Scaling against the
+            // free box made the muscle shrink by half the moment the panel
+            // opened; it keeps its full size and only shifts into the free width.
+            const ndcHalfW = 1
+            const ndcHalfH = 1
             const corners: import('three').Vector3[] = []
             for (const x of [bounds.min.x, bounds.max.x]) {
               for (const y of [bounds.min.y, bounds.max.y]) {
@@ -1083,15 +1086,6 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             </div>
           ) : null}
         </div>
-        {isolated ? (
-          <button
-            type="button"
-            onClick={showAll}
-            className="rounded-full border border-accent bg-accentsoft px-2.5 py-1 text-[11.5px] font-medium text-accent"
-          >
-            {t('threeDShowAll')}
-          </button>
-        ) : null}
         <div className="ms-auto flex items-center gap-2">
           <SecondaryButton className="!min-h-[44px] text-[11px]" onClick={resetView}>
             {t('threeDReset')}

@@ -389,6 +389,24 @@ export function SearchView({ route, onNavigate }: Props) {
         {loading ? <span className="text-[12px] text-muted">{t('searching')}</span> : statusBadge()}
       </div>
 
+      {chip === '3d' || chip === 'all'
+        ? localSection(
+            t('threeDNav'),
+            <CubeIcon className="h-4 w-4" />,
+            structureHits.map((row) => ({
+              id: row.id,
+              title: lang === 'ar' && row.ar ? row.ar : row.en,
+              meta: lang === 'ar' ? `${row.en}${row.la ? ` · ${row.la}` : ''}` : row.la || row.en,
+              body: '',
+              action: t('threeDIsolate'),
+              onOpen: () => {
+                requestIsolate(row.id)
+                onNavigate({ view: 'anatomy3d', region: row.region as Route['region'] })
+              },
+            })),
+          )
+        : null}
+
       {showArticles && articles.length > 0 ? (
         <div className="mt-3 space-y-3">
           {articles.map((result) => {
@@ -522,24 +540,6 @@ export function SearchView({ route, onNavigate }: Props) {
           })}
         </div>
       ) : null}
-
-      {chip === '3d' || chip === 'all'
-        ? localSection(
-            t('threeDNav'),
-            <CubeIcon className="h-4 w-4" />,
-            structureHits.map((row) => ({
-              id: row.id,
-              title: lang === 'ar' && row.ar ? row.ar : row.en,
-              meta: lang === 'ar' ? `${row.en}${row.la ? ` · ${row.la}` : ''}` : row.la || row.en,
-              body: '',
-              action: t('threeDIsolate'),
-              onOpen: () => {
-                requestIsolate(row.id)
-                onNavigate({ view: 'anatomy3d', region: row.region as Route['region'] })
-              },
-            })),
-          )
-        : null}
 
       {chip === 'books' || chip === 'all'
         ? localSection(
