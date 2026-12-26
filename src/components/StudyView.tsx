@@ -184,7 +184,9 @@ export function StudyView() {
       ? { ...existing, sections, updatedAt: Date.now(), openedAt: Date.now() }
       : {
           id,
-          title: sections[0]?.title?.slice(0, 80) || t('studyUntitled'),
+          // The file name is a better name than a section heading that happens to
+          // be first: it is what he called the lecture when he saved it.
+          title: (fileMeta?.name ?? '').replace(/\.pdf$/i, '').slice(0, 80) || sections[0]?.title?.slice(0, 80) || t('studyUntitled'),
           fileName: fileMeta?.name ?? '',
           sizeBytes: fileMeta?.size ?? 0,
           pageCount: pending.pageCount,

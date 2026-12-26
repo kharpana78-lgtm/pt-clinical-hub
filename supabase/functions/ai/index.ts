@@ -48,6 +48,36 @@ const overLimit = (ip: string, limit: number): boolean => {
 
 const MAX_BODY_BYTES = 400_000
 
+// The publishable key ships in the page, so anyone who reads the bundle can call
+// this function. The origin check and the per-minute limits above slow that down
+// but neither is a wall: any client that is not a browser can send the header.
+// What actually protects the student's own quota is a project-wide daily ceiling,
+// counted in the database so every instance shares it. It is set well above his
+// own heaviest day (twenty lectures, generated lazily, is about 150 requests) and
+// well below anything a stranger could drain.
+const DAILY_CAP = Number(Deno.env.get('AI_DAILY_CAP') ?? '500')
+
+/** Counts one request against today's ceiling. Fails open: a counter outage must not stop his studying. */
+async function spendAllowance(): Promise<{ allowed: boolean; used: number }> {
+  const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+  const url = Deno.env.get('SUPABASE_URL') ?? ''
+  if (!key || !url) return { allowed: true, used: 0 }
+  try {
+    const response = await fetch(`${url}/rest/v1/rpc/ai_spend`, {
+      method: 'POST',
+      headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_cap: DAILY_CAP }),
+      signal: AbortSignal.timeout(4000),
+    })
+    if (!response.ok) return { allowed: true, used: 0 }
+    const rows = (await response.json()) as Array<{ allowed?: boolean; used?: number }>
+    const row = rows[0]
+    return { allowed: row?.allowed !== false, used: row?.used ?? 0 }
+  } catch {
+    return { allowed: true, used: 0 }
+  }
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405)
@@ -69,6 +99,20 @@ Deno.serve(async (req: Request) => {
   }
   if (!Array.isArray(payload.messages) || payload.messages.length === 0) {
     return json({ error: 'messages is required' }, 400)
+  }
+
+  const spend = await spendAllowance()
+  if (!spend.allowed) {
+    // The reader's own words, not a failure: the site still works, only the
+    // generation waits for tomorrow.
+    return json(
+      {
+        error: 'انتهت حصة اليوم من الموديل المجاني، وتعود غدًا. كل ما في الموقع يعمل من غير توليد.',
+        cap: DAILY_CAP,
+        used: spend.used,
+      },
+      429,
+    )
   }
 
   const budget = Math.min(Number(payload.maxTokens) || 6000, 16000)

@@ -30,10 +30,19 @@ function median(values: number[]): number {
   return sorted[Math.floor(sorted.length / 2)]
 }
 
+/**
+ * A slide's learning objectives read like a heading - "By the end of the lecture
+ * the candidate will be able to" - and the detector took them as one, so a deck
+ * was named after its objectives instead of its subject.
+ */
+const NOT_A_HEADING =
+  /will be able to|by the end of (this |the )?(lecture|chapter|session)|intended learning outcomes?|^objectives?\b/i
+
 function looksLikeHeading(line: string): boolean {
   if (line.startsWith('# ')) return true
   const trimmed = line.trim()
   if (!trimmed || trimmed.length > HEADING_MAX_CHARS) return false
+  if (NOT_A_HEADING.test(trimmed)) return false
   if (/[.:;]$/.test(trimmed)) return false
   const words = trimmed.split(/\s+/)
   if (words.length > 12) return false
