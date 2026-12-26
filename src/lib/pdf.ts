@@ -54,6 +54,24 @@ function looksLikeHeading(line: string): boolean {
   return words.length <= 8 && capitalised >= Math.ceil(words.length * 0.6)
 }
 
+/** One section per slide, titled by the first heading on it when there is one. */
+function perPageSections(pages: PdfPage[]): PdfSection[] {
+  return pages
+    .filter((page) => page.text.trim())
+    .map((page, index) => {
+      const heading = page.text
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .find((line) => line && looksLikeHeading(line))
+      return {
+        id: `s${index + 1}`,
+        title: (heading ?? `Page ${page.page}`).replace(/^#\s*/, '').slice(0, 80),
+        text: page.text,
+        pages: [page.page],
+      }
+    })
+}
+
 /** Group page text into sections using heading-shaped lines, else fixed pages. */
 export function sectionise(pages: PdfPage[]): PdfSection[] {
   const sections: PdfSection[] = []
@@ -81,6 +99,14 @@ export function sectionise(pages: PdfPage[]): PdfSection[] {
   }
   flush()
 
+  // A slide deck carries about sixty words a page, and the merge rule below folds
+  // anything under 120 words into its neighbour - so a deck of slides merged until
+  // it hit the word cap and the whole lecture became one section. One section per
+  // slide instead: that is the unit he reads, the unit he generates, and the unit
+  // that costs about five requests rather than fifty.
+  const wordsPerPage = pages.map((page) => page.text.split(/\s+/).filter(Boolean).length)
+  const looksLikeSlides = median(wordsPerPage) < MIN_SECTION_WORDS
+  if (looksLikeSlides) return perPageSections(pages)
   if (sections.length <= 1) {
     return pages
       .filter((page) => page.text.trim())

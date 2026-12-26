@@ -32,6 +32,10 @@ const RATE_LIMIT_SITE = 30
 const RATE_LIMIT_OTHER = 5
 const hits = new Map<string, { count: number; resetAt: number }>()
 
+// Rungs that answered with nothing. Kept for the life of the instance so a dead
+// rung is not asked again in the same session.
+const deadRungs = new Set<string>()
+
 const clientIp = (req: Request) =>
   req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'unknown'
 
@@ -135,8 +139,18 @@ Deno.serve(async (req: Request) => {
   // NVIDIA's free endpoint, then OpenRouter's free models, then the paid keys.
   // Escalation is the loop below - a rung that empties, truncates or rate-limits
   // hands the request to the next one, and the reply says which rung answered.
+  // Ordered by what each one measured on a real section of the student's own
+  // lecture, fastest first: inkling-2-mini 18.8s and 22.5s on two runs, qwen at
+  // most 96s, nemotron-super at most 105s and writing the least, inkling-small
+  // returning nothing inside 105s, and lightning returning an empty answer on one
+  // of its two runs. The slow and the unreliable ones stay in the list, last, so a
+  // rung can be re-ordered with one line rather than rewritten.
   const NVIDIA_FREE_MODELS = [
     'thinkingmachines/inkling-2-mini',
+    'qwen/qwen4-35b-a3b',
+    'nvidia/nemotron-3.5-super-vl-120b-a12b',
+    'thinkingmachines/inkling-2-small',
+    'nvidia/nemotron-3.5-lightning-30b-a3b',
   ]
   const nvidiaKey = Deno.env.get('NVIDIA_API_KEY') ?? ''
   if (nvidiaKey) {
@@ -313,6 +327,13 @@ Deno.serve(async (req: Request) => {
 
   const attempts: Array<{ provider: string; error: string }> = []
   for (const provider of providers) {
+    // A rung that has already come back with nothing in this session is skipped
+    // for the rest of it. Reaching a rung that answers with an empty string is
+    // worse than not having it: it looks like an answer and costs the wait.
+    if (deadRungs.has(provider.name)) {
+      attempts.push({ provider: provider.name, error: 'skipped after an empty answer' })
+      continue
+    }
     {
       // One attempt per rung, on purpose. A retry costs the same quota as a good
       // call, so a failed rung hands the request to the next one instead of
@@ -334,6 +355,8 @@ Deno.serve(async (req: Request) => {
           attempts,
         })
       }
+      if (result.ok && !result.text.trim()) deadRungs.add(provider.name)
+      if (!result.ok && /ran out of budget while reasoning/i.test(result.error)) deadRungs.add(provider.name)
       attempts.push({
         provider: provider.name,
         error: result.ok ? (looksUsable(result.text) ? 'unusable answer (quality)' : 'unusable answer') : result.error,

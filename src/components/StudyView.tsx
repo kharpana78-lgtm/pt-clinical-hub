@@ -13,6 +13,7 @@ import {
   lectureId,
   lectureRows,
   migrateLegacyLectures,
+  displayTitle,
   packIsThin,
   readLecture,
   recordAttempt,
@@ -496,7 +497,9 @@ export function StudyView() {
       {lecture && !pending ? (
         <div className="mt-4 grid gap-4 md:grid-cols-[260px_1fr]">
           <Card className="h-fit p-3">
-            <p className="truncate text-[13px] font-semibold text-ink" title={lecture.title}>{lecture.title}</p>
+            <p className="break-words text-[13px] font-semibold leading-5 text-ink line-clamp-2" title={lecture.title}>
+              {displayTitle(lecture)}
+            </p>
             <ul className="mt-2 space-y-1">
               {lecture.sections.map((section) => {
                 const done = Boolean(studies[section.id])
@@ -585,7 +588,9 @@ export function StudyView() {
               <Card className="p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-[12px] text-muted">{currentSection?.title}</p>
+                    <p className="max-w-[46ch] break-words text-[12px] leading-5 text-muted line-clamp-2">
+                      {currentSection?.title}
+                    </p>
                     <p className="text-[11px] text-muted">{t('studySampleNoteShort')}</p>
                   </div>
                   <div className="flex gap-2">

@@ -155,6 +155,20 @@ export async function recordAttempt(lecture: SavedLecture, sectionId: string, re
   return writeLecture({ ...lecture, attempts })
 }
 
+/**
+ * The name to show for a lecture. Lectures saved by the first version kept a
+ * heading as their title - a learning objective, or "Page 1" - so a file name is
+ * preferred whenever there is one, and the stored title only when it reads like a
+ * name rather than a sentence.
+ */
+export function displayTitle(lecture: SavedLecture): string {
+  const fromFile = (lecture.fileName ?? '').replace(/\.pdf$/i, '').trim()
+  const stored = (lecture.title ?? '').trim()
+  const readsLikeSentence = /will be able to|by the end of|^page \d+$|[:.]$/.test(stored) || stored.length > 70
+  if (fromFile && (!stored || readsLikeSentence)) return fromFile
+  return stored || fromFile || 'Lecture'
+}
+
 /** How much of a lecture has a pack, for the list: 3 of 7 sections. */
 export function packProgress(lecture: SavedLecture): { ready: number; total: number } {
   const total = lecture.sections.length
@@ -192,7 +206,7 @@ export async function lectureRows(): Promise<LectureRow[]> {
     const progress = packProgress(lecture)
     return {
       id: lecture.id,
-      title: lecture.title,
+      title: displayTitle(lecture),
       pageCount: lecture.pageCount,
       sectionCount: lecture.sectionCount,
       ready: progress.ready,
