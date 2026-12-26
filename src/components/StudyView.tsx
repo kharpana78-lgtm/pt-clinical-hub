@@ -298,6 +298,16 @@ export function StudyView() {
     }
   }
 
+  // What the button will spend, before it is pressed: one request per chunk per
+  // pair of parts. He should never be able to spend a day's allowance without
+  // seeing the number first.
+  const plannedRequests = useMemo(() => {
+    if (!lecture) return 0
+    const chosen = lecture.sections.filter((section) => selected[section.id])
+    const targets = chosen.length ? chosen : lecture.sections.filter((section) => section.id === openSection)
+    return targets.reduce((sum, section) => sum + estimateWork(section, parts).tasks, 0)
+  }, [lecture, selected, openSection, parts])
+
   const currentStudy = lecture ? studies[openSection] : undefined
   const currentSection = lecture?.sections.find((s) => s.id === openSection)
 
@@ -562,9 +572,16 @@ export function StudyView() {
                   )
                 })}
               </div>
-              <PrimaryButton className="mt-2 !min-h-0 !py-1.5 text-[12px]" onClick={generate} disabled={Boolean(busy)}>
-                <SparkIcon className="h-4 w-4" /> {busy ? `${t('studyWorking')} ${progress}`.trim() : t('studyGenerate')}
-              </PrimaryButton>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <PrimaryButton className="!min-h-0 !py-1.5 text-[12px]" onClick={generate} disabled={Boolean(busy)}>
+                  <SparkIcon className="h-4 w-4" /> {busy ? `${t('studyWorking')} ${progress}`.trim() : t('studyGenerate')}
+                </PrimaryButton>
+                {plannedRequests > 0 ? (
+                  <span className="text-[11px] text-muted">
+                    {t('studyWillSpend')} {plannedRequests} {t('studyRequests')}
+                  </span>
+                ) : null}
+              </div>
             </div>
           </Card>
 

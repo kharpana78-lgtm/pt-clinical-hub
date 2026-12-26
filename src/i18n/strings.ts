@@ -233,6 +233,7 @@ export const S = {
     en: 'Questions dropped because their answer key could not be read exactly',
     ar: 'أسئلة استُبعدت لأن مفتاح إجابتها لم يُقرأ بدقة',
   },
+  studyWillSpend: { en: 'This will spend about', ar: 'ده هيستهلك حوالي' },
   studyModel: { en: 'Model', ar: 'الموديل' },
   studyFree: { en: 'free', ar: 'مجاني' },
   studyRequests: { en: 'requests', ar: 'طلب' },

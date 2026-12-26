@@ -127,8 +127,18 @@ function capSections(sections: PdfSection[], pages: PdfPage[]): PdfSection[] {
       bufferPages = []
     }
     for (const pageNumber of section.pages) {
-      const text = byPage.get(pageNumber) ?? ''
+      let text = byPage.get(pageNumber) ?? ''
       if (buffer && buffer.length + text.length > MAX_SECTION_CHARS) flush()
+      // One dense table page can be over the cap on its own, so the page itself is
+      // cut at a word boundary rather than allowed through at 8,332 characters.
+      while (text.length > MAX_SECTION_CHARS) {
+        const window = text.slice(0, MAX_SECTION_CHARS)
+        const breakAt = Math.max(window.lastIndexOf('\n'), window.lastIndexOf('. '), window.lastIndexOf(' '))
+        const cut = breakAt > MAX_SECTION_CHARS * 0.5 ? breakAt + 1 : MAX_SECTION_CHARS
+        buffer += text.slice(0, cut)
+        text = text.slice(cut)
+        flush()
+      }
       buffer += text
       bufferPages.push(pageNumber)
     }
@@ -192,7 +202,12 @@ export function sectionise(pages: PdfPage[]): PdfSection[] {
   // that costs about five requests rather than fifty.
   const wordsPerPage = pages.map((page) => page.text.split(/\s+/).filter(Boolean).length)
   const looksLikeSlides = median(wordsPerPage) < MIN_SECTION_WORDS
-  if (looksLikeSlides) return capSections(perPageSections(pages, furniture), pages)
+  // A slide deck used to become one section because the merge had no upper bound.
+  // One page per section fixed that and overshot the other way: the nine parts are
+  // asked in five pairs, so a page-per-section deck costs five requests a page. The
+  // section is now topic-sized - pages merged under one heading while they stay
+  // under the character cap - which keeps the fixed cost per section low.
+  void looksLikeSlides
   if (sections.length <= 1) {
     return capSections(
       pages
@@ -222,7 +237,8 @@ export function mergeSmallSections(sections: PdfSection[]): PdfSection[] {
     if (
       previous &&
       (words < MIN_SECTION_WORDS || previousWords < MIN_SECTION_WORDS) &&
-      previousWords + words <= MAX_MERGED_WORDS
+      previousWords + words <= MAX_MERGED_WORDS &&
+      previous.text.length + section.text.length <= MAX_SECTION_CHARS
     ) {
       // The neighbour's title is not content. Writing it into the body is how a
       // footer ended up repeated eleven times inside the text the model reads.
