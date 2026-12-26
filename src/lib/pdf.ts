@@ -54,15 +54,75 @@ function looksLikeHeading(line: string): boolean {
   return words.length <= 8 && capitalised >= Math.ceil(words.length * 0.6)
 }
 
+/**
+ * A section has no business being longer than this. A run of pages with no
+ * detected heading used to become one section of whatever length it was - 14
+ * pages and 41,000 characters in one case - which is a quarter of an hour of
+ * generation from a single press.
+ */
+const MAX_SECTION_CHARS = 8000
+
+/**
+ * Lines that repeat across pages are slide furniture: page numbers, the course
+ * name, a running footer. They were detected as headings, so sections were named
+ * "Months Year" and "Calf Girth", and the merge wrote those titles into the body,
+ * which put the same footer inside the text the model is told to work from.
+ */
+function furnitureLines(pages: PdfPage[]): Set<string> {
+  const counts = new Map<string, number>()
+  for (const page of pages) {
+    const seen = new Set<string>()
+    for (const raw of page.text.split(/\r?\n/)) {
+      const line = raw.trim().replace(/\s+/g, ' ')
+      if (!line || line.length > 60 || seen.has(line)) continue
+      seen.add(line)
+      counts.set(line, (counts.get(line) ?? 0) + 1)
+    }
+  }
+  const threshold = Math.max(3, Math.ceil(pages.length * 0.5))
+  return new Set([...counts.entries()].filter(([, count]) => count >= threshold).map(([line]) => line))
+}
+
+const normaliseLine = (line: string): string => line.trim().replace(/\s+/g, ' ')
+
+/** Splits anything still too long at page boundaries, so no section exceeds the cap. */
+function capSections(sections: PdfSection[], pages: PdfPage[]): PdfSection[] {
+  const byPage = new Map(pages.map((page) => [page.page, page.text]))
+  const out: PdfSection[] = []
+  for (const section of sections) {
+    if (section.text.length <= MAX_SECTION_CHARS) {
+      out.push(section)
+      continue
+    }
+    let buffer = ''
+    let bufferPages: number[] = []
+    const flush = () => {
+      if (!buffer.trim()) return
+      const range = bufferPages.length ? ` (${bufferPages[0]}-${bufferPages[bufferPages.length - 1]})` : ''
+      out.push({ id: '', title: `${section.title.slice(0, 64)}${range}`, text: buffer, pages: [...bufferPages] })
+      buffer = ''
+      bufferPages = []
+    }
+    for (const pageNumber of section.pages) {
+      const text = byPage.get(pageNumber) ?? ''
+      if (buffer && buffer.length + text.length > MAX_SECTION_CHARS) flush()
+      buffer += text
+      bufferPages.push(pageNumber)
+    }
+    flush()
+  }
+  return out.map((section, index) => ({ ...section, id: `s${index + 1}` }))
+}
+
 /** One section per slide, titled by the first heading on it when there is one. */
-function perPageSections(pages: PdfPage[]): PdfSection[] {
+function perPageSections(pages: PdfPage[], furniture: Set<string> = new Set()): PdfSection[] {
   return pages
     .filter((page) => page.text.trim())
     .map((page, index) => {
       const heading = page.text
         .split(/\r?\n/)
         .map((line) => line.trim())
-        .find((line) => line && looksLikeHeading(line))
+        .find((line) => line && looksLikeHeading(line) && !furniture.has(normaliseLine(line)))
       return {
         id: `s${index + 1}`,
         title: (heading ?? `Page ${page.page}`).replace(/^#\s*/, '').slice(0, 80),
@@ -74,6 +134,8 @@ function perPageSections(pages: PdfPage[]): PdfSection[] {
 
 /** Group page text into sections using heading-shaped lines, else fixed pages. */
 export function sectionise(pages: PdfPage[]): PdfSection[] {
+  const furniture = furnitureLines(pages)
+  const isHeading = (line: string) => looksLikeHeading(line) && !furniture.has(normaliseLine(line))
   const sections: PdfSection[] = []
   let current: PdfSection | null = null
 
@@ -85,7 +147,7 @@ export function sectionise(pages: PdfPage[]): PdfSection[] {
   for (const page of pages) {
     const lines = page.text.split(/\r?\n/).map((line) => line.replace(/\s+$/, ''))
     for (const line of lines) {
-      if (looksLikeHeading(line)) {
+      if (isHeading(line)) {
         flush()
         current = { id: `s${sections.length + 1}`, title: line.replace(/^#\s*/, '').trim(), text: '', pages: [page.page] }
         continue
@@ -93,7 +155,8 @@ export function sectionise(pages: PdfPage[]): PdfSection[] {
       if (!current) {
         current = { id: `s${sections.length + 1}`, title: `Page ${page.page}`, text: '', pages: [page.page] }
       }
-      current.text += `${line}\n`
+      // Furniture is dropped rather than fed to the model as if it were content.
+      if (!furniture.has(normaliseLine(line))) current.text += `${line}\n`
       if (!current.pages.includes(page.page)) current.pages.push(page.page)
     }
   }
@@ -106,13 +169,16 @@ export function sectionise(pages: PdfPage[]): PdfSection[] {
   // that costs about five requests rather than fifty.
   const wordsPerPage = pages.map((page) => page.text.split(/\s+/).filter(Boolean).length)
   const looksLikeSlides = median(wordsPerPage) < MIN_SECTION_WORDS
-  if (looksLikeSlides) return perPageSections(pages)
+  if (looksLikeSlides) return capSections(perPageSections(pages, furniture), pages)
   if (sections.length <= 1) {
-    return pages
-      .filter((page) => page.text.trim())
-      .map((page, index) => ({ id: `s${index + 1}`, title: `Page ${page.page}`, text: page.text, pages: [page.page] }))
+    return capSections(
+      pages
+        .filter((page) => page.text.trim())
+        .map((page, index) => ({ id: `s${index + 1}`, title: `Page ${page.page}`, text: page.text, pages: [page.page] })),
+      pages,
+    )
   }
-  return mergeSmallSections(sections)
+  return capSections(mergeSmallSections(sections), pages)
 }
 
 const MIN_SECTION_WORDS = 120
@@ -135,7 +201,9 @@ export function mergeSmallSections(sections: PdfSection[]): PdfSection[] {
       (words < MIN_SECTION_WORDS || previousWords < MIN_SECTION_WORDS) &&
       previousWords + words <= MAX_MERGED_WORDS
     ) {
-      previous.text = `${previous.text.trim()}\n${section.title}\n${section.text}`.trim()
+      // The neighbour's title is not content. Writing it into the body is how a
+      // footer ended up repeated eleven times inside the text the model reads.
+      previous.text = `${previous.text.trim()}\n${section.text}`.trim()
       previous.pages = Array.from(new Set([...previous.pages, ...section.pages]))
       continue
     }
