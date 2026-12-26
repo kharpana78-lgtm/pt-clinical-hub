@@ -1182,6 +1182,54 @@
             "Foot drop"
           ],
           "sourceId": "src-pubmed-knee-tests"
+        },
+        {
+          "heading": {
+            "en": "Femoral nerve and upper lumbar levels",
+            "ar": "العصب الفخذي والمستويات القطنية العليا"
+          },
+          "body": {
+            "en": "A prone knee bend stretches the femoral nerve: with the patient prone, flex the knee past 90 degrees and reproduction of anterior thigh pain is positive. It is the test for an L3 or L4 root that a straight leg raise never reaches, and it is the one usually forgotten in a patient whose pain is in the front of the thigh. Pair it with the quadriceps power and the knee reflex, which are the same two levels.",
+            "ar": "ثني الركبة في وضع البطن يشد العصب الفخذي: مع المريض على بطنه، اثنِ الركبة أكثر من 90 درجة، وإعادة إنتاج ألم أمام الفخذ نتيجة إيجابية. وهو الاختبار لجذر L3 أو L4 الذي لا يصل إليه رفع الساق المستقيمة، وهو الأكثر إغفالاً عند مريض ألمه في أمام الفخذ. اقرنه بقوة العضلة الرباعية ومنعكس الركبة، فهما المستويان نفسهما."
+          },
+          "tags": [
+            "Prone knee bend",
+            "Femoral nerve",
+            "L3-L4"
+          ],
+          "sourceId": "src-openstax-nervous"
+        },
+        {
+          "heading": {
+            "en": "Repeated movements as a test, not a treatment",
+            "ar": "الحركات المتكررة كاختبار لا كعلاج"
+          },
+          "body": {
+            "en": "Ask for ten repeated extensions standing, then ten repeated flexions, and record where the pain moves rather than only whether it changes. Pain that travels from the calf toward the back is centralising and carries a better prognosis; pain that travels further down the leg is peripheralising and is a reason to stop that direction. The test takes two minutes and it changes the exercise you prescribe more often than any special test.",
+            "ar": "اطلب عشر حركات بسط متكررة واقفاً، ثم عشر حركات ثني متكررة، وسجّل أين ينتقل الألم لا مجرد هل تغير. الألم الذي ينتقل من السمانة نحو الظهر يتمركز ويحمل prognosis أفضل، والألم الذي ينزل أكثر في الساق يتمركز عكسياً ويستوجب إيقاف ذلك الاتجاه. الاختبار يستغرق دقيقتين ويغيّر التمرين الذي تصفه أكثر من أي اختبار خاص."
+          },
+          "tags": [
+            "Repeated movements",
+            "Centralisation",
+            "Directional preference"
+          ],
+          "sourceId": "src-openstax-nervous"
+        },
+        {
+          "heading": {
+            "en": "Sacroiliac provocation: a cluster, never a single test",
+            "ar": "تحفيز المفصل العجزي الحرقفي: مجموعة اختبارات لا اختبار واحد"
+          },
+          "body": {
+            "en": "No single sacroiliac test is worth much: the thigh thrust, distraction, compression, Gaenslen and the sacral thrust each carry a small likelihood ratio. Three or more positive together raise the probability enough to treat the joint as a contributor, and fewer than three leave it as a possible but unproven source. Do not let a positive test here overrule a clear lumbar or hip picture.",
+            "ar": "لا اختبار واحد للمفصل العجزي الحرقفي ذو قيمة كبيرة: الدفع على الفخذ والتبعيد والضغط و Gaenslen والدفع العجزي لكل منها نسبة احتمال صغيرة. ثلاثة إيجابية أو أكثر ترفع الاحتمال بما يكفي لمعاملة المفصل كمساهم، وأقل من ثلاثة يتركه مصدراً محتملاً غير مثبت. ولا تدع نتيجة إيجابية هنا تتجاوز صورة قطنية أو وركية واضحة."
+          },
+          "tags": [
+            "SIJ cluster",
+            "Thigh thrust",
+            "Gaenslen"
+          ],
+          "sourceId": "src-openstax-nervous"
         }
       ],
       "imaging": [
@@ -2034,6 +2082,38 @@
               "year": "2025"
             }
           ]
+        },
+        {
+          "heading": {
+            "en": "Acute cord and cauda equina",
+            "ar": "الحبل الشوكي الحاد وذيل الفرس"
+          },
+          "body": {
+            "en": "A suspected cord compression is an MRI the same day, whole spine, with contrast if infection or tumour is possible; CT is only for a patient who cannot have MRI or when bone injury is the question. Cauda equina syndrome needs imaging before the bladder is catheterised if that can be done without delay, because the residual volume is part of the diagnosis.",
+            "ar": "اشتباه ضغط الحبل الشوكي يعني رنيناً مغناطيسياً في اليوم نفسه للعمود كله، مع صبغة إذا كان الالتهاب أو الورم محتملاً. أما الأشعة المقطعية فللمريض الذي لا يستطيع الرنين أو عند السؤال عن إصابة عظمية. ومتلازمة ذيل الفرس تحتاج تصويراً قبل تركيب القسطرة إن أمكن دون تأخير، لأن الحجم المتبقي جزء من التشخيص."
+          },
+          "tags": [
+            "MRI whole spine",
+            "Cauda equina",
+            "Same-day imaging"
+          ],
+          "sourceId": "src-openstax-nervous"
+        },
+        {
+          "heading": {
+            "en": "Nerve, plexus and muscle: which test answers which question",
+            "ar": "العصب والضفيرة والعضلة: أي فحص يجيب أي سؤال"
+          },
+          "body": {
+            "en": "Nerve conduction studies and electromyography answer whether the lesion is axonal or demyelinating and whether it is still active; they are done at three to four weeks, not in the first days, because the changes have not appeared yet. Ultrasound shows a nerve that is swollen or compressed at a known point such as the fibular neck or the carpal tunnel. MRI of the plexus is for a structural lesion when the clinical pattern is a plexus rather than a root.",
+            "ar": "دراسات التوصيل العصبي والتخطيط الكهربائي للعضلة تجيب هل الآفة محورية أم منزوعة الميالين وهل ما زالت نشطة، وتُجرى بعد ثلاثة إلى أربعة أسابيع لا في الأيام الأولى لأن التغيرات لم تظهر بعد. والموجات فوق الصوتية توضح عصباً متورماً أو مضغوطاً في نقطة معروفة مثل عنق الشظية أو النفق الرسغي. ورنين الضفيرة لآفة بنيوية عندما يكون النمط السريري ضفيرياً لا جذرياً."
+          },
+          "tags": [
+            "NCS/EMG",
+            "Nerve ultrasound",
+            "Plexus MRI"
+          ],
+          "sourceId": "src-openstax-nervous"
         }
       ],
       "pathology": [
@@ -2265,6 +2345,54 @@
               "year": "2025"
             }
           ]
+        },
+        {
+          "heading": {
+            "en": "Gait and balance after stroke",
+            "ar": "المشي والتوازن بعد الجلطة"
+          },
+          "body": {
+            "en": "Train the task, not the muscle: walking practice at a speed the patient can sustain, with a measured baseline of ten-metre walk and the thirty-second sit-to-stand repeated each week. Support the shoulder before any arm activity, and treat balance in standing with a harness rather than guarding by hand. The largest gains come in the first three months, so the dose in that window matters more than the technique.",
+            "ar": "درّب المهمة لا العضلة: تدريب المشي بسرعة يستطيع المريض تحملها، مع خط أساس مقاس لمشي عشرة أمتار والوقوف من الكرسي 30 ثانية يُعاد كل أسبوع. ادعم الكتف قبل أي نشاط للذراع، ودرّب التوازن واقفاً بحزام تعليق لا بالحماية باليد. وأكبر التحسن يأتي في الأشهر الثلاثة الأولى، فجرعة التدريب في هذه النافذة أهم من التقنية."
+          },
+          "tags": [
+            "Task-specific practice",
+            "10 m walk",
+            "Sit-to-stand"
+          ],
+          "sourceId": "src-openstax-nervous"
+        },
+        {
+          "heading": {
+            "en": "Fatigue and pacing in multiple sclerosis",
+            "ar": "التعب وإدارة الجهد في التصلب المتعدد"
+          },
+          "body": {
+            "en": "Fatigue is the symptom that limits training most, and it is managed by dose rather than by stopping: short bouts, a cool room, and the hardest work early in the session. Strength and aerobic work both improve fatigue when they are progressed by tolerance, and a session that costs the whole next day is above the dose. Watch for a temperature effect that reverses within an hour, which is not a relapse.",
+            "ar": "التعب هو العَرَض الذي يحدّ التدريب أكثر، ويُدار بالجرعة لا بالتوقف: جلسات قصيرة، وغرفة باردة، وأصعب عمل في أول الجلسة. وتدريب القوة والعمل الهوائي كلاهما يحسن التعب عند التقدم حسب التحمل، والجلسة التي تُفقد اليوم التالي كله تكون فوق الجرعة. وراقب التأثير الحراري الذي يزول خلال ساعة، فهو ليس نوبة."
+          },
+          "tags": [
+            "Fatigue",
+            "Pacing",
+            "Cooling"
+          ],
+          "sourceId": "src-openstax-nervous"
+        },
+        {
+          "heading": {
+            "en": "Respiratory and autonomic care in spinal cord injury",
+            "ar": "الرعاية التنفسية والذاتية في إصابة الحبل الشوكي"
+          },
+          "body": {
+            "en": "Above T6, the autonomic system is the part that kills: know the dysreflexia signs, keep a blood pressure baseline for the patient, and teach the carer to check the catheter first. Respiratory work starts with inspiratory muscle training and assisted coughing, not with general fitness. Pressure relief and transfer technique belong in the first weeks, because the losses that become permanent are skin and shoulder, not strength.",
+            "ar": "فوق T6، الجهاز الذاتي هو الجزء القاتل: اعرف علامات عسر المقوية، واحفظ خط أساس لضغط المريض، وعلّم مقدم الرعاية أن يفحص القسطرة أولاً. والعمل التنفسي يبدأ بتدريب عضلات الشهيق والسعال المساعد، لا باللياقة العامة. وتخفيف الضغط وتقنية النقل ينتميان للأسابيع الأولى، لأن الخسائر التي تصبح دائمة هي الجلد والكتف لا القوة."
+          },
+          "tags": [
+            "Autonomic dysreflexia",
+            "Inspiratory training",
+            "Pressure relief"
+          ],
+          "sourceId": "src-openstax-nervous"
         }
       ]
     }

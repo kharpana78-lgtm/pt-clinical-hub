@@ -1,152 +1,167 @@
 [
- {
-  "id": "src-openstax-joints",
-  "title": {
-   "en": "Anatomy and Physiology 2e - Joints",
-   "ar": "تشريح وفسيولوجيا - المفاصل"
+  {
+    "id": "src-openstax-joints",
+    "title": {
+      "en": "Anatomy and Physiology 2e - Joints",
+      "ar": "تشريح وفسيولوجيا - المفاصل"
+    },
+    "publisher": "OpenStax (open textbook, CC BY 4.0)",
+    "year": "2024",
+    "kind": "textbook",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-1-classification-of-joints",
+    "note": {
+      "en": "Joint classification, synovial joint structure and joint stability factors.",
+      "ar": "تصنيف المفاصل وتركيب المفصل الزلالي وعوامل ثباته."
+    }
   },
-  "publisher": "OpenStax (open textbook, CC BY 4.0)",
-  "year": "2024",
-  "kind": "textbook",
-  "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-1-classification-of-joints",
-  "note": {
-   "en": "Joint classification, synovial joint structure and joint stability factors.",
-   "ar": "تصنيف المفاصل وتركيب المفصل الزلالي وعوامل ثباته."
-  }
- },
- {
-  "id": "src-openstax-synovial",
-  "title": {
-   "en": "Anatomy and Physiology 2e - Synovial joints",
-   "ar": "تشريح وفسيولوجيا - المفاصل الزلالية"
+  {
+    "id": "src-openstax-synovial",
+    "title": {
+      "en": "Anatomy and Physiology 2e - Synovial joints",
+      "ar": "تشريح وفسيولوجيا - المفاصل الزلالية"
+    },
+    "publisher": "OpenStax (open textbook, CC BY 4.0)",
+    "year": "2024",
+    "kind": "textbook",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints",
+    "note": {
+      "en": "Types of synovial joints, their axes and the movements each allows.",
+      "ar": "أنواع المفاصل الزلالية ومحاورها والحركات المتاحة في كل نوع."
+    }
   },
-  "publisher": "OpenStax (open textbook, CC BY 4.0)",
-  "year": "2024",
-  "kind": "textbook",
-  "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints",
-  "note": {
-   "en": "Types of synovial joints, their axes and the movements each allows.",
-   "ar": "أنواع المفاصل الزلالية ومحاورها والحركات المتاحة في كل نوع."
-  }
- },
- {
-  "id": "src-openstax-movements",
-  "title": {
-   "en": "Anatomy and Physiology 2e - Types of body movements",
-   "ar": "تشريح وفسيولوجيا - أنواع حركة الجسم"
+  {
+    "id": "src-openstax-movements",
+    "title": {
+      "en": "Anatomy and Physiology 2e - Types of body movements",
+      "ar": "تشريح وفسيولوجيا - أنواع حركة الجسم"
+    },
+    "publisher": "OpenStax (open textbook, CC BY 4.0)",
+    "year": "2024",
+    "kind": "textbook",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements",
+    "note": {
+      "en": "Flexion, extension, abduction, rotation and the special movements, defined anatomically.",
+      "ar": "الثني والبسط والإبعاد والدوران والحركات الخاصة بتعريف تشريحي."
+    }
   },
-  "publisher": "OpenStax (open textbook, CC BY 4.0)",
-  "year": "2024",
-  "kind": "textbook",
-  "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-5-types-of-body-movements",
-  "note": {
-   "en": "Flexion, extension, abduction, rotation and the special movements, defined anatomically.",
-   "ar": "الثني والبسط والإبعاد والدوران والحركات الخاصة بتعريف تشريحي."
-  }
- },
- {
-  "id": "src-openstax-upper-limb",
-  "title": {
-   "en": "Anatomy and Physiology 2e - Muscles of the pectoral girdle and upper limbs",
-   "ar": "تشريح وفسيولوجيا - عضلات الحزام الصدري والطرف العلوي"
+  {
+    "id": "src-openstax-upper-limb",
+    "title": {
+      "en": "Anatomy and Physiology 2e - Muscles of the pectoral girdle and upper limbs",
+      "ar": "تشريح وفسيولوجيا - عضلات الحزام الصدري والطرف العلوي"
+    },
+    "publisher": "OpenStax (open textbook, CC BY 4.0)",
+    "year": "2024",
+    "kind": "textbook",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+    "note": {
+      "en": "Origin, insertion, action and innervation of the shoulder and arm muscles.",
+      "ar": "الأصل والمدخل والعمل والتعصيب لعضلات الكتف والعضد."
+    }
   },
-  "publisher": "OpenStax (open textbook, CC BY 4.0)",
-  "year": "2024",
-  "kind": "textbook",
-  "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-  "note": {
-   "en": "Origin, insertion, action and innervation of the shoulder and arm muscles.",
-   "ar": "الأصل والمدخل والعمل والتعصيب لعضلات الكتف والعضد."
-  }
- },
- {
-  "id": "src-openstax-lower-limb",
-  "title": {
-   "en": "Anatomy and Physiology 2e - Muscles of the pelvic girdle and lower limbs",
-   "ar": "تشريح وفسيولوجيا - عضلات الحزام الحوضي والطرف السفلي"
+  {
+    "id": "src-openstax-lower-limb",
+    "title": {
+      "en": "Anatomy and Physiology 2e - Muscles of the pelvic girdle and lower limbs",
+      "ar": "تشريح وفسيولوجيا - عضلات الحزام الحوضي والطرف السفلي"
+    },
+    "publisher": "OpenStax (open textbook, CC BY 4.0)",
+    "year": "2024",
+    "kind": "textbook",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+    "note": {
+      "en": "Origin, insertion, action and innervation of the hip, thigh and leg muscles.",
+      "ar": "الأصل والمدخل والعمل والتعصيب لعضلات الحوض والفخذ والساق."
+    }
   },
-  "publisher": "OpenStax (open textbook, CC BY 4.0)",
-  "year": "2024",
-  "kind": "textbook",
-  "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
-  "note": {
-   "en": "Origin, insertion, action and innervation of the hip, thigh and leg muscles.",
-   "ar": "الأصل والمدخل والعمل والتعصيب لعضلات الحوض والفخذ والساق."
-  }
- },
- {
-  "id": "src-openstax-muscle-tissue",
-  "title": {
-   "en": "Anatomy and Physiology 2e - Skeletal muscle",
-   "ar": "تشريح وفسيولوجيا - العضلة الهيكلية"
+  {
+    "id": "src-openstax-muscle-tissue",
+    "title": {
+      "en": "Anatomy and Physiology 2e - Skeletal muscle",
+      "ar": "تشريح وفسيولوجيا - العضلة الهيكلية"
+    },
+    "publisher": "OpenStax (open textbook, CC BY 4.0)",
+    "year": "2024",
+    "kind": "textbook",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle",
+    "note": {
+      "en": "Muscle architecture, fibre types, contraction and the length-tension relationship.",
+      "ar": "بنية العضلة وأنواع الألياف والانقباض وعلاقة الطول بالشد."
+    }
   },
-  "publisher": "OpenStax (open textbook, CC BY 4.0)",
-  "year": "2024",
-  "kind": "textbook",
-  "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle",
-  "note": {
-   "en": "Muscle architecture, fibre types, contraction and the length-tension relationship.",
-   "ar": "بنية العضلة وأنواع الألياف والانقباض وعلاقة الطول بالشد."
-  }
- },
- {
-  "id": "src-pubmed-shoulder-tests",
-  "title": {
-   "en": "Evidence search: shoulder special tests accuracy",
-   "ar": "بحث في الأدلة: دقة اختبارات الكتف"
+  {
+    "id": "src-pubmed-shoulder-tests",
+    "title": {
+      "en": "Evidence search: shoulder special tests accuracy",
+      "ar": "بحث في الأدلة: دقة اختبارات الكتف"
+    },
+    "publisher": "PubMed (NLM)",
+    "year": "live",
+    "kind": "evidence",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=rotator+cuff+special+tests+diagnostic+accuracy+meta-analysis",
+    "note": {
+      "en": "A live PubMed search for diagnostic-accuracy studies and meta-analyses of shoulder tests. Open it for the current numbers.",
+      "ar": "بحث حي في PubMed عن دراسات دقة التشخيص والتحليلات التجميعية لاختبارات الكتف. افتحه لأحدث الأرقام."
+    }
   },
-  "publisher": "PubMed (NLM)",
-  "year": "live",
-  "kind": "evidence",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/?term=rotator+cuff+special+tests+diagnostic+accuracy+meta-analysis",
-  "note": {
-   "en": "A live PubMed search for diagnostic-accuracy studies and meta-analyses of shoulder tests. Open it for the current numbers.",
-   "ar": "بحث حي في PubMed عن دراسات دقة التشخيص والتحليلات التجميعية لاختبارات الكتف. افتحه لأحدث الأرقام."
-  }
- },
- {
-  "id": "src-pubmed-knee-tests",
-  "title": {
-   "en": "Evidence search: knee special tests accuracy",
-   "ar": "بحث في الأدلة: دقة اختبارات الركبة"
+  {
+    "id": "src-pubmed-knee-tests",
+    "title": {
+      "en": "Evidence search: knee special tests accuracy",
+      "ar": "بحث في الأدلة: دقة اختبارات الركبة"
+    },
+    "publisher": "PubMed (NLM)",
+    "year": "live",
+    "kind": "evidence",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=knee+special+tests+diagnostic+accuracy+meta-analysis",
+    "note": {
+      "en": "Live PubMed search for knee test accuracy studies.",
+      "ar": "بحث حي في PubMed عن دقة اختبارات الركبة."
+    }
   },
-  "publisher": "PubMed (NLM)",
-  "year": "live",
-  "kind": "evidence",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/?term=knee+special+tests+diagnostic+accuracy+meta-analysis",
-  "note": {
-   "en": "Live PubMed search for knee test accuracy studies.",
-   "ar": "بحث حي في PubMed عن دقة اختبارات الركبة."
-  }
- },
- {
-  "id": "src-pubmed-acl-rehab",
-  "title": {
-   "en": "Evidence search: ACL rehabilitation and return to sport",
-   "ar": "بحث في الأدلة: تأهيل ACL والعودة للرياضة"
+  {
+    "id": "src-pubmed-acl-rehab",
+    "title": {
+      "en": "Evidence search: ACL rehabilitation and return to sport",
+      "ar": "بحث في الأدلة: تأهيل ACL والعودة للرياضة"
+    },
+    "publisher": "PubMed (NLM)",
+    "year": "live",
+    "kind": "evidence",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=anterior+cruciate+ligament+rehabilitation+return+to+sport+systematic+review",
+    "note": {
+      "en": "Live PubMed search for ACL rehabilitation and return-to-sport criteria.",
+      "ar": "بحث حي في PubMed عن تأهيل ACL ومعايير العودة للرياضة."
+    }
   },
-  "publisher": "PubMed (NLM)",
-  "year": "live",
-  "kind": "evidence",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/?term=anterior+cruciate+ligament+rehabilitation+return+to+sport+systematic+review",
-  "note": {
-   "en": "Live PubMed search for ACL rehabilitation and return-to-sport criteria.",
-   "ar": "بحث حي في PubMed عن تأهيل ACL ومعايير العودة للرياضة."
-  }
- },
- {
-  "id": "src-pubmed-shoulder-pain",
-  "title": {
-   "en": "Evidence search: rotator cuff related shoulder pain",
-   "ar": "بحث في الأدلة: ألم الكتف المرتبط بالكفة"
+  {
+    "id": "src-pubmed-shoulder-pain",
+    "title": {
+      "en": "Evidence search: rotator cuff related shoulder pain",
+      "ar": "بحث في الأدلة: ألم الكتف المرتبط بالكفة"
+    },
+    "publisher": "PubMed (NLM)",
+    "year": "live",
+    "kind": "evidence",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/?term=rotator+cuff+related+shoulder+pain+exercise+loading+programme",
+    "note": {
+      "en": "Live PubMed search for loading programmes in rotator cuff related shoulder pain.",
+      "ar": "بحث حي في PubMed عن برامج التحميل في ألم الكتف المرتبط بالكفة."
+    }
   },
-  "publisher": "PubMed (NLM)",
-  "year": "live",
-  "kind": "evidence",
-  "url": "https://pubmed.ncbi.nlm.nih.gov/?term=rotator+cuff+related+shoulder+pain+exercise+loading+programme",
-  "note": {
-   "en": "Live PubMed search for loading programmes in rotator cuff related shoulder pain.",
-   "ar": "بحث حي في PubMed عن برامج التحميل في ألم الكتف المرتبط بالكفة."
+  {
+    "id": "src-openstax-nervous",
+    "title": {
+      "en": "Anatomy and Physiology 2e - The Nervous System",
+      "ar": "تشريح وفسيولوجيا - الجهاز العصبي"
+    },
+    "publisher": "OpenStax (open textbook, CC BY 4.0)",
+    "year": "2024",
+    "kind": "textbook",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-introduction",
+    "note": {
+      "en": "Brain and spinal cord organisation, ascending and descending tracts, the somatic and autonomic divisions, and the cranial nerves.",
+      "ar": "تنظيم الدماغ والحبل الشوكي، والمسارات الصاعدة والنازلة، والقسمين الجسدي والذاتي، والأعصاب القحفية."
+    }
   }
- }
 ]
