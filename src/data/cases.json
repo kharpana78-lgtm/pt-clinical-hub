@@ -1857,6 +1857,612 @@
           ]
         }
       ]
+    },
+    {
+      "id": "case-lumbar-radiculopathy",
+      "title": {
+        "en": "Case 1: Leg pain after lifting",
+        "ar": "الحالة 1: ألم في الساق بعد رفع شيء ثقيل"
+      },
+      "summary": {
+        "en": "A 38-year-old warehouse worker felt a sharp low back pain while lifting a box four weeks ago. Since then the pain has moved into the left buttock and the back of the calf, and sitting is now the worst position.",
+        "ar": "عامل مستودع عمره 38 عاماً شعر بألم حاد في أسفل الظهر أثناء رفع صندوق قبل أربعة أسابيع. منذ ذلك الحين انتقل الألم إلى الألية اليسرى وخلف السمانة، وأصبح الجلوس أسوأ وضع."
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "history",
+          "prompt": {
+            "en": "Which detail in the history most suggests a nerve root rather than a simple strain?",
+            "ar": "أي تفصيل في التاريخ يرجّح جذراً عصبياً لا مجرد شد عضلي؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Pain that travels below the knee into the calf",
+                "ar": "ألم يمتد أسفل الركبة إلى السمانة"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Pain below the knee follows a dermatomal pattern and is the strongest clinical sign of root involvement.",
+                "ar": "الألم أسفل الركبة يتبع توزيعاً Dermatomal وهو أقوى علامة سريرية على مشاركة الجذر."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Pain that started suddenly while lifting",
+                "ar": "ألم بدأ فجأة أثناء الرفع"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A strain also starts suddenly under load, so the onset alone does not separate them.",
+                "ar": "الشد العضلي يبدأ فجأة أيضاً تحت الحمل، فبداية الألم وحدها لا تفصل بينهما."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Pain that is worse on sitting",
+                "ar": "ألم يزداد بالجلوس"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Worse on sitting is typical of disc-related pain but does not by itself prove root involvement.",
+                "ar": "زيادة الألم بالجلوس نمطية لألم الـ Disc لكنها لا تثبت مشاركة الجذر وحدها."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Stiffness in the morning",
+                "ar": "Stiffness في الصباح"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Morning stiffness is nonspecific in this picture.",
+                "ar": "الـ Stiffness الصباحية غير نوعية في هذه الصورة."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "kind": "tests",
+          "prompt": {
+            "en": "Examination shows reduced ankle dorsiflexion strength, a positive straight leg raise at 35 degrees on the left, and reduced sensation over the dorsum of the foot. Which root fits best?",
+            "ar": "الفحص يظهر نقصاً في قوة Dorsiflexion للكاحل، و Straight leg raise إيجابي عند 35 درجة يساراً، ونقص حس على ظهر القدم. أي جذر يناسب الصورة أكثر؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "L5",
+                "ar": "L5"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Dorsiflexion weakness, sensation over the dorsum of the foot and a positive SLR fit an L5 root.",
+                "ar": "ضعف Dorsiflexion والحس على ظهر القدم و SLR إيجابي تناسب جذر L5."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "S1",
+                "ar": "S1"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "S1 gives plantarflexion weakness, an absent ankle reflex and sensation on the lateral foot.",
+                "ar": "S1 يعطي ضعف Plantarflexion وغیاب منعكس الكاحل وحساً على الجانب الوحشي للقدم."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "L3",
+                "ar": "L3"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "L3 affects the quadriceps and the knee reflex.",
+                "ar": "L3 يؤثر في Quadriceps ومنعكس الركبة."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "T12",
+                "ar": "T12"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "T12 refers to the lower abdomen and groin.",
+                "ar": "T12 يحيل إلى أسفل البطن والأربية."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "differential",
+          "prompt": {
+            "en": "Which other cause must be ruled out in a worker with leg pain?",
+            "ar": "أي سبب آخر يجب استبعاده عند عامل يشكو من ألم في الساق؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Hip joint pathology referring to the thigh",
+                "ar": "مرض مفصل الورك المحيل إلى الفخذ"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Hip joint pain refers to the groin and anterior thigh and reproduces on rotation; it is the common mimic.",
+                "ar": "ألم مفصل الورك يُحال إلى الأربية وأمام الفخذ ويتكرر بالتدوير، وهو المحاكي الشائع."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Carpal tunnel syndrome",
+                "ar": "Carpal tunnel syndrome"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A hand diagnosis with no relation to leg pain.",
+                "ar": "تشخيص في اليد لا علاقة له بألم الساق."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Rotator cuff tendinopathy",
+                "ar": "Rotator cuff tendinopathy"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "A shoulder diagnosis.",
+                "ar": "تشخيص في الكتف."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Plantar fasciitis",
+                "ar": "Plantar fasciitis"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Heel pain does not produce dorsiflexion weakness.",
+                "ar": "ألم الكعب لا يسبب ضعف Dorsiflexion."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "imaging",
+          "prompt": {
+            "en": "He has no red flags and a clear L5 picture. When is imaging indicated?",
+            "ar": "لا توجد علامات حمراء والصورة واضحة لجذر L5. متى يكون التصوير مطلوباً؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Not now; imaging is for red flags, progressive deficit, or failure to improve over weeks",
+                "ar": "ليس الآن؛ التصوير للعلامات الحمراء أو العجز المتزايد أو عدم التحسن خلال أسابيع"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Early MRI in a clear radicular picture without red flags rarely changes management in the first weeks.",
+                "ar": "MRI المبكر في صورة جذرية واضحة دون علامات حمراء نادراً ما يغيّر التدبير في الأسابيع الأولى."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Immediately, before any treatment",
+                "ar": "فوراً قبل أي علاج"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Imaging first delays care and does not change the initial plan.",
+                "ar": "التصوير أولاً يؤخر الرعاية ولا يغيّر الخطة الأولية."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Only if he asks for it",
+                "ar": "فقط إذا طلب ذلك"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The indication is clinical, not a request.",
+                "ar": "المؤشر سريري وليس طلباً من المريض."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Never in radiculopathy",
+                "ar": "أبداً في الـ Radiculopathy"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Progressive deficit or failure to improve does indicate imaging.",
+                "ar": "العجز المتزايد أو عدم التحسن مؤشر للتصوير."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "rehab",
+          "prompt": {
+            "en": "What is the first phase of his programme?",
+            "ar": "ما المرحلة الأولى من برنامجه؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Directional preference exercises, nerve-friendly positioning, and graded return to lifting",
+                "ar": "تمارين Directional preference، وأوضاع مريحة للعصب، وعودة تدريجية للرفع"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Finding the direction that centralises the leg pain, avoiding sustained flexion, and rebuilding lifting capacity step by step is the evidence-based path.",
+                "ar": "إيجاد الاتجاه الذي يمركز ألم الساق، وتجنب الثني المستمر، وإعادة بناء قدرة الرفع خطوة بخطوة هو المسار المدعوم بالأدلة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Aggressive hamstring stretching to pull the nerve",
+                "ar": "شد قوي للـ Hamstring لسحب العصب"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Stretching a mechanosensitive nerve increases the symptoms.",
+                "ar": "شد عصب حساس ميكانيكياً يزيد الأعراض."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Bed rest until the leg pain goes",
+                "ar": "راحة في السرير حتى يزول ألم الساق"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Rest prolongs recovery and deconditions him further.",
+                "ar": "الراحة تطيل الشفاء وتزيد إضعافه."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Return to full lifting immediately",
+                "ar": "عودة فورية للرفع الكامل"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Capacity is rebuilt gradually, not resumed at full load.",
+                "ar": "القدرة تُبنى تدريجياً ولا تُستأنف بحمل كامل."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "case-lumbar-stenosis",
+      "title": {
+        "en": "Case 2: Walking distance that keeps shrinking",
+        "ar": "الحالة 2: مسافة مشي تتقلص باستمرار"
+      },
+      "summary": {
+        "en": "A 72-year-old man reports two years of buttock and thigh aching that appears after about 200 metres of walking and forces him to sit. Standing still does not help much, but leaning forward on a shopping trolley does.",
+        "ar": "رجل عمره 72 عاماً يشكو منذ سنتين من وجع في الألية والفخذ يظهر بعد نحو 200 متر من المشي ويجبره على الجلوس. الوقوف دون حركة لا يفيد كثيراً، لكن الانحناء على عربة تسوق يفيد."
+      },
+      "steps": [
+        {
+          "id": "s1",
+          "kind": "history",
+          "prompt": {
+            "en": "Which detail points to a spinal rather than a vascular cause?",
+            "ar": "أي تفصيل يشير إلى سبب في العمود الفقري لا في الأوعية؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Relief by leaning forward, and less relief from standing still",
+                "ar": "الراحة بالانحناء للأمام وراحة أقل بالوقوف دون حركة"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Flexion opens the spinal canal; vascular claudication eases simply by stopping.",
+                "ar": "الثني يوسّع القناة الفقرية، أما Vascular claudication فيخف بمجرد التوقف."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Pain that appears only after walking",
+                "ar": "ألم يظهر فقط بعد المشي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Both conditions do that, so it does not separate them.",
+                "ar": "كلتا الحالتين تفعلان ذلك فلا تفصل بينهما."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Pain in the buttock",
+                "ar": "ألم في الألية"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Both can produce buttock pain.",
+                "ar": "كلتاهما قد تسبب ألم الألية."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Age over 70",
+                "ar": "العمر فوق 70"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Age raises the probability of both.",
+                "ar": "العمر يرفع احتمال كلتيهما."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "kind": "tests",
+          "prompt": {
+            "en": "His foot pulses are palpable and equal. What does that add?",
+            "ar": "نبضات قدميه محسوسة ومتساوية. ماذا يضيف ذلك؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "It supports stenosis, since vascular claudication usually reduces pulses",
+                "ar": "يدعم Stenosis، لأن Vascular claudication عادة يقلل النبضات"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Palpable equal pulses make significant arterial disease unlikely and shift the picture to the spine.",
+                "ar": "النبضات المتساوية المحسوسة تجعل مرض الشرايين المهم غير محتمل وتنقل الصورة إلى العمود الفقري."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "It proves the diagnosis of stenosis",
+                "ar": "يثبت تشخيص Stenosis"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "It removes a competitor; it does not confirm stenosis.",
+                "ar": "هو ينفي بديلاً ولا يثبت Stenosis."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "It means the pain is muscular",
+                "ar": "يعني أن الألم عضلي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "The pattern is neurogenic, not muscular.",
+                "ar": "النمط عصبي لا عضلي."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "It has no value",
+                "ar": "لا قيمة له"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Pulses are the first step in separating the two claudications.",
+                "ar": "النبضات أول خطوة للفصل بين نوعي الـ Claudication."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "kind": "differential",
+          "prompt": {
+            "en": "Which examination finding would most support a neurogenic cause?",
+            "ar": "أي نتيجة في الفحص تدعم أكثر سبباً عصبياً؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Symptoms reproduced by lumbar extension and relieved by flexion",
+                "ar": "أعراض تتكرر بالبسط وتخف بالثني"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Extension narrows the canal and provokes the symptoms of stenosis; flexion relieves them.",
+                "ar": "البسط يضيّق القناة ويستثير أعراض Stenosis، والثني يخففها."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Absent popliteal pulses",
+                "ar": "غياب نبض المأبض"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That points to vascular disease, the opposite of what we want to confirm.",
+                "ar": "هذا يشير إلى مرض وعائي، وهو عكس ما نريد تأكيده."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "A positive Thomas test",
+                "ar": "Thomas test إيجابي"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That measures hip flexor length.",
+                "ar": "هذا يقيس طول مثنيات الورك."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Pain on the greater trochanter",
+                "ar": "ألم فوق المدور الكبير"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That is a tendon finding.",
+                "ar": "هذه نتيجة وترية."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "kind": "rehab",
+          "prompt": {
+            "en": "What is the most useful first intervention for him?",
+            "ar": "ما أنفع تدخل أولي له؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Flexion-biased exercise, a walking programme paced to his tolerance, and cycling instead of long walks",
+                "ar": "تمارين بميل للثني، وبرنامج مشي بوتيرة داخل تحمله، والدراجة بدلاً من المشي الطويل"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Flexion-based loading and paced aerobic work preserve capacity without provoking the canal.",
+                "ar": "التحميل بميل للثني والعمل الهوائي المنظم يحفظان القدرة دون استثارة القناة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Extension exercises to open the canal",
+                "ar": "تمارين بسط لفتح القناة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Extension narrows the canal and typically provokes stenosis symptoms.",
+                "ar": "البسط يضيّق القناة ويستثير أعراض Stenosis عادة."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Long walks to push through the pain",
+                "ar": "مشي طويل لتجاوز الألم"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Pushing through produces the same symptoms earlier each time.",
+                "ar": "التجاوز يعيد إنتاج الأعراض أبكر في كل مرة."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Stretching the hip flexors only",
+                "ar": "شد مثنيات الورك فقط"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "That does not address the walking limitation.",
+                "ar": "هذا لا يعالج محدودية المشي."
+              }
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "kind": "rehab",
+          "prompt": {
+            "en": "Which goal should the plan be measured against?",
+            "ar": "أي هدف يجب أن يُقاس عليه البرنامج؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "The distance he can walk before symptoms start, and how often he can repeat it",
+                "ar": "المسافة التي يمشيها قبل بدء الأعراض وعدد مرات تكرارها"
+              },
+              "correct": true,
+              "evidence": {
+                "en": "Walking distance is the functional outcome that matters to him and it is measurable at each session.",
+                "ar": "مسافة المشي هي النتيجة الوظيفية المهمة له ويمكن قياسها في كل جلسة."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "His lumbar flexion range on a goniometer",
+                "ar": "مدى ثني الفقرات القطنية بالمنقلة"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Range does not predict his walking capacity.",
+                "ar": "المدى لا يتنبأ بقدرته على المشي."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The size of the disc on a repeat MRI",
+                "ar": "حجم الـ Disc في MRI متكرر"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Imaging findings correlate poorly with symptoms here.",
+                "ar": "نتائج التصوير ترتبط بالأعراض بشكل ضعيف هنا."
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Whether he can touch his toes",
+                "ar": "قدرته على لمس أصابع قدميه"
+              },
+              "correct": false,
+              "evidence": {
+                "en": "Toe touching is not the limitation he came with.",
+                "ar": "لمس الأصابع ليس المحدودية التي جاء بها."
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

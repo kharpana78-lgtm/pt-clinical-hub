@@ -1515,6 +1515,351 @@
           }
         }
       ]
+    },
+    {
+      "id": "lumbar-basics",
+      "title": {
+        "en": "Lumbar spine: exam, stenosis and red flags",
+        "ar": "الفقرة القطنية: الفحص والضيق والعلامات الحمراء"
+      },
+      "questions": [
+        {
+          "id": "q1",
+          "stem": {
+            "en": "A 38-year-old has left leg pain below the knee, worse on sitting and coughing, with a reduced ankle reflex on that side. Straight leg raise is positive at 40 degrees. Which structure is most likely involved?",
+            "ar": "مريض 38 عاماً يشكو من ألم في الساق اليسرى أسفل الركبة يزداد بالجلوس والكحة، مع نقص في منعكس الكاحل في ذلك الجانب. Straight leg raise إيجابي عند 40 درجة. أي بنية هي الأرجح؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "An L5 or S1 nerve root",
+                "ar": "جذر L5 أو S1"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "The hip joint",
+                "ar": "مفصل الورك"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The sacroiliac joint",
+                "ar": "Sacroiliac joint"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "The gluteal tendon",
+                "ar": "وتر Gluteal"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Pain below the knee in a dermatomal pattern with a reduced reflex and a positive SLR at 40 degrees is radicular. A reduced ankle reflex points to S1.",
+            "ar": "ألم أسفل الركبة بتوزيع Dermatomal مع نقص منعكس و SLR إيجابي عند 40 درجة يعني ألماً جذرياً، ونقص منعكس الكاحل يشير إلى S1."
+          }
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "en": "A 72-year-old reports leg heaviness and buttock pain after walking 200 metres, relieved by sitting or leaning forward on a trolley. Foot pulses are normal. What is the likely diagnosis?",
+            "ar": "مريض 72 عاماً يشكو من ثقل في الساقين وألم في الألية بعد المشي 200 متر، ويخف بالجلوس أو الانحناء على عربة. نبضات القدم طبيعية. ما التشخيص الأرجح؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Lumbar spinal stenosis",
+                "ar": "Lumbar spinal stenosis"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Vascular claudication",
+                "ar": "Vascular claudication"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Hip osteoarthritis",
+                "ar": "Hip osteoarthritis"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Piriformis syndrome",
+                "ar": "Piriformis syndrome"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Relief on flexion and normal pulses separate stenosis from vascular claudication, which eases on standing still and comes with reduced pulses.",
+            "ar": "الراحة بالانحناء والنبضات الطبيعية تفصل Stenosis عن Vascular claudication الذي يخف بالوقوف دون حركة وتكون نبضاته ضعيفة."
+          }
+        },
+        {
+          "id": "q3",
+          "stem": {
+            "en": "Which combination is an emergency, not a physiotherapy referral?",
+            "ar": "أي مجموعة تُعد حالة طارئة ولا تُحال للعلاج الفيزيائي؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Saddle numbness with new urinary retention",
+                "ar": "تنميل في منطقة السرج مع احتباس بولي جديد"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Unilateral back pain worse on extension",
+                "ar": "ألم ظهر أحادي يزداد بالبسط"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Morning stiffness lasting 20 minutes",
+                "ar": "Stiffness صباحية لمدة 20 دقيقة"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Pain on the first day of a strain",
+                "ar": "ألم في أول يوم لشد عضلي"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Saddle anaesthesia with bladder dysfunction is cauda equina syndrome and needs same-day imaging and referral.",
+            "ar": "تنميل منطقة السرج مع خلل المثانة هو Cauda equina syndrome ويحتاج تصويراً وإحالة في اليوم نفسه."
+          }
+        },
+        {
+          "id": "q4",
+          "stem": {
+            "en": "What does a positive prone instability test suggest?",
+            "ar": "إلى أي شيء توحي نتيجة Prone instability test الإيجابية؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "A movement-control problem in the lumbar spine",
+                "ar": "مشكلة تحكم حركي في الفقرات القطنية"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "A fractured vertebra",
+                "ar": "كسر في فقرة"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Ankylosing spondylitis",
+                "ar": "Ankylosing spondylitis"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "A hip labral tear",
+                "ar": "Labral tear في الورك"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Pain on segmental pressure that disappears when the extensors co-contract points to control, and the answer is training, not imaging.",
+            "ar": "ألم بالضغط المقطعي يختفي عند تشارك الباسطات يشير إلى التحكم، والجواب تدريب لا تصوير."
+          }
+        },
+        {
+          "id": "q5",
+          "stem": {
+            "en": "Which advice is best for acute non-specific low back pain with no red flags?",
+            "ar": "أي نصيحة هي الأفضل لألم أسفل الظهر الحاد غير النوعي دون علامات حمراء؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Stay active within tolerance and return to normal activity as pain allows",
+                "ar": "البقاء نشطاً داخل حدود التحمل والعودة للنشاط الطبيعي حسب الألم"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Stay in bed until the pain is gone",
+                "ar": "البقاء في السرير حتى يزول الألم"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Avoid all lifting for six weeks",
+                "ar": "تجنب كل رفع للأشياء ستة أسابيع"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Request an MRI before doing anything",
+                "ar": "طلب MRI قبل أي إجراء"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Activity within tolerance recovers faster than rest, and imaging in the absence of red flags does not change management.",
+            "ar": "النشاط داخل حدود التحمل يسرّع الشفاء أكثر من الراحة، والتصوير بغياب العلامات الحمراء لا يغيّر التدبير."
+          }
+        },
+        {
+          "id": "q6",
+          "stem": {
+            "en": "A patient's leg pain moves from the calf toward the low back with repeated extension. What does this mean for your exercise choice?",
+            "ar": "ينتقل ألم الساق عند مريض من السمانة نحو أسفل الظهر مع البسط المتكرر. ماذا يعني ذلك لاختيار التمرين؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Extension is his directional preference, so extension-based loading is the exercise direction",
+                "ar": "البسط هو Directional preference، فتحميل البسط هو اتجاه التمرين"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Extension is harmful and must be avoided",
+                "ar": "البسط ضار ويجب تجنبه"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "The finding is irrelevant to exercise choice",
+                "ar": "النتيجة لا علاقة لها باختيار التمرين"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "It proves a fracture",
+                "ar": "يثبت وجود كسر"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Centralisation of leg pain with a repeated movement identifies the direction that will be used for loading.",
+            "ar": "تمركز ألم الساق مع حركة متكررة يحدد الاتجاه الذي سيُستخدم للتحميل."
+          }
+        },
+        {
+          "id": "q7",
+          "stem": {
+            "en": "Which finding most increases the likelihood that low back pain has a serious cause?",
+            "ar": "أي نتيجة تزيد أكثر احتمال أن ألم أسفل الظهر له سبب خطير؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Night pain that is not relieved by any position, with weight loss",
+                "ar": "ألم ليلي لا يخف بأي وضع مع فقدان وزن"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Pain that is worse at the end of the day",
+                "ar": "ألم يزداد في نهاية اليوم"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Pain with the first movement in the morning",
+                "ar": "ألم مع أول حركة في الصباح"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Pain that improves with movement",
+                "ar": "ألم يتحسن بالحركة"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Constant night pain with weight loss is a red flag for malignancy or infection; mechanical pain usually changes with position.",
+            "ar": "الألم الليلي المستمر مع فقدان الوزن علامة حمراء على ورم أو التهاب، أما الألم الميكانيكي فيتغير بتغير الوضع."
+          }
+        },
+        {
+          "id": "q8",
+          "stem": {
+            "en": "What is the first stage of training segmental control in the lumbar spine?",
+            "ar": "ما المرحلة الأولى لتدريب التحكم المقطعي في الفقرات القطنية؟"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "en": "Low-load activation of transversus abdominis and multifidus while breathing normally",
+                "ar": "تفعيل منخفض الحمل لـ Transversus abdominis و Multifidus مع تنفس طبيعي"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "en": "Heavy deadlifts on day one",
+                "ar": "رفع أثقال ثقيل من اليوم الأول"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "en": "Maximum flexion stretching daily",
+                "ar": "شد أقصى للثني يومياً"
+              }
+            },
+            {
+              "id": "d",
+              "text": {
+                "en": "Bed rest with a brace",
+                "ar": "راحة في السرير مع دعامة"
+              }
+            }
+          ],
+          "correctId": "a",
+          "explanation": {
+            "en": "Control is learned at low load first, then progressed into real movement and load.",
+            "ar": "التحكم يُتعلم أولاً بحمل منخفض ثم يتقدم إلى حركة وحمل حقيقيين."
+          }
+        }
+      ]
     }
   ]
 }

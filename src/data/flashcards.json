@@ -504,6 +504,125 @@
           }
         }
       ]
+    },
+    {
+      "id": "lumbar-tests",
+      "title": {
+        "en": "Lumbar spine: tests, patterns and red flags",
+        "ar": "الفقرة القطنية: الاختبارات والأنماط والعلامات الحمراء"
+      },
+      "cards": [
+        {
+          "id": "l1",
+          "front": {
+            "en": "What does the straight leg raise test examine, and when is it positive?",
+            "ar": "ما الذي يفحصه Straight leg raise test، ومتى يكون إيجابياً؟"
+          },
+          "back": {
+            "en": "It puts tension on the L5 and S1 nerve roots. Pain reproduced in the leg between 30 and 70 degrees of raise, in a dermatomal pattern, is positive. Raising the opposite leg and reproducing the pain is more specific still.",
+            "ar": "الاختبار يضع شداً على جذري L5 و S1. يكون إيجابياً عندما يتكرر ألم في الساق بين 30 و 70 درجة من الرفع بتوزيع Dermatomal. ورفع الساق المقابلة مع إعادة إنتاج الألم أكثر نوعية."
+          }
+        },
+        {
+          "id": "l2",
+          "front": {
+            "en": "How does the slump test differ from the straight leg raise?",
+            "ar": "كيف يختلف Slump test عن Straight leg raise؟"
+          },
+          "back": {
+            "en": "Slump adds spinal flexion, neck flexion and knee extension while seated, so it loads the whole neuraxis rather than the lower lumbar roots alone. It is used for neural mechanosensitivity in the lumbar spine and the leg.",
+            "ar": "يضيف Slump ثني العمود الفقري وثني الرقبة وامتداد الركبة في وضع الجلوس، فيحمّل المحور العصبي كاملاً لا جذور أسفل الظهر وحدها. يُستخدم لفحص الحساسية الميكانيكية العصبية في الفقرات القطنية والساق."
+          }
+        },
+        {
+          "id": "l3",
+          "front": {
+            "en": "Which findings mean suspected cauda equina syndrome, and what do you do?",
+            "ar": "أي النتائج تعني اشتباه Cauda equina syndrome، وما الإجراء؟"
+          },
+          "back": {
+            "en": "Saddle anaesthesia, new bladder or bowel dysfunction, bilateral leg weakness or bilateral sciatica, and new sexual dysfunction. This is an emergency: same-day referral for imaging, not a physiotherapy trial.",
+            "ar": "تخدير في منطقة السرج، واضطراب جديد في المثانة أو الأمعاء، وضعف ثنائي في الساقين أو Sciatica ثنائية، وخلل جنسي جديد. هذه حالة طارئة: إحالة في اليوم نفسه للتصوير، وليس تجربة علاج فيزيائي."
+          }
+        },
+        {
+          "id": "l4",
+          "front": {
+            "en": "What is a directional preference, and how do you test for it?",
+            "ar": "ما هو Directional preference، وكيف تفحصه؟"
+          },
+          "back": {
+            "en": "Repeated movements in one direction reduce the pain and may move it from the leg toward the back. You test repeated flexion and repeated extension, then choose the direction that centralises the symptoms as the exercise direction.",
+            "ar": "الحركات المتكررة في اتجاه واحد تقلل الألم وقد تنقله من الساق إلى الظهر. تفحص الثني المتكرر والبسط المتكرر، ثم تختار الاتجاه الذي يمركز الأعراض كاتجاه للتمرين."
+          }
+        },
+        {
+          "id": "l5",
+          "front": {
+            "en": "How do you distinguish lumbar spinal stenosis from vascular claudication?",
+            "ar": "كيف تفرق بين Lumbar spinal stenosis و Vascular claudication؟"
+          },
+          "back": {
+            "en": "Stenosis pain comes on with walking but eases on sitting or bending forward, and the leg pulses are normal. Vascular claudication eases on standing still, and pulses are reduced. The bicycle test can separate them.",
+            "ar": "ألم Stenosis يظهر بالمشي ويخف بالجلوس أو الانحناء للأمام والنبضات طبيعية. أما Vascular claudication فيخف بالوقوف دون حركة والنبضات ضعيفة. واختبار الدراجة يفصل بينهما."
+          }
+        },
+        {
+          "id": "l6",
+          "front": {
+            "en": "Which red flags in low back pain require imaging before treatment?",
+            "ar": "أي العلامات الحمراء في ألم أسفل الظهر تستوجب تصويراً قبل العلاج؟"
+          },
+          "back": {
+            "en": "Age over 50 with new pain, trauma, night pain unrelieved by position, weight loss, cancer history, fever or intravenous drug use, and progressive neurological deficit. Each one changes the plan before any exercise.",
+            "ar": "العمر فوق 50 مع ألم جديد، أو رضح، أو ألم ليلي لا يخف بتغير الوضع، أو فقدان وزن، أو تاريخ سرطان، أو حمى أو تعاطي مخدرات وريدية، أو عجز عصبي متزايد. كل واحدة تغيّر الخطة قبل أي تمرين."
+          }
+        },
+        {
+          "id": "l7",
+          "front": {
+            "en": "What do the multifidus and transversus abdominis contribute, and how is that trained?",
+            "ar": "ما دور Multifidus و Transversus abdominis، وكيف يُدرَّب؟"
+          },
+          "back": {
+            "en": "They give segmental control and stiffness before a limb moves. Training starts with low-load activation - drawing in and holding while breathing normally - then progresses to load under real movement, not to endless isolation.",
+            "ar": "يوفران تحكماً مقطعياً وصلابة قبل حركة الطرف. يبدأ التدريب بتفعيل منخفض الحمل - سحب البطن مع تنفس طبيعي - ثم يتقدم إلى الحمل أثناء حركة حقيقية، لا إلى عزل مستمر."
+          }
+        },
+        {
+          "id": "l8",
+          "front": {
+            "en": "Why is bed rest no longer recommended for acute low back pain?",
+            "ar": "لماذا لم تُعد الراحة في السرير موصى بها لألم أسفل الظهر الحاد؟"
+          },
+          "back": {
+            "en": "Rest beyond a day or two slows recovery, reduces strength and increases the chance of persistent pain. Staying active within tolerance recovers faster, and the evidence has been consistent on this for decades.",
+            "ar": "الراحة أكثر من يوم أو يومين تبطئ الشفاء وتقلل القوة وتزيد احتمال استمرار الألم. البقاء نشطاً داخل حدود التحمل يسرّع الشفاء، والأدلة ثابتة على ذلك منذ عقود."
+          }
+        },
+        {
+          "id": "l9",
+          "front": {
+            "en": "What is the prone instability test, and what does a positive result mean?",
+            "ar": "ما هو Prone instability test، وماذا تعني نتيجته الإيجابية؟"
+          },
+          "back": {
+            "en": "The patient lies prone with the legs off the table; posterior-anterior pressure on the lumbar segments is painful, and pain disappears when the legs are lifted to co-contract the extensors. A positive test suggests a movement-control problem rather than a structural one.",
+            "ar": "يستلقي المريض على بطنه وساقاه خارج الطاولة؛ الضغط الأمامي الخلفي على القطع القطنية مؤلم، ويختفي الألم عند رفع الساقين لتشارك الباسطات. النتيجة الإيجابية توحي بمشكلة تحكم حركي أكثر من مشكلة بنيوية."
+          }
+        },
+        {
+          "id": "l10",
+          "front": {
+            "en": "How does the pain pattern of a facet joint problem differ from a disc problem?",
+            "ar": "كيف يختلف نمط ألم مشكلة Facet joint عن مشكلة Disc؟"
+          },
+          "back": {
+            "en": "Facet pain is usually unilateral, worse on extension and rotation, and stays in the back, buttock or thigh. Disc pain is often central, worse on flexion, sitting and coughing, and may refer below the knee with a dermatomal pattern when a root is involved.",
+            "ar": "ألم الـ Facet غالباً أحادي الجانب، يزداد بالبسط والتدوير، ويبقى في الظهر أو الألية أو الفخذ. وألم الـ Disc غالباً مركزي، يزداد بالثني والجلوس والكحة، وقد يمتد أسفل الركبة بتوزيع Dermatomal عند مشاركة الجذر."
+          }
+        }
+      ]
     }
   ]
 }
