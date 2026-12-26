@@ -817,7 +817,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               api.current?.setSide(side)
             }}
             className={cx(
-              'rounded-full border px-2.5 py-1 text-[11.5px]',
+              'min-h-[44px] rounded-full border px-3 text-[11.5px]',
               sideFilter === side ? 'border-accent bg-accentsoft text-accent' : 'border-line text-inksoft hover:border-accent',
             )}
           >
@@ -830,7 +830,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t('threeDSearchHint')}
             aria-label={t('threeDSearch')}
-            className="h-7 w-[190px] rounded-full border border-line bg-surface px-3 text-[11.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none sm:w-[230px]"
+            className="h-11 w-[190px] rounded-full border border-line bg-surface px-3 text-[11.5px] text-ink placeholder:text-muted focus:border-accent focus:outline-none sm:w-[230px]"
           />
           {query.trim().length >= 2 ? (
             <div className="absolute start-0 top-8 z-20 max-h-[300px] w-[320px] overflow-auto rounded-xl border border-line bg-surface shadow-lg">
@@ -872,11 +872,11 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           </button>
         ) : null}
         <div className="ms-auto flex items-center gap-2">
-          <SecondaryButton className="!min-h-0 !py-1 text-[11px]" onClick={resetView}>
+          <SecondaryButton className="!min-h-[44px] text-[11px]" onClick={resetView}>
             {t('threeDReset')}
           </SecondaryButton>
           {onClose ? (
-            <SecondaryButton className="!min-h-0 !py-1 text-[11px]" onClick={onClose}>
+            <SecondaryButton className="!min-h-[44px] text-[11px]" onClick={onClose}>
               {t('threeDClose')}
             </SecondaryButton>
           ) : null}
