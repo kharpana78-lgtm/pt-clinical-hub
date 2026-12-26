@@ -7,7 +7,7 @@ import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type P
 import { ocrPdf } from '../lib/ocr'
 import { ALL_STUDY_PARTS, PROMPT_VERSION, estimateWork, explainLine, studySection, type SectionStudy, type StudyPart } from '../lib/study'
 import { saveItem } from '../lib/storage'
-import { setUsageContext } from '../lib/usage'
+import { setUsageContext, usageLog } from '../lib/usage'
 import {
   deleteLecture,
   lectureId,
@@ -259,6 +259,7 @@ export function StudyView() {
         timer = setTimeout(() => reject(new Error('timeout')), budgetMs)
       })
       setUsageContext({ lectureId: current.id, sectionId: section.id })
+      const before = (await usageLog()).length
       try {
         const result = await Promise.race([studySection(section as PdfSection, current.title, {
           signal: deadline.signal,
@@ -295,8 +296,18 @@ export function StudyView() {
         const raw = err instanceof Error ? err.message : 'failed'
         const timedOut = /abort|timeout|timed out/i.test(raw)
         const reason = timedOut ? t('studyTimeout') : raw
-        failed.push(`${section.title}: ${reason}`)
-        current = await recordAttempt(current, section.id, reason)
+        // A failure that spent requests has to say so: that is the number he cares
+        // about most when something goes wrong.
+        const spent = (await usageLog()).slice(before)
+        const requests = spent.length
+        const last = spent[spent.length - 1]
+        failed.push(`${section.title}: ${reason}${requests ? ` — ${requests} ${t('studyRequests')}` : ''}`)
+        current = await recordAttempt(current, section.id, reason, {
+          requests,
+          model: last?.model,
+          provider: last?.provider,
+          costUsd: last?.costUsd ?? null,
+        })
         setLecture(current)
       } finally {
         setBusy('')

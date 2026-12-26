@@ -42,6 +42,11 @@ export interface LecturePack {
 export interface LectureAttempt {
   at: number
   reason: string
+  /** What the failed run actually spent, so a failure is never invisible. */
+  requests?: number
+  model?: string
+  provider?: string
+  costUsd?: number | null
 }
 
 export interface SavedLecture {
@@ -147,10 +152,15 @@ export async function savePack(
   return { lecture: next, kept: 'saved' }
 }
 
-export async function recordAttempt(lecture: SavedLecture, sectionId: string, reason: string): Promise<SavedLecture> {
+export async function recordAttempt(
+  lecture: SavedLecture,
+  sectionId: string,
+  reason: string,
+  spent: { requests?: number; model?: string; provider?: string; costUsd?: number | null } = {},
+): Promise<SavedLecture> {
   const attempts = {
     ...lecture.attempts,
-    [sectionId]: [...(lecture.attempts[sectionId] ?? []), { at: Date.now(), reason }],
+    [sectionId]: [...(lecture.attempts[sectionId] ?? []), { at: Date.now(), reason, ...spent }],
   }
   return writeLecture({ ...lecture, attempts })
 }
