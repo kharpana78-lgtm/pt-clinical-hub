@@ -257,6 +257,8 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
           controls.update()
         }
         let userMoved = false
+        // Diagnostics for the screen-space fit: what the probe actually measured.
+        let lastFit: Record<string, unknown> | null = null
         controls.addEventListener('start', () => {
           userMoved = true
         })
@@ -549,6 +551,22 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               aimX += (cxNdc - ndcCx) * halfWidth
               aimY += (cyNdc - ndcCy) * halfHeight
               const need = Math.max(halfXNdc / Math.max(ndcHalfW * pad, 0.05), halfYNdc / Math.max(ndcHalfH * pad, 0.05))
+              lastFit = {
+                pass,
+                probeSize,
+                aspect: Number(aspect.toFixed(3)),
+                ndcCx: Number(ndcCx.toFixed(3)),
+                ndcCy: Number(ndcCy.toFixed(3)),
+                ndcHalfW: Number(ndcHalfW.toFixed(3)),
+                ndcHalfH: Number(ndcHalfH.toFixed(3)),
+                cxNdc: Number(cxNdc.toFixed(3)),
+                cyNdc: Number(cyNdc.toFixed(3)),
+                halfXNdc: Number(halfXNdc.toFixed(3)),
+                halfYNdc: Number(halfYNdc.toFixed(3)),
+                need: Number(need.toFixed(3)),
+                distance: Number(distance.toFixed(3)),
+                box: { x: Number(seen.minX), y: Number(seen.minY), mx: Number(seen.maxX), my: Number(seen.maxY) },
+              }
               if (need > 1.02 || need < 0.85) distance *= need
               camera.position.set(aimX, aimY, centre.z + distance)
               camera.lookAt(aimX, aimY, centre.z)
@@ -708,7 +726,14 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               const mesh = child as import('three').Mesh
               if (mesh.isMesh && samples.length < 5) samples.push(`${mesh.name}|${mesh.parent?.name ?? ''}|${mesh.parent?.parent?.name ?? ''}`)
             })
-            return { groups: groupsInfo, visibleMeshes: visible, known: meshesById.size, samples, camera: camera.position.toArray().map((v) => Number(v.toFixed(2))) }
+            return {
+              groups: groupsInfo,
+              visibleMeshes: visible,
+              known: meshesById.size,
+              samples,
+              camera: camera.position.toArray().map((v) => Number(v.toFixed(2))),
+              fit: lastFit,
+            }
           },
           clearIsolation: () => {
             applyVisibility(visibleRef.current, null, sideRef.current)
