@@ -34,9 +34,42 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
     window.location.reload()
   })
 
+  /*
+   * A worker that cached the worker script itself can hold a device on an old
+   * build forever: the browser asks for sw.js, the old worker answers from its
+   * cache, and the new worker never installs. The page therefore checks the
+   * deployed document against the bundle it is actually running, and if they
+   * differ it drops the worker and its caches once per session. This is the only
+   * path that can free a device the normal update handshake cannot reach.
+   */
+  const PROBE_KEY = 'hub-build-probe'
+  const running = Array.from(document.querySelectorAll('script[src]'))
+    .map((el) => (el as HTMLScriptElement).src)
+    .find((src) => /assets\/index-[^/]+\.js/.test(src))
+
+  const probe = async () => {
+    try {
+      const response = await fetch(`./index.html?probe=${Date.now()}`, { cache: 'no-store' })
+      if (!response.ok) return
+      const html = await response.text()
+      const deployed = /assets\/index-[^/]+\.js/.exec(html)?.[0]
+      if (!deployed || !running || deployed === running.split('/assets/')[1]?.replace(/^/, 'assets/')) return
+      if (sessionStorage.getItem(PROBE_KEY) === deployed) return
+      sessionStorage.setItem(PROBE_KEY, deployed)
+      const registrations = await navigator.serviceWorker.getRegistrations()
+      await Promise.all(registrations.map((registration) => registration.unregister()))
+      const keys = await caches.keys()
+      await Promise.all(keys.map((key) => caches.delete(key)))
+      window.location.reload()
+    } catch {
+      /* offline, or the probe was blocked: the normal update path still runs */
+    }
+  }
+
   window.addEventListener('load', () => {
+    void probe()
     navigator.serviceWorker
-      .register(`./sw.js?v=${__BUILD_ID__}`, { scope: './' })
+      .register(`./sw.js?v=${__BUILD_ID__}`, { scope: './', updateViaCache: 'none' })
       .then((registration) => {
         if (registration.waiting) registration.waiting.postMessage({ type: 'SKIP_WAITING' })
         void registration.update().catch(() => undefined)
