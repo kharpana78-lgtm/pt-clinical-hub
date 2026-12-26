@@ -171,7 +171,11 @@ export async function recordAttempt(
  * preferred whenever there is one, and the stored title only when it reads like a
  * name rather than a sentence.
  */
-const NOT_A_NAME = /will be able to|by the end of|^page \d+$|[:.]$|^[\d\s.,·-]+$/i
+// A learning objective is not a name, and neither is the roman-numbered list they
+// come in: his psychiatry deck names its objectives "I. List ...", "II. Identify
+// ...", and the first two attempts at a fallback name picked exactly those.
+const NOT_A_NAME =
+  /will be able to|by the end of|^page \d+$|[:.]$|^[\d\s.,·-]+$|^[IVX]{1,4}\.\s|^(list|identify|describe|discuss|explain|define|enumerate|outline|recognise|recognize|understand)\b/i
 
 export function displayTitle(lecture: SavedLecture, options: { ignoreStored?: boolean } = {}): string {
   const fromFile = (lecture.fileName ?? '').replace(/\.pdf$/i, '').trim()
