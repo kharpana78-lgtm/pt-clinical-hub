@@ -504,11 +504,8 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             const freeHeight = Math.max(freeBottom - freeTop, 60)
             const ndcCx = ((freeLeft + freeWidth / 2) / hostRect.width) * 2 - 1
             const ndcCy = 1 - ((freeTop + freeHeight / 2) / hostRect.height) * 2
-            // The panel is a width cost, not a height cost. Scaling against the
-            // free box made the muscle shrink by half the moment the panel
-            // opened; it keeps its full size and only shifts into the free width.
-            const ndcHalfW = 1
-            const ndcHalfH = 1
+            const ndcHalfW = freeWidth / hostRect.width
+            const ndcHalfH = freeHeight / hostRect.height
             const corners: import('three').Vector3[] = []
             for (const x of [bounds.min.x, bounds.max.x]) {
               for (const y of [bounds.min.y, bounds.max.y]) {
@@ -558,8 +555,13 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               let maxX = -1
               let minY = probeSize
               let maxY = -1
+              // Only the pixels the panel does not cover count. A paired muscle
+              // draws both halves, and framing the half hidden behind the panel
+              // is what made the visible one shrink to half the stage height.
+              const minProbeX = Math.max(0, Math.floor((freeLeft / hostRect.width) * probeSize))
+              const maxProbeX = Math.min(probeSize - 1, Math.ceil((freeRight / hostRect.width) * probeSize) - 1)
               for (let y = 0; y < probeSize; y += 1) {
-                for (let x = 0; x < probeSize; x += 1) {
+                for (let x = minProbeX; x <= maxProbeX; x += 1) {
                   const i = (y * probeSize + x) * 4
                   if (pixels[i] + pixels[i + 1] + pixels[i + 2] > 36) {
                     if (x < minX) minX = x
