@@ -407,7 +407,13 @@ export function SearchView({ route, onNavigate }: Props) {
             structureHits.map((row) => ({
               id: row.id,
               title: lang === 'ar' && row.ar ? row.ar : row.en || row.la,
-              meta: lang === 'ar' ? [row.en, row.la].filter(Boolean).join(' · ') : row.la || row.en || '',
+              // Latin and English are the same string for many records, and the
+              // row used to print it twice.
+              meta: (() => {
+                const title = lang === 'ar' && row.ar ? row.ar : row.en || row.la
+                const line = lang === 'ar' ? [row.en, row.la].filter(Boolean).join(' · ') : row.la || row.en || ''
+                return line === title ? '' : line
+              })(),
               body: '',
               action: t('threeDIsolate'),
               onOpen: () => {
