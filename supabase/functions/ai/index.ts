@@ -271,6 +271,19 @@ Deno.serve(async (req: Request) => {
       if (!joined.trim() && choice?.finish_reason === 'length') {
         return { ok: false as const, error: `${provider.name} ran out of budget while reasoning`, detail: '' }
       }
+      // A cut answer is not an answer. A reasoning model can spend the ceiling on
+      // thinking and still emit the first half of a JSON object; that half parses
+      // as nothing useful, and by the time the client notices the section is lost.
+      // Measured: inkling-2-mini answered 3,000 completion tokens of which 2,870
+      // were reasoning, and the object stopped mid-field.
+      const spent = parsed.usage as
+        | { completion_tokens?: number; completion_tokens_details?: { reasoning_tokens?: number } }
+        | undefined
+      const completion = Number(spent?.completion_tokens ?? 0)
+      const reasoning = Number(spent?.completion_tokens_details?.reasoning_tokens ?? 0)
+      if (choice?.finish_reason === 'length' && reasoning >= Math.max(600, completion * 0.5)) {
+        return { ok: false as const, error: `${provider.name} ran out of budget while reasoning`, detail: '' }
+      }
       const text = joined.trim() ? joined : (choice?.message?.reasoning_content ?? '')
       return { ok: true as const, text, model: parsed.model ?? provider.model, usage: parsed.usage ?? {}, finish: choice?.finish_reason }
     } catch {
@@ -356,6 +369,10 @@ Deno.serve(async (req: Request) => {
           provider: provider.name,
           usage: result.usage,
           fellBack: provider !== providers[0],
+          // The client has to know when the ceiling, not the model, ended the
+          // answer: a finished-looking but cut response is the one failure it
+          // cannot see for itself.
+          finish: result.finish,
           attempts,
         })
       }

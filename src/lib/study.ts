@@ -527,7 +527,9 @@ export async function studySection(
         attempt += 1
         cost.requests += 1
         const message = error instanceof Error ? error.message : 'failed'
-        const truncated = /JSON|no text back|empty/i.test(message)
+        // "ran out of budget while reasoning" belongs here: the rung was wrong for
+        // this ask, so the next one is asked the same thing, not a bigger thing.
+        const truncated = /JSON|no text back|empty|cut off|budget while reasoning/i.test(message)
         // Retrying the expensive failures is the one thing not to do: a 429 or a
         // rejected key spends quota and will answer the same way the second time.
         const permanent = /429|401|403|quota|rate.?limit|unauthori[sz]ed|invalid api key|too many requests/i.test(message)
@@ -536,7 +538,9 @@ export async function studySection(
           throw new Error(`${message}${label}`)
         }
         if (truncated) {
-          budget = Math.min(budget * 2, 6000)
+          // Asking for more room is what turned a cut answer into a 546 from the
+          // function itself, so the retry asks for the same room and less prose.
+          budget = /budget while reasoning/i.test(message) ? budget : Math.min(Math.round(budget * 1.5), 4500)
           prompt = `${messages[1].content}\n\nReturn only the JSON object. No commentary, no reasoning, keep every field short.`
         }
         options.onProgress?.({ part: done.count + 1, parts: tasks.length, retrying: true })

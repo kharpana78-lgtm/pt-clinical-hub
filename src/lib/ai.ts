@@ -111,6 +111,7 @@ async function proxyChat(
         model?: string
         provider?: string
         usage?: { prompt_tokens?: number; completion_tokens?: number; cost?: number | null }
+        finish?: string
         error?: string
         detail?: string
       }
@@ -133,6 +134,19 @@ async function proxyChat(
   if (!body.text?.trim()) {
     void recordUsage({ ok: false, ms, model: body.model, provider: body.provider })
     throw new Error('The model returned an empty answer')
+  }
+  // A response that stopped at the ceiling is reported as a failure, because the
+  // caller would otherwise parse the first half of an answer and call it done.
+  if (body.finish === 'length') {
+    void recordUsage({
+      ok: false,
+      ms,
+      model: body.model,
+      provider: body.provider,
+      promptTokens: body.usage?.prompt_tokens,
+      completionTokens: body.usage?.completion_tokens,
+    })
+    throw new Error('The answer was cut off before it finished')
   }
   const usage: AiUsage = {
     model: body.model ?? 'unknown',
