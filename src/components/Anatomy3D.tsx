@@ -52,13 +52,13 @@ interface Props {
 // Distance multipliers for structures whose drawn geometry is far smaller than
 // the box the fit measures. Tuned by eye at 1024 with the detail card open.
 const FRAME_HINT: Record<string, number> = {
-  '2042': 0.07, // superior rectus
-  '2043': 0.07, // inferior rectus
-  '2044': 0.07, // medial rectus
-  '2045': 0.07, // lateral rectus
-  '2048': 0.07, // superior oblique
-  '2051': 0.07, // inferior oblique
-  '2052': 0.07, // levator palpebrae superioris
+  '2042': 0.09, // superior rectus
+  '2043': 0.09, // inferior rectus
+  '2044': 0.09, // medial rectus
+  '2045': 0.09, // lateral rectus
+  '2048': 0.09, // superior oblique
+  '2051': 0.09, // inferior oblique
+  '2052': 0.09, // levator palpebrae superioris
 }
 let pendingIsolateId: string | null = null
 // The search page finds a structure and offers to isolate it; the stage picks
