@@ -40,7 +40,11 @@ const NOT_A_HEADING =
 
 function looksLikeHeading(line: string): boolean {
   if (line.startsWith('# ')) return true
-  const trimmed = line.trim()
+  // A PDF's text layer is full of double spaces and non-breaking spaces, so every
+  // test here runs on a line with its whitespace collapsed. Without that, the rule
+  // that rejects a learning objective failed to match "By the end of the  lecture"
+  // and the objective became the section's name.
+  const trimmed = line.replace(/\s+/g, ' ').trim()
   if (!trimmed || trimmed.length > HEADING_MAX_CHARS) return false
   if (NOT_A_HEADING.test(trimmed)) return false
   if (/[.:;]$/.test(trimmed)) return false
