@@ -208,7 +208,10 @@ export async function migrateLegacyLectures(): Promise<number> {
   let moved = 0
   for (const old of legacy) {
     const text = old.sections?.map((section) => section.text ?? '').join('\n') ?? ''
-    const id = await lectureId(new TextEncoder().encode(`${old.id}|${old.title}|${text.slice(0, 4000)}`).buffer as ArrayBuffer)
+    // Keyed by the lecture's own text, not by the old per-session id: the first
+    // version created a new entry every time the same deck was uploaded again,
+    // and those duplicates collapse into one lecture here.
+    const id = await lectureId(new TextEncoder().encode(`${old.title}\n${text}`).buffer as ArrayBuffer)
     const existing = await readLecture(id)
     if (existing) continue
     const packs: Record<string, LecturePack> = {}
