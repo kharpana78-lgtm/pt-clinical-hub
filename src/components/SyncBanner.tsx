@@ -66,7 +66,7 @@ export function SyncBanner() {
               {busy ? t('syncing') : t('syncNow')}
             </SecondaryButton>
           ) : null}
-          <button type="button" onClick={() => setOpen((v) => !v)} className="text-[11px] font-semibold text-accent">
+          <button type="button" onClick={() => setOpen((v) => !v)} className="min-h-[44px] px-2 text-[11px] font-semibold text-accent">
             {status.hasCode ? t('syncCodeTitle') : t('syncSetup')}
           </button>
         </div>

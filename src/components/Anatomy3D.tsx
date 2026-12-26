@@ -922,7 +922,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
         {t('threeDAttribution')}{' '}
         <span dir="ltr" className="inline-block">
           Z-Anatomy · BodyParts3D ·{' '}
-          <a className="underline" href={ANATOMY_ATTRIBUTION.licenceUrl} target="_blank" rel="noreferrer">
+          <a className="inline-flex min-h-[44px] items-center underline" href={ANATOMY_ATTRIBUTION.licenceUrl} target="_blank" rel="noreferrer">
             {ANATOMY_ATTRIBUTION.licence}
           </a>
         </span>
