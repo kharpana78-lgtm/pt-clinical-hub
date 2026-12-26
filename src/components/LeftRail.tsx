@@ -107,7 +107,7 @@ export function LeftRail({ route, onNavigate }: Props) {
                 type="button"
                 onClick={() => onNavigate({ view: 'region', region: region.id, tab: 'anatomy' })}
                 className={cx(
-                  'flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-start text-[13px] font-medium transition-colors',
+                  'min-h-[44px] flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-start text-[13px] font-medium transition-colors',
                   active ? 'bg-accentsoft text-accent' : 'text-inksoft hover:bg-bg hover:text-ink',
                 )}
               >

@@ -219,7 +219,7 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
               key={chip}
               type="button"
               onClick={() => onNavigate({ view: 'search', chip, q: query.trim() })}
-              className="shrink-0 rounded-full border border-line bg-bg px-3 py-1.5 text-[12.5px] font-medium text-inksoft transition-colors hover:border-accent hover:text-accent"
+              className="min-h-[44px] shrink-0 rounded-full border border-line bg-bg px-3 text-[12.5px] font-medium text-inksoft transition-colors hover:border-accent hover:text-accent"
             >
               {t(chipKeys[chip])}
             </button>
