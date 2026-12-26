@@ -69,7 +69,7 @@ function looksLikeHeading(line: string): boolean {
  * pages and 41,000 characters in one case - which is a quarter of an hour of
  * generation from a single press.
  */
-const MAX_SECTION_CHARS = 8000
+export const MAX_SECTION_CHARS = 8000
 
 /**
  * Lines that repeat across pages are slide furniture: page numbers, the course
@@ -202,13 +202,11 @@ export function resplitStoredSections(sections: PdfSection[]): PdfSection[] {
       buffer += `${line}\n`
     }
     flush()
-    pieces.forEach((piece, index) => {
-      out.push({
-        id: '',
-        title: `${section.title.slice(0, 56)} · ${index + 1}`,
-        text: piece,
-        pages: section.pages,
-      })
+    pieces.forEach((piece) => {
+      // No inherited name: a piece of a long section is about whatever its own
+      // text says, and a name taken from the parent puts the wrong title on nine
+      // sections out of ten. The display function names it from the piece itself.
+      out.push({ id: '', title: '', text: piece, pages: section.pages })
     })
   }
   return out.map((section, index) => ({ ...section, id: `s${index + 1}` }))

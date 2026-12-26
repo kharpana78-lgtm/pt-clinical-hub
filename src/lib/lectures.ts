@@ -16,7 +16,7 @@
  * attempt beside the good pack, not on top of it.
  */
 import { deleteKV, getKV, setKV } from './storage'
-import { resplitStoredSections, type PdfSection } from './pdf'
+import { MAX_SECTION_CHARS, resplitStoredSections, type PdfSection } from './pdf'
 import type { SectionStudy, StudyPart } from './study'
 
 const PREFIX = 'lecture:'
@@ -334,9 +334,20 @@ export async function repairStoredLectures(): Promise<number> {
       }
       continue
     }
-    const sections = resplitStoredSections(namedSections)
+    // A section that was split no longer exists, so a pack written for it is a
+    // pack about a different text. Keeping it would put an old answer under a new
+    // heading, so it is dropped and the piece is generated again on request.
+    const splitIds = new Set(
+      namedSections.filter((section) => (section.text ?? '').length > MAX_SECTION_CHARS).map((section) => section.id),
+    )
+    const sections = resplitStoredSections(namedSections).map((section, index) => ({
+      ...section,
+      title: sectionTitle(section, index),
+    }))
     const ids = new Set(sections.map((section) => section.id))
-    const packs = Object.fromEntries(Object.entries(lecture.packs ?? {}).filter(([id]) => ids.has(id)))
+    const packs = Object.fromEntries(
+      Object.entries(lecture.packs ?? {}).filter(([id]) => ids.has(id) && !splitIds.has(id)),
+    )
     await writeLecture({
       ...lecture,
       title: better || lecture.title,
