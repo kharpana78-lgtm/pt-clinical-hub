@@ -2034,5 +2034,58 @@
     ],
     "nerve": "Intercostal nerves",
     "source": "Wikipedia, Transversus thoracis muscle, revision 1380881213 (18 Oct 2026), CC BY-SA 4.0, https://en.wikipedia.org/wiki/Transversus_thoracis_muscle"
+  },
+  "Rectus posterior major capitis": {
+    "origin": [
+      "Spinous process of the axis, by a pointed tendon"
+    ],
+    "insertion": [
+      "Lateral part of the inferior nuchal line of the occipital bone and the surface of the bone immediately below it"
+    ],
+    "action": [
+      "Draws the head backward",
+      "Rotates the skull, with the atlas, around the odontoid process, turning the face to the same side"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Rectus posterior minor capitis": {
+    "origin": [
+      "Tubercle on the posterior arch of the atlas, by a narrow pointed tendon"
+    ],
+    "insertion": [
+      "Medial part of the inferior nuchal line of the occipital bone and the surface immediately below it"
+    ],
+    "action": [
+      "Draws the head backward"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Obliquus superior capitis": {
+    "origin": [
+      "Upper surface of the transverse process of the atlas"
+    ],
+    "insertion": [
+      "Occipital bone, between the superior and inferior nuchal lines, lateral to the semispinalis capitis"
+    ],
+    "action": [
+      "Draws the head backward and to its own side"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
+  },
+  "Obliquus inferior capitis": {
+    "origin": [
+      "Apex of the spinous process of the axis"
+    ],
+    "insertion": [
+      "Lower and back part of the transverse process of the atlas"
+    ],
+    "action": [
+      "Rotates the atlas, and with it the skull, around the odontoid process, turning the face to the same side"
+    ],
+    "nerve": "Posterior primary division of the spinal nerves",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Deep Muscles of the Back"
   }
 }
