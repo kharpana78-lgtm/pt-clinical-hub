@@ -507,6 +507,55 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               if (worst <= pad) break
               distance *= worst / pad
             }
+            // Screen-space correction. A box built from geometry vertices is the
+            // bind pose, not the drawn pose, so the fit is checked against the
+            // pixels that actually render: measure the drawn silhouette on a small
+            // offscreen target and scale/shift the camera until it sits centred in
+            // the free area with the margin. Three passes converge.
+            const probeSize = 160
+            const probeTarget = new THREE.WebGLRenderTarget(probeSize, probeSize)
+            const pixels = new Uint8Array(probeSize * probeSize * 4)
+            const measure = () => {
+              renderer.setRenderTarget(probeTarget)
+              renderer.render(scene, camera)
+              renderer.readRenderTargetPixels(probeTarget, 0, 0, probeSize, probeSize, pixels)
+              renderer.setRenderTarget(null)
+              let minX = probeSize
+              let maxX = -1
+              let minY = probeSize
+              let maxY = -1
+              for (let y = 0; y < probeSize; y += 1) {
+                for (let x = 0; x < probeSize; x += 1) {
+                  const i = (y * probeSize + x) * 4
+                  if (pixels[i] + pixels[i + 1] + pixels[i + 2] > 36) {
+                    if (x < minX) minX = x
+                    if (x > maxX) maxX = x
+                    if (y < minY) minY = y
+                    if (y > maxY) maxY = y
+                  }
+                }
+              }
+              return maxX < 0 ? null : { minX, maxX, minY, maxY }
+            }
+            for (let pass = 0; pass < 3; pass += 1) {
+              const seen = measure()
+              if (!seen) break
+              const cxNdc = ((seen.minX + seen.maxX) / 2 / probeSize) * 2 - 1
+              const cyNdc = ((seen.minY + seen.maxY) / 2 / probeSize) * 2 - 1
+              const halfXNdc = Math.max(((seen.maxX - seen.minX) / 2 / probeSize) * 2, 0.02)
+              const halfYNdc = Math.max(((seen.maxY - seen.minY) / 2 / probeSize) * 2, 0.02)
+              const halfHeight = Math.tan(vertical) * distance
+              const halfWidth = halfHeight * aspect
+              aimX += (cxNdc - ndcCx) * halfWidth
+              aimY += (cyNdc - ndcCy) * halfHeight
+              const need = Math.max(halfXNdc / Math.max(ndcHalfW * pad, 0.05), halfYNdc / Math.max(ndcHalfH * pad, 0.05))
+              if (need > 1.02 || need < 0.85) distance *= need
+              camera.position.set(aimX, aimY, centre.z + distance)
+              camera.lookAt(aimX, aimY, centre.z)
+              camera.updateMatrixWorld(true)
+              camera.updateProjectionMatrix()
+            }
+            probeTarget.dispose()
             const target = new THREE.Vector3(aimX, aimY, centre.z + distance)
             const lookAt = new THREE.Vector3(aimX, aimY, centre.z)
             camera.near = Math.max(0.002, radius / 200)
