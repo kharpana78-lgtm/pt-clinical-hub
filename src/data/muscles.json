@@ -1951,5 +1951,48 @@
     ],
     "nerve": "Lower subscapular nerve (C5, C6)",
     "source": "Gray's Anatomy, 20th ed. (1918), The Muscles and Fasciæ of the Forearm"
+  },
+  "Quadratus plantae": {
+    "origin": [
+      "Medial concave surface of the calcaneus, below the groove for the tendon of the flexor hallucis longus (medial head)",
+      "Lateral border of the inferior surface of the calcaneus and the long plantar ligament (lateral head)"
+    ],
+    "insertion": [
+      "Lateral margin and the upper and under surfaces of the tendon of the flexor digitorum longus"
+    ],
+    "action": [
+      "Assists the flexor digitorum longus and converts the oblique pull of its tendons into a direct backward pull upon the toes"
+    ],
+    "nerve": "Lateral plantar nerve",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Muscles and Fasciæ of the Foot"
+  },
+  "Lumbricals of foot": {
+    "origin": [
+      "Tendons of the flexor digitorum longus, each springing from two tendons except the first"
+    ],
+    "insertion": [
+      "Expansions of the tendons of the extensor digitorum longus on the dorsal surfaces of the first phalanges"
+    ],
+    "action": [
+      "Assist in flexing the proximal phalanges",
+      "Aid the extensor digitorum longus in straightening the middle and terminal phalanges"
+    ],
+    "nerve": "First lumbrical: medial plantar nerve; the other three: lateral plantar nerve",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Muscles and Fasciæ of the Foot"
+  },
+  "Flexor digiti minimi brevis of foot": {
+    "origin": [
+      "Base of the fifth metatarsal bone",
+      "Sheath of the fibularis longus"
+    ],
+    "insertion": [
+      "Lateral side of the base of the first phalanx of the fifth toe"
+    ],
+    "action": [
+      "Flexes the little toe",
+      "Draws its metatarsal bone downward and medialward"
+    ],
+    "nerve": "Lateral plantar nerve",
+    "source": "Gray's Anatomy, 20th ed. (1918), The Muscles and Fasciæ of the Foot"
   }
 }

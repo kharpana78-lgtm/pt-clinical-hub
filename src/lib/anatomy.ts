@@ -84,6 +84,8 @@ const MUSCLE_ALIASES: Record<string, string> = {
   'levator palpebrae superioris': 'levator palpabrae superioris',
   'internal intercostal': 'internal intercostals',
   'palmar interossei': 'palmar interossei of hand',
+  'lumbrical of foot': 'lumbricals of foot',
+  'flexor digiti minimi of foot': 'flexor digiti minimi brevis of foot',
 }
 
 let muscleTable: Record<string, MuscleDetail> | null = null
