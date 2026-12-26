@@ -555,7 +555,12 @@ export async function studySection(
   // endpoint rate-limits per model, so a burst of ten is what would draw a 429
   // rather than the ten calls themselves. Three shortens a ten-part section from
   // five waves to four, and from eight waves to three when the chunks double it.
-  const MAX_PARALLEL = 5
+  // Measured, not chosen: five requests fired at the free endpoint at once came
+  // back two answered, two 503 "content safety screening is temporarily
+  // unavailable" and one 429. Three in flight did not draw a 429 in the same
+  // test. More concurrency here buys fallbacks to the paid lane, which is the one
+  // thing he asked us never to spend without telling him.
+  const MAX_PARALLEL = 3
   let next = 0
   const workers = Array.from({ length: Math.min(MAX_PARALLEL, tasks.length) }, async () => {
     for (;;) {

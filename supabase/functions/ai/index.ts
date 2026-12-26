@@ -342,8 +342,12 @@ Deno.serve(async (req: Request) => {
       // request moves on. A quality rejection is not retried here, because asking
       // the same model again spends quota without a reason to expect a better answer.
       let result = await call(provider, budget)
+      // A 503 from the free endpoint is usually NVIDIA's own content-safety
+      // screening being briefly unavailable - measured three times out of five
+      // requests fired together - and it clears on a second ask. It used to fall
+      // straight through to the paid rung, which is a cost he never agreed to.
       const transient = (r: typeof result) =>
-        !r.ok && /429|timed out|unreachable|non-JSON/i.test(r.error)
+        !r.ok && /429|503|timed out|unreachable|non-JSON|content safety/i.test(r.error)
       if (transient(result)) result = await call(provider, budget)
       if (result.ok && looksUsable(result.text) && looksHealthy(result.text, askedInArabic)) {
         return json({
