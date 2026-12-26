@@ -745,6 +745,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               known: meshesById.size,
               samples,
               camera: camera.position.toArray().map((v) => Number(v.toFixed(2))),
+              side: sideRef.current,
               fit: lastFit,
             }
           },
@@ -839,6 +840,17 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
     })
     setQuery('')
   }
+
+  // The default side is a function of the viewport at the moment the stage
+  // opens, so it is applied once the component is mounted rather than trusted
+  // to the state initialiser alone.
+  useEffect(() => {
+    if (sessionSideValue) return
+    const preferred = portraitSide()
+    setSideFilter(preferred)
+    sideRef.current = preferred
+    api.current?.setSide(preferred)
+  }, [])
 
   const showAll = () => {
     setIsolated(null)
