@@ -1736,45 +1736,6 @@
     "nerve": "",
     "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.3 Axial Muscles of the Head, Neck, and Back"
   },
-  "External obliques": {
-    "origin": [
-      "Ribs 5–12; ilium"
-    ],
-    "insertion": [
-      "Ribs 7–10; linea alba; ilium"
-    ],
-    "action": [
-      "Twisting at waist; also bending to the side"
-    ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.4 Axial Muscles of the Abdominal Wall and Thorax"
-  },
-  "internal obliques": {
-    "origin": [
-      "Ribs 5–12; ilium"
-    ],
-    "insertion": [
-      "Ribs 7–10; linea alba; ilium"
-    ],
-    "action": [
-      "Twisting at waist; also bending to the side"
-    ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.4 Axial Muscles of the Abdominal Wall and Thorax"
-  },
-  "External intercostals": {
-    "origin": [
-      "Rib superior to each intercostal muscle"
-    ],
-    "insertion": [
-      "Rib inferior to each intercostal muscle"
-    ],
-    "action": [
-      "Inhalation;exhalation"
-    ],
-    "nerve": "",
-    "source": "OpenStax, Anatomy and Physiology 2e (CC BY 4.0), §11.4 Axial Muscles of the Abdominal Wall and Thorax"
-  },
   "Internal intercostals": {
     "origin": [
       "Rib inferior to each intercostal muscle"

@@ -215,12 +215,23 @@ export function SearchView({ route, onNavigate }: Props) {
     const rows = structuresData as Array<{ id: string; en: string; ar: string; la: string; layer: string; region: string }>
     const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
     if (!terms.length) return []
-    return rows
-      .filter((row) => {
-        const target = `${row.en} ${row.ar} ${row.la}`.toLowerCase()
-        return terms.every((term) => target.includes(term))
-      })
-      .slice(0, 12)
+    // The atlas indexes a sided structure as separate records, so one muscle
+    // arrived as three identical rows. One row per structure, named with the
+    // Latin term when the English one is missing.
+    const seen = new Set<string>()
+    const hits: typeof rows = []
+    for (const row of rows) {
+      const name = (row.en || row.la || '').trim()
+      if (!name) continue
+      const target = `${row.en} ${row.ar} ${row.la}`.toLowerCase()
+      if (!terms.every((term) => target.includes(term))) continue
+      const key = name.toLowerCase()
+      if (seen.has(key)) continue
+      seen.add(key)
+      hits.push(row)
+      if (hits.length >= 12) break
+    }
+    return hits
   }, [query])
 
   const saveTo = async (folderId: string, result: SearchResult) => {
@@ -395,8 +406,8 @@ export function SearchView({ route, onNavigate }: Props) {
             <CubeIcon className="h-4 w-4" />,
             structureHits.map((row) => ({
               id: row.id,
-              title: lang === 'ar' && row.ar ? row.ar : row.en,
-              meta: lang === 'ar' ? `${row.en}${row.la ? ` · ${row.la}` : ''}` : row.la || row.en,
+              title: lang === 'ar' && row.ar ? row.ar : row.en || row.la,
+              meta: lang === 'ar' ? [row.en, row.la].filter(Boolean).join(' · ') : row.la || row.en || '',
               body: '',
               action: t('threeDIsolate'),
               onOpen: () => {
