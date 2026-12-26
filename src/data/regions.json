@@ -1932,15 +1932,7 @@
             "en": "The corticospinal tract starts in the motor cortex, crosses in the medulla and ends on the anterior horn cell. Damage above the crossing gives an upper motor neurone picture: increased tone, brisk reflexes, extensor plantar, no early muscle wasting. Damage at or below the anterior horn cell gives a lower motor neurone picture: flaccid tone, reduced reflexes, wasting, fasciculation. Mixed pictures mean more than one site is involved.",
             "ar": "يبدأ المسار القشري الشوكي في القشرة الحركية، ويعبر في النخاع المستطيل، وينتهي على الخلية القرن أمامية. الإصابة فوق مستوى العبور تُنتج صورة العصبون الحركي العلوي: زيادة في التوتر العضلي، ومنعكسات مبالغ فيها، واستجابة أخمصية باسطة (Babinski إيجابي)، دون ضمور مبكر. أما الإصابة عند القرن الأمامي أو دونه فتُنتج صورة العصبون الحركي السفلي: توتر مرتخٍ، ومنعكسات ضعيفة، وضمور عضلي، وارتجاف ليفي. اجتماع الصورتين يعني وجود أكثر من موقع إصابة."
           },
-          "sources": [
-            {
-              "title": "Shockwave therapy or acupoint stimulation combined with physiotherapy for spasticity",
-              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13477229/",
-              "licence": "CC BY",
-              "journal": "Journal of Orthopaedic Surgery and Research",
-              "year": "2025"
-            }
-          ]
+          "sources": []
         },
         {
           "heading": {
@@ -1951,22 +1943,7 @@
             "en": "C3-C5 drive the diaphragm, so a lesion above C4 threatens breathing. C5 is deltoid and biceps, C6 wrist extension, C7 triceps and finger extension, C8-T1 the small hand muscles. Thoracic levels spare the arms and cost the trunk. L2-L3 hip flexion, L4 knee extension, L5 ankle dorsiflexion, S1 plantarflexion, S2-S4 bladder, bowel and sexual function. Knowing the level predicts the function that must be trained, not only the weakness to measure.",
             "ar": "تُغذّي المستويات من C3 إلى C5 الحجاب الحاجز، لذا تهدد أي إصابة فوق C4 التنفس. المستوى C5 للدالية والعضلة ذات الرأسين، وC6 لبسط الرسغ، وC7 للعضلة ثلاثية الرؤوس وبسط الأصابع، وC8-T1 لعضلات اليد الدقيقة. المستويات الصدرية تُبقي الذراعين سليمتين وتُفقد الجذع. المستوى L2-L3 لثني الورك، وL4 لبسط الركبة، وL5 لبسط ظهر القدم، وS1 لثني أخمص القدم، وS2-S4 للمثانة والأمعاء والوظيفة الجنسية. تحديد المستوى يحدد الوظيفة التي يجب تدريبها، لا الضعف الذي يُقاس فقط."
           },
-          "sources": [
-            {
-              "title": "Clinicians' perspectives on wheelchair mobility metrics in spinal cord injury",
-              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13869196/",
-              "licence": "CC BY",
-              "journal": "Spinal Cord",
-              "year": "2025"
-            },
-            {
-              "title": "Spinal cord injury - fact sheet",
-              "url": "https://www.who.int/news-room/fact-sheets/detail/spinal-cord-injury",
-              "licence": "WHO fact sheet, cited not reproduced",
-              "journal": "World Health Organization",
-              "year": "2024"
-            }
-          ]
+          "sources": []
         },
         {
           "heading": {
@@ -1977,15 +1954,7 @@
             "en": "Common peroneal nerve: foot drop, loss of dorsiflexion and eversion, sensory loss over the dorsum of the foot. Median nerve: thenar wasting, loss of thumb abduction, numbness in the first three and a half fingers. Ulnar nerve: claw hand, weak grip and little-finger abduction, numbness of the little finger. Radial nerve: wrist drop with preserved finger flexion. The pattern of weakness and sensory loss localises the nerve before any test does.",
             "ar": "العصب الشظوي المشترك: قدم ساقطة، وفقدان بسط ظهر القدم وقلبها، وفقدان الإحساس على ظهر القدم. العصب المتوسط: ضمور راندة الإبهام (Thenar)، وفقدان إبعاد الإبهام، وتنميل في الأصابع الثلاثة الأولى ونصف الرابع. العصب الزندي: يد مخلبية، وضعف القبضة وإبعاد الخنصر، وتنميل الخنصر. العصب الكعبري: رسغ ساقط مع سلامة ثني الأصابع. نمط الضعف وتوزّع فقدان الإحساس يحددان العصب قبل أي اختبار."
           },
-          "sources": [
-            {
-              "title": "Rehabilitation of spinal accessory nerve injury and shoulder dysfunction",
-              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13692526/",
-              "licence": "CC BY",
-              "journal": "Journal of Rehabilitation Medicine",
-              "year": "2025"
-            }
-          ]
+          "sources": []
         }
       ],
       "physio": [
@@ -1998,15 +1967,7 @@
             "en": "Work through the same order every time: cranial nerves, tone, power (MRC 0-5 in each movement), reflexes, sensation (light touch, pinprick, vibration, proprioception), coordination (finger-nose, heel-shin) and gait. Compare sides at every step. Tone is felt as resistance to passive movement at a steady speed, not as a quick shake. Power is scored per movement, and the score matters less than the pattern it draws.",
             "ar": "اتبع الترتيب نفسه في كل مرة: الأعصاب القحفية، ثم التوتر، ثم القوة (مقياس MRC من 0 إلى 5 لكل حركة)، ثم المنعكسات، ثم الإحساس (لمس خفيف، ووخز، واهتزاز، وحس عميق)، ثم التناسق (إصبع-أنف، وكعب-قصبة)، ثم المشي. قارن الناحيتين في كل خطوة. يُقدَّر التوتر كمقاومة للحركة السلبية بسرعة ثابتة، لا كرجّة سريعة. تُسجَّل القوة لكل حركة، وقيمة الدرجة أقل أهمية من النمط الذي ترسمه."
           },
-          "sources": [
-            {
-              "title": "Reliability of comprehensive neurological examination in telemedicine",
-              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13836071/",
-              "licence": "CC BY",
-              "journal": "Frontiers in Neurology",
-              "year": "2025"
-            }
-          ]
+          "sources": []
         },
         {
           "heading": {
@@ -2017,15 +1978,7 @@
             "en": "Babinski (extensor plantar in an adult) and sustained clonus confirm an upper motor neurone lesion. Hoffman's sign does the same in the arm. Romberg tests proprioception with eyes closed and is positive only if balance is worse with eyes closed than open. The 10-metre walk and the timed up-and-go turn those findings into a number you can compare next week.",
             "ar": "تؤكد علامة Babinski (استجابة أخمصية باسطة عند البالغ) والرجفان المستمر وجود إصابة في العصبون الحركي العلوي، وتؤدي علامة Hoffman الدور نفسه في الطرف العلوي. يختبر اختبار Romberg الحس العميق بالعينين مغمضتين، ويكون إيجابيًا فقط إذا ساء التوازن عن حاله والعينان مفتوحتان. ويحوّل مشي عشرة أمتار واختبار النهوض والمشي الموقوت (Timed up-and-go) هذه النتائج إلى أرقام قابلة للمقارنة في الأسبوع التالي."
           },
-          "sources": [
-            {
-              "title": "Reliability of comprehensive neurological examination in telemedicine",
-              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13836071/",
-              "licence": "CC BY",
-              "journal": "Frontiers in Neurology",
-              "year": "2025"
-            }
-          ]
+          "sources": []
         }
       ],
       "tests": [
@@ -2038,15 +1991,7 @@
             "en": "Modified Ashworth for tone, MRC sum score for power, Berg Balance Scale and the timed up-and-go for balance and fall risk, 10-metre walk for speed, 6-minute walk for endurance. In spinal cord injury the ASIA examination defines the level and whether the lesion is complete. Pick two or three, record them at the start, and repeat at the same time of day so the comparison means something.",
             "ar": "مقياس Modified Ashworth للتوتر، ومجموع MRC للقوة، ومقياس Berg للتوازن مع اختبار النهوض والمشي الموقوت لتقدير خطر السقوط، ومشي عشرة أمتار للسرعة، ومشي ست دقائق للتحمل. وفي إصابات الحبل الشوكي يحدد فحص ASIA المستوى وهل الإصابة كاملة. اختر مقياسين أو ثلاثة، وسجّلها في البداية، وأعدها في الوقت نفسه من اليوم حتى تكون المقارنة ذات معنى."
           },
-          "sources": [
-            {
-              "title": "Clinicians' perspectives on wheelchair mobility metrics in spinal cord injury",
-              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13869196/",
-              "licence": "CC BY",
-              "journal": "Spinal Cord",
-              "year": "2025"
-            }
-          ]
+          "sources": []
         },
         {
           "heading": {
@@ -2070,15 +2015,7 @@
             "en": "CT is the first scan in acute stroke because it excludes haemorrhage within minutes. MRI with diffusion-weighted imaging shows infarct within hours and is the test for suspected cord compression, demyelination and tumour. In multiple sclerosis the MRI carries the diagnosis when lesions are separated in time and space. Imaging never replaces the examination: it explains it.",
             "ar": "الأشعة المقطعية هي الفحص الأول في الجلطة الدماغية الحادة لأنها تستبعد النزيف في دقائق. ويُظهر الرنين المغناطيسي مع تصوير الانتشار (Diffusion) الاحتشاء في غضون ساعات، وهو الفحص المطلوب عند الاشتباه في انضغاط الحبل الشوكي أو إزالة الميالين أو ورم. وفي التصلب المتعدد يحمل الرنين عبء التشخيص حين تكون الآفات منفصلة في الزمن والمكان. والتصوير ليس بديلًا عن الفحص السريري، بل يفسّره."
           },
-          "sources": [
-            {
-              "title": "Survey on stroke rehabilitation in Europe (SUSTAIN-EU)",
-              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13488150/",
-              "licence": "CC BY",
-              "journal": "European Stroke Journal",
-              "year": "2025"
-            }
-          ]
+          "sources": []
         },
         {
           "heading": {
@@ -2121,15 +2058,7 @@
             "en": "Anterior circulation stroke gives contralateral face and arm weakness with dysphasia when the dominant hemisphere is involved. Lacunar infarcts give pure motor or pure sensory loss without cortical signs. Posterior circulation gives vertigo, ataxia, diplopia and crossed findings. In the acute phase the risk is aspiration, shoulder pain and pressure injury; the hemiplegic shoulder must be supported before it is moved.",
             "ar": "تُنتج جلطة الدورة الأمامية ضعفًا في الوجه والذراع في الجهة المقابلة، مع حبسة إذا كان النصف المسيطر هو المصاب. وتُنتج الاحتشاءات الجيبية (Lacunar) ضعفًا حركيًا صافيًا أو فقدان إحساس صافٍ دون علامات قشرية. أما الدورة الخلفية فتُنتج دوارًا واختلال توازن وشللًا مزدوجًا وعلامات متقاطعة. في المرحلة الحادة تكون المخاطر في الشرقة والالتهاب الرئوي وألم الكتف وتقرحات الضغط؛ ويجب سند كتف الشلل قبل تحريكه."
           },
-          "sources": [
-            {
-              "title": "Survey on stroke rehabilitation in Europe (SUSTAIN-EU)",
-              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13488150/",
-              "licence": "CC BY",
-              "journal": "European Stroke Journal",
-              "year": "2025"
-            }
-          ]
+          "sources": []
         },
         {
           "heading": {
@@ -2223,15 +2152,7 @@
             "en": "Proximal weakness with normal sensation and normal reflexes points to muscle. Duchenne presents in boys with Gower's sign, calf pseudohypertrophy and a waddling gait, and the respiratory and cardiac muscles fail before the limbs do. Exercise is submaximal and consistent: high-resistance work damages an already fragile muscle. Steroid side effects, bone density and contractures are part of the plan, not side issues.",
             "ar": "الضعف القريب مع سلامة الإحساس والمنعكسات يشير إلى العضلة. ويظهر دوشين في الأولاد بعلامة Gower، وتضخم كاذب في عضلة السمانة، ومشية متمايلة، وتفشل عضلات التنفس والقلب قبل الأطراف. والتمرين تحت الأقصى وبانتظام: فالمقاومة العالية تُضرّ عضلة هشة أصلًا. وآثار الكورتيزون وكثافة العظام والتقلصات جزء من الخطة، لا أمور جانبية."
           },
-          "sources": [
-            {
-              "title": "Risk factors for abnormal bone mineral density in Duchenne muscular dystrophy",
-              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13558212/",
-              "licence": "CC BY",
-              "journal": "BMC Musculoskeletal Disorders",
-              "year": "2025"
-            }
-          ]
+          "sources": []
         },
         {
           "heading": {
@@ -2242,15 +2163,7 @@
             "en": "Seizures are classified by where they start and whether awareness is lost. Exercise is not a trigger for most people and should not be restricted; the real risks are falls, water and driving rules. During a generalised seizure: protect the head, do not restrain and do not put anything in the mouth, time it, and call for help if it passes five minutes or repeats without recovery.",
             "ar": "تُصنَّف النوبات حسب موضع البداية وهل تأثر الوعي. والرياضة ليست محفّزًا عند معظم المرضى ولا يجوز منعها؛ فالمخاطر الحقيقية هي السقوط والمياه وقواعد القيادة. وأثناء نوبة عامة: احمِ الرأس، ولا تُقيّد المريض ولا تضع شيئًا في فمه، واحسب المدة، واطلب المساعدة إذا تجاوزت خمس دقائق أو تكررت دون استعادة الوعي."
           },
-          "sources": [
-            {
-              "title": "Temporal lobe epilepsy and its impact on quality of life",
-              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12981962/",
-              "licence": "CC BY",
-              "journal": "Epilepsy & Behavior",
-              "year": "2025"
-            }
-          ]
+          "sources": []
         },
         {
           "heading": {
@@ -2261,15 +2174,7 @@
             "en": "Ascending symmetrical weakness with reduced or absent reflexes, often after an infection, reaching its worst within four weeks. The danger is respiratory: vital capacity falls before the patient feels breathless, so it is measured, not asked about. Physiotherapy is graded and gentle in the acute phase, with attention to thromboprophylaxis, pressure areas and pain, and progresses as strength returns.",
             "ar": "ضعف صاعد متماثل مع منعكسات ضعيفة أو غائبة، غالبًا بعد عدوى، يبلغ أسوأ حالاته في غضون أربعة أسابيع. والخطر في التنفس: فالسعة الحيوية تنخفض قبل أن يشعر المريض بضيق النفس، لذا تُقاس ولا يُسأل عنها. والعلاج الطبيعي متدرج ولطيف في المرحلة الحادة، مع العناية بالوقاية من الجلطات ومناطق الضغط والألم، ويتقدم مع عودة القوة."
           },
-          "sources": [
-            {
-              "title": "Rehabilitation of a pregnant patient with Guillain-Barre syndrome: a case report",
-              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12365745/",
-              "licence": "CC BY",
-              "journal": "Journal of Medical Case Reports",
-              "year": "2025"
-            }
-          ]
+          "sources": []
         }
       ],
       "rehab": [
