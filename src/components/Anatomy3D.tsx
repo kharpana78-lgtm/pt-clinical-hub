@@ -800,7 +800,7 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
             type="button"
             onClick={() => toggleLayer(layer.id)}
             className={cx(
-              'rounded-full border px-2.5 py-1 text-[11.5px] font-medium',
+              'min-h-11 rounded-full border px-3 text-[11.5px] font-medium',
               visible[layer.id] ? 'border-accent bg-accentsoft text-accent' : 'border-line text-inksoft hover:border-accent',
             )}
           >

@@ -90,7 +90,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
         </div>
 
         <div className="order-1 relative min-h-[46vh] lg:order-2 lg:col-span-7 lg:min-h-0">
-          <div className="absolute inset-x-0 top-0 bottom-[76px] overflow-hidden">
+          <div className="absolute inset-x-0 top-16 bottom-[76px] overflow-hidden lg:top-0">
             {/* A floor glow so the figure is standing on something, not floating. */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-[radial-gradient(ellipse_at_bottom,rgba(0,0,0,0.85),rgba(0,0,0,0.35)_45%,transparent_75%)]" />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[26%] bg-[radial-gradient(ellipse_60%_40%_at_50%_100%,rgba(255,255,255,0.10),transparent_70%)]" />
@@ -109,7 +109,7 @@ export function LandingHero({ onNavigate }: { onNavigate: (route: Route) => void
               type="button"
               onClick={() => setLayer(item)}
               className={cx(
-                'relative h-9 rounded-full px-3.5 text-[13px] transition-colors',
+                'relative h-11 rounded-full px-4 text-[13px] transition-colors',
                 layer === item
                   ? 'bg-white font-medium text-[#0a0b0d]'
                   : 'border border-white/40 text-white/80 hover:border-white/70 hover:text-white',
