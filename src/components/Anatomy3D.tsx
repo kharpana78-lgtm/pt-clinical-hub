@@ -548,7 +548,10 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
                   Math.abs(p.y - ndcCy) / Math.max(ndcHalfH, 0.05),
                 )
               }
-              if (worst <= pad) break
+              // Both directions. Breaking as soon as the model was inside the frame
+              // meant the fit could only ever pull back, never move closer, so a
+              // small structure sat at whatever distance the first guess gave it.
+              if (Math.abs(worst - pad) < 0.02) break
               distance *= worst / pad
             }
             // Screen-space correction. A box built from geometry vertices is the
