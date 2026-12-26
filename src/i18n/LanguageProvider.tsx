@@ -22,7 +22,9 @@ function initialLang(): Lang {
   } catch {
     /* ignore */
   }
-  return 'en'
+  // Arabic is the product's language. A blank profile opens in Arabic whatever
+  // the browser locale says; English is the toggle, and a choice is remembered.
+  return 'ar'
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
