@@ -529,6 +529,15 @@ export function Anatomy3D({ onClose, variant = 'stage', layerOverride = null, on
               controls.target.set(0, tuned.y, 0)
               controls.minDistance = 0.12
               controls.maxDistance = 4
+              // The tuned distances assume a wide canvas. On a portrait iPad the
+              // same distance crops the joint at the sides, so pull back as the
+              // canvas narrows and leave the desktop framing untouched.
+              const pull = Math.max(1, Math.pow(1.55 / Math.max(camera.aspect, 0.2), 0.8))
+              if (pull > 1) {
+                const offset = camera.position.clone().sub(controls.target).multiplyScalar(pull)
+                camera.position.copy(controls.target).add(offset)
+                controls.maxDistance = Math.max(controls.maxDistance, pull * 4)
+              }
               controls.update()
               return 1
             }
