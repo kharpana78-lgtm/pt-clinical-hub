@@ -54,12 +54,15 @@ export function StructureDetail({ info, record, detail, isolated, tone = 'light'
   const notes = record ? clinicalNotes(record, lang) : { specific: [], region: [] }
   const related = record ? relatedContent(record) : { quizzes: [], cases: [] }
 
-  const field = (label: string, value: string | null) => (
-    <div key={label}>
-      <dt className={`text-[10.5px] font-semibold uppercase tracking-wide ${muted}`}>{label}</dt>
-      <dd className={value ? soft : muted}>{value ?? '—'}</dd>
-    </div>
-  )
+  // A field the source does not give is left out, not printed as a dash: a dash
+  // in a clinical panel reads as "we looked and found nothing", which is a claim.
+  const field = (label: string, value: string | null) =>
+    value && value.trim() ? (
+      <div key={label}>
+        <dt className={`text-[10.5px] font-semibold uppercase tracking-wide ${muted}`}>{label}</dt>
+        <dd className={soft}>{value}</dd>
+      </div>
+    ) : null
 
   return (
     <div className={`w-[300px] max-w-[86vw] rounded-xl border ${surface} p-3 text-[12.5px] shadow-xl`}>
