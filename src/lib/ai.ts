@@ -218,6 +218,34 @@ async function proxyChat(
   return { text: body.text, usage }
 }
 
+/** Set when a saved key could not answer and the project proxy took over. */
+export const FALLBACK_STORE = 'ai.fallback'
+
+function markKeyFallback(reason: string): void {
+  try {
+    localStorage.setItem(FALLBACK_STORE, JSON.stringify({ at: Date.now(), reason: reason.slice(0, 160) }))
+  } catch {
+    /* the fallback still works; only the notice is lost */
+  }
+}
+
+export function readKeyFallback(): { at: number; reason: string } | null {
+  try {
+    const raw = localStorage.getItem(FALLBACK_STORE)
+    return raw ? (JSON.parse(raw) as { at: number; reason: string }) : null
+  } catch {
+    return null
+  }
+}
+
+export function clearKeyFallback(): void {
+  try {
+    localStorage.removeItem(FALLBACK_STORE)
+  } catch {
+    /* ignore */
+  }
+}
+
 /** One chat completion. Throws with the provider's own message on failure. */
 export async function aiChat(
   messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
@@ -228,7 +256,25 @@ export async function aiChat(
     if (isSupabaseConfigured) return proxyChat(messages, options)
     throw new Error('No model key saved on this device and no cloud proxy configured')
   }
+  try {
+    return await directChat(config, messages, options)
+  } catch (error) {
+    // A saved key is a preference, not the only way in. When it cannot answer -
+    // a dead host, a revoked key, a host that stopped allowing this origin - the
+    // project's own access answers instead. Without this, one stale key in
+    // localStorage fails every section forever, which is exactly what happened.
+    if (!isSupabaseConfigured) throw error
+    markKeyFallback(error instanceof Error ? error.message : String(error))
+    return proxyChat(messages, options)
+  }
+}
 
+/** The call to the key saved on this device, kept separate so it can be caught. */
+async function directChat(
+  config: AiConfig,
+  messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
+  options: { maxTokens?: number; temperature?: number; signal?: AbortSignal; json?: boolean; heavy?: boolean },
+): Promise<AiReply> {
   const response = await fetch(`${config.baseUrl}/chat/completions`, {
     method: 'POST',
     headers: {
