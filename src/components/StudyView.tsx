@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLang } from '../i18n/LanguageProvider'
+import { clearAiConfig, clearKeyFallback, readKeyFallback } from '../lib/ai'
 import { LockedText } from '../i18n/termLock'
 import sampleStudy from '../data/sample-study.json'
 
@@ -67,6 +68,9 @@ export function StudyView() {
   // Sections whose panel is showing a half-finished pack. Without this the panel
   // looks exactly like a saved one, and closing the tab loses it silently.
   const [partials, setPartials] = useState<Record<string, boolean>>({})
+  // A saved key that could not answer, and the proxy took over. He has no other
+  // way to see or remove that key: the settings screen that wrote it is gone.
+  const [keyFallback, setKeyFallback] = useState<{ at: number; reason: string } | null>(null)
   const [fileMeta, setFileMeta] = useState<FileMeta | null>(null)
   const [rows, setRows] = useState<LectureRow[]>([])
   const [refresh, setRefresh] = useState(0)
@@ -86,6 +90,7 @@ export function StudyView() {
       await migrateLegacyLectures()
       // The splitter fix has to reach lectures saved before it existed.
       await repairStoredLectures()
+      setKeyFallback(readKeyFallback())
       setRows(await lectureRows())
     })()
   }, [refresh])
@@ -475,6 +480,26 @@ export function StudyView() {
           {t('studySampleOpen')}
         </SecondaryButton>
       </Card>
+
+      {keyFallback ? (
+        <Card className="mt-4 border-warn p-3">
+          <p className="text-[12.5px] font-semibold text-ink">{t('studyKeyFallbackTitle')}</p>
+          <p className="mt-1 text-[11.5px] leading-5 text-inksoft">{t('studyKeyFallbackBody')}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <SecondaryButton
+              className="!min-h-0 !py-1 text-[11px]"
+              onClick={() => {
+                clearAiConfig()
+                clearKeyFallback()
+                setKeyFallback(null)
+              }}
+            >
+              {t('studyKeyFallbackClear')}
+            </SecondaryButton>
+            <span className="text-[10.5px] text-muted">{new Date(keyFallback.at).toLocaleString()}</span>
+          </div>
+        </Card>
+      ) : null}
 
       {rows.length ? (
         <Card className="mt-4 p-3">

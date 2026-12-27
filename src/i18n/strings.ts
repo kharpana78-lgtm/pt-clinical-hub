@@ -238,6 +238,15 @@ export const S = {
   studyFree: { en: 'free', ar: 'مجاني' },
   studyFromCache: { en: 'parts generated earlier', ar: 'أجزاء متولدة قبل كده' },
   studyCram: { en: 'Cram sheet', ar: 'ورقة المراجعة' },
+  studyKeyFallbackTitle: {
+    en: 'The model key saved on this device is not working',
+    ar: 'المفتاح المحفوظ على الجهاز مش شغال',
+  },
+  studyKeyFallbackBody: {
+    en: 'Generation is running on the project\'s own access instead, so nothing is blocked. If you want to remove the old key:',
+    ar: 'التوليد شغال على وصول المشروع بدل منه، فمفيش حاجة واقفة. لو عايز تشيل المفتاح القديم:',
+  },
+  studyKeyFallbackClear: { en: 'Remove the saved key', ar: 'امسح المفتاح المحفوظ' },
   studyConnectionLost: {
     en: 'The connection dropped before the model answered. What finished is saved, and it carries on from there.',
     ar: 'الاتصال قطع قبل ما الموديل يردّ. اللي خلص محفوظ، والتكملة بتبدأ من عنده.',
