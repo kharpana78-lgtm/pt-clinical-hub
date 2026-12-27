@@ -238,6 +238,14 @@ export const S = {
   studyFree: { en: 'free', ar: 'مجاني' },
   studyFromCache: { en: 'parts generated earlier', ar: 'أجزاء متولدة قبل كده' },
   studyCram: { en: 'Cram sheet', ar: 'ورقة المراجعة' },
+  studyConnectionLost: {
+    en: 'The connection dropped before the model answered. What finished is saved, and it carries on from there.',
+    ar: 'الاتصال قطع قبل ما الموديل يردّ. اللي خلص محفوظ، والتكملة بتبدأ من عنده.',
+  },
+  studyServerBusy: {
+    en: 'The server was busy and gave up on this part. Try again in a moment.',
+    ar: 'السيرفر كان مشغول ووقف عند الجزء ده. جرّب تاني بعد شوية.',
+  },
   gradeAgain: { en: 'Forgot', ar: 'مش فاكر' },
   gradeHard: { en: 'Hard', ar: 'صعب' },
   gradeGood: { en: 'Good', ar: 'تمام' },

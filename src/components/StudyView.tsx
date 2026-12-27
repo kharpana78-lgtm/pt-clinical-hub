@@ -222,6 +222,11 @@ export function StudyView() {
     })
   }
 
+  // Set when a run was cut off by the connection. The effect below resumes it
+  // when the page is visible again, once per cut, so a locked phone does not
+  // cost him the section he already paid for.
+  const resumeRef = useRef<{ sectionId: string; parts: string[]; tried: boolean } | null>(null)
+
   const generate = async () => {
     if (!lecture) return
     setError('')
@@ -304,8 +309,21 @@ export function StudyView() {
       } catch (err) {
         clearTimeout(timer)
         const raw = err instanceof Error ? err.message : 'failed'
-        const timedOut = /abort|timeout|timed out/i.test(raw)
-        const reason = timedOut ? t('studyTimeout') : raw
+        const timedOut = /abort|timeout|timed out|did not answer in time/i.test(raw)
+        // The reason he reads has to be a sentence, not the browser's own error
+        // text: "Load failed" told him nothing about what to do next.
+        const dropped = /connection dropped|could not be reached|load failed|failed to fetch|network/i.test(raw)
+        const busy = /HTTP 546|WORKER_RESOURCE_LIMIT/i.test(raw)
+        const reason = timedOut
+          ? t('studyTimeout')
+          : dropped
+            ? t('studyConnectionLost')
+            : busy
+              ? t('studyServerBusy')
+              : raw
+        // A run that died because the page went away should pick itself up when
+        // the page comes back, once, without asking him to press generate again.
+        resumeRef.current = dropped ? { sectionId: section.id, parts, tried: false } : null
         // A failure that spent requests has to say so: that is the number he cares
         // about most when something goes wrong.
         const spent = (await usageLog()).slice(before)
@@ -332,6 +350,18 @@ export function StudyView() {
       setUnavailable(true)
     }
   }
+
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return
+      const pending = resumeRef.current
+      if (!pending || pending.tried) return
+      pending.tried = true
+      if (!busy && pending.sectionId === openSection) void generate()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
+  })
 
   // What the button will spend, before it is pressed: one request per chunk per
   // pair of parts. He should never be able to spend a day's allowance without

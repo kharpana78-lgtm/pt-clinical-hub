@@ -78,41 +78,82 @@ export function hasModel(): boolean {
 
 export const hasAiKey = hasModel
 
+
+/** Resolves when the browser reports it is back online, or after the cap. */
+function waitForOnline(capMs: number): Promise<void> {
+  return new Promise((resolve) => {
+    if (typeof window === 'undefined' || navigator.onLine) return resolve()
+    const done = () => {
+      window.removeEventListener('online', done)
+      clearTimeout(timer)
+      resolve()
+    }
+    const timer = setTimeout(done, capMs)
+    window.addEventListener('online', done, { once: true })
+  })
+}
+
 /** Calls the Supabase function that holds the project's own model key. */
 async function proxyChat(
   messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
   options: { maxTokens?: number; temperature?: number; signal?: AbortSignal; json?: boolean; heavy?: boolean },
 ): Promise<AiReply> {
-  // A stalled upstream must not become a silent wait. The proxy holds its own
-  // timeout per provider; this is the backstop for the whole call.
-  const timeout = AbortSignal.timeout(options.heavy ? 150000 : 45000)
-  const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout
   const started = Date.now()
-  // A request that never answers still spends the day's allowance, so it is
-  // recorded like any other failure. Without this the attempt line reads
-  // "requests 0" while quota was spent, which is the one number he trusts.
-  let response: Response
-  try {
-    response = await fetch(`${supabaseUrl}/functions/v1/ai`, {
+  const payload = JSON.stringify({
+    messages,
+    maxTokens: options.maxTokens ?? 4000,
+    temperature: options.temperature ?? 0.2,
+    json: options.json === true,
+    heavy: options.heavy === true,
+  })
+  // A stalled upstream must not become a silent wait. The proxy holds its own
+  // timeout per provider; this is the backstop for the whole call, and it is
+  // rebuilt per attempt so a retry gets its own window rather than the remains
+  // of the first one.
+  const attempt = () => {
+    const timeout = AbortSignal.timeout(options.heavy ? 150000 : 45000)
+    const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout
+    return fetch(`${supabaseUrl}/functions/v1/ai`, {
       method: 'POST',
       headers: {
         apikey: supabaseAnonKey,
         Authorization: `Bearer ${supabaseAnonKey}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        messages,
-        maxTokens: options.maxTokens ?? 4000,
-        temperature: options.temperature ?? 0.2,
-        json: options.json === true,
-        heavy: options.heavy === true,
-      }),
+      body: payload,
       signal,
     })
+  }
+  // A request that never answers still spends the day's allowance, so it is
+  // recorded like any other failure. Without this the attempt line reads
+  // "requests 0" while quota was spent, which is the one number he trusts.
+  let response: Response
+  try {
+    response = await attempt()
   } catch (error) {
     void recordUsage({ ok: false, ms: Date.now() - started })
+    if (options.signal?.aborted) throw new Error('The run was stopped')
     const aborted = /abort/i.test(String(error))
-    throw new Error(aborted ? 'The model did not answer in time' : 'The model proxy could not be reached')
+    // Safari reports a request it dropped as "Load failed", and that is what he
+    // saw: the page went to the background or the connection moved. It is worth
+    // one more ask, and if the browser says it is offline, waiting for the
+    // connection to come back is cheaper than failing the whole section.
+    if (!aborted) {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) await waitForOnline(20000)
+      else await new Promise((resolve) => setTimeout(resolve, 1200))
+      try {
+        response = await attempt()
+      } catch (second) {
+        void recordUsage({ ok: false, ms: Date.now() - started })
+        throw new Error(
+          /abort/i.test(String(second))
+            ? 'The model did not answer in time'
+            : 'The connection dropped before the model answered',
+        )
+      }
+    } else {
+      throw new Error('The model did not answer in time')
+    }
   }
 
   const body = (await response.json().catch(() => null)) as
