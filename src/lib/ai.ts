@@ -96,7 +96,15 @@ function waitForOnline(capMs: number): Promise<void> {
 /** Calls the Supabase function that holds the project's own model key. */
 async function proxyChat(
   messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
-  options: { maxTokens?: number; temperature?: number; signal?: AbortSignal; json?: boolean; heavy?: boolean },
+  options: {
+    maxTokens?: number
+    temperature?: number
+    signal?: AbortSignal
+    json?: boolean
+    heavy?: boolean
+    /** The pack parts this request asks for, so the proxy can check the answer. */
+    parts?: string[]
+  },
 ): Promise<AiReply> {
   const started = Date.now()
   const payload = JSON.stringify({
@@ -105,6 +113,8 @@ async function proxyChat(
     temperature: options.temperature ?? 0.2,
     json: options.json === true,
     heavy: options.heavy === true,
+    // Without this the proxy cannot tell a pack with holes from a complete one.
+    parts: options.parts,
   })
   // A stalled upstream must not become a silent wait. The proxy holds its own
   // timeout per provider; this is the backstop for the whole call, and it is
@@ -249,7 +259,14 @@ export function clearKeyFallback(): void {
 /** One chat completion. Throws with the provider's own message on failure. */
 export async function aiChat(
   messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
-  options: { maxTokens?: number; temperature?: number; signal?: AbortSignal; json?: boolean; heavy?: boolean } = {},
+  options: {
+    maxTokens?: number
+    temperature?: number
+    signal?: AbortSignal
+    json?: boolean
+    heavy?: boolean
+    parts?: string[]
+  } = {},
 ): Promise<AiReply> {
   const config = readAiConfig()
   if (!config) {
@@ -273,7 +290,14 @@ export async function aiChat(
 async function directChat(
   config: AiConfig,
   messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
-  options: { maxTokens?: number; temperature?: number; signal?: AbortSignal; json?: boolean; heavy?: boolean },
+  options: {
+    maxTokens?: number
+    temperature?: number
+    signal?: AbortSignal
+    json?: boolean
+    heavy?: boolean
+    parts?: string[]
+  },
 ): Promise<AiReply> {
   const response = await fetch(`${config.baseUrl}/chat/completions`, {
     method: 'POST',

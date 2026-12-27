@@ -119,6 +119,10 @@ Deno.serve(async (req: Request) => {
   }
 
   const budget = Math.min(Number(payload.maxTokens) || 6000, 16000)
+  // The parts the client actually asked for. A pack is nine parts, and a model
+  // that answers six of them has not answered: without this the holes were saved
+  // and the health check passed, because the summary and the points looked fine.
+  const askedParts: string[] = Array.isArray(payload.parts) ? payload.parts.map((part: unknown) => String(part)) : []
   const wantsJson = payload.json === true
   const askedInArabic = /[\u0600-\u06FF]/.test(JSON.stringify(payload.messages ?? ''))
   const heavy = payload.heavy === true
@@ -405,6 +409,112 @@ Deno.serve(async (req: Request) => {
     return true
   }
 
+  /**
+   * Does the answer actually contain every part that was asked for?
+   *
+   * Thresholds are per part and deliberately low: this is not a style judge, it is
+   * the difference between a pack with a hole and a pack. A summary of two lines, a
+   * table with no rows, or an empty flashcard list fails the rung so the chunk goes
+   * to the next provider, which is the whole reason the chain exists.
+   */
+  const PART_RULES: Record<string, { key: string; ok: (value: unknown) => boolean; label: string }> = {
+    summary: {
+      key: 'summary',
+      label: 'summary',
+      ok: (value) => typeof value === 'string' && value.trim().length >= 200,
+    },
+    points: {
+      key: 'keyPoints',
+      label: 'key points',
+      ok: (value) => Array.isArray(value) && value.filter((item) => String(item ?? '').trim().length > 20).length >= 3,
+    },
+    practical: {
+      key: 'practical',
+      label: 'practical points',
+      ok: (value) => Array.isArray(value) && value.filter((item) => String(item ?? '').trim().length > 10).length >= 2,
+    },
+    questions: {
+      key: 'questions',
+      label: 'questions',
+      ok: (value) =>
+        Array.isArray(value) &&
+        value.filter((item) => {
+          const question = item as { stem?: unknown; options?: unknown; answer?: unknown }
+          return (
+            typeof question?.stem === 'string' &&
+            question.stem.trim().length > 10 &&
+            Array.isArray(question.options) &&
+            question.options.length >= 3 &&
+            typeof question.answer === 'number'
+          )
+        }).length >= 2,
+    },
+    exam: {
+      key: 'examPrediction',
+      label: 'exam predictions',
+      ok: (value) => Array.isArray(value) && value.filter((item) => String(item ?? '').trim().length > 10).length >= 2,
+    },
+    tables: {
+      key: 'tables',
+      label: 'tables',
+      ok: (value) =>
+        Array.isArray(value) &&
+        value.filter((item) => {
+          const table = item as { columns?: unknown; rows?: unknown }
+          return Array.isArray(table?.columns) && table.columns.length >= 2 && Array.isArray(table.rows) && table.rows.length >= 2
+        }).length >= 1,
+    },
+    cards: {
+      key: 'flashcards',
+      label: 'flashcards',
+      ok: (value) =>
+        Array.isArray(value) &&
+        value.filter((item) => {
+          const card = item as { front?: unknown; back?: unknown }
+          return typeof card?.front === 'string' && card.front.trim().length > 3 && typeof card?.back === 'string' && card.back.trim().length > 3
+        }).length >= 3,
+    },
+    map: {
+      key: 'mindMap',
+      label: 'mind map',
+      ok: (value) =>
+        Array.isArray(value) &&
+        value.filter((item) => {
+          const node = item as { label?: unknown; children?: unknown }
+          return typeof node?.label === 'string' && Array.isArray(node.children) && node.children.length >= 2
+        }).length >= 1,
+    },
+    spoken: {
+      key: 'spokenSummary',
+      label: 'spoken summary',
+      ok: (value) => typeof value === 'string' && value.trim().length >= 120,
+    },
+  }
+
+  /** Parts the answer failed to deliver. Empty means every asked part is there. */
+  const missingParts = (text: string, parts: string[]): string[] => {
+    if (!parts.length) return []
+    const body = stripFence(text)
+    const start = body.indexOf('{')
+    const end = body.lastIndexOf('}')
+    if (start === -1 || end <= start) return parts
+    let parsed: Record<string, unknown>
+    try {
+      parsed = JSON.parse(body.slice(start, end + 1)) as Record<string, unknown>
+    } catch {
+      return parts
+    }
+    const missing: string[] = []
+    for (const part of parts) {
+      const rule = PART_RULES[part]
+      // A part the function does not know how to judge is not a reason to fail a
+      // rung; only the parts with a rule are enforced.
+      if (!rule) continue
+      if (!rule.ok(parsed[rule.key])) missing.push(rule.label)
+    }
+    return missing
+  }
+
   const attempts: Array<{ provider: string; error: string }> = []
   const deadRungs = new Set<string>()
   let emptyStreak = 0
@@ -433,7 +543,8 @@ Deno.serve(async (req: Request) => {
       const transient = (r: typeof result) =>
         !r.ok && /429|503|timed out|unreachable|non-JSON|content safety/i.test(r.error)
       if (transient(result)) result = await call(provider, budget)
-      if (result.ok && looksUsable(result.text) && looksHealthy(result.text, askedInArabic)) {
+      const missing = result.ok ? missingParts(result.text, askedParts) : []
+      if (result.ok && looksUsable(result.text) && looksHealthy(result.text, askedInArabic) && missing.length === 0) {
         return json({
           text: result.text,
           model: result.model,
@@ -461,7 +572,13 @@ Deno.serve(async (req: Request) => {
       }
       attempts.push({
         provider: provider.name,
-        error: result.ok ? (looksUsable(result.text) ? 'unusable answer (quality)' : 'unusable answer') : result.error,
+        error: !result.ok
+          ? result.error
+          : missing.length
+            ? `missing ${missing.join(', ')}`
+            : looksUsable(result.text)
+              ? 'unusable answer (quality)'
+              : 'unusable answer',
       })
     }
     return null

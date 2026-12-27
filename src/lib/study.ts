@@ -505,7 +505,7 @@ export async function studySection(
         [{ role: 'system', content: messages[0].content }, { role: 'user', content: asked }],
         // A pack part asks for a large structured answer; marking it heavy is what
         // gives it the long provider cap on the function and the long deadline here.
-        { maxTokens: tokens, signal: options.signal, heavy: true },
+        { maxTokens: tokens, signal: options.signal, heavy: true, parts: group },
       )
       cost.requests += 1
       usage = reply.usage
