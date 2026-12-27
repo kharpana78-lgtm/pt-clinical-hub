@@ -203,9 +203,13 @@ Deno.serve(async (req: Request) => {
     'gemini-2.5-flash',
     'gemini-2.5-flash-lite',
   ])
+  // The ids are read from the key's own model list (28 December 2026), not from
+  // memory: llama-3.3-70b-versatile and llama-3.1-8b-instant answered 404 on this
+  // key, which is a rung that exists and can never answer.
   addOpenAiCompatible('groq', 'https://api.groq.com/openai/v1/chat/completions', Deno.env.get('GROQ_API_KEY') ?? '', [
-    'llama-3.3-70b-versatile',
-    'llama-3.1-8b-instant',
+    'openai/gpt-oss-120b',
+    'qwen/qwen3.8-27b',
+    'allam-2-7b',
   ])
   addOpenAiCompatible('cerebras', 'https://api.cerebras.ai/v1/chat/completions', Deno.env.get('CEREBRAS_API_KEY') ?? '', [
     'llama3.3-70b',
