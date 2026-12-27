@@ -1,0 +1,242 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useLang } from '../i18n/LanguageProvider'
+import type { Route } from '../lib/router'
+import { listLectures, readLecture, type LecturePack, type SavedLecture } from '../lib/lectures'
+import type { SectionStudy } from '../lib/study'
+import { Card, PrimaryButton, SecondaryButton, cx } from './ui'
+
+/**
+ * The sheet he reads in the last hours before a paper.
+ *
+ * Nothing here is written for the sheet: every line is taken from the pack he
+ * already generated for this section, and the numeric list is pulled out of that
+ * pack's own sentences. A cram sheet that invents a fact is worse than no sheet,
+ * because it is the one thing he trusts without checking.
+ */
+const NUMBER_UNITS =
+  /(\d+(?:[.,]\d+)?\s?(?:%|°|º|degrees?|mm|cm|m\b|kg|g\b|mg|ml|L\b|sec|s\b|min|minutes?|hours?|h\b|days?|weeks?|months?|years?|Hz|N\b|Nm|reps?|sets?|times?))/i
+
+function numericFacts(study: SectionStudy, limit = 12): string[] {
+  const source = [...(study.keyPoints ?? []), ...(study.practical ?? []), ...(study.examPrediction ?? [])]
+  const seen = new Set<string>()
+  const out: string[] = []
+  for (const line of source) {
+    const text = String(line ?? '').trim()
+    if (!text || !NUMBER_UNITS.test(text)) continue
+    const key = text.toLowerCase().slice(0, 60)
+    if (seen.has(key)) continue
+    seen.add(key)
+    out.push(text.length > 200 ? `${text.slice(0, 197).trimEnd()}...` : text)
+    if (out.length >= limit) break
+  }
+  return out
+}
+
+export function CramView({ route }: { route: Route }) {
+  const { lang } = useLang()
+  const ar = lang === 'ar'
+  const [lecture, setLecture] = useState<SavedLecture | null>(null)
+  const [ready, setReady] = useState(false)
+  const [withPacks, setWithPacks] = useState<Array<{ lecture: SavedLecture; sections: Array<{ id: string; title: string }> }>>([])
+
+  useEffect(() => {
+    void (async () => {
+      const all = await listLectures()
+      setWithPacks(
+        all
+          .map((item) => ({
+            lecture: item,
+            sections: (item.sections ?? [])
+              .filter((section) => Boolean(item.packs?.[section.id]?.study))
+              .map((section) => ({ id: section.id, title: section.title || section.id })),
+          }))
+          .filter((item) => item.sections.length > 0),
+      )
+      if (route.cramLecture) setLecture(await readLecture(route.cramLecture))
+      setReady(true)
+    })()
+  }, [route.cramLecture])
+
+  const section = useMemo(
+    () => lecture?.sections.find((item) => item.id === route.cramSection) ?? null,
+    [lecture, route.cramSection],
+  )
+  const pack: LecturePack | undefined = section && lecture ? lecture.packs?.[section.id] : undefined
+  const study = pack?.study
+  const facts = useMemo(() => (study ? numericFacts(study) : []), [study])
+
+  if (!ready) return <div className="p-6 text-[13px] text-muted">{ar ? 'بيحمّل...' : 'Loading...'}</div>
+
+  if (!route.cramLecture || !study || !section) {
+    return (
+      <div className="mx-auto w-full max-w-3xl p-4">
+        <Card className="p-4">
+          <p className="text-[14px] font-semibold text-ink">{ar ? 'ورقة المراجعة السريعة' : 'Cram sheet'}</p>
+          <p className="mt-1 text-[12px] leading-6 text-muted">
+            {ar
+              ? 'الورقة دي بتتجمع من حزمة مذاكرة متولدة عندك. اختار جزء جاهز:'
+              : 'The sheet is built from a pack you already generated. Pick a finished section:'}
+          </p>
+          {withPacks.length ? (
+            <ul className="mt-3 space-y-1.5">
+              {withPacks.map((item) => (
+                <li key={item.lecture.id} className="rounded-lg border border-line px-2.5 py-2">
+                  <p className="truncate text-[12.5px] text-ink">{item.lecture.title}</p>
+                  <div className="mt-1 flex flex-wrap gap-1.5">
+                    {item.sections.map((entry) => (
+                      <a
+                        key={entry.id}
+                        href={`#/cram/${item.lecture.id}/${entry.id}`}
+                        className="rounded-full border border-line px-2 py-0.5 text-[11px] text-inksoft hover:border-accent hover:text-accent"
+                      >
+                        {entry.title}
+                      </a>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-3 text-[12px] text-muted">
+              {ar
+                ? 'مفيش جزء متولد لسه. افتح «ذاكر محاضرة»، ولّد جزء، وبعدها الورقة دي هتتكون.'
+                : 'No section is generated yet. Open Study, generate one section, and this sheet fills itself.'}
+            </p>
+          )}
+        </Card>
+      </div>
+    )
+  }
+
+  const title = section.title || section.id
+  const generated = pack ? new Date(pack.createdAt).toLocaleDateString(ar ? 'ar-EG' : 'en-GB') : ''
+
+  return (
+    <div className="mx-auto w-full max-w-4xl p-4">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 print:hidden">
+        <div className="flex gap-2">
+          <SecondaryButton className="!min-h-0 !py-1 text-[11px]" onClick={() => (window.location.hash = '#/study')}>
+            {ar ? 'رجوع للمذاكرة' : 'Back to study'}
+          </SecondaryButton>
+          <PrimaryButton className="!min-h-0 !py-1 text-[11px]" onClick={() => window.print()}>
+            {ar ? 'طباعة / PDF' : 'Print / PDF'}
+          </PrimaryButton>
+        </div>
+        <p className="text-[11px] text-muted">
+          {ar ? `متولد من محاضرتك · ${generated}` : `From your own lecture · ${generated}`}
+        </p>
+      </div>
+
+      <article className="cram-sheet rounded-xl border border-line bg-surface p-5 text-ink">
+        <header className="border-b border-line pb-2">
+          <p className="text-[10.5px] uppercase tracking-wide text-muted">{ar ? 'ورقة مراجعة سريعة' : 'Cram sheet'}</p>
+          <h1 className="mt-0.5 text-[17px] font-semibold leading-6">{title}</h1>
+          <p className="text-[11px] text-muted">{lecture?.title}</p>
+        </header>
+
+        {study.keyPoints?.length ? (
+          <section className="mt-3">
+            <h2 className="text-[12px] font-semibold text-accent">{ar ? 'أهم النقط' : 'Key points'}</h2>
+            <ul className="mt-1 space-y-0.5">
+              {study.keyPoints.slice(0, 12).map((point, index) => (
+                <li key={index} className="text-[11.5px] leading-[1.55]">
+                  <span className="text-muted">{index + 1}. </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {facts.length ? (
+          <section className="mt-3 break-inside-avoid">
+            <h2 className="text-[12px] font-semibold text-accent">{ar ? 'الأرقام اللي بتتسأل' : 'The numbers that get asked'}</h2>
+            <ul className="mt-1 space-y-0.5">
+              {facts.map((fact, index) => (
+                <li key={index} className="text-[11.5px] leading-[1.5]">
+                  <span className="text-muted">· </span>
+                  {fact}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {study.tables?.length ? (
+          <section className="mt-3">
+            <h2 className="text-[12px] font-semibold text-accent">{ar ? 'جداول المقارنة' : 'Comparison tables'}</h2>
+            {study.tables.map((table, tableIndex) => (
+              <div key={tableIndex} className="mt-1.5 break-inside-avoid">
+                <p className="text-[11.5px] font-medium">{table.title}</p>
+                <table className="mt-1 w-full border-collapse text-[10.5px] leading-[1.4]">
+                  <thead>
+                    <tr>
+                      {table.columns.map((column, columnIndex) => (
+                        <th
+                          key={columnIndex}
+                          className="border border-line bg-panel px-1.5 py-0.5 text-start font-semibold"
+                        >
+                          {column}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {table.rows.map((row, rowIndex) => (
+                      <tr key={rowIndex}>
+                        {row.map((cell, cellIndex) => (
+                          <td key={cellIndex} className="border border-line px-1.5 py-0.5 align-top">
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+          </section>
+        ) : null}
+
+        {study.examPrediction?.length ? (
+          <section className="mt-3 break-inside-avoid">
+            <h2 className="text-[12px] font-semibold text-accent">{ar ? 'توقع الامتحان' : 'What the exam asks'}</h2>
+            <ul className="mt-1 space-y-0.5">
+              {study.examPrediction.slice(0, 8).map((line, index) => (
+                <li key={index} className="text-[11.5px] leading-[1.5]">
+                  <span className="text-muted">· </span>
+                  {line}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {study.questions?.length ? (
+          <section className="mt-3 break-inside-avoid">
+            <h2 className="text-[12px] font-semibold text-accent">{ar ? 'اسأل نفسك (من غير إجابات)' : 'Ask yourself (no answers)'}</h2>
+            <ol className="mt-1 list-decimal space-y-0.5 ps-5">
+              {study.questions.map((question, index) => (
+                <li key={index} className="text-[11.5px] leading-[1.5]">
+                  {question.stem}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
+
+        <footer className="mt-4 border-t border-line pt-1.5 text-[10px] text-muted">
+          {ar
+            ? `من محاضرة ${lecture?.title ?? ''} — الجزء ده اتولد من نص محاضرتك، والأرقام مأخوذة من الحزمة نفسها.`
+            : `From ${lecture?.title ?? ''}. Generated from your own lecture text; the numbers are taken from the pack itself.`}
+        </footer>
+      </article>
+
+      <p className={cx('mt-2 text-[11px] text-muted', 'print:hidden')}>
+        {ar
+          ? 'الورقة دي للطباعة: بتيجي على صفحة واحدة أو اتنين، ومفيش فيها حاجة مش في الحزمة.'
+          : 'This sheet is made for printing: one or two pages, and nothing on it is outside the pack.'}
+      </p>
+    </div>
+  )
+}

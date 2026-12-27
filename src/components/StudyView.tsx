@@ -689,6 +689,15 @@ export function StudyView() {
                     <SecondaryButton
                       className="!min-h-0 !py-1 text-[11px]"
                       onClick={() => {
+                        if (!lecture || !currentSection) return
+                        window.location.hash = `#/cram/${lecture.id}/${currentSection.id}`
+                      }}
+                    >
+                      {t('studyCram')}
+                    </SecondaryButton>
+                    <SecondaryButton
+                      className="!min-h-0 !py-1 text-[11px]"
+                      onClick={() => {
                         triggerDownload(anchorRef.current, `${currentSection?.title ?? 'study'}.json`, JSON.stringify(currentStudy, null, 2))
                       }}
                     >

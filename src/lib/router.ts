@@ -1,7 +1,7 @@
 import type { RegionId, RegionTab } from '../types'
 
 export type Chip = 'all' | 'research' | 'books' | '3d' | 'cases' | 'library'
-export type View = 'home' | 'region' | 'search' | 'flashcards' | 'quiz' | 'library' | 'case' | 'study' | 'anatomy3d' | 'sources' | 'muscles'
+export type View = 'home' | 'region' | 'search' | 'flashcards' | 'quiz' | 'library' | 'case' | 'study' | 'anatomy3d' | 'sources' | 'muscles' | 'cram'
 
 export interface Route {
   view: View
@@ -10,6 +10,9 @@ export interface Route {
   q: string
   chip: Chip
   caseId: string
+  /** The lecture and section a cram sheet is built from. */
+  cramLecture: string
+  cramSection: string
 }
 
 export const REGION_IDS: RegionId[] = ['shoulder', 'lumbar', 'knee', 'hip', 'cervical', 'ankle', 'neuro']
@@ -23,6 +26,8 @@ export const DEFAULT_ROUTE: Route = {
   q: '',
   chip: 'all',
   caseId: '',
+  cramLecture: '',
+  cramSection: '',
 }
 
 export function parseRoute(hash: string): Route {
@@ -58,6 +63,10 @@ export function parseRoute(hash: string): Route {
   else if (view === 'case') {
     route.view = 'case'
     route.caseId = a ?? ''
+  } else if (view === 'cram') {
+    route.view = 'cram'
+    route.cramLecture = a ?? ''
+    route.cramSection = b ?? ''
   } else if (view === 'region' && a) {
     route.view = 'region'
     if (REGION_IDS.includes(a as RegionId)) route.region = a as RegionId
@@ -93,6 +102,8 @@ export function routeToHash(route: Route): string {
       return '#/home'
     case 'case':
       return route.caseId ? `#/case/${route.caseId}` : '#/case'
+    case 'cram':
+      return route.cramLecture ? `#/cram/${route.cramLecture}/${route.cramSection}` : '#/cram'
     default:
       return `#/region/${route.region}/${route.tab}`
   }

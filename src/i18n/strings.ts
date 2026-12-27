@@ -237,6 +237,7 @@ export const S = {
   studyModel: { en: 'Model', ar: 'الموديل' },
   studyFree: { en: 'free', ar: 'مجاني' },
   studyFromCache: { en: 'parts generated earlier', ar: 'أجزاء متولدة قبل كده' },
+  studyCram: { en: 'Cram sheet', ar: 'ورقة المراجعة' },
   studyRequests: { en: 'requests', ar: 'طلب' },
   studyFailureHint: {
     en: 'The section text is kept, and anything already generated is kept with it. Generating again resumes from the parts that are missing.',

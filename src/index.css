@@ -144,3 +144,44 @@ body {
 .flip-back {
   transform: rotateY(180deg);
 }
+
+/*
+ * Printing the cram sheet prints the sheet, not the app around it. The shell is a
+ * fixed-height flex column with its own scroll areas, so on paper it would clip
+ * at one screen; here it is released and everything that is navigation is hidden.
+ */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .cram-sheet,
+  .cram-sheet * {
+    visibility: visible;
+  }
+  .cram-sheet {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    width: 100%;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .cram-sheet .break-inside-avoid,
+  .cram-sheet table,
+  .cram-sheet tr {
+    break-inside: avoid;
+  }
+}
