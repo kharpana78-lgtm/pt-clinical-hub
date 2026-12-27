@@ -36,7 +36,9 @@ function Bidi({ text }: { text: string }) {
     <>
       {runs.map((run, index) =>
         run.latin ? (
-          <bdi key={index}>{run.text}</bdi>
+          <bdi key={index} dir="ltr" style={{ unicodeBidi: 'isolate' }}>
+            {run.text}
+          </bdi>
         ) : (
           <span key={index}>{run.text}</span>
         ),
