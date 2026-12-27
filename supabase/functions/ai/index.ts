@@ -199,17 +199,24 @@ Deno.serve(async (req: Request) => {
     {},
     true,
   )
+  // The ids here are the ones this key answers on the OpenAI-compatible endpoint,
+  // measured on 28 December 2026: gemini-2.5-flash and gemini-2.5-flash-lite both
+  // answer 404 there ("is not found for API version v1main"), while the -latest
+  // aliases answer. flash-lite in 2.1 s, flash in 40 s on the same one-word ask.
   addOpenAiCompatible('gemini', 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', Deno.env.get('GEMINI_API_KEY') ?? '', [
-    'gemini-2.5-flash',
-    'gemini-2.5-flash-lite',
+    'gemini-flash-lite-latest',
+    'gemini-flash-latest',
   ])
   // The ids are read from the key's own model list (28 December 2026), not from
   // memory: llama-3.3-70b-versatile and llama-3.1-8b-instant answered 404 on this
   // key, which is a rung that exists and can never answer.
+  // Only the models on Groq's own free-tier table (console.groq.com/docs/rate-limits,
+  // read 28 December 2026): gpt-oss-120b and qwen3.8-27b both carry 10 RPM, 100 RPD,
+  // 8K TPM, 200K TPD. allam-2-7b is not on that table, so it is not a free model and
+  // it is out of the free chain.
   addOpenAiCompatible('groq', 'https://api.groq.com/openai/v1/chat/completions', Deno.env.get('GROQ_API_KEY') ?? '', [
     'openai/gpt-oss-120b',
     'qwen/qwen3.8-27b',
-    'allam-2-7b',
   ])
   addOpenAiCompatible('cerebras', 'https://api.cerebras.ai/v1/chat/completions', Deno.env.get('CEREBRAS_API_KEY') ?? '', [
     'llama3.3-70b',
@@ -242,6 +249,21 @@ Deno.serve(async (req: Request) => {
     else groups.push({ label, rungs: [provider] })
   }
   for (const provider of providers) addToGroup(provider.name.replace(/-\d+$/, '').replace(/-alt$/, ''), provider)
+
+  // Speed first, and his call: Groq answers the same ask in a fraction of the time
+  // the NVIDIA lane takes (0.1-0.3 s against 3-20 s measured on the same probe), so
+  // it leads the free chain. The rest keep their order, and the paid lane stays out
+  // of this list entirely.
+  // Ordered by what each measured on the same one-word JSON ask: groq 0.1-0.3 s,
+  // gemini flash-lite 2.1 s, nvidia 3-20 s, openrouter rate-limited on every probe.
+  // His call put Groq ahead of NVIDIA and OpenRouter; gemini sits second on its
+  // own measurement, not on preference.
+  const FREE_ORDER = ['groq', 'gemini', 'nvidia-free', 'openrouter', 'cerebras']
+  groups.sort((a, b) => {
+    const left = FREE_ORDER.indexOf(a.label)
+    const right = FREE_ORDER.indexOf(b.label)
+    return (left === -1 ? 99 : left) - (right === -1 ? 99 : right)
+  })
 
   if (!providers.length && !paid.length) return json({ error: 'no model provider is configured on this function' }, 500)
 
