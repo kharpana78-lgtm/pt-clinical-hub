@@ -238,6 +238,11 @@ export const S = {
   studyFree: { en: 'free', ar: 'مجاني' },
   studyFromCache: { en: 'parts generated earlier', ar: 'أجزاء متولدة قبل كده' },
   studyCram: { en: 'Cram sheet', ar: 'ورقة المراجعة' },
+  gradeAgain: { en: 'Forgot', ar: 'مش فاكر' },
+  gradeHard: { en: 'Hard', ar: 'صعب' },
+  gradeGood: { en: 'Good', ar: 'تمام' },
+  gradeEasy: { en: 'Easy', ar: 'سهل' },
+  dayShort: { en: 'd', ar: ' يوم' },
   studyRequests: { en: 'requests', ar: 'طلب' },
   studyFailureHint: {
     en: 'The section text is kept, and anything already generated is kept with it. Generating again resumes from the parts that are missing.',

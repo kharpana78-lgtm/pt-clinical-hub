@@ -72,21 +72,36 @@ export function CramView({ route }: { route: Route }) {
   const [withPacks, setWithPacks] = useState<Array<{ lecture: SavedLecture; sections: Array<{ id: string; title: string }> }>>([])
 
   useEffect(() => {
+    let alive = true
     void (async () => {
-      const all = await listLectures()
-      setWithPacks(
-        all
-          .map((item) => ({
-            lecture: item,
-            sections: (item.sections ?? [])
-              .filter((section) => Boolean(item.packs?.[section.id]?.study))
-              .map((section) => ({ id: section.id, title: section.title || section.id })),
-          }))
-          .filter((item) => item.sections.length > 0),
-      )
-      if (route.cramLecture) setLecture(await readLecture(route.cramLecture))
-      setReady(true)
+      // Whatever happens, the page stops loading: a route pointing at a pack that
+      // is not on this device has to say so, not spin forever.
+      try {
+        const all = await listLectures()
+        if (!alive) return
+        setWithPacks(
+          all
+            .map((item) => ({
+              lecture: item,
+              sections: (item.sections ?? [])
+                .filter((section) => Boolean(item.packs?.[section.id]?.study))
+                .map((section) => ({ id: section.id, title: section.title || section.id })),
+            }))
+            .filter((item) => item.sections.length > 0),
+        )
+        if (route.cramLecture) {
+          const found = await readLecture(route.cramLecture)
+          if (alive) setLecture(found)
+        }
+      } catch {
+        if (alive) setLecture(null)
+      } finally {
+        if (alive) setReady(true)
+      }
     })()
+    return () => {
+      alive = false
+    }
   }, [route.cramLecture])
 
   const section = useMemo(
@@ -104,15 +119,38 @@ export function CramView({ route }: { route: Route }) {
   if (!ready) return <div className="p-6 text-[13px] text-muted">{ar ? 'بيحمّل...' : 'Loading...'}</div>
 
   if (!route.cramLecture || !study || !section) {
+    // A link to a pack that is not here is a dead end unless it says what is wrong
+    // and where to go: the lecture id in the URL belongs to whatever device made it.
+    const missing = Boolean(route.cramLecture)
     return (
       <div className="mx-auto w-full max-w-3xl p-4">
         <Card className="p-4">
           <p className="text-[14px] font-semibold text-ink">{ar ? 'ورقة المراجعة السريعة' : 'Cram sheet'}</p>
           <p className="mt-1 text-[12px] leading-6 text-muted">
-            {ar
-              ? 'الورقة دي بتتجمع من حزمة مذاكرة متولدة عندك. اختار جزء جاهز:'
-              : 'The sheet is built from a pack you already generated. Pick a finished section:'}
+            {missing
+              ? ar
+                ? 'الحزمة اللي في الرابط مش موجودة على الجهاز ده. لو المحاضرة على جهاز تاني، افتحها من هناك، أو ولّد الجزء ده هنا.'
+                : 'The pack in this link is not on this device. If the lecture lives on another device, open it there, or generate this section here.'
+              : ar
+                ? 'الورقة دي بتتجمع من حزمة مذاكرة متولدة عندك. اختار جزء جاهز:'
+                : 'The sheet is built from a pack you already generated. Pick a finished section:'}
           </p>
+          {missing ? (
+            <div className="mt-2 flex flex-wrap gap-2">
+              <a
+                href="#/study"
+                className="rounded-full border border-line px-2.5 py-1 text-[11.5px] text-inksoft hover:border-accent hover:text-accent"
+              >
+                {ar ? 'افتح ذاكر محاضرة' : 'Open Study'}
+              </a>
+              <a
+                href="#/cram"
+                className="rounded-full border border-line px-2.5 py-1 text-[11.5px] text-inksoft hover:border-accent hover:text-accent"
+              >
+                {ar ? 'الورق المتاح على الجهاز' : 'Sheets on this device'}
+              </a>
+            </div>
+          ) : null}
           {withPacks.length ? (
             <ul className="mt-3 space-y-1.5">
               {withPacks.map((item) => (

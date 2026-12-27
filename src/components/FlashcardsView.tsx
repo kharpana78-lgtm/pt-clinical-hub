@@ -6,6 +6,7 @@ import type { Deck } from '../types'
 import { getKV, setKV } from '../lib/storage'
 import { sanitizeText } from '../lib/sanitize'
 import { randomInt } from '../lib/random'
+import { dueCards as fsrsDue, newCard, previewIntervals, review as fsrsReview, type CardState, type Grade } from '../lib/fsrs'
 import { Badge, Card, PrimaryButton, RotateIcon, SecondaryButton, SectionHeading, ShuffleIcon, cx } from './ui'
 
 const decks = flashcardsData.decks as Deck[]
@@ -13,17 +14,38 @@ const PROGRESS_KEY = 'flashcards.progress'
 
 interface Progress {
   known: string[]
-  /** Epoch ms when each card is next due. Missing means never seen. */
+  /** FSRS state per card. Missing means never reviewed. */
+  states?: Record<string, CardState>
+  /** The old ladder's fields, kept only so existing progress is migrated once. */
   due?: Record<string, number>
-  /** How many times in a row the card was answered known. */
   stage?: Record<string, number>
 }
 
-/** Days until a card comes back, by how many times in a row it was known. */
-const INTERVALS_DAYS = [1, 3, 7, 14, 30, 60]
+const LOG_KEY = 'cards.log'
 const DAY_MS = 24 * 60 * 60 * 1000
 
-const nextDue = (stage: number, now: number) => now + INTERVALS_DAYS[Math.min(stage, INTERVALS_DAYS.length - 1)] * DAY_MS
+/**
+ * Progress saved by the old fixed ladder becomes a starting FSRS state instead
+ * of being thrown away: the due date he already earned is kept, and the stability
+ * that produced it is taken back from the interval.
+ */
+function migrate(progress: Progress): Record<string, CardState> {
+  if (progress.states) return progress.states
+  const states: Record<string, CardState> = {}
+  for (const [id, due] of Object.entries(progress.due ?? {})) {
+    const days = Math.max(1, Math.round((due - Date.now()) / DAY_MS))
+    states[id] = {
+      stability: days,
+      difficulty: 5,
+      due,
+      lastReview: 0,
+      reps: 1,
+      lapses: 0,
+      phase: 'review',
+    }
+  }
+  return states
+}
 
 export function FlashcardsView() {
   const { t, L } = useLang()
@@ -32,8 +54,7 @@ export function FlashcardsView() {
   const [position, setPosition] = useState(0)
   const [flipped, setFlipped] = useState(false)
   const [known, setKnown] = useState<string[]>([])
-  const [due, setDue] = useState<Record<string, number>>({})
-  const [stage, setStage] = useState<Record<string, number>>({})
+  const [states, setStates] = useState<Record<string, CardState>>({})
   const [dueOnly, setDueOnly] = useState(false)
 
   const deck = decks[deckIndex]
@@ -47,26 +68,26 @@ export function FlashcardsView() {
   useEffect(() => {
     void getKV<Progress>(PROGRESS_KEY, { known: [] }).then((progress) => {
       setKnown(progress.known ?? [])
-      setDue(progress.due ?? {})
-      setStage(progress.stage ?? {})
+      setStates(migrate(progress))
     })
   }, [])
 
-  const persist = (next: string[], nextDue: Record<string, number>, nextStage: Record<string, number>) => {
+  const persist = (next: string[], nextStates: Record<string, CardState>) => {
     setKnown(next)
-    setDue(nextDue)
-    setStage(nextStage)
-    void setKV(PROGRESS_KEY, { known: next, due: nextDue, stage: nextStage } satisfies Progress)
+    setStates(nextStates)
+    void setKV(PROGRESS_KEY, { known: next, states: nextStates } satisfies Progress)
   }
 
   const now = Date.now()
-  const dueCards = useMemo(
-    () => deck?.cards.filter((item) => (due[item.id] ?? 0) <= now) ?? [],
-    [deck, due, now],
-  )
+  const dueCards = useMemo(() => (deck ? fsrsDue(deck.cards, states, now) : []), [deck, states, now])
 
   const cardIndex = order[position] ?? 0
   const card = deck.cards[cardIndex]
+  // What each of the four buttons would cost him, shown on the button itself.
+  const previews = useMemo(
+    () => (card ? previewIntervals(states[card.id] ?? newCard(now), now) : null),
+    [card, states, now],
+  )
   const deckKnown = useMemo(() => deck.cards.filter((item) => known.includes(item.id)).length, [deck, known])
 
   const move = (delta: number) => {
@@ -75,20 +96,36 @@ export function FlashcardsView() {
     setPosition((current) => (current + delta + order.length) % order.length)
   }
 
-  const mark = (isKnown: boolean) => {
+  const mark = (grade: Grade) => {
     if (!card) return
-    const next = isKnown ? [...new Set([...known, card.id])] : known.filter((id) => id !== card.id)
-    const nextStage = isKnown ? (stage[card.id] ?? 0) + 1 : 0
-    // Known: the card comes back further out. Not known: it stays due today.
-    const nextDueMap = { ...due, [card.id]: isKnown ? nextDue(nextStage, Date.now()) : Date.now() }
-    persist(next, nextDueMap, { ...stage, [card.id]: nextStage })
+    const at = Date.now()
+    const before = states[card.id] ?? newCard(at)
+    const result = fsrsReview(before, grade, at)
+    // Known is what the badge counts, and a card he had to fight for still counts:
+    // Hard means recalled with difficulty, not failed.
+    const next = grade >= 2 ? [...new Set([...known, card.id])] : known.filter((id) => id !== card.id)
+    persist(next, { ...states, [card.id]: result.state })
+    // The log is what a future refit of the weights needs; it is append-only and
+    // it is the only place a review is recorded.
+    void getKV<Array<Record<string, unknown>>>(LOG_KEY, []).then((log) => {
+      const entry = {
+        cardId: card.id,
+        deckId: deck.id,
+        grade,
+        at,
+        intervalDays: result.intervalDays,
+        stability: result.state.stability,
+        difficulty: result.state.difficulty,
+        phase: result.state.phase,
+      }
+      void setKV(LOG_KEY, [...log, entry].slice(-5000))
+    })
     move(1)
   }
 
   const reviewDue = () => {
-    const indexes = deck.cards
-      .map((item, index) => ((due[item.id] ?? 0) <= Date.now() ? index : -1))
-      .filter((index) => index >= 0)
+    const dueIds = new Set(dueCards.map((item) => item.id))
+    const indexes = deck.cards.map((item, index) => (dueIds.has(item.id) ? index : -1)).filter((index) => index >= 0)
     setOrder(indexes.length ? indexes : deck.cards.map((_, index) => index))
     setDueOnly(indexes.length > 0)
     setPosition(0)
@@ -177,8 +214,22 @@ export function FlashcardsView() {
 
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
         <SecondaryButton onClick={() => move(-1)}>{t('previous')}</SecondaryButton>
-        <PrimaryButton onClick={() => mark(true)}>{t('gotIt')}</PrimaryButton>
-        <SecondaryButton onClick={() => mark(false)}>{t('again')}</SecondaryButton>
+        <SecondaryButton onClick={() => mark(1)}>
+          {t('gradeAgain')}
+          {previews ? <span className="ms-1 text-[10.5px] text-muted">{previews[1]}{t('dayShort')}</span> : null}
+        </SecondaryButton>
+        <SecondaryButton onClick={() => mark(2)}>
+          {t('gradeHard')}
+          {previews ? <span className="ms-1 text-[10.5px] text-muted">{previews[2]}{t('dayShort')}</span> : null}
+        </SecondaryButton>
+        <PrimaryButton onClick={() => mark(3)}>
+          {t('gradeGood')}
+          {previews ? <span className="ms-1 text-[10.5px] opacity-80">{previews[3]}{t('dayShort')}</span> : null}
+        </PrimaryButton>
+        <SecondaryButton onClick={() => mark(4)}>
+          {t('gradeEasy')}
+          {previews ? <span className="ms-1 text-[10.5px] text-muted">{previews[4]}{t('dayShort')}</span> : null}
+        </SecondaryButton>
         <SecondaryButton onClick={() => move(1)}>{t('next')}</SecondaryButton>
       </div>
 
@@ -187,7 +238,7 @@ export function FlashcardsView() {
           <ShuffleIcon className="h-3.5 w-3.5" />
           {t('shuffle')}
         </SecondaryButton>
-        <SecondaryButton onClick={() => persist([], {}, {})}>
+        <SecondaryButton onClick={() => persist([], {})}>
           <RotateIcon className="h-3.5 w-3.5" />
           {t('resetProgress')}
         </SecondaryButton>
@@ -197,7 +248,7 @@ export function FlashcardsView() {
         <p className="text-[11px] leading-5 text-muted">
           {t('progressSaved')}
           {dueOnly ? ` · ${t('reviewingDue')}` : ''}
-          {card && due[card.id] ? ` · ${t('nextReview')}: ${new Date(due[card.id]).toLocaleDateString()}` : ''}
+          {card && states[card.id] ? ` · ${t('nextReview')}: ${new Date(states[card.id].due).toLocaleDateString()}` : ''}
         </p>
       </Card>
     </div>
