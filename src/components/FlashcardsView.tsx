@@ -22,6 +22,14 @@ interface Progress {
 }
 
 const LOG_KEY = 'cards.log'
+
+/** "3d" in English; in Arabic the noun changes with the count (1 يوم، 3 أيام، 11 يوم). */
+function dayLabel(days: number, ar: boolean): string {
+  if (!ar) return `${days}d`
+  if (days === 1) return 'يوم'
+  if (days >= 2 && days <= 10) return `${days} أيام`
+  return `${days} يوم`
+}
 const DAY_MS = 24 * 60 * 60 * 1000
 
 /**
@@ -48,7 +56,8 @@ function migrate(progress: Progress): Record<string, CardState> {
 }
 
 export function FlashcardsView() {
-  const { t, L } = useLang()
+  const { t, L, lang } = useLang()
+  const ar = lang === 'ar'
   const [deckIndex, setDeckIndex] = useState(0)
   const [order, setOrder] = useState<number[]>([])
   const [position, setPosition] = useState(0)
@@ -216,19 +225,19 @@ export function FlashcardsView() {
         <SecondaryButton onClick={() => move(-1)}>{t('previous')}</SecondaryButton>
         <SecondaryButton onClick={() => mark(1)}>
           {t('gradeAgain')}
-          {previews ? <span className="ms-1 text-[10.5px] text-muted">{previews[1]}{t('dayShort')}</span> : null}
+          {previews ? <span className="ms-1 text-[10.5px] text-muted">{dayLabel(previews[1], ar)}</span> : null}
         </SecondaryButton>
         <SecondaryButton onClick={() => mark(2)}>
           {t('gradeHard')}
-          {previews ? <span className="ms-1 text-[10.5px] text-muted">{previews[2]}{t('dayShort')}</span> : null}
+          {previews ? <span className="ms-1 text-[10.5px] text-muted">{dayLabel(previews[2], ar)}</span> : null}
         </SecondaryButton>
         <PrimaryButton onClick={() => mark(3)}>
           {t('gradeGood')}
-          {previews ? <span className="ms-1 text-[10.5px] opacity-80">{previews[3]}{t('dayShort')}</span> : null}
+          {previews ? <span className="ms-1 text-[10.5px] opacity-80">{dayLabel(previews[3], ar)}</span> : null}
         </PrimaryButton>
         <SecondaryButton onClick={() => mark(4)}>
           {t('gradeEasy')}
-          {previews ? <span className="ms-1 text-[10.5px] text-muted">{previews[4]}{t('dayShort')}</span> : null}
+          {previews ? <span className="ms-1 text-[10.5px] text-muted">{dayLabel(previews[4], ar)}</span> : null}
         </SecondaryButton>
         <SecondaryButton onClick={() => move(1)}>{t('next')}</SecondaryButton>
       </div>
