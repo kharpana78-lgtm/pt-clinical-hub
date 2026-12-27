@@ -36,9 +36,7 @@ function Bidi({ text }: { text: string }) {
     <>
       {runs.map((run, index) =>
         run.latin ? (
-          <bdi key={index} dir="ltr" className="inline-block">
-            {run.text}
-          </bdi>
+          <bdi key={index}>{run.text}</bdi>
         ) : (
           <span key={index}>{run.text}</span>
         ),
@@ -47,15 +45,15 @@ function Bidi({ text }: { text: string }) {
   )
 }
 
-function numericFacts(study: SectionStudy, limit = 12): string[] {
+function numericFacts(study: SectionStudy, printed: string[], limit = 12): string[] {
   const source = [...(study.keyPoints ?? []), ...(study.practical ?? []), ...(study.examPrediction ?? [])]
-  const seen = new Set<string>()
+  const seen = new Set(printed.map((line) => String(line ?? '').trim().slice(0, 40).toLowerCase()))
   const out: string[] = []
   for (const line of source) {
     const text = String(line ?? '').trim()
     if (!text || looksCut(text)) continue
     if (!NUMBER_FACT.test(text) && !BIG_NUMBER.test(text)) continue
-    const key = text.toLowerCase().slice(0, 60)
+    const key = text.slice(0, 40).toLowerCase()
     if (seen.has(key)) continue
     seen.add(key)
     out.push(text.length > 200 ? `${text.slice(0, 197).trimEnd()}...` : text)
@@ -95,7 +93,11 @@ export function CramView({ route }: { route: Route }) {
   )
   const pack: LecturePack | undefined = section && lecture ? lecture.packs?.[section.id] : undefined
   const study = pack?.study
-  const facts = useMemo(() => (study ? numericFacts(study) : []), [study])
+  const printedPoints = useMemo(
+    () => (study?.keyPoints ?? []).filter((point) => !looksCut(point)).slice(0, 12),
+    [study],
+  )
+  const facts = useMemo(() => (study ? numericFacts(study, printedPoints) : []), [study, printedPoints])
 
   if (!ready) return <div className="p-6 text-[13px] text-muted">{ar ? 'بيحمّل...' : 'Loading...'}</div>
 
@@ -170,10 +172,7 @@ export function CramView({ route }: { route: Route }) {
           <section className="mt-3">
             <h2 className="text-[12px] font-semibold text-accent">{ar ? 'أهم النقط' : 'Key points'}</h2>
             <ul className="mt-1 space-y-0.5">
-              {study.keyPoints
-                .filter((point) => !looksCut(point))
-                .slice(0, 12)
-                .map((point, index) => (
+              {printedPoints.map((point, index) => (
                   <li key={index} className="text-[11.5px] leading-[1.55]">
                     <span className="text-muted">{index + 1}. </span>
                     <Bidi text={point} />
