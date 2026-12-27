@@ -34,7 +34,6 @@ const hits = new Map<string, { count: number; resetAt: number }>()
 
 // Rungs that answered with nothing. Kept for the life of the instance so a dead
 // rung is not asked again in the same session.
-const deadRungs = new Set<string>()
 
 const clientIp = (req: Request) =>
   req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'unknown'
@@ -163,16 +162,17 @@ Deno.serve(async (req: Request) => {
       })
     })
   }
-  const arenaKey = Deno.env.get('ARENA_API_KEY') ?? ''
-  if (arenaKey) {
-    providers.push({ name: 'arena', url: 'https://api.arena.ai/v1/chat/completions', key: arenaKey, model: payload.model || 'arena-auto' })
-    // The same provider with a different route: used when the first route fails.
-    providers.push({ name: 'arena-alt', url: 'https://api.arena.ai/v1/chat/completions', key: arenaKey, model: payload.model || 'arena-auto' })
-  }
   // Each of these is a separate service with its own free quota, so the chain
   // buys headroom that no single provider can give. A provider is skipped when
   // its key is absent, and dropped when it rate-limits, empties or returns junk.
-  const addOpenAiCompatible = (name: string, url: string, key: string, models: string[], extra: Record<string, string> = {}) => {
+  const addOpenAiCompatible = (
+    name: string,
+    url: string,
+    key: string,
+    models: string[],
+    extra: Record<string, string> = {},
+    openrouter = false,
+  ) => {
     if (!key) return
     models.forEach((model, index) => {
       providers.push({
@@ -182,9 +182,23 @@ Deno.serve(async (req: Request) => {
         model,
         jsonFormat: true,
         headers: extra,
+        openrouter,
       })
     })
   }
+  // OpenRouter is a second free provider with its own quota, and the key for it
+  // was already on this function and never used. The models below were read from
+  // OpenRouter's live model list on 28 December 2026, filtered to the ones priced
+  // at zero for both prompt and completion. Free model ids change: when one 404s
+  // the rung fails and the chain moves on, so a stale id costs a rung, not a run.
+  addOpenAiCompatible(
+    'openrouter',
+    'https://openrouter.ai/api/v1/chat/completions',
+    Deno.env.get('OPENROUTER_API_KEY') ?? '',
+    ['z-ai/glm-5.3:free', 'nvidia/nemotron-3.5-super-vl:free', 'prime-intellect/intellect-4:free'],
+    {},
+    true,
+  )
   addOpenAiCompatible('gemini', 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', Deno.env.get('GEMINI_API_KEY') ?? '', [
     'gemini-2.5-flash',
     'gemini-2.5-flash-lite',
@@ -198,7 +212,34 @@ Deno.serve(async (req: Request) => {
     'llama3.1-8b',
   ])
 
-  if (!providers.length) return json({ error: 'no model provider is configured on this function' }, 500)
+  // The paid lane is kept apart on purpose: it is never reached until every free
+  // provider has been tried, twice over, in order.
+  const paid: Provider[] = []
+  const arenaKey = Deno.env.get('ARENA_API_KEY') ?? ''
+  if (arenaKey) {
+    paid.push({ name: 'arena', url: 'https://api.arena.ai/v1/chat/completions', key: arenaKey, model: payload.model || 'arena-auto' })
+    // The same provider with a different route: used when the first route fails.
+    paid.push({ name: 'arena-alt', url: 'https://api.arena.ai/v1/chat/completions', key: arenaKey, model: payload.model || 'arena-auto' })
+  }
+
+  /**
+   * The free chain, one entry per distinct provider.
+   *
+   * Not one entry per rung: five NVIDIA names sit behind one upstream, so a
+   * "second cycle" that walked all five again would spend the whole cycle on a
+   * service that is already down. A cycle is nvidia, then gemini, then groq,
+   * then cerebras, and the second cycle starts at the top.
+   */
+  const groups: Array<{ label: string; rungs: Provider[] }> = []
+  const groupOf = (label: string) => groups.find((group) => group.label === label)
+  const addToGroup = (label: string, provider: Provider) => {
+    const found = groupOf(label)
+    if (found) found.rungs.push(provider)
+    else groups.push({ label, rungs: [provider] })
+  }
+  for (const provider of providers) addToGroup(provider.name.replace(/-\d+$/, '').replace(/-alt$/, ''), provider)
+
+  if (!providers.length && !paid.length) return json({ error: 'no model provider is configured on this function' }, 500)
 
   const stripFence = (value: string) => value.replace(/```(?:json)?/gi, '').trim()
 
@@ -339,14 +380,17 @@ Deno.serve(async (req: Request) => {
   }
 
   const attempts: Array<{ provider: string; error: string }> = []
+  const deadRungs = new Set<string>()
   let emptyStreak = 0
-  for (const provider of providers) {
+  // One rung, tried at most twice for a transient failure. Returns the reply to
+  // send, or null so the chain moves on.
+  const tryRung = async (provider: Provider): Promise<Response | null> => {
     // A rung that has already come back with nothing in this session is skipped
     // for the rest of it. Reaching a rung that answers with an empty string is
     // worse than not having it: it looks like an answer and costs the wait.
     if (deadRungs.has(provider.name)) {
       attempts.push({ provider: provider.name, error: 'skipped after an empty answer' })
-      continue
+      return null
     }
     {
       // One attempt per rung, on purpose. A retry costs the same quota as a good
@@ -394,6 +438,29 @@ Deno.serve(async (req: Request) => {
         error: result.ok ? (looksUsable(result.text) ? 'unusable answer (quality)' : 'unusable answer') : result.error,
       })
     }
+    return null
+  }
+
+  // Two full free cycles, every distinct provider in order, then the paid lane as
+  // the last resort, then stop. The cap is what keeps a dead free lane from
+  // spinning: two cycles is enough for a transient patch to clear, and past it
+  // the honest answer is that the free lanes are down.
+  const FREE_CYCLES = 2
+  for (let cycle = 1; cycle <= FREE_CYCLES; cycle += 1) {
+    // Each cycle starts clean: what was empty a minute ago may answer now, and the
+    // second cycle exists precisely to give it that chance.
+    deadRungs.clear()
+    emptyStreak = 0
+    for (const group of groups) {
+      for (const rung of group.rungs) {
+        const reply = await tryRung(rung)
+        if (reply) return reply
+      }
+    }
+  }
+  for (const rung of paid) {
+    const reply = await tryRung(rung)
+    if (reply) return reply
   }
 
   // The page shows this sentence, so it names what actually happened on each rung
