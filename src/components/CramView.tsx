@@ -3,6 +3,7 @@ import { useLang } from '../i18n/LanguageProvider'
 import type { Route } from '../lib/router'
 import { listLectures, readLecture, type LecturePack, type SavedLecture } from '../lib/lectures'
 import type { SectionStudy } from '../lib/study'
+import { bidiRuns } from '../lib/bidi'
 import { Card, PrimaryButton, SecondaryButton, cx } from './ui'
 
 /**
@@ -13,8 +14,38 @@ import { Card, PrimaryButton, SecondaryButton, cx } from './ui'
  * pack's own sentences. A cram sheet that invents a fact is worse than no sheet,
  * because it is the one thing he trusts without checking.
  */
-const NUMBER_UNITS =
-  /(\d+(?:[.,]\d+)?\s?(?:%|°|º|degrees?|mm|cm|m\b|kg|g\b|mg|ml|L\b|sec|s\b|min|minutes?|hours?|h\b|days?|weeks?|months?|years?|Hz|N\b|Nm|reps?|sets?|times?))/i
+// A number that carries a unit, a percentage, or three or more digits. The last
+// case is what catches the epidemiological figures ("26.8 per 100000") that this
+// material asks for, where the unit is a word in Arabic rather than a suffix.
+const NUMBER_FACT =
+  /(\d+(?:[.,]\d+)?\s?(?:%|°|º|degrees?|mm|cm|kg|mg|ml|sec|min|minutes?|hours?|days?|weeks?|months?|years?|Hz|Nm|reps?|sets?))/i
+const BIG_NUMBER = /\d[\d.,]{2,}/
+
+/** A line that stops mid-word is a cut answer, not a fact worth printing. */
+function looksCut(text: string): boolean {
+  const value = text.trim()
+  if (!value) return true
+  if (/(?:^|\s)(?:ال|[A-Za-z\u0600-\u06FF])$/.test(value)) return true
+  return false
+}
+
+/** Renders a mixed Arabic and Latin string with each Latin run isolated. */
+function Bidi({ text }: { text: string }) {
+  const runs = bidiRuns(text)
+  return (
+    <>
+      {runs.map((run, index) =>
+        run.latin ? (
+          <bdi key={index} dir="ltr" className="inline-block">
+            {run.text}
+          </bdi>
+        ) : (
+          <span key={index}>{run.text}</span>
+        ),
+      )}
+    </>
+  )
+}
 
 function numericFacts(study: SectionStudy, limit = 12): string[] {
   const source = [...(study.keyPoints ?? []), ...(study.practical ?? []), ...(study.examPrediction ?? [])]
@@ -22,7 +53,8 @@ function numericFacts(study: SectionStudy, limit = 12): string[] {
   const out: string[] = []
   for (const line of source) {
     const text = String(line ?? '').trim()
-    if (!text || !NUMBER_UNITS.test(text)) continue
+    if (!text || looksCut(text)) continue
+    if (!NUMBER_FACT.test(text) && !BIG_NUMBER.test(text)) continue
     const key = text.toLowerCase().slice(0, 60)
     if (seen.has(key)) continue
     seen.add(key)
@@ -138,12 +170,15 @@ export function CramView({ route }: { route: Route }) {
           <section className="mt-3">
             <h2 className="text-[12px] font-semibold text-accent">{ar ? 'أهم النقط' : 'Key points'}</h2>
             <ul className="mt-1 space-y-0.5">
-              {study.keyPoints.slice(0, 12).map((point, index) => (
-                <li key={index} className="text-[11.5px] leading-[1.55]">
-                  <span className="text-muted">{index + 1}. </span>
-                  {point}
-                </li>
-              ))}
+              {study.keyPoints
+                .filter((point) => !looksCut(point))
+                .slice(0, 12)
+                .map((point, index) => (
+                  <li key={index} className="text-[11.5px] leading-[1.55]">
+                    <span className="text-muted">{index + 1}. </span>
+                    <Bidi text={point} />
+                  </li>
+                ))}
             </ul>
           </section>
         ) : null}
@@ -155,7 +190,7 @@ export function CramView({ route }: { route: Route }) {
               {facts.map((fact, index) => (
                 <li key={index} className="text-[11.5px] leading-[1.5]">
                   <span className="text-muted">· </span>
-                  {fact}
+                  <Bidi text={fact} />
                 </li>
               ))}
             </ul>
@@ -186,7 +221,7 @@ export function CramView({ route }: { route: Route }) {
                       <tr key={rowIndex}>
                         {row.map((cell, cellIndex) => (
                           <td key={cellIndex} className="border border-line px-1.5 py-0.5 align-top">
-                            {cell}
+                            <Bidi text={cell} />
                           </td>
                         ))}
                       </tr>
@@ -205,7 +240,7 @@ export function CramView({ route }: { route: Route }) {
               {study.examPrediction.slice(0, 8).map((line, index) => (
                 <li key={index} className="text-[11.5px] leading-[1.5]">
                   <span className="text-muted">· </span>
-                  {line}
+                  <Bidi text={line} />
                 </li>
               ))}
             </ul>
@@ -218,7 +253,7 @@ export function CramView({ route }: { route: Route }) {
             <ol className="mt-1 list-decimal space-y-0.5 ps-5">
               {study.questions.map((question, index) => (
                 <li key={index} className="text-[11.5px] leading-[1.5]">
-                  {question.stem}
+                  <Bidi text={question.stem} />
                 </li>
               ))}
             </ol>
