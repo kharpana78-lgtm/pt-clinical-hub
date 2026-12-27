@@ -179,6 +179,29 @@ body {
     background: #fff !important;
     color: #000 !important;
   }
+  /* On paper the theme's greys and panels turn into faint text on a black bar.
+     Everything the sheet prints is black on white, and the rules stay visible. */
+  .cram-sheet *,
+  .cram-sheet h1,
+  .cram-sheet h2,
+  .cram-sheet p,
+  .cram-sheet li,
+  .cram-sheet td,
+  .cram-sheet th {
+    color: #000 !important;
+    background: transparent !important;
+  }
+  .cram-sheet th {
+    background: #ededed !important;
+  }
+  .cram-sheet table,
+  .cram-sheet th,
+  .cram-sheet td,
+  .cram-sheet section,
+  .cram-sheet header,
+  .cram-sheet footer {
+    border-color: #555 !important;
+  }
   .cram-sheet .break-inside-avoid,
   .cram-sheet table,
   .cram-sheet tr {
