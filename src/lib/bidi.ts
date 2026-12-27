@@ -11,7 +11,11 @@
  * Returns runs, not HTML: the caller renders them as elements, so nothing here
  * can inject markup into the page.
  */
-const RUN = /([A-Za-z][A-Za-z0-9''’.\-–_/&+()]*|\d+(?:[.,:/]\d+)*%?)/g
+// A run is a whole Latin phrase, spaces included: isolating one word at a time
+// puts the words of "Neuromuscular junction disorders" in reverse order, because
+// each isolated unit is then placed by the paragraph's direction.
+const WORD = "[A-Za-z][A-Za-z0-9''’.\\-–_/&+()]*"
+const RUN = new RegExp(`(${WORD}(?:\\s+${WORD})*|\\d+(?:[.,:/]\\d+)*%?)`, 'g')
 
 export interface BidiRun {
   latin: boolean
