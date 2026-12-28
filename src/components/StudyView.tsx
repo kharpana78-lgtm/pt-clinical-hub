@@ -921,12 +921,17 @@ export function StudyView() {
                 })}
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <PrimaryButton className="!min-h-0 !py-1.5 text-[12px]" onClick={generate} disabled={Boolean(busy) || openTooShort}>
-                  <SparkIcon className="h-4 w-4" /> {busy ? `${t('studyWorking')} ${progress}`.trim() : t('studyGenerate')}
-                </PrimaryButton>
+                {/* A section under the floor is not offered a button at all. A dead
+                    button that the page has just told him cannot work is the same
+                    unfinished look as a part that holds nothing: one sentence, once. */}
                 {openTooShort ? (
                   <span className="text-[11px] text-muted">{t('studySectionTooShort')}</span>
-                ) : plannedRequests > 0 ? (
+                ) : (
+                  <PrimaryButton className="!min-h-0 !py-1.5 text-[12px]" onClick={generate} disabled={Boolean(busy)}>
+                    <SparkIcon className="h-4 w-4" /> {busy ? `${t('studyWorking')} ${progress}`.trim() : t('studyGenerate')}
+                  </PrimaryButton>
+                )}
+                {openTooShort ? null : plannedRequests > 0 ? (
                   <span className="text-[11px] text-muted">
                     {t('studyWillSpend')} {plannedRequests} {t('studyRequests')}
                   </span>
@@ -954,7 +959,9 @@ export function StudyView() {
                 title={currentSection ? cleanTitle(currentSection.title, undefined, currentSection.text) : t('studyEmptyTitle')}
                 body={
                   currentSection
-                    ? `${t('studySectionNotGenerated')}${plannedRequests ? ` — ${t('studyWillSpend')} ${plannedRequests} ${t('studyRequests')}` : ''}`
+                    ? openTooShort
+                      ? t('studySectionTooShort')
+                      : `${t('studySectionNotGenerated')}${plannedRequests ? ` — ${t('studyWillSpend')} ${plannedRequests} ${t('studyRequests')}` : ''}`
                     : t('studyEmptyBody')
                 }
               />
