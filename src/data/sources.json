@@ -163,5 +163,50 @@
       "en": "Brain and spinal cord organisation, ascending and descending tracts, the somatic and autonomic divisions, and the cranial nerves.",
       "ar": "تنظيم الدماغ والحبل الشوكي، والمسارات الصاعدة والنازلة، والقسمين الجسدي والذاتي، والأعصاب القحفية."
     }
+  },
+  {
+    "id": "src-openstax-vertebral",
+    "title": {
+      "en": "Anatomy and Physiology 2e - The vertebral column",
+      "ar": "تشريح وفسيولوجيا - العمود الفقري"
+    },
+    "publisher": "OpenStax (open textbook, CC BY 4.0)",
+    "year": "2024",
+    "kind": "textbook",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column",
+    "note": {
+      "en": "Vertebral regions, a typical vertebra, the intervertebral disc and the ligaments that support the column.",
+      "ar": "مناطق العمود الفقري، والفقرات، والقرص بين الفقرات، والأربطة اللي بتسند العمود."
+    }
+  },
+  {
+    "id": "src-openstax-axial-muscles",
+    "title": {
+      "en": "Anatomy and Physiology 2e - Axial muscles of the head, neck, and back",
+      "ar": "تشريح وفسيولوجيا - عضلات الرأس والرقبة والظهر"
+    },
+    "publisher": "OpenStax (open textbook, CC BY 4.0)",
+    "year": "2024",
+    "kind": "textbook",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back",
+    "note": {
+      "en": "The muscles that move the head and neck, and the muscles of the back that hold the column.",
+      "ar": "العضلات اللي بتحرك الرأس والرقبة، وعضلات الظهر اللي بتسند العمود."
+    }
+  },
+  {
+    "id": "src-openstax-peripheral-ns",
+    "title": {
+      "en": "Anatomy and Physiology 2e - The peripheral nervous system",
+      "ar": "تشريح وفسيولوجيا - الجهاز العصبي المحيطي"
+    },
+    "publisher": "OpenStax (open textbook, CC BY 4.0)",
+    "year": "2024",
+    "kind": "textbook",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system",
+    "note": {
+      "en": "Spinal nerves, the plexuses and the sensory and motor distribution they carry.",
+      "ar": "الأعصاب الشوكية والضفائر والتوزيع الحسي والحركي بتاعها."
+    }
   }
 ]

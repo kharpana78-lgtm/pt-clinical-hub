@@ -1081,7 +1081,7 @@
             "Nucleus pulposus",
             "Facet joint"
           ],
-          "sourceId": "src-openstax-joints"
+          "sourceId": "src-openstax-vertebral"
         },
         {
           "heading": {
@@ -1115,7 +1115,7 @@
             "L5",
             "S1"
           ],
-          "sourceId": "src-openstax-upper-limb"
+          "sourceId": "src-openstax-peripheral-ns"
         }
       ],
       "physio": [
@@ -1414,7 +1414,7 @@
             "Sternocleidomastoid",
             "Upper trapezius"
           ],
-          "sourceId": "src-openstax-upper-limb"
+          "sourceId": "src-openstax-axial-muscles"
         },
         {
           "heading": {
@@ -1432,7 +1432,7 @@
             "C6",
             "C7"
           ],
-          "sourceId": "src-openstax-upper-limb"
+          "sourceId": "src-openstax-peripheral-ns"
         }
       ],
       "physio": [
