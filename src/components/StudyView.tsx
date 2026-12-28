@@ -7,6 +7,7 @@ import sampleStudy from '../data/sample-study.json'
 
 import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type PdfSection } from '../lib/pdf'
 import { ocrPdf } from '../lib/ocr'
+import { cleanSectionTitle } from '../lib/pdf'
 import { ALL_STUDY_PARTS, MIN_SECTION_CHARS, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor, varyOptions } from '../lib/study'
 import { saveItem } from '../lib/storage'
 import { setUsageContext, usageLog } from '../lib/usage'
@@ -74,9 +75,9 @@ function arabicIssueLabel(label: string, tabs: Array<{ id: string; label: string
   return (tabId && tabs.find((tab) => tab.id === tabId)?.label) || label
 }
 
-/** Titles saved before the parser stripped them keep their hashes; show them clean. */
-function cleanTitle(title: string): string {
-  return String(title ?? '').replace(/^#{1,6}\s*/, '').trim()
+/** Titles saved before the parser cleaned them keep their bullets and fragments. */
+function cleanTitle(title: string, index?: number): string {
+  return cleanSectionTitle(String(title ?? '').replace(/^#{1,6}\s*/, ''), index)
 }
 
 export function StudyView() {
@@ -719,7 +720,7 @@ export function StudyView() {
                   checked={Boolean(selected[section.id])}
                   onChange={(e) => setSelected((current) => ({ ...current, [section.id]: e.target.checked }))}
                 />
-                <span className="truncate text-[13px] text-ink">{cleanTitle(section.title)}</span>
+                <span className="truncate text-[13px] text-ink">{cleanTitle(section.title, (lecture?.sections ?? []).findIndex((item) => item.id === section.id))}</span>
                 <span className="ms-auto shrink-0 text-[11px] text-muted">{section.text.split(/\s+/).length} {t('studyWords')}</span>
               </li>
             ))}

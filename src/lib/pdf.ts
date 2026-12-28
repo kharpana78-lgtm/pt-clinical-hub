@@ -176,7 +176,7 @@ function perPageSections(pages: PdfPage[], furniture: Set<string> = new Set()): 
         .find((line) => line && looksLikeHeading(line) && !furniture.has(normaliseLine(line)))
       return {
         id: `s${index + 1}`,
-        title: (heading ?? `Page ${page.page}`).replace(/^#{1,6}\s*/, '').slice(0, 80),
+        title: cleanSectionTitle((heading ?? `Page ${page.page}`).replace(/^#{1,6}\s*/, '')),
         text: page.text,
         pages: [page.page],
       }
@@ -238,7 +238,7 @@ export function sectionise(pages: PdfPage[]): PdfSection[] {
     for (const line of lines) {
       if (isHeading(line)) {
         flush()
-        current = { id: `s${sections.length + 1}`, title: line.replace(/^#{1,6}\s*/, '').trim(), text: '', pages: [page.page] }
+        current = { id: `s${sections.length + 1}`, title: cleanSectionTitle(line), text: '', pages: [page.page] }
         continue
       }
       if (!current) {
@@ -382,4 +382,43 @@ export async function extractPdf(
     textPages: pages.length - blankPages.length,
     blankPages,
   }
+}
+
+/**
+ * A heading a person would print.
+ *
+ * Parsed titles were taken from the first line of a section, and a first line is
+ * often a bullet or the middle of a sentence: a real sheet came out titled
+ * " Latency: The H reflex with the shortest latency is measured and", with the
+ * source's bullet character rendering as an empty box. A title is a label, so the
+ * bullet and symbol characters go, a colon ends it when there is one, and a line
+ * that is plainly prose falls back to the section's position.
+ */
+export function cleanSectionTitle(raw: string, index?: number): string {
+  const fallback = typeof index === 'number' ? `القسم ${index + 1}` : 'قسم'
+  let text = String(raw ?? '')
+    // Private-use glyphs (symbol fonts) and bullets, wherever they sit.
+    .replace(/[\uE000-\uF8FF]/g, ' ')
+    .replace(/^[^\p{L}\p{N}]+/u, '')
+    .replace(/[•▪◦‣·∙●○■□◆◇►▶→–—*]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (!text) return fallback
+  // A colon is the boundary a heading uses: keep the label, drop the sentence.
+  const colon = text.search(/[:：]/)
+  if (colon >= 3 && colon <= 48) {
+    const head = text.slice(0, colon).trim()
+    if (head) return head
+  }
+  // A full stop ends it.
+  const stop = text.search(/[.!?؟؛]/)
+  if (stop >= 3 && stop <= 64) text = text.slice(0, stop).trim()
+  // Prose, not a heading: more than ten words with no label shape.
+  if (text.split(' ').length > 10) return fallback
+  if (text.length > 64) {
+    const cut = text.slice(0, 64)
+    const space = cut.lastIndexOf(' ')
+    text = (space > 24 ? cut.slice(0, space) : cut).trim()
+  }
+  return text || fallback
 }

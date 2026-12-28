@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { formatDay } from '../lib/when'
 import { useLang } from '../i18n/LanguageProvider'
+import { cleanSectionTitle } from '../lib/pdf'
 import type { Route } from '../lib/router'
 import { listLectures, readLecture, type LecturePack, type SavedLecture } from '../lib/lectures'
 import type { SectionStudy } from '../lib/study'
@@ -194,7 +195,9 @@ export function CramView({ route }: { route: Route }) {
     )
   }
 
-  const title = section.title || section.id
+  // The sheet is printed and handed around, so its heading is a label, not the
+  // first line of the section cut mid-sentence.
+  const title = cleanSectionTitle(section.title || '', lecture?.sections.findIndex((item) => item.id === section.id))
   const generated = pack ? formatDay(pack.createdAt, lang) : ''
 
   // A sheet is only worth printing if something is on it. A pack that saved with
