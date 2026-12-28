@@ -27,6 +27,7 @@ import {
   writeLecture,
   type LectureRow,
   type SavedLecture,
+  compactLectures,
 } from '../lib/lectures'
 import { triggerDownload } from '../lib/download'
 import { bestArabicVoice, buildSpeakPlan, pickArabicVoices } from '../lib/speech'
@@ -136,6 +137,10 @@ export function StudyView() {
       // object per lecture before anything is listed, so nothing already saved
       // disappears when the store changes shape.
       await migrateLegacyLectures()
+      // One title is one record: duplicates from re-uploads and the empty copies
+      // left by a lost file are folded before anything is listed. A record holding
+      // content is never folded away.
+      await compactLectures()
       // The splitter fix has to reach lectures saved before it existed.
       await repairStoredLectures()
       setKeyFallback(readKeyFallback())

@@ -101,6 +101,77 @@ export async function readLecture(id: string): Promise<SavedLecture | null> {
   return getKV<SavedLecture | null>(key(id), null)
 }
 
+/**
+ * Folds the lecture store down to one record per title.
+ *
+ * The same lecture uploaded again used to leave a second record, and a record
+ * whose file is gone leaves a row that says so. Eleven copies of "The Rotator
+ * Cuff: Anatomy and Examination" and three of "Special tests for the rotator
+ * cuff" were sitting behind four visible rows - the page collapsed them while
+ * drawing, which hid the mess but left the device holding it.
+ *
+ * The rule is deliberately timid, because a lecture is his work:
+ * - a record that holds sections or packs is never folded away while another
+ *   record of the same title holds less; content always wins over an empty copy;
+ * - if two records of one title both hold content, nothing is touched - those are
+ *   two different lectures that happen to share a name, and merging them would
+ *   destroy one;
+ * - the surviving record stays, even when its file is gone, so the row that says
+ *   "الملف مش موجود" is still there for him to re-upload against.
+ */
+export async function compactLectures(): Promise<{ before: number; after: number }> {
+  const index = await getKV<Record<string, SavedLecture>>('lecture.index', {})
+  const ids = Object.keys(index)
+  if (!ids.length) return { before: 0, after: 0 }
+  const records = await Promise.all(
+    ids.map(async (id) => {
+      const record = await readLecture(id)
+      const copy = index[id] ?? null
+      return { id, record: record ?? null, copy, title: displayTitle(record ?? copy ?? ({ id } as SavedLecture)) }
+    }),
+  )
+  const weight = (entry: { record: SavedLecture | null; copy: SavedLecture | null }) => {
+    const value = entry.record ?? entry.copy
+    if (!value) return 0
+    return Object.keys(value.packs ?? {}).length * 10 + (value.sections ?? []).length
+  }
+  const groups = new Map<string, typeof records>()
+  for (const entry of records) {
+    const bucket = groups.get(entry.title) ?? []
+    bucket.push(entry)
+    groups.set(entry.title, bucket)
+  }
+  const keep = new Set<string>()
+  for (const bucket of groups.values()) {
+    if (bucket.length === 1) {
+      keep.add(bucket[0].id)
+      continue
+    }
+    // More than one record of this title holding real content: two lectures, not
+    // duplicates. Leave every one of them alone.
+    const withContent = bucket.filter((entry) => weight(entry) > 0)
+    if (withContent.length > 1) {
+      bucket.forEach((entry) => keep.add(entry.id))
+      continue
+    }
+    const ranked = [...bucket].sort((a, b) => {
+      const diff = weight(b) - weight(a)
+      if (diff) return diff
+      const at = (entry: { record: SavedLecture | null; copy: SavedLecture | null }) =>
+        (entry.record ?? entry.copy)?.updatedAt ?? 0
+      return at(b) - at(a)
+    })
+    keep.add(ranked[0].id)
+  }
+  const dropped = records.filter((entry) => !keep.has(entry.id))
+  if (!dropped.length) return { before: records.length, after: records.length }
+  const nextIndex: Record<string, SavedLecture> = {}
+  for (const id of ids) if (keep.has(id)) nextIndex[id] = index[id]
+  for (const entry of dropped) await deleteKV(key(entry.id))
+  await setKV('lecture.index', nextIndex)
+  return { before: records.length, after: keep.size }
+}
+
 /** Every saved lecture, most recently opened first. */
 export async function listLectures(): Promise<SavedLecture[]> {
   const stored = await getKV<Record<string, SavedLecture>>('lecture.index', {})
