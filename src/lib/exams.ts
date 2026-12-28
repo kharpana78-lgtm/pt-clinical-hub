@@ -218,7 +218,11 @@ export function matchQuestion(question: string, sections: IndexedSection[], weig
   // A distinctive term has to be shared, and the winner has to win clearly: a section
   // that ties with another is a section the question does not decide between.
   if (best.strong < 1 || best.score < 2.2) return null
-  if (second && best.score < second.score * 1.5) return null
+  // Two parts of the same lecture can both own a question - the anatomy section and
+  // the special-tests section of the rotator cuff - and a rule that demanded the
+  // winner beat the runner-up by half threw every such question away. A close second
+  // is not a reason to say no match; it is a reason to say the match is weaker.
+  const close = Boolean(second && second.score >= best.score * 0.8)
   let why = ''
   let whyScore = 0
   for (const line of best.section.lines) {
@@ -231,7 +235,7 @@ export function matchQuestion(question: string, sections: IndexedSection[], weig
     }
   }
   return {
-    confidence: best.strong >= 2 || best.score >= 3.5 ? 'strong' : 'weak',
+    confidence: !close && (best.strong >= 2 || best.score >= 3.5) ? 'strong' : 'weak',
     lectureId: best.section.lectureId,
     lectureTitle: best.section.lectureTitle,
     sectionId: best.section.sectionId,
