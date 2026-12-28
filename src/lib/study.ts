@@ -238,7 +238,14 @@ export function mergeStudies(section: PdfSection, parts: SectionStudy[]): Sectio
     questions: cap(usable.flatMap((part) => part.questions), 12),
     examPrediction: cap(Array.from(new Set(usable.flatMap((part) => part.examPrediction))), 15),
     tables: cap(usable.flatMap((part) => part.tables), 6),
-    flashcards: cap(usable.flatMap((part) => part.flashcards), 40),
+    // Two halves of the same part are merged here, so the same card can arrive
+    // twice. The front is what a card is; a second copy of it is not a new card.
+    flashcards: cap(
+      usable
+        .flatMap((part) => part.flashcards)
+        .filter((card, index, all) => all.findIndex((other) => other.front.trim() === card.front.trim()) === index),
+      40,
+    ),
     mindMap: cap(mindMap, 12),
     spokenSummary: usable
       .map((part) => part.spokenSummary)
@@ -371,6 +378,16 @@ export const ALL_STUDY_PARTS: StudyPart[] = ['summary', 'points', 'practical', '
 export const FAST_PARTS: StudyPart[] = ['summary', 'points', 'exam', 'tables', 'questions']
 /** The long asks: these need a model that will write at length. */
 export const HEAVY_PARTS: StudyPart[] = ['practical', 'cards', 'map', 'spoken']
+
+/**
+ * The parts that can be asked in two halves and merged back into one.
+ *
+ * A list of cards, points or branches is the same list whether it came back in
+ * one answer or two; a summary or a spoken paragraph is not, so those are never
+ * split. This is what a part falls back to when it has died twice at the 112-second
+ * gateway ceiling: the ask gets smaller, not the ceiling.
+ */
+export const SPLITTABLE_PARTS: StudyPart[] = ['points', 'practical', 'questions', 'exam', 'tables', 'cards', 'map']
 
 const PART_INSTRUCTION: Record<StudyPart, string> = {
   summary: 'summary',
@@ -571,6 +588,7 @@ export async function studySection(
       },
     ]
     let attempt = 0
+    let split = false
     // The output cap is the ask, and the ask is what makes a request slow: the
     // same model answered a summary in 1,228 tokens and 19 seconds where a
     // 6,000-token multi-part answer took 143. Only the questions need the room.
@@ -622,6 +640,36 @@ export async function studySection(
         // rejected key spends quota and will answer the same way the second time.
         const permanent = /429|401|403|quota|rate.?limit|unauthori[sz]ed|invalid api key|too many requests/i.test(message)
         if (permanent || attempt >= 2 || options.signal?.aborted) {
+          // A part that has died twice at the ceiling is too big for the ceiling,
+          // not unlucky with lanes. The gateway cuts every request at about 112 s
+          // and no lane can be asked to beat that, so the ask itself is halved:
+          // two smaller asks over half the text each, merged back into one part.
+          // Only the list-shaped parts split this way; a summary cut in half is
+          // two half-summaries, which is not a summary.
+          const splittable = task.group.every((one) => SPLITTABLE_PARTS.includes(one))
+          if (!split && splittable && !permanent && !options.signal?.aborted && task.text.length > 400) {
+            split = true
+            options.onProgress?.({ part: done.count + 1, parts: tasks.length, retrying: true })
+            const halves = chunkSectionText(task.text, Math.ceil(task.text.length / 2))
+            const merged: SectionStudy[] = []
+            for (const [index, half] of halves.entries()) {
+              merged.push(
+                await askGroup(
+                  task.group,
+                  budget,
+                  buildUserPrompt(
+                    section,
+                    lectureTitle,
+                    options.questionCount ?? 6,
+                    { index: index + 1, count: halves.length, text: half },
+                    task.group,
+                  ),
+                ),
+              )
+            }
+            await settle(mergeStudies(section, merged))
+            break
+          }
           const label = tasks.length > 1 ? ` (part ${part.index} of ${part.count})` : ''
           throw new Error(`${message}${label}`)
         }

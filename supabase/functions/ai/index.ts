@@ -316,14 +316,20 @@ Deno.serve(async (req: Request) => {
   // Measured on the Electro deck: gemini answered the heavy parts in 2.4, 6.0 and
   // 8.3 s; groq in 2.9-4.6 s on the psychiatry deck. A lane that needs 40 s for
   // one part is not slow, it is stuck.
-  const TOTAL_BUDGET_MS = payload.heavy === true ? 110_000 : 35_000
+  //
+  // 95 s, not 110: the gateway in front of the function cuts the connection at
+  // about 112 s, measured twice tonight (a 502 that landed at 110.9 s, and a
+  // dropped socket at 112.3 s). A budget that leaves only two seconds for the
+  // function to write its own answer is a budget that still dies as a dropped
+  // connection, which is the failure this whole change exists to remove.
+  const TOTAL_BUDGET_MS = payload.heavy === true ? 95_000 : 30_000
   const budgetStarted = Date.now()
   const remainingBudget = () => TOTAL_BUDGET_MS - (Date.now() - budgetStarted)
   const CALL_TIMEOUT_MS = payload.heavy === true ? 40_000 : 20_000
   const call = async (provider: Provider, maxTokens: number) => {
     let response: Response
     const left = remainingBudget()
-    if (left < 5000) {
+    if (left < 12_000) {
       return { ok: false as const, error: `${provider.name} not tried (out of time)`, detail: '' }
     }
     try {
