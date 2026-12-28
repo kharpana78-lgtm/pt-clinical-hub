@@ -13,7 +13,7 @@ describe('verdictFor', () => {
       const verdict = verdictFor(score, ['متى يظهر الـ M potential'], complete)
       expect(verdict).not.toContain('مكتملة')
       expect(verdict).not.toContain('كاملة')
-      expect(verdict).toBe('ناقص متى يظهر الـ M potential.')
+      expect(verdict).toBe('لسه ناقص: متى يظهر الـ M potential.')
     }
   })
 
@@ -21,7 +21,11 @@ describe('verdictFor', () => {
     expect(verdictFor(5, [], 'إجابتك صح ومكتملة')).toBe('الإجابة ناقصة. راجع النقط اللي تحت.')
   })
 
+  it('does not leave a doubled full stop when the point ends in one', () => {
+    expect(verdictFor(5, ['يتم تحفيز Ia afferents انتقائياً فقط.'])).toBe('لسه ناقص: يتم تحفيز Ia afferents انتقائياً فقط.')
+  })
+
   it('names at most two missing points', () => {
-    expect(verdictFor(4, ['أ', 'ب', 'ج'])).toBe('ناقص أ، وب.')
+    expect(verdictFor(4, ['أ', 'ب', 'ج'])).toBe('لسه ناقص: أ، وب.')
   })
 })

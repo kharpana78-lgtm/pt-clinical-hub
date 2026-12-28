@@ -158,7 +158,11 @@ function asList(value: unknown): string[] {
 export function verdictFor(score: number, missed: string[], spokenVerdict = ''): string {
   const complete = score >= 9 && missed.length === 0
   if (complete) return spokenVerdict || 'إجابة كاملة، جاوبت على كل النقط.'
-  if (missed.length) return `ناقص ${missed.slice(0, 2).join('، و')}.`
+  // A point copied out of the grader ends in a full stop of its own; the sentence
+  // around it must not end up with two, and a bare "ناقص <clause>" reads like a
+  // broken label. "لسه ناقص: ..." is the sentence he would say.
+  const trim = (item: string) => item.replace(/[.۔]+\s*$/, '').trim()
+  if (missed.length) return `لسه ناقص: ${missed.slice(0, 2).map(trim).join('، و')}.`
   return 'الإجابة ناقصة. راجع النقط اللي تحت.'
 }
 
