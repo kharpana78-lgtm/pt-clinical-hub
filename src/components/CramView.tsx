@@ -189,15 +189,11 @@ export function CramView({ route }: { route: Route }) {
   // five of nine parts empty used to print a title, the deck name and the
   // boilerplate line, which is a blank sheet that looks legitimate - worse than
   // an error, because a student could walk into an exam with it.
+  // Exactly the parts this sheet prints, not every part the pack holds: a pack
+  // with only practical points, cards and a map printed a title and nothing else,
+  // because those are not sections of the sheet.
   const printable = Boolean(
-    study.keyPoints?.length ||
-      study.practical?.length ||
-      study.examPrediction?.length ||
-      study.questions?.length ||
-      study.tables?.length ||
-      study.flashcards?.length ||
-      study.mindMap?.length ||
-      study.summary?.trim(),
+    study.keyPoints?.length || study.tables?.length || study.examPrediction?.length || study.questions?.length,
   )
   if (!printable) {
     return (
