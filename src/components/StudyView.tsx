@@ -9,7 +9,7 @@ import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type P
 import { ocrPdf } from '../lib/ocr'
 import { sectionHeading } from '../lib/pdf'
 import { recordMistake } from '../lib/mistakes'
-import { ALL_STUDY_PARTS, sectionIsBlank, sectionIsMaterial, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor, varyOptions } from '../lib/study'
+import { ALL_STUDY_PARTS, mergeRepair, sectionIsBlank, sectionIsMaterial, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor, varyOptions } from '../lib/study'
 import { saveItem } from '../lib/storage'
 import { setUsageContext, usageLog } from '../lib/usage'
 import {
@@ -446,12 +446,11 @@ export function StudyView() {
         // The new parts are merged with what the section already held, not written
         // over them. A run that asks only for the one missing part used to replace
         // a pack of eight with a pack of one, which loses work he already paid for.
-        // The pack already on disk is the base, whatever prompt version wrote it.
-        // Treating an older pack as absent meant a repair that asked for one
-        // missing part wrote a pack holding only that part: eight parts he had
-        // already paid for disappeared because the prompt string had changed. A
-        // prompt version decides what to ask for, never what to keep.
-        const mergedStudy = prior?.study ? mergeStudies(section, [prior.study, result.study]) : result.study
+        // A repair replaces the part it asked for and leaves the rest exactly as it
+        // was. It is not a merge: unioning lists grew a section's key points from
+        // fourteen to twenty-four on one repair, and treating an older-prompt pack
+        // as absent deleted eight paid parts on another. Neither may happen again.
+        const mergedStudy = prior?.study ? mergeRepair(prior.study, result.study, askParts) : result.study
         const saved = await savePack(current, section.id, {
           study: mergedStudy,
           // What the pack holds, not what was asked for.
@@ -489,6 +488,11 @@ export function StudyView() {
         })
         current = saved.lecture
         setLecture(current)
+        // The list counts finished packs, and it used to be refreshed only when the
+        // whole press finished: a two-part lecture read "0/2" through the entire
+        // first part and then jumped to 2/2. On a 121-page deck that is minutes of
+        // a number that does not move while work is plainly happening.
+        setRows(await lectureRows())
         // The page shows what the pack holds, not what this one run asked for.
         // Reading the run's own answer here is why a complete pack could render
         // with five chips marked ناقص: the record was whole and the screen was

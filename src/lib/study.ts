@@ -455,6 +455,34 @@ export function mergeStudies(section: PdfSection, parts: SectionStudy[]): Sectio
   }
 }
 
+/**
+ * A repair replaces the parts it asked for and leaves every other part exactly as
+ * it was.
+ *
+ * Merging lists is right inside one run: two chunks of one section are two halves
+ * of one answer, and their lists belong together. It is wrong across runs. A run
+ * that refilled العملي alone unioned its key points with the stored ones, and a
+ * section that held fourteen points came back with twenty-four. A repair is not a
+ * merge; it is a replacement of the part that was missing, and everything else is
+ * left untouched - including when the fresh answer for that part comes back empty,
+ * which is a failed ask and not a reason to delete what is already there.
+ */
+export function mergeRepair(prior: SectionStudy, fresh: SectionStudy, parts: StudyPart[]): SectionStudy {
+  const asked = new Set<StudyPart>(parts)
+  const holds = new Set<StudyPart>(partsPresent(fresh, '', parts))
+  const next: SectionStudy = { ...prior }
+  if (asked.has('summary') && holds.has('summary')) next.summary = fresh.summary
+  if (asked.has('points') && holds.has('points')) next.keyPoints = fresh.keyPoints
+  if (asked.has('practical') && holds.has('practical')) next.practical = fresh.practical
+  if (asked.has('questions') && holds.has('questions')) next.questions = fresh.questions
+  if (asked.has('exam') && holds.has('exam')) next.examPrediction = fresh.examPrediction
+  if (asked.has('tables') && holds.has('tables')) next.tables = fresh.tables
+  if (asked.has('cards') && holds.has('cards')) next.flashcards = fresh.flashcards
+  if (asked.has('map') && holds.has('map')) next.mindMap = fresh.mindMap
+  if (asked.has('spoken') && holds.has('spoken')) next.spokenSummary = fresh.spokenSummary
+  return next
+}
+
 function asString(value: unknown, fallback = ''): string {
   return typeof value === 'string' ? value.trim() : fallback
 }
