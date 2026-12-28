@@ -5,7 +5,7 @@ import { sanitizeText } from '../lib/sanitize'
 import { extractPdf, NoTextLayerError } from '../lib/pdf'
 import { hashFile, ocrPdf } from '../lib/ocr'
 import { randomHex } from '../lib/random'
-import { deleteExam, groupResults, listExams, matchExam, repairExamQuotes, saveExam, splitQuestions, type SavedExam } from '../lib/exams'
+import { compactExams, deleteExam, groupResults, listExams, matchExam, repairExamQuotes, saveExam, splitQuestions, type SavedExam } from '../lib/exams'
 import { formatDay, formatWhen } from '../lib/when'
 import { Card, PrimaryButton, SecondaryButton, SectionHeading, cx } from './ui'
 
@@ -31,6 +31,10 @@ export function ExamsView() {
     let alive = true
     void (async () => {
       try {
+        // The store is folded before anything is drawn: duplicates used to be
+        // hidden only while reading, so the device kept every copy and the next
+        // upload added one more. This is the write-side cleanup.
+        await compactExams()
         // A paper saved before the quote was cut at a sentence still holds the old
         // broken line; the repair runs once, locally, before anything is drawn.
         await repairExamQuotes()

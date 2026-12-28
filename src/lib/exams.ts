@@ -418,6 +418,30 @@ export async function repairExamQuotes(): Promise<void> {
   await setKV(KEY, rows.map((row) => byId.get(row.id) ?? row))
 }
 
+/**
+ * Folds the store itself down to one record per paper.
+ *
+ * The list collapsed duplicates while reading, which hid them but left the store
+ * holding fifteen records for two papers: the next upload of the same file would
+ * have written a sixteenth behind the same chip, and the growth would never stop.
+ * This runs once on the page, keeps the newest record of each paper and writes the
+ * store back, so what the page shows and what the device holds are the same thing.
+ */
+export async function compactExams(): Promise<{ before: number; after: number }> {
+  const rows = await getKV<SavedExam[]>(KEY, [])
+  if (!Array.isArray(rows) || !rows.length) return { before: 0, after: 0 }
+  const byPrint = new Map<string, SavedExam>()
+  for (const exam of [...rows].sort((a, b) => b.at - a.at)) {
+    const print = fingerprintOf(exam)
+    const held = byPrint.get(print)
+    // The newest wins, and its record is stamped with the key it was kept under.
+    if (!held) byPrint.set(print, { ...exam, fingerprint: print })
+  }
+  const folded = [...byPrint.values()].sort((a, b) => a.at - b.at)
+  if (folded.length !== rows.length) await setKV(KEY, folded)
+  return { before: rows.length, after: folded.length }
+}
+
 export async function deleteExam(id: string): Promise<void> {
   const rows = await listExams()
   await setKV(KEY, rows.filter((row) => row.id !== id))
