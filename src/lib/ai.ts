@@ -126,7 +126,14 @@ async function proxyChat(
   // ONE window for the whole call, retries included. Giving the retry its own
   // fresh timeout is how a single call grew to 301,200 ms: 150 s, a 1.2 s pause,
   // another 150 s. A retry now gets whatever is left of this deadline.
-  const deadline = Date.now() + (options.heavy ? 150000 : 45000)
+  //
+  // This is the OUTER backstop, and it has to sit above the function's own
+  // budget (110 s heavy, 35 s light) but below the edge runtime's wall (about
+  // 150 s). At 150 s here the two met: the runtime killed the socket first, the
+  // client saw "Failed to fetch" with no attempt list, and it could not tell a
+  // stuck lane from a lost connection. Now the function runs out first and
+  // answers with what each rung said.
+  const deadline = Date.now() + (options.heavy ? 135000 : 40000)
   const attempt = (remainingMs: number) => {
     const timeout = AbortSignal.timeout(Math.max(5000, remainingMs))
     const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout

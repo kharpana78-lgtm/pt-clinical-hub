@@ -71,6 +71,8 @@ Rules you never break:
 - Do not mix languages inside one line: an English term sits on its own inside the Arabic sentence.
 - Be dense and exam-focused. No filler, no "in conclusion", no praise.
 
+The mind map is a centre node plus at least three branch nodes, and each of those carries at least two children. One node with two children is not a mind map.
+
 Answer with one JSON object and nothing else, no code fence, matching exactly this shape:
 {
   "summary": "6-10 lines of Arabic explanation of the section",
@@ -80,7 +82,7 @@ Answer with one JSON object and nothing else, no code fence, matching exactly th
   "examPrediction": ["5-8 things most likely to be asked, as statements"],
   "tables": [{"title": "comparison title", "columns": ["c1","c2"], "rows": [["r1c1","r1c2"]]}],
   "flashcards": [{"front": "question", "back": "short answer"}],
-  "mindMap": [{"label": "central node", "children": ["branch", "branch"]}],
+  "mindMap": [{"label": "<section topic>", "children": ["branch 1", "branch 2", "branch 3", "branch 4"]}, {"label": "branch 1", "children": ["detail", "detail"]}, {"label": "branch 2", "children": ["detail", "detail"]}, {"label": "branch 3", "children": ["detail", "detail"]}],
   "spokenSummary": "60-90 second spoken summary in Modern Standard Arabic for text-to-speech, no markdown, no lists"
 }`
 
@@ -93,7 +95,7 @@ export function buildUserPrompt(
 ): string {
   const partNote =
     part.count > 1
-      ? `This is part ${part.index} of ${part.count} of the section. Cover only what is in this part, and keep the pack compact: 3 questions, 5 key points, 3 practical points, 2 exam predictions, 1 table, 3 flashcards, 2 mind-map branches.`
+      ? `This is part ${part.index} of ${part.count} of the section. Cover only what is in this part, and keep the pack compact: 3 questions, 5 key points, 3 practical points, 2 exam predictions, 1 table, 3 flashcards, and a mind map with a centre and three branches.`
       : ''
   const wanted = parts.length && parts.length < ALL_STUDY_PARTS.length
     ? `Fill only these keys, and leave the others out: ${parts.map((id) => PART_INSTRUCTION[id]).join(', ')}.`
@@ -379,7 +381,7 @@ const PART_INSTRUCTION: Record<StudyPart, string> = {
 
 
 /** Bump when the prompt changes, so old answers are not reused. */
-export const PROMPT_VERSION = 'v1'
+export const PROMPT_VERSION = 'v2'
 /**
  * The pack cache lives in the same IndexedDB-backed store as the saved lectures
  * rather than in localStorage. localStorage fills at a few megabytes, and when it

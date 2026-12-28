@@ -304,15 +304,31 @@ Deno.serve(async (req: Request) => {
   // actually hit: the browser sat on "retrying" for minutes with nothing to show.
   // Cap every attempt so a stalled upstream becomes a fast failure and the next
   // provider gets the turn.
-  // A heavy study pack asks for a large JSON answer and the router can think for
-  // a minute before it writes; a 25s cap made every part fall through to the next
-  // provider and the browser gave up first. Light calls keep the short cap.
-  const CALL_TIMEOUT_MS = payload.heavy === true ? 90_000 : 25_000
+  //
+  // The cap and the budget are two different numbers, and confusing them is what
+  // produced a five-minute part. The edge runtime kills this request at about
+  // 150 s; a 90 s per-attempt cap plus one transient retry inside one rung is
+  // 180 s, so a stalled lane died as a dropped connection at 148 s with no
+  // attempt list and the client could only call it "Failed to fetch" and try the
+  // whole thing again. Every attempt now draws from ONE budget that fits inside
+  // the wall, and running out returns the attempts instead of a dead socket.
+  //
+  // Measured on the Electro deck: gemini answered the heavy parts in 2.4, 6.0 and
+  // 8.3 s; groq in 2.9-4.6 s on the psychiatry deck. A lane that needs 40 s for
+  // one part is not slow, it is stuck.
+  const TOTAL_BUDGET_MS = payload.heavy === true ? 110_000 : 35_000
+  const budgetStarted = Date.now()
+  const remainingBudget = () => TOTAL_BUDGET_MS - (Date.now() - budgetStarted)
+  const CALL_TIMEOUT_MS = payload.heavy === true ? 40_000 : 20_000
   const call = async (provider: Provider, maxTokens: number) => {
     let response: Response
+    const left = remainingBudget()
+    if (left < 5000) {
+      return { ok: false as const, error: `${provider.name} not tried (out of time)`, detail: '' }
+    }
     try {
       response = await fetch(provider.url, {
-        signal: AbortSignal.timeout(CALL_TIMEOUT_MS),
+        signal: AbortSignal.timeout(Math.min(CALL_TIMEOUT_MS, left)),
         method: 'POST',
         headers: {
           Authorization: `Bearer ${provider.key}`,
@@ -490,12 +506,33 @@ Deno.serve(async (req: Request) => {
       label: 'mind map',
       // One node with two children is not a mind map. A usable one has a centre and
       // at least three branches under it, so three nodes is the floor.
-      ok: (value) =>
-        Array.isArray(value) &&
-        value.filter((item) => {
-          const node = item as { label?: unknown; children?: unknown }
-          return typeof node?.label === 'string' && node.label.trim().length > 2 && Array.isArray(node.children) && node.children.length >= 2
-        }).length >= 3,
+      //
+      // This floor and the prompt's example have to describe the same object, and
+      // they did not: the example showed ONE node with two children while the floor
+      // demanded three, so a model that copied the example exactly was rejected on
+      // every free lane and the part never landed. The example now shows a centre
+      // and three branches, and the check reads a tree as well as a flat list,
+      // because a root object and an array of branches are the same mind map.
+      ok: (value) => {
+        const nodes: Array<{ label?: unknown; children?: unknown }> = []
+        const walk = (node: unknown) => {
+          if (!node || typeof node !== 'object') return
+          const n = node as { label?: unknown; children?: unknown }
+          nodes.push(n)
+          if (Array.isArray(n.children)) n.children.forEach(walk)
+        }
+        if (Array.isArray(value)) value.forEach(walk)
+        else walk(value)
+        return (
+          nodes.filter(
+            (node) =>
+              typeof node.label === 'string' &&
+              node.label.trim().length > 2 &&
+              Array.isArray(node.children) &&
+              node.children.length >= 2,
+          ).length >= 3
+        )
+      },
     },
     spoken: {
       key: 'spokenSummary',
@@ -553,8 +590,13 @@ Deno.serve(async (req: Request) => {
       // screening being briefly unavailable - measured three times out of five
       // requests fired together - and it clears on a second ask. It used to fall
       // straight through to the paid rung, which is a cost he never agreed to.
+      // A timeout is NOT transient here. It is the one failure we already know
+      // the shape of: the lane held the request for its whole cap, and asking it
+      // again spends another cap on the same silence. That retry is what turned
+      // one stuck part into a dead connection at the runtime's wall. A 429, a 503
+      // or a dropped connection does clear on a second ask.
       const transient = (r: typeof result) =>
-        !r.ok && /429|503|timed out|unreachable|non-JSON|content safety/i.test(r.error)
+        !r.ok && /429|503|unreachable|non-JSON|content safety/i.test(r.error)
       if (transient(result)) result = await call(provider, budget)
       const missing = result.ok ? missingParts(result.text, askedParts) : []
       if (result.ok && looksUsable(result.text) && looksHealthy(result.text, askedInArabic) && missing.length === 0) {
