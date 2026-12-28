@@ -20,6 +20,7 @@
     "react",
     "react-dom",
     "tailwindcss",
+    "tesseract.js",
     "three",
     "typescript",
     "typescript-eslint",
@@ -27,5 +28,9 @@
     "vite-plugin-singlefile",
     "vitest",
     "zod"
-  ]
+  ],
+  "reasons": {
+    "pdfjs-dist": "Reads the lecture PDFs in the page. No text leaves the device for extraction.",
+    "tesseract.js": "On-device OCR for scanned lectures with no text layer. Runs in a worker from files served with the site (public/ocr), so the recognition never leaves the device. Added deliberately: it is the only way a photographed handout becomes studiable, and the alternative was telling him scanned lectures are unsupported."
+  }
 }

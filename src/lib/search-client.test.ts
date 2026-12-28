@@ -127,12 +127,17 @@ describe('merging and ranking', () => {
 })
 
 describe('searchLiterature', () => {
-  it('returns demo results with a reason when offline', async () => {
+  it('says it is offline instead of inventing results', async () => {
+    // This test used to require demo rows here. There are none on purpose: a made-up
+    // citation on a clinical site is worse than an empty list, and the page has no
+    // way to tell him which rows it invented. Offline the answer is the reason plus
+    // whatever the last real search cached on this device.
     const response = await searchLiterature('rotator cuff', { online: false })
     expect(response.status).toBe('demo')
     if (response.status === 'demo') {
       expect(response.reason).toBe('offline')
-      expect(response.results.length).toBeGreaterThan(0)
+      expect(response.results).toEqual([])
+      expect(response.results.some((result) => result.isDemo)).toBe(false)
     }
   })
 

@@ -7,6 +7,7 @@
  * never read twice. Arabic and English are both loaded, because a PT handout
  * mixes them.
  */
+import { createCanvas } from './canvas'
 import type { PdfPage } from './pdf'
 
 const LANG = 'ara+eng'
@@ -102,9 +103,7 @@ export async function ocrPdf(
       options.onProgress?.({ page: index, total: doc.numPages, phase: 'render' })
       const page = await doc.getPage(index)
       const viewport = page.getViewport({ scale: RENDER_SCALE })
-      const canvas = document.createElement('canvas')
-      canvas.width = Math.floor(viewport.width)
-      canvas.height = Math.floor(viewport.height)
+      const canvas = createCanvas(Math.floor(viewport.width), Math.floor(viewport.height))
       const context = canvas.getContext('2d')
       if (!context) throw new Error('The browser refused a drawing surface for the page')
       await page.render({ canvasContext: context, viewport } as never).promise

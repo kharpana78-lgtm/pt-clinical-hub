@@ -39,6 +39,25 @@ export function setUsageContext(next: { lectureId?: string; sectionId?: string }
   context = next
 }
 
+/**
+ * The tail of a usage row's id.
+ *
+ * It is an identifier, so it comes from the platform's random source rather than
+ * Math.random: an id that can be predicted is an id that can collide with, or be
+ * planted in place of, a row that is his own record of what a day cost.
+ */
+function randomSuffix(): string {
+  const bytes = new Uint8Array(5)
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    crypto.getRandomValues(bytes)
+    return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('').slice(0, 8)
+  }
+  counter += 1
+  return `${counter.toString(36)}${Date.now().toString(36).slice(-4)}`
+}
+
+let counter = 0
+
 export async function usageLog(): Promise<UsageEntry[]> {
   const rows = await getKV<UsageEntry[]>(KEY, [])
   return Array.isArray(rows) ? rows : []
@@ -47,7 +66,7 @@ export async function usageLog(): Promise<UsageEntry[]> {
 export async function recordUsage(entry: Omit<UsageEntry, 'id' | 'at'> & { at?: number }): Promise<void> {
   const rows = await usageLog()
   rows.push({
-    id: `u-${(entry.at ?? Date.now()).toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+    id: `u-${(entry.at ?? Date.now()).toString(36)}-${randomSuffix()}`,
     ...context,
     ...entry,
     at: entry.at ?? Date.now(),

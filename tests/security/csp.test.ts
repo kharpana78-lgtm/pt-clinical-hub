@@ -50,11 +50,26 @@ describe('Content-Security-Policy', () => {
 
   it('blocks inline and eval script', () => {
     const scriptSrc = directive('script-src');
-    expect(scriptSrc).toEqual(["'self'"]);
+    // 'wasm-unsafe-eval' is deliberate and it is the only addition: the on-device
+    // OCR reader is Tesseract, whose decoder is WebAssembly, and WebAssembly cannot
+    // compile under a policy that omits it. It permits WebAssembly only - not
+    // JavaScript eval, and not inline script - so the two bans below stay.
+    expect(scriptSrc).toEqual(["'self'", "'wasm-unsafe-eval'"]);
     expect(scriptSrc).not.toContain("'unsafe-inline'");
     expect(scriptSrc).not.toContain("'unsafe-eval'");
-    expect(scriptSrc).not.toContain("'wasm-unsafe-eval'");
     expect(scriptSrc.some((v) => v.includes('data:'))).toBe(false);
+    // Nothing else may be added to this directive without failing here.
+    expect(scriptSrc.length).toBe(2);
+  });
+
+  it('keeps the WebAssembly permission for the OCR reader only', () => {
+    // The permission exists because a shipped feature needs it, and that feature is
+    // the scanner. If OCR ever stops using Tesseract, this test should fail so the
+    // directive is narrowed in the same change.
+    const ocr = readFileSync(join(root, 'src/lib/ocr.ts'), 'utf8');
+    expect(ocr).toContain("import('tesseract.js')");
+    const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { dependencies: Record<string, string> };
+    expect(pkg.dependencies['tesseract.js']).toBeTruthy();
   });
 
   it('blocks inline event handler attributes outright', () => {

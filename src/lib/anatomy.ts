@@ -118,8 +118,20 @@ export function lookupMuscle(table: Record<string, MuscleDetail>, name: string):
   // the trochlea of the superior oblique is a pulley, not the muscle, and giving
   // it the muscle's origin reads as a mistake. They inherit nothing.
   if (/\b(trochlea|tendon|aponeurosis|tract|ring|arch|retinaculum|bursa|septum|raphe)\b/.test(key)) return null
+  // The fallback matches whole words, in order, never a substring. Matching text
+  // anywhere in the name handed "orbicularis oculi" the details of a different
+  // muscle whose name happened to sit inside it, which reads as a confident wrong
+  // answer about a muscle he is about to be examined on.
+  const words = key.split(' ').filter(Boolean)
   const contained = Object.keys(table)
-    .filter((candidate) => candidate.length >= 4 && key.includes(candidate))
+    .filter((candidate) => {
+      const parts = candidate.split(' ').filter(Boolean)
+      if (!parts.length || parts.some((part) => part.length < 3)) return false
+      for (let start = 0; start + parts.length <= words.length; start += 1) {
+        if (parts.every((part, index) => words[start + index] === part)) return true
+      }
+      return false
+    })
     .sort((a, b) => b.length - a.length)[0]
   return contained ? table[contained] : null
 }

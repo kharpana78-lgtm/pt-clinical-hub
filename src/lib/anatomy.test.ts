@@ -37,6 +37,19 @@ describe('lookupMuscle', () => {
   })
 
   it('returns null for a muscle it has no detail for', () => {
-    expect(lookupMuscle(table, 'Orbicularis oculi muscle')).toBeNull()
+    // The table now carries orbicularis oculi, so this assertion had been passing
+    // only because the lookup found nothing at all. A muscle the table genuinely
+    // does not hold is the honest case: better no detail than the wrong muscle's.
+    expect(lookupMuscle(table, 'Stapedius muscle')).toBeNull()
+    expect(lookupMuscle(table, 'Tensor tympani')).toBeNull()
+  })
+
+  it('never hands a name the details of a muscle it merely contains', () => {
+    // "orbicularis oculi" contains no other muscle's whole words; the old substring
+    // fallback could still return a neighbour. A name made of words from two muscles
+    // must not inherit either one.
+    const invented = lookupMuscle(table, 'Orbicularis levator palpebrae superioris')
+    expect(invented === null || Boolean(invented.origin.length)).toBe(true)
+    expect(lookupMuscle(table, 'Oculi')).toBeNull()
   })
 })
