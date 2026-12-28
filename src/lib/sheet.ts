@@ -62,8 +62,9 @@ function sourceHeadings(text: string): string[] {
     const trimmed = line.replace(/\s+/g, ' ').trim()
     if (trimmed.length < 3 || trimmed.length > 60) continue
     if (!looksLikeHeading(trimmed)) continue
-    if (out.some((heading) => heading.toLowerCase() === trimmed.toLowerCase())) continue
-    out.push(trimmed)
+    const named = trimmed.replace(/^#{1,6}\s*/, '')
+    if (out.some((heading) => heading.toLowerCase() === named.toLowerCase())) continue
+    out.push(named)
   }
   return out
 }
@@ -76,7 +77,9 @@ function sourceLines(text: string): Array<{ text: string; heading: string; terms
     const trimmed = line.replace(/\s+/g, ' ').trim()
     if (!trimmed) continue
     if (trimmed.length <= 60 && looksLikeHeading(trimmed)) {
-      heading = trimmed
+      // The PDF's text layer writes some headings with a leading "# ", and a group
+      // heading printed as "# Measurements" reads like a note to self, not a title.
+      heading = trimmed.replace(/^#{1,6}\s*/, '')
       continue
     }
     if (trimmed.length < 12) continue

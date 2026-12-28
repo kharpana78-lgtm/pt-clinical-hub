@@ -2,13 +2,19 @@ import { useEffect, useState } from 'react'
 import { useLang } from '../i18n/LanguageProvider'
 import { LockedText } from '../i18n/termLock'
 import casesData from '../data/cases.json'
-import type { CaseStep, ClinicalCase } from '../types'
+import type { CaseStep, ClinicalCase, LocalizedText } from '../types'
 import type { Route, View } from '../lib/router'
 import type { StringKey } from '../i18n/strings'
 import { sanitizeText } from '../lib/sanitize'
 import { Badge, Card, CheckIcon, PrimaryButton, SecondaryButton, SectionHeading, XIcon, cx } from './ui'
 
 const cases = casesData.cases as ClinicalCase[]
+
+/** A step's own name when it has one: a case can hold two rehab steps and they are
+ *  not the same step, so "خطة التأهيل" twice is a label doing no work. */
+function stepName(step: CaseStep, t: (key: StringKey) => string, L: (value: LocalizedText) => string): string {
+  return step.label ? L(step.label) : t(stepKeys[step.kind])
+}
 
 const stepKeys: Record<CaseStep['kind'], StringKey> = {
   history: 'caseStepHistory',
@@ -61,7 +67,7 @@ export function CaseView({ route, onNavigate }: Props) {
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {item.steps.map((step) => (
                     <Badge key={step.id} tone="neutral">
-                      {t(stepKeys[step.kind])}
+                      {stepName(step, t, L)}
                     </Badge>
                   ))}
                 </div>
@@ -140,7 +146,7 @@ export function CaseView({ route, onNavigate }: Props) {
                 const right = item.options.find((option) => option.correct)
                 return (
                   <li key={item.id} className="text-[12.5px] leading-6 text-inksoft">
-                    <span className="text-muted">{t(stepKeys[item.kind])}: </span>
+                    <span className="text-muted">{stepName(item, t, L)}: </span>
                     <LockedText text={sanitizeText(right ? L(right.text) : '')} />
                   </li>
                 )
@@ -178,7 +184,7 @@ export function CaseView({ route, onNavigate }: Props) {
       ) : (
         <Card className="mt-4 p-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="accent">{t(stepKeys[step.kind])}</Badge>
+            <Badge tone="accent">{stepName(step, t, L)}</Badge>
             <span className="text-[11px] text-muted">
               {t('step')} {stepIndex + 1} / {total}
             </span>

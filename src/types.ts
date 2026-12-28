@@ -131,6 +131,8 @@ export interface CaseOption {
 
 export interface CaseStep {
   id: string
+  /** A short name for this step, used when two steps of the case share a kind. */
+  label?: LocalizedText
   kind: 'history' | 'tests' | 'imaging' | 'differential' | 'rehab' | 'assessment' | 'exam' | 'plan' | 'redflag'
   prompt: LocalizedText
   options: CaseOption[]
