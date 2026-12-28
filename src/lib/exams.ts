@@ -127,6 +127,10 @@ interface IndexedSection {
 
 function indexLectures(lectures: SavedLecture[]): IndexedSection[] {
   const out: IndexedSection[] = []
+  // The same deck uploaded twice is one section, not two: duplicate texts used to tie
+  // with each other on every term, and the rule that a match has to win clearly then
+  // rejected every question on that material.
+  const seen = new Set<string>()
   for (const lecture of lectures) {
     const lectureTitle = displayTitle(lecture)
     for (const section of lecture.sections ?? []) {
@@ -139,6 +143,9 @@ function indexLectures(lectures: SavedLecture[]): IndexedSection[] {
         .map((line) => ({ text: line, terms: new Set(termsOf(line)) }))
       const terms = new Set(termsOf(text))
       if (!terms.size) continue
+      const fingerprint = `${text.trim().slice(0, 400)}|${text.length}`
+      if (seen.has(fingerprint)) continue
+      seen.add(fingerprint)
       out.push({
         lectureId: lecture.id,
         lectureTitle,
