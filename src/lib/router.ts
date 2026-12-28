@@ -1,7 +1,7 @@
 import type { RegionId, RegionTab } from '../types'
 
 export type Chip = 'all' | 'research' | 'books' | '3d' | 'cases' | 'library'
-export type View = 'home' | 'region' | 'search' | 'flashcards' | 'quiz' | 'library' | 'case' | 'study' | 'anatomy3d' | 'sources' | 'muscles' | 'cram' | 'mistakes' | 'exams' | 'review'
+export type View = 'home' | 'region' | 'search' | 'flashcards' | 'quiz' | 'library' | 'case' | 'study' | 'anatomy3d' | 'sources' | 'muscles' | 'cram' | 'mistakes' | 'exams' | 'review' | 'oral'
 
 export interface Route {
   view: View
@@ -65,6 +65,7 @@ export function parseRoute(hash: string): Route {
   else if (view === 'mistakes') route.view = 'mistakes'
   else if (view === 'exams') route.view = 'exams'
   else if (view === 'review') route.view = 'review'
+  else if (view === 'oral') route.view = 'oral'
   else if (view === '3d') {
     route.view = 'anatomy3d'
     // #/3d/knee keeps the region, so the stage can open framed on it.
@@ -106,6 +107,8 @@ export function routeToHash(route: Route): string {
       return '#/library'
     case 'study':
       return '#/study'
+    case 'oral':
+      return '#/oral'
     case 'sources':
       return '#/sources'
     case 'muscles':

@@ -137,6 +137,7 @@ export function LeftRail({ route, onNavigate }: Props) {
           {tool('mistakes', t('mistakesNav'), <QuizIcon className="h-[18px] w-[18px]" />)}
           {tool('exams', t('examsNav'), <BookIcon className="h-[18px] w-[18px]" />)}
           {tool('review', t('reviewNav'), <BookIcon className="h-[18px] w-[18px]" />)}
+          {tool('oral', t('oralNav'), <SparkIcon className="h-[18px] w-[18px]" />)}
           {tool('case', t('caseBank'), <CaseIcon className="h-[18px] w-[18px]" />)}
           {tool('library', t('library'), <FolderIcon className="h-[18px] w-[18px]" />)}
           {tool('sources', t('sourcesNav'), <BookIcon className="h-[18px] w-[18px]" />)}
