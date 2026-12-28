@@ -1130,7 +1130,10 @@ Deno.serve(async (req: Request) => {
   // the last resort, then stop. The cap is what keeps a dead free lane from
   // spinning: two cycles is enough for a transient patch to clear, and past it
   // the honest answer is that the free lanes are down.
-  const FREE_CYCLES = 2
+  // Four cycles, not two: he decided the paid lane must not be reached until the
+  // free lanes have been walked four full times, so a request that ends up costing
+  // him money has had every free chance first.
+  const FREE_CYCLES = 4
   for (let cycle = 1; cycle <= FREE_CYCLES; cycle += 1) {
     // Each cycle starts clean: what was empty a minute ago may answer now, and the
     // second cycle exists precisely to give it that chance.

@@ -114,21 +114,35 @@ export function ReviewView() {
                   {` — ${t('reviewNoParts')}`}
                 </li>
               ))}
-              {doc.lectures.map((lecture) => (
-                <li key={lecture.lectureId}>
-                  <span className="font-semibold text-ink">{lecture.lectureTitle}</span>
-                  <ul className="ps-4">
-                    {lecture.sections.map((section) => (
-                      <li key={section.sectionId} className={section.missing ? 'text-warn' : 'text-inksoft'}>
-                        {section.sectionTitle}
-                        {section.missing
-                          ? ` — ${t('reviewSectionNotGenerated')}`
-                          : ` · ${section.counts.points} ${t('reviewPoints')} · ${section.counts.exam} ${t('reviewExpected')}`}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
+              {doc.lectures.map((lecture) => {
+                const present = lecture.sections.filter((section) => !section.missing)
+                const absent = lecture.sections.filter((section) => section.missing)
+                return (
+                  <li key={lecture.lectureId}>
+                    <span className="font-semibold text-ink">{lecture.lectureTitle}</span>
+                    <ul className="ps-4">
+                      {present.map((section) => (
+                        <li key={section.sectionId} className="text-inksoft">
+                          {section.sectionTitle}
+                          {` · ${section.counts.points} ${t('reviewPoints')} · ${section.counts.exam} ${t('reviewExpected')}`}
+                        </li>
+                      ))}
+                      {/* A lecture whose parts never parsed repeats one heading on every
+                          page, so naming each one printed the same line twelve times.
+                          One count says the same thing and stays readable. */}
+                      {absent.length === 1 ? (
+                        <li className="text-warn">
+                          {absent[0].sectionTitle} — {t('reviewSectionNotGenerated')}
+                        </li>
+                      ) : absent.length > 1 ? (
+                        <li className="text-warn">
+                          {absent.length} {t('reviewSectionsMissing')}
+                        </li>
+                      ) : null}
+                    </ul>
+                  </li>
+                )
+              })}
             </ol>
           </section>
 
