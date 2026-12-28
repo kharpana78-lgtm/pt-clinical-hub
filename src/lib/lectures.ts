@@ -17,7 +17,7 @@
  */
 import { deleteKV, getKV, setKV } from './storage'
 import { MAX_SECTION_CHARS, resplitStoredSections, type PdfSection } from './pdf'
-import { ALL_STUDY_PARTS, type SectionStudy, type StudyPart } from './study'
+import { ALL_STUDY_PARTS, partsPresent, type SectionStudy, type StudyPart } from './study'
 
 const PREFIX = 'lecture:'
 const LEGACY_KEY = 'study.lectures'
@@ -457,17 +457,21 @@ export function displayTitle(lecture: SavedLecture, options: { ignoreStored?: bo
  * print sheet came out with a title and nothing else. A part that is missing is
  * work still to do, and the count has to say so.
  */
-export function packIsComplete(pack: LecturePack): boolean {
+export function packIsComplete(pack: LecturePack, sectionText = ''): boolean {
   const asked: string[] = pack.asked?.length ? pack.asked : [...ALL_STUDY_PARTS]
-  const parts = new Set<string>(pack.parts ?? [])
-  return asked.every((part) => parts.has(part))
+  // Judged by what the pack holds, not by the list of parts it recorded. A run
+  // that came back with an empty practical still wrote "practical" into that list,
+  // so the row said 2/2 over a section with a hole in it. The content is the fact;
+  // the list is a claim about the content.
+  const present = new Set<string>(partsPresent(pack.study, sectionText, asked))
+  return asked.every((part) => present.has(part))
 }
 
 export function packProgress(lecture: SavedLecture): { ready: number; total: number } {
   const total = lecture.sections.length
   const ready = lecture.sections.filter((section) => {
     const pack = lecture.packs[section.id]
-    return pack ? packIsComplete(pack) : false
+    return pack ? packIsComplete(pack, section.text) : false
   }).length
   return { ready, total }
 }

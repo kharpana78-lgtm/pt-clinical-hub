@@ -978,7 +978,7 @@ export function StudyView() {
                 // work still to do, and it is the reason a section could read as
                 // done with five of nine parts empty.
                 const saved = lecture.packs[section.id]
-                const done = saved ? packIsComplete(saved) : Boolean(studies[section.id])
+                const done = saved ? packIsComplete(saved, section.text) : Boolean(studies[section.id])
                 const tooShort = !sectionIsMaterial(section.text)
                 return (
                   <li key={section.id}>
@@ -1208,7 +1208,7 @@ export function StudyView() {
                 ) : null}
                 {currentSection &&
                 (partials[currentSection.id] ||
-                  (lecture?.packs[currentSection.id] && !packIsComplete(lecture.packs[currentSection.id]))) ? (
+                  (lecture?.packs[currentSection.id] && !packIsComplete(lecture.packs[currentSection.id], currentSection.text))) ? (
                   <div className="mb-3 rounded-xl border border-warn bg-panel p-2.5">
                     <p className="text-[12px] font-semibold text-ink">{t('studyPartialTitle')}</p>
                     <p className="mt-1 text-[11.5px] leading-5 text-inksoft">{t('studyPartialBody')}</p>
