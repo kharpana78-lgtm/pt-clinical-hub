@@ -58,6 +58,19 @@ type Tab = 'summary' | 'points' | 'practical' | 'questions' | 'exam' | 'tables' 
  * printed that straight onto an Arabic page. The tab labels are the Arabic names,
  * so the banner borrows them instead of inventing a second vocabulary.
  */
+/** The function's English label for each part, so both vocabularies land in one list. */
+const PART_LABEL: Record<string, string> = {
+  summary: 'summary',
+  points: 'key points',
+  practical: 'practical points',
+  questions: 'questions',
+  exam: 'exam predictions',
+  tables: 'tables',
+  cards: 'flashcards',
+  map: 'mind map',
+  spoken: 'spoken summary',
+}
+
 const ISSUE_TO_TAB: Record<string, string> = {
   summary: 'summary',
   'key points': 'points',
@@ -555,15 +568,19 @@ export function StudyView() {
 
   // The banner reads the pack against itself, so a saved pack from an older build
   // cannot name a part the reader is looking at on the same screen.
-  const openIssues = useMemo(
-    () =>
-      openIssuesFor(
-        lecture?.packs[openSection]?.study,
-        lecture?.packs[openSection]?.issues,
-        lecture?.sections.find((section) => section.id === openSection)?.text ?? '',
-      ),
-    [lecture, openSection],
-  )
+  const openIssues = useMemo(() => {
+    const pack = lecture?.packs[openSection]
+    if (!pack) return []
+    const text = lecture?.sections.find((section) => section.id === openSection)?.text ?? ''
+    const named = openIssuesFor(pack.study, pack.issues, text, pack.asked ?? [])
+    // A part that was asked for and holds nothing is named here even when the
+    // function did not call it short: "asked and empty" is the condition he named,
+    // not "the lane said so".
+    const present = new Set(partsPresent(pack.study, text, pack.asked ?? []))
+    const asked = (pack.asked ?? []) as StudyPart[]
+    const missing = asked.filter((part) => !present.has(part)).map((part) => (PART_LABEL[part] ?? part) as string)
+    return Array.from(new Set([...named, ...missing]))
+  }, [lecture, openSection])
 
   const tabs: Array<{ id: Tab; label: string; count: number; delivered: boolean }> = useMemo(() => {
     const study = currentStudy
@@ -1063,10 +1080,11 @@ export function StudyView() {
                       {item.label}
                       {item.count ? (
                         <span className="ms-1 text-muted">{item.count}</span>
-                      ) : item.delivered ? (
-                        // Answered, with nothing in it: "0", not "missing".
-                        <span className="ms-1 text-muted">0</span>
                       ) : (
+                        // A part that holds nothing is missing, whatever the reason it
+                        // came back empty. A bare "0" told him the part was fine when
+                        // it was the one thing he asked not to see, and nothing on the
+                        // screen told him to press generate again.
                         // A part with nothing in it is a state, not a blank: the
                         // reader has to be able to tell "not generated" from
                         // "generated and empty".
