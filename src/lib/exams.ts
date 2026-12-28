@@ -60,6 +60,22 @@ const EMPTY = new Set([
   'into', 'than', 'then', 'they', 'have', 'has', 'been', 'will', 'would', 'should', 'could', 'your',
   'which', 'while', 'because', 'after', 'before', 'during', 'between', 'within', 'under', 'over',
   'answer', 'question', 'correct', 'incorrect', 'statement', 'statements', 'option', 'options',
+  'explanation', 'explain', 'explains', 'resulting', 'result', 'results', 'without', 'with', 'within',
+  'according', 'presents', 'present', 'presented', 'described', 'describe', 'including', 'include',
+  'includes', 'mainly', 'primarily', 'primary', 'often', 'usually', 'always', 'never', 'sometimes',
+  'because', 'since', 'therefore', 'however', 'although', 'while', 'during', 'after', 'before',
+  'following', 'given', 'gives', 'given', 'shows', 'show', 'shown', 'known', 'called', 'termed',
+  'course', 'content', 'chapter', 'section', 'figure', 'table', 'page', 'note', 'notes', 'example',
+  'examples', 'case', 'cases', 'type', 'types', 'form', 'forms', 'part', 'parts', 'side', 'sides',
+  'level', 'levels', 'value', 'values', 'amount', 'amounts', 'number', 'numbers', 'result', 'effect',
+  'effects', 'cause', 'causes', 'caused', 'used', 'using', 'use', 'uses', 'make', 'makes', 'made',
+  'take', 'takes', 'taken', 'give', 'gives', 'get', 'gets', 'may', 'might', 'must', 'can', 'could',
+  'also', 'more', 'most', 'much', 'many', 'some', 'any', 'all', 'both', 'each', 'every', 'other',
+  'another', 'same', 'different', 'such', 'only', 'even', 'still', 'just', 'very', 'well', 'good',
+  'best', 'worse', 'worst', 'better', 'common', 'commonly', 'rare', 'rarely', 'usual', 'usual',
+  'يكون', 'تكون', 'يتم', 'يوجد', 'حالة', 'حالات', 'شكل', 'مثال', 'أمثلة', 'قيمة', 'قيم', 'عدد',
+  'أرقام', 'نوع', 'أنواع', 'جزء', 'أجزاء', 'جانب', 'مستوى', 'نتيجة', 'سبب', 'أسباب', 'تأثير',
+
   'سبب', 'التالي', 'الآتي', 'أي', 'اى', 'ما', 'هو', 'هي', 'في', 'من', 'على', 'عن', 'إلى', 'الى',
   'الذي', 'التي', 'هذا', 'هذه', 'ذلك', 'تكون', 'يكون', 'أفضل', 'أكثر', 'أقل', 'جميع', 'كل', 'غير',
 ])
@@ -217,7 +233,11 @@ export function matchQuestion(question: string, sections: IndexedSection[], weig
   const second = scored[1]
   // A distinctive term has to be shared, and the winner has to win clearly: a section
   // that ties with another is a section the question does not decide between.
-  if (best.strong < 1 || best.score < 2.2) return null
+  // Two distinctive terms, not one: a single rare word is how a question lands in a
+  // section that happens to share a word with it, and that is the match that teaches
+  // the wrong thing. A section that cannot offer two is a section the paper does not
+  // point at.
+  if (best.strong < 2 || best.score < 2.4) return null
   // Two parts of the same lecture can both own a question - the anatomy section and
   // the special-tests section of the rotator cuff - and a rule that demanded the
   // winner beat the runner-up by half threw every such question away. A close second
