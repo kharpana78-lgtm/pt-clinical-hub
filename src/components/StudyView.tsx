@@ -833,17 +833,31 @@ export function StudyView() {
             </ul>
             <div className="mt-3 border-t border-line pt-3">
               <p className="text-[11px] font-semibold text-muted">{t('studyPickOutputs')}</p>
+              {/* Two rows of pills, and only the lower one opened a tab. He tapped
+                  "الأسئلة" here and nothing happened, because this row chooses what
+                  to generate. It now reads as a checklist and says so. */}
+              <p className="mt-0.5 text-[10.5px] leading-4 text-muted">{t('studyPickOutputsHint')}</p>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 <button
                   type="button"
                   onClick={() => setParts(parts.length === ALL_STUDY_PARTS.length ? ['summary'] : ALL_STUDY_PARTS)}
                   className={cx(
-                    'rounded-full border px-2 py-0.5 text-[11px]',
+                    'flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px]',
                     parts.length === ALL_STUDY_PARTS.length
                       ? 'border-accent bg-accentsoft text-accent'
                       : 'border-line text-inksoft hover:border-accent',
                   )}
+                  aria-pressed={parts.length === ALL_STUDY_PARTS.length}
                 >
+                  <span
+                    aria-hidden
+                    className={cx(
+                      'grid h-3 w-3 place-items-center rounded-[3px] border text-[8px] leading-none',
+                      parts.length === ALL_STUDY_PARTS.length ? 'border-accent bg-accent text-accentink' : 'border-line',
+                    )}
+                  >
+                    {parts.length === ALL_STUDY_PARTS.length ? '✓' : ''}
+                  </span>
                   {t('studyEverything')}
                 </button>
                 {PART_LABELS.map((item) => {
@@ -861,12 +875,22 @@ export function StudyView() {
                         })
                       }
                       className={cx(
-                        'rounded-full border px-2 py-0.5 text-[11px]',
+                        'flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px]',
                         on && parts.length !== ALL_STUDY_PARTS.length
                           ? 'border-accent bg-accentsoft text-accent'
                           : 'border-line text-inksoft hover:border-accent',
                       )}
+                      aria-pressed={on}
                     >
+                      <span
+                        aria-hidden
+                        className={cx(
+                          'grid h-3 w-3 place-items-center rounded-[3px] border text-[8px] leading-none',
+                          on ? 'border-accent bg-accent text-accentink' : 'border-line',
+                        )}
+                      >
+                        {on ? '✓' : ''}
+                      </span>
                       {t(item.key as never)}
                     </button>
                   )

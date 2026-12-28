@@ -44,6 +44,10 @@ export const S = {
   mistakesWhy: { en: 'The difference', ar: 'الفرق' },
   mistakesGoBack: { en: 'Go back to the section', ar: 'ارجع للجزء' },
   mistakesLearned: { en: 'I know this one now', ar: 'حفظتها' },
+  mistakesUnlearn: { en: 'Back in the file', ar: 'رجّعها للملف' },
+  mistakesShowLearned: { en: 'Show what I learned', ar: 'وريني اللي حفظتها' },
+  mistakesHideLearned: { en: 'Hide what I learned', ar: 'اخفي اللي حفظتها' },
+  mistakesLearnedCount: { en: 'learned', ar: 'محفوظة' },
   mistakesEmptyTitle: { en: 'No mistakes recorded yet', ar: 'لسه مفيش غلطات متسجلة' },
   mistakesEmptyBody: {
     en: 'Answer a quiz question, or check yourself on a generated pack, and anything you get wrong lands here on its own.',
@@ -265,6 +269,10 @@ export const S = {
   studyScannedEmpty: { en: 'Nothing readable came out of that scan', ar: 'لم يُستخرج نص مقروء من هذا السكان' },
   studyScannedPdf: { en: 'This PDF is a scan with no text layer. Reading it as images is not wired yet.', ar: 'هذا الـ PDF صور بلا طبقة نصية، وقراءته كصور غير متاحة بعد.' },
   studyVoice: { en: 'Voice', ar: 'الصوت' },
+  studyPickOutputsHint: {
+    en: 'These tick what gets generated. To read a part that is already there, use the tabs above the pack.',
+    ar: 'دي بتحدد اللي هيتولّد. إن كنت عايز تقرا جزء موجود، استخدم التابات اللي فوق الحزمة.',
+  },
   studyPickOutputs: { en: 'What to generate', ar: 'ما الذي تريد توليده' },
   studyEverything: { en: 'Everything', ar: 'كل شيء' },
   studyRetrying: { en: 'retrying', ar: 'جارٍ إعادة المحاولة' },

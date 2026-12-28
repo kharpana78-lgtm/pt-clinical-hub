@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useLang } from '../i18n/LanguageProvider'
 import { LockedText } from '../i18n/termLock'
 import { sanitizeText } from '../lib/sanitize'
-import { clearMistakes, groupMistakes, listMistakes, removeMistake, type Mistake } from '../lib/mistakes'
+import { clearMistakes, groupMistakes, listMistakes, setLearned, visibleMistakes, type Mistake } from '../lib/mistakes'
 import { formatDay } from '../lib/when'
 
 /** Where an entry sends him back to: its sheet, its quiz, or its case step. */
@@ -12,7 +12,7 @@ function backLink(row: Mistake): string {
   if (row.caseId) return `#/case/${row.caseId}${row.caseStep ? `/${row.caseStep}` : ''}`
   return ''
 }
-import { Card, PrimaryButton, SecondaryButton, SectionHeading } from './ui'
+import { Card, PrimaryButton, SecondaryButton, SectionHeading, cx } from './ui'
 
 /**
  * غلطاتك: a file of his own mistakes, and nothing else.
@@ -26,6 +26,10 @@ export function MistakesView() {
   const ar = lang === 'ar'
   const [rows, setRows] = useState<Mistake[]>([])
   const [ready, setReady] = useState(false)
+  // A file that grows past a screen needs a shape: the learned ones step out of the
+  // way, and each source folds, so he reaches the live entries without scrolling.
+  const [showLearned, setShowLearned] = useState(false)
+  const [folded, setFolded] = useState<Record<string, boolean>>({})
 
   useEffect(() => {
     let alive = true
@@ -44,10 +48,14 @@ export function MistakesView() {
     }
   }, [])
 
-  const groups = useMemo(() => groupMistakes(rows), [rows])
+  const shown = useMemo(() => visibleMistakes(rows, { showLearned }), [rows, showLearned])
+  const groups = useMemo(() => groupMistakes(shown), [shown])
+  const live = rows.filter((row) => !row.learnedAt).length
+  const learned = rows.length - live
+  const long = rows.length > 10
 
-  const drop = async (id: string) => {
-    await removeMistake(id)
+  const mark = async (id: string, learnedNow: boolean) => {
+    await setLearned(id, learnedNow)
     setRows(await listMistakes())
   }
 
@@ -66,6 +74,11 @@ export function MistakesView() {
               <PrimaryButton className="!min-h-0 !py-1 text-[11px]" onClick={() => window.print()}>
                 {ar ? 'طباعة / PDF' : 'Print / PDF'}
               </PrimaryButton>
+              {long && learned ? (
+                <SecondaryButton className="!min-h-0 !py-1 text-[11px]" onClick={() => setShowLearned((current) => !current)}>
+                  {showLearned ? t('mistakesHideLearned') : `${t('mistakesShowLearned')} (${learned})`}
+                </SecondaryButton>
+              ) : null}
               <SecondaryButton
                 className="!min-h-0 !py-1 text-[11px]"
                 onClick={async () => {
@@ -99,14 +112,32 @@ export function MistakesView() {
             <p className="text-[10.5px] uppercase tracking-wide text-muted">{t('mistakesTitle')}</p>
             <h1 className="mt-0.5 text-[17px] font-semibold leading-6">{t('mistakesFileHeading')}</h1>
             <p className="text-[11px] text-muted">
-              {rows.length} {rows.length === 1 ? t('mistakesOne') : t('mistakesMany')} · {formatDay(rows[0].at, lang)}
+              {long
+                ? `${live} ${live === 1 ? t('mistakesOne') : t('mistakesMany')}${learned ? ` · ${learned} ${t('mistakesLearnedCount')}` : ''}`
+                : `${rows.length} ${rows.length === 1 ? t('mistakesOne') : t('mistakesMany')}`}{' '}
+              · {formatDay(rows[0].at, lang)}
             </p>
           </header>
 
           {groups.map((group) => (
             <section key={group.title || 'other'} className="mt-3 break-inside-avoid">
-              {group.title ? <h2 className="text-[12px] font-semibold text-accent">{group.title}</h2> : null}
-              <ol className="mt-1 space-y-2">
+              {group.title ? (
+                long ? (
+                  <button
+                    type="button"
+                    onClick={() => setFolded((current) => ({ ...current, [group.title]: !current[group.title] }))}
+                    className="flex w-full items-center justify-between gap-2 text-start"
+                  >
+                    <h2 className="text-[12px] font-semibold text-accent">{group.title}</h2>
+                    <span className="text-[11px] text-muted">
+                      {group.items.length} · {folded[group.title] ? '＋' : '－'}
+                    </span>
+                  </button>
+                ) : (
+                  <h2 className="text-[12px] font-semibold text-accent">{group.title}</h2>
+                )
+              ) : null}
+              <ol className={cx('mt-1 space-y-2', long && folded[group.title] ? 'hidden print:block' : '')}>
                 {group.items.map((row, index) => (
                   <li key={row.id} className="rounded-lg border border-line p-2">
                     <p className="text-[12.5px] font-medium leading-6 text-ink">
@@ -149,10 +180,10 @@ export function MistakesView() {
                       ) : <span />}
                       <button
                         type="button"
-                        onClick={() => void drop(row.id)}
-                        className="text-[11px] text-muted hover:text-bad print:hidden"
+                        onClick={() => void mark(row.id, !row.learnedAt)}
+                        className={cx('text-[11px] print:hidden', row.learnedAt ? 'text-ok' : 'text-muted hover:text-accent')}
                       >
-                        {t('mistakesLearned')}
+                        {row.learnedAt ? t('mistakesUnlearn') : t('mistakesLearned')}
                       </button>
                     </div>
                   </li>

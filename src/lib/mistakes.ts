@@ -37,6 +37,8 @@ export interface Mistake {
   caseStep?: number
   /** Why the right answer is right, when the source has that line. */
   whyRight?: string
+  /** He marked it as learned. The record stays, so a long file can hide it. */
+  learnedAt?: number
 }
 
 const KEY = 'mistakes.v1'
@@ -61,10 +63,34 @@ export async function recordMistake(entry: Omit<Mistake, 'id' | 'at'>): Promise<
   await setKV(KEY, kept.slice(-500))
 }
 
-/** He has learned this one: it leaves the file. */
+/**
+ * He has learned this one.
+ *
+ * The record is kept and marked, not deleted: a file of twenty that silently drops
+ * the ones he has learned cannot be trusted to still be his file, and he may want
+ * to see them again before the exam. What changes is that a long file hides them.
+ */
+export async function setLearned(id: string, learned: boolean): Promise<void> {
+  const rows = await getKV<Mistake[]>(KEY, [])
+  await setKV(
+    KEY,
+    (Array.isArray(rows) ? rows : []).map((row) => (row && row.id === id ? { ...row, learnedAt: learned ? Date.now() : undefined } : row)),
+  )
+}
+
+/** Removes one record for good, for the entry he does not want in the file at all. */
 export async function removeMistake(id: string): Promise<void> {
   const rows = await getKV<Mistake[]>(KEY, [])
   await setKV(KEY, (Array.isArray(rows) ? rows : []).filter((row) => row && row.id !== id))
+}
+
+/** The file as he reads it: newest first, and the learned ones only when asked for. */
+export function visibleMistakes(rows: Mistake[], options: { showLearned: boolean; threshold?: number }): Mistake[] {
+  const threshold = options.threshold ?? 10
+  // Up to ten entries the whole file prints, learned ones included: hiding anything
+  // from a page that fits on one screen makes him wonder what is missing.
+  if (rows.length <= threshold) return rows
+  return options.showLearned ? rows : rows.filter((row) => !row.learnedAt)
 }
 
 export async function clearMistakes(): Promise<void> {
