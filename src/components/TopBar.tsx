@@ -214,7 +214,9 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
             )}
           >
             <PanelIcon className="h-[18px] w-[18px]" />
-            <span className="hidden text-[12.5px] font-medium min-[1100px]:inline">{t('assistant')}</span>
+            {/* The rail names its controls from md up, so the assistant does too:
+                an unlabeled rounded square at 820 was one of four. */}
+            <span className="hidden text-[12.5px] font-medium md:inline">{t('assistant')}</span>
           </button>
         </div>
       </div>
