@@ -552,6 +552,18 @@ Deno.serve(async (req: Request) => {
     return listedTerms.filter((term) => lower.includes(term)).length / listedTerms.length
   }
 
+  // A named structure keeps its name. "proximal tibial and sciatic neuropathy"
+  // came back as "الاعتلال القريب للعصب الشظوي والعصعلي": the peroneal nerve was
+  // renamed in Arabic and the sciatic nerve fell out of the list entirely. His rule
+  // is Arabic explanation with the term left in English, so an Arabic name for a
+  // named nerve, muscle, root or ligament fails the part like any other defect.
+  const STRUCTURE_NOUNS =
+    'العصب|الأعصاب|العضلة|العضلات|الجذر|الجذور|الرباط|الأربطة|العظم|العظام|الشريان|الوريد|الوتر|الأوتار|المنعكس|الانعكاس|المسار'
+  const STRUCTURE_ADJECTIVES =
+    'شظوي|عصعلي|وركي|فخذي|عضدي|كعبري|زندي|ناصف|إنسي|وحشي|سطحاني|عميق|أمامي|خلفي|علوي|سفلي|صدري|قطني|عنقي|عجزي|ترقوي|حرابي|رأسي|وجهي|بلعومي|حنجري|إبطي|شقري'
+  const ARABIC_STRUCTURE = new RegExp(`(?:${STRUCTURE_NOUNS})\\s+(?:ال)?(?:${STRUCTURE_ADJECTIVES})`, 'g')
+  const arabicStructureHits = (text: string): number => (text.match(ARABIC_STRUCTURE) ?? []).length
+
   /**
    * Does the answer actually contain every part that was asked for, and is each
    * part the thing it claims to be?
@@ -587,7 +599,14 @@ Deno.serve(async (req: Request) => {
       label: 'key points',
       // Five, not six: the prompt's own compact instruction for a multi-part
       // section asks for five key points, so a floor of six failed every lane.
-      ok: (value) => Array.isArray(value) && distinctItems(value, 20).length >= 5 && mostlyInArabic(value, 0.75),
+      // The same list rule the summary carries, on the points: a source list of
+      // named structures has to survive here too, which is where the sciatic nerve
+      // went missing.
+      ok: (value) =>
+        Array.isArray(value) &&
+        distinctItems(value, 20).length >= 5 &&
+        mostlyInArabic(value, 0.75) &&
+        (listedTerms.length < 3 || listCoverage(value.join(' ')) >= 0.5),
     },
     practical: {
       key: 'practical',
@@ -762,7 +781,14 @@ Deno.serve(async (req: Request) => {
         !r.ok && /429|503|unreachable|non-JSON|content safety/i.test(r.error)
       if (transient(result)) result = await call(provider, budget)
       const missing = result.ok ? missingParts(result.text, askedParts) : []
-      if (result.ok && looksUsable(result.text) && looksHealthy(result.text, askedInArabic) && missing.length === 0) {
+      const renamed = result.ok ? arabicStructureHits(result.text) : 0
+      if (
+        result.ok &&
+        looksUsable(result.text) &&
+        looksHealthy(result.text, askedInArabic) &&
+        renamed === 0 &&
+        missing.length === 0
+      ) {
         return json({
           text: result.text,
           model: result.model,
@@ -794,9 +820,11 @@ Deno.serve(async (req: Request) => {
           ? result.error
           : missing.length
             ? `missing ${missing.join(', ')}`
-            : looksUsable(result.text)
-              ? 'unusable answer (quality)'
-              : 'unusable answer',
+            : renamed
+              ? `renamed ${renamed} structure${renamed > 1 ? 's' : ''} in Arabic`
+              : looksUsable(result.text)
+                ? 'unusable answer (quality)'
+                : 'unusable answer',
       })
     }
     return null

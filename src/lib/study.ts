@@ -75,6 +75,7 @@ Rules you never break:
 - When the source lists conditions, structures or types (polyneuropathy, proximal tibial and sciatic neuropathy, lumbosacral plexopathy, S1 root lesions), the summary carries every item of that list as its own item. Never summarise a list of five into two.
 - Never copy a source sentence in English into a list item. Every item is Arabic explanation with the terms left in English.
 - No item may repeat another, and no item may stop mid-phrase.
+- A named structure keeps its English name. Never write an Arabic name for a nerve, muscle, root, ligament or reflex (not العصب الشظوي, not الجذر العنقي): write the English term inside the Arabic sentence. If you are unsure of the English spelling, keep the source's own wording rather than translating it.
 
 The mind map is a centre node plus at least three branch nodes, and each of those carries at least two children. One node with two children is not a mind map.
 
@@ -474,7 +475,7 @@ const PART_INSTRUCTION: Record<StudyPart, string> = {
 
 
 /** Bump when the prompt changes, so old answers are not reused. */
-export const PROMPT_VERSION = 'v3'
+export const PROMPT_VERSION = 'v4'
 /**
  * The pack cache lives in the same IndexedDB-backed store as the saved lectures
  * rather than in localStorage. localStorage fills at a few megabytes, and when it
