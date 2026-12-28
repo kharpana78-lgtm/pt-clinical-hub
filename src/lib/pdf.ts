@@ -238,7 +238,14 @@ export function sectionise(pages: PdfPage[]): PdfSection[] {
     for (const line of lines) {
       if (isHeading(line)) {
         flush()
-        current = { id: `s${sections.length + 1}`, title: cleanSectionTitle(line), text: '', pages: [page.page] }
+        // The heading line stays in the section's text as well as in its title.
+        // Consuming it left a merged section with only its first heading: this
+        // deck's four pages hold "Measurements" and "USES", the section kept the
+        // first as its title and the second vanished, so the print sheet had
+        // nothing to head its second half with. The heading is part of what the
+        // section says, and the model reads it as structure rather than as prose.
+        const headingLine = furniture.has(normaliseLine(line)) ? '' : `${line}\n`
+        current = { id: `s${sections.length + 1}`, title: cleanSectionTitle(line), text: headingLine, pages: [page.page] }
         continue
       }
       if (!current) {
