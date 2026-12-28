@@ -381,7 +381,10 @@ export function StudyView() {
           ),
           promptVersion: PROMPT_VERSION,
           createdAt: Date.now(),
-          requests: result.requests ?? work.tasks,
+          // Every run's answered calls for this section, added up. It was this
+          // run's spend, so a student who generated in two passes - points first,
+          // the rest after - was shown less than he spent on the section.
+          requests: (prior?.requests ?? 0) + (result.requests ?? work.tasks),
           model: result.usage?.model,
           provider: result.usage?.provider,
           models: result.models,
