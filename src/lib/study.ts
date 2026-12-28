@@ -202,7 +202,7 @@ export function estimateWork(section: PdfSection, parts: StudyPart[] = ALL_STUDY
   // One request per weight class per chunk, which is what the run actually sends.
   const groups = Math.max(
     1,
-    (wanted.some((part) => FAST_PARTS.includes(part)) ? 1 : 0) + (wanted.some((part) => HEAVY_PARTS.includes(part)) ? 1 : 0),
+    (wanted.some((part) => FAST_PARTS.includes(part)) ? 1 : 0) + wanted.filter((part) => HEAVY_PARTS.includes(part)).length,
   )
   return { chunks, groups, tasks: chunks * groups }
 }
@@ -514,12 +514,18 @@ export async function studySection(
   // free lane answers in seconds; the heavy parts (practical items, flashcards,
   // mind map, spoken summary) are the ones that come back empty when a fast model
   // is hurried, so they go to the lane that writes long answers.
+  // The light parts travel together in one short ask. The heavy parts are asked
+  // ONE PER REQUEST: asked together they are a four-part long answer, and the lane
+  // that writes them takes 60-90 seconds a call, which put the whole request past
+  // the client's ceiling and aborted it at 150 seconds with nothing saved.
+  const fastGroup = wanted.filter((part) => FAST_PARTS.includes(part))
+  const heavyGroups = wanted.filter((part) => HEAVY_PARTS.includes(part)).map((part) => [part])
   const routes: Array<{ group: StudyPart[]; route: 'fast' | 'heavy' }> = (
     [
-      { group: wanted.filter((part) => FAST_PARTS.includes(part)), route: 'fast' as const },
-      { group: wanted.filter((part) => HEAVY_PARTS.includes(part)), route: 'heavy' as const },
+      ...(fastGroup.length ? [{ group: fastGroup, route: 'fast' as const }] : []),
+      ...heavyGroups.map((group) => ({ group, route: 'heavy' as const })),
     ] satisfies Array<{ group: StudyPart[]; route: 'fast' | 'heavy' }>
-  ).filter((entry) => entry.group.length > 0)
+  )
   const tasks = chunks.flatMap((text, chunkIndex) =>
     routes.map((entry) => ({ text, chunkIndex, group: entry.group, route: entry.route })),
   )
