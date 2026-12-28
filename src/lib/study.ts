@@ -91,6 +91,7 @@ Rules you never break:
 - Never copy a source sentence in English into a list item. Every item is Arabic explanation with the terms left in English.
 - No item may repeat another, and no item may stop mid-phrase.
 - Every threshold, duration, angle, force or measurement in the source appears in the key points with its number and unit, in the sentence that says what it measures. A number the section exists to teach is never dropped and never rounded.
+- The practical part is never an empty array. If the section teaches no procedure, it carries one Arabic sentence that says there is no practical part in it, so the reader sees an answer rather than a hole.
 - Size the pack to the material. A short section gets fewer questions and fewer points, and never a comparison table it has nothing to compare: return an empty array for a part the text does not support, rather than inventing one.
 - A named structure keeps its English name. Never write an Arabic name for a nerve, muscle, root, ligament or reflex: write the English term inside the Arabic sentence.
 - This is the exact mistake to avoid: "proximal tibial and sciatic neuropathy" must not become "الاعتلال القريب للعصب الشظوي والعصعلي". It becomes "proximal tibial and sciatic neuropathy" with the Arabic explanation around it, and both nerves stay in the sentence - never drop one.
@@ -104,7 +105,7 @@ Answer with one JSON object and nothing else, no code fence, matching exactly th
 {
   "summary": "6-10 lines of Arabic explanation of the section",
   "keyPoints": ["8-14 short exam-ready points, Arabic with English terms"],
-  "practical": ["only if the section is a practical technique: ordered steps, hand placement, sequence, what to tell the patient; else empty array"],
+  "practical": ["ordered steps, hand placement, sequence, what to tell the patient; if this section has no procedure, one Arabic sentence that says so - never an empty array"],
   "questions": [{"stem": "exam-style question", "options": ["a","b","c","d"], "answer": 0, "whyRight": "why this one is right", "whyWrong": ["why a is wrong","why b is wrong","why c is wrong"]}],
   "examPrediction": ["5-8 things most likely to be asked, as statements"],
   "tables": [{"title": "comparison title", "columns": ["c1","c2"], "rows": [["r1c1","r1c2"]]}],
@@ -303,9 +304,13 @@ export function partsPresent(study: SectionStudy | null | undefined, sourceText 
   // is a hole, and a pack that never asked for the part at all is not a pack with
   // an empty practical, it is a pack without one - that one read العملي0 on a
   // summary-and-points run, which says success for a part nothing produced.
-  if (Array.isArray(study.practical)) {
-    const askedPractical = asked.length === 0 || asked.includes('practical')
-    if (study.practical.length > 0 || (askedPractical && !TECHNIQUE_TEXT.test(sourceText))) present.push('practical')
+  // An empty part is not delivered, whatever the section is. The old rule read the
+  // section's words to decide whether an empty practical was honest, and a real
+  // measurement page was classified as "not a technique": العملي 0, recorded as
+  // delivered, with nothing offering to fill it. A part with nothing in it is
+  // work still to do, and the pack says so.
+  if (Array.isArray(study.practical) && study.practical.filter((item) => String(item ?? '').trim().length > 3).length > 0) {
+    present.push('practical')
   }
   if (
     (study.questions ?? []).filter(

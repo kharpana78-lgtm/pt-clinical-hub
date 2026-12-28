@@ -824,17 +824,20 @@ Deno.serve(async (req: Request) => {
     practical: {
       key: 'practical',
       label: 'practical points',
-      // An empty list is an answer only when the section is not a technique. The
-      // page cannot tell "nothing to compare" from "the model skipped it", and it
-      // was recording a skipped part as delivered: the chip read العملي0 on a pack
-      // where nothing had answered it, so nothing retried it and the student was
-      // never told. The source decides: a section that talks about positioning,
-      // hands, resistance or steps is a technique, and an empty practical there is
-      // a hole, not an answer.
+      // An empty list is never an answer, whatever the section is. He asked for no
+      // part to come back empty, and the old rule guessed from the section's words
+      // whether an empty practical was honest - which classified a measurement page
+      // about stimulus intensity and collision as "not a technique", recorded the
+      // part as delivered, and left him with العملي 0 that nothing would retry.
+      // The prompt now asks for one truthful Arabic sentence when a section has no
+      // procedure, so the part always comes back with something to read.
       ok: (value) => {
-        if (!Array.isArray(value)) return false
-        if (value.length === 0) return !TECHNIQUE_TEXT.test(sourceText)
-        return distinctItems(value, 10).length >= 2 && mostlyInArabic(value, 0.75)
+        if (!Array.isArray(value) || value.length === 0) return false
+        const usable = distinctItems(value, 10)
+        if (!mostlyInArabic(value, 0.75)) return false
+        if (usable.length >= 2) return true
+        // One item is an answer only when it says there is nothing to do.
+        return /لا\s+(?:توجد|يوجد)|مفيش|لا\s+يوجد\s+إجراء|not applicable/i.test(value.join(' '))
       },
     },
     questions: {

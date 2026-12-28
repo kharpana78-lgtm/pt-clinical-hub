@@ -61,45 +61,52 @@ function Bidi({ text }: { text: string }) {
  * clusters prints flat, exactly as before.
  */
 function groupedPoints(points: string[], source: string): Array<{ heading: string; items: string[] }> {
-  const lines = String(source ?? '')
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-  const clusters: Array<{ heading: string; body: string }> = []
-  for (const line of lines) {
-    // A heading is short, has no sentence end, and is followed by prose. The same
-    // shape the parser uses, without importing the parser's furniture rules.
-    const heading = /^#{1,6}\s+/.test(line) || (line.length > 2 && line.length < 60 && !/[.!?؟؛:]$/.test(line) && line.split(' ').length <= 6 && /[A-Za-z\u0600-\u06FF]/.test(line))
-    if (heading) {
-      clusters.push({ heading: cleanSectionTitle(line.replace(/^#{1,6}\s*/, '')), body: '' })
-    } else if (clusters.length) {
-      clusters[clusters.length - 1].body += ` ${line}`
-    } else {
-      clusters.push({ heading: '', body: line })
-    }
+  if (points.length < 4) return [{ heading: '', items: points }]
+  const terms = (text: string) =>
+    [...new Set((text.match(/[A-Za-z][A-Za-z-]{3,}/g) ?? []).map((word) => word.toLowerCase()))]
+  const shown = (text: string, term: string) => {
+    const found = (text.match(new RegExp(`[A-Za-z][A-Za-z-]{3,}`, 'g')) ?? []).find((word) => word.toLowerCase() === term)
+    return found ?? term
   }
-  const usable = clusters.filter((cluster) => cluster.heading && cluster.body.trim().length > 40)
-  if (usable.length < 2) return [{ heading: '', items: points }]
-  const terms = (text: string) => new Set((text.match(/[A-Za-z][A-Za-z-]{4,}/g) ?? []).map((word) => word.toLowerCase()))
-  const groups = usable.map((cluster) => ({ heading: cluster.heading, items: [] as string[], vocab: terms(cluster.body + ' ' + cluster.heading) }))
-  const other: string[] = []
+  // The source's own vocabulary is the grouping: a run of points that keeps
+  // returning to the same term is one cluster, and that term is its heading. The
+  // source's headings are used when it has any, and this when it has none - the
+  // Electro section is one paragraph with bullets, so a heading-only rule printed
+  // twelve lines as a wall, which is the complaint this exists to answer.
+  const groups: Array<{ heading: string; items: string[]; vocab: Set<string> }> = []
   for (const point of points) {
     const own = terms(point)
-    let best = -1
-    let bestScore = 0
-    groups.forEach((group, index) => {
-      let score = 0
-      for (const term of own) if (group.vocab.has(term)) score += 1
-      if (score > bestScore) {
-        bestScore = score
-        best = index
-      }
-    })
-    if (best >= 0) groups[best].items.push(point)
-    else other.push(point)
+    let target: { heading: string; items: string[]; vocab: Set<string> } | undefined = groups[groups.length - 1]
+    const current = target
+    if (current) {
+      const shared = own.filter((term) => current.vocab.has(term))
+      if (!shared.length) target = undefined
+      else for (const term of own) current.vocab.add(term)
+    }
+    if (!target) {
+      target = { heading: '', items: [], vocab: new Set(own) }
+      groups.push(target)
+    }
+    target.items.push(point)
   }
-  const out = groups.filter((group) => group.items.length).map((group) => ({ heading: group.heading, items: group.items }))
-  if (other.length) out.push({ heading: '', items: other })
-  return out.length ? out : [{ heading: '', items: points }]
+  // A cluster of one is a continuation, not a topic: it joins its neighbour.
+  const merged: Array<{ heading: string; items: string[]; vocab: Set<string> }> = []
+  for (const group of groups) {
+    const previous = merged[merged.length - 1]
+    if (group.items.length === 1 && previous) {
+      previous.items.push(...group.items)
+      for (const term of group.vocab) previous.vocab.add(term)
+    } else merged.push(group)
+  }
+  if (merged.length < 2) return [{ heading: '', items: points }]
+  for (const group of merged) {
+    // The heading is the term this cluster shares most, in the source's casing.
+    const counts = new Map<string, number>()
+    for (const item of group.items) for (const term of terms(item)) counts.set(term, (counts.get(term) ?? 0) + 1)
+    const best = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]
+    group.heading = best ? shown(group.items[0], best[0]) : ''
+  }
+  return merged.map((group) => ({ heading: group.heading, items: group.items }))
 }
 
 function numericFacts(study: SectionStudy, printed: string[], limit = 12): string[] {
