@@ -198,9 +198,10 @@ export function termWeights(sections: IndexedSection[]): TermWeights {
     if (GENERIC.has(term)) return 0.15
     if (/^\d/.test(term)) return 2.5
     const seen = df.get(term) ?? 1
-    // A term only one section uses is the strongest evidence there is: it is how a
-    // question about the supraspinatus belongs to the rotator cuff and nowhere else.
-    if (seen <= 1) return 2.5
+    // A term only a few sections use is evidence; one that every section carries is
+    // not. A single-use term is not automatically strong - in a small corpus a
+    // sentence like "initially" appears once too, and that is how a rotator-cuff
+    // question landed in an H-reflex section.
     return seen <= rareCut ? 1.2 : 0.5
   }
 }
@@ -238,6 +239,10 @@ export function matchQuestion(question: string, sections: IndexedSection[], weig
   // the wrong thing. A section that cannot offer two is a section the paper does not
   // point at.
   if (best.strong < 2 || best.score < 2.4) return null
+  // The question has to be about this section, not merely mention it: a long question
+  // that shares two of its twelve distinctive terms is passing through, not pointing.
+  const ownStrong = own.filter((term) => weight(term) >= 1.2)
+  if (ownStrong.length >= 4 && best.strong / ownStrong.length < 0.3) return null
   // Two parts of the same lecture can both own a question - the anatomy section and
   // the special-tests section of the rotator cuff - and a rule that demanded the
   // winner beat the runner-up by half threw every such question away. A close second
