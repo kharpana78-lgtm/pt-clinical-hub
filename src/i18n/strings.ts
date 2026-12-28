@@ -43,6 +43,8 @@ export const S = {
   examsMatched: { en: 'matched', ar: 'متطابق' },
   examsUnmatched: { en: 'with no match', ar: 'من غير تطابق' },
   examsScanned: { en: 'read as images', ar: 'اتقرأ كصور' },
+  examsStrong: { en: 'strong match', ar: 'ترجيح قوي' },
+  examsWeak: { en: 'possible match', ar: 'ترجيح ضعيف' },
   examsWhy: { en: 'It turns on', ar: 'السؤال بيدور على' },
   examsNoMatchHeading: { en: 'No part of your lectures matches these', ar: 'الأسئلة دي ملهاش جزء في محاضراتك' },
   examsNoMatchBody: {

@@ -203,8 +203,20 @@ export function ExamsView() {
                               <span className="font-semibold text-ink">{t('examsWhy')}: </span>
                               <LockedText text={sanitizeText(result.match.why)} />
                             </p>
-                            <p className="mt-0.5 text-[10.5px] text-muted">
-                              {result.match.shared.join(' · ')}
+                            <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10.5px] text-muted">
+                              {/* One rare term carrying a match is honest evidence, but it
+                                  is weaker than two terms agreeing, and the page says which
+                                  it is instead of showing them the same. */}
+                              <span
+                                className={
+                                  result.match.confidence === 'strong'
+                                    ? 'rounded-full border border-ok/40 px-1.5 text-ok'
+                                    : 'rounded-full border border-warn/50 px-1.5 text-warn'
+                                }
+                              >
+                                {result.match.confidence === 'strong' ? t('examsStrong') : t('examsWeak')}
+                              </span>
+                              <span>{result.match.shared.join(' · ')}</span>
                             </p>
                           </>
                         ) : (

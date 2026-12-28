@@ -23,6 +23,8 @@ export interface ExamQuestion {
 }
 
 export interface ExamMatch {
+  /** Strong when two distinctive terms agree, weak when one rare term carries it. */
+  confidence: 'strong' | 'weak'
   lectureId: string
   lectureTitle: string
   sectionId: string
@@ -178,8 +180,11 @@ export function termWeights(sections: IndexedSection[]): TermWeights {
   const rareCut = Math.max(1, Math.floor(total * 0.25))
   return (term: string) => {
     if (GENERIC.has(term)) return 0.15
-    if (/^\d/.test(term)) return 2
+    if (/^\d/.test(term)) return 2.5
     const seen = df.get(term) ?? 1
+    // A term only one section uses is the strongest evidence there is: it is how a
+    // question about the supraspinatus belongs to the rotator cuff and nowhere else.
+    if (seen <= 1) return 2.5
     return seen <= rareCut ? 1.2 : 0.5
   }
 }
@@ -226,6 +231,7 @@ export function matchQuestion(question: string, sections: IndexedSection[], weig
     }
   }
   return {
+    confidence: best.strong >= 2 || best.score >= 3.5 ? 'strong' : 'weak',
     lectureId: best.section.lectureId,
     lectureTitle: best.section.lectureTitle,
     sectionId: best.section.sectionId,
