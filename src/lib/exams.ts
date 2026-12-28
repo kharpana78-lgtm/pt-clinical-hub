@@ -191,23 +191,22 @@ export function matchQuestion(question: string, sections: IndexedSection[], weig
   const weight = weights ?? termWeights(sections)
   const own = termsOf(question)
   if (own.length < 2) return null
-  const ownStrong = own.filter((term) => weight(term) >= 1.2)
-  let best: { section: IndexedSection; shared: string[]; score: number; strong: number } | null = null
+  const scored: Array<{ section: IndexedSection; shared: string[]; score: number; strong: number }> = []
   for (const section of sections) {
     const shared = own.filter((term) => section.terms.has(term))
     if (!shared.length) continue
     const score = shared.reduce((sum, term) => sum + weight(term), 0)
     const strong = shared.filter((term) => weight(term) >= 1.2).length
-    if (!best || score > best.score) best = { section, shared, score, strong }
+    scored.push({ section, shared, score, strong })
   }
-  if (!best) return null
-  if (best.strong < 1) return null
-  // A short question can carry one strong term and nothing else ("the root value of
-  // the radial nerve"), so the bar is not a flat score: a question whose strong terms
-  // are all matched passes, and a longer one has to earn it.
-  const covered = ownStrong.length ? best.strong / ownStrong.length : 1
-  const enough = best.score >= 2.2 || (ownStrong.length <= 2 && covered === 1)
-  if (!enough || covered < 0.25) return null
+  if (!scored.length) return null
+  scored.sort((a, b) => b.score - a.score)
+  const best = scored[0]
+  const second = scored[1]
+  // A distinctive term has to be shared, and the winner has to win clearly: a section
+  // that ties with another is a section the question does not decide between.
+  if (best.strong < 1 || best.score < 2.2) return null
+  if (second && best.score < second.score * 1.5) return null
   let why = ''
   let whyScore = 0
   for (const line of best.section.lines) {
