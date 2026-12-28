@@ -194,17 +194,22 @@ async function proxyChat(
         finish?: string
         error?: string
         detail?: string
+        attempts?: Array<{ provider?: string; error?: string }>
       }
     | null
   const ms = Date.now() - started
 
   if (!response.ok || !body || body.error) {
     // A failed attempt spends quota exactly like a good one, so it is counted.
+    // A failed call has to say which lanes it went through. Without this the usage
+    // log records a failure with no provider at all, and the only question worth
+    // asking about a failed part - which lane dropped it - has no answer.
+    const tried = (body?.attempts ?? []).map((attempt) => attempt.provider).filter(Boolean)
     void recordUsage({
       ok: false,
       ms,
       model: body?.model,
-      provider: body?.provider,
+      provider: body?.provider ?? (tried.length ? tried.join(', ') : undefined),
       promptTokens: body?.usage?.prompt_tokens,
       completionTokens: body?.usage?.completion_tokens,
     })

@@ -17,7 +17,7 @@
  */
 import { deleteKV, getKV, setKV } from './storage'
 import { MAX_SECTION_CHARS, resplitStoredSections, type PdfSection } from './pdf'
-import type { SectionStudy, StudyPart } from './study'
+import { ALL_STUDY_PARTS, type SectionStudy, type StudyPart } from './study'
 
 const PREFIX = 'lecture:'
 const LEGACY_KEY = 'study.lectures'
@@ -252,9 +252,27 @@ export function displayTitle(lecture: SavedLecture, options: { ignoreStored?: bo
 }
 
 /** How much of a lecture has a pack, for the list: 3 of 7 sections. */
+/**
+ * Is this pack whole?
+ *
+ * A pack is whole when it holds every part its own run asked for. Counting any
+ * saved pack as a finished section is what let a section show as done with five
+ * of nine parts missing: the lecture row read 1/2, the row went green, and the
+ * print sheet came out with a title and nothing else. A part that is missing is
+ * work still to do, and the count has to say so.
+ */
+export function packIsComplete(pack: LecturePack): boolean {
+  const asked: string[] = pack.asked?.length ? pack.asked : [...ALL_STUDY_PARTS]
+  const parts = new Set<string>(pack.parts ?? [])
+  return asked.every((part) => parts.has(part))
+}
+
 export function packProgress(lecture: SavedLecture): { ready: number; total: number } {
   const total = lecture.sections.length
-  const ready = lecture.sections.filter((section) => Boolean(lecture.packs[section.id])).length
+  const ready = lecture.sections.filter((section) => {
+    const pack = lecture.packs[section.id]
+    return pack ? packIsComplete(pack) : false
+  }).length
   return { ready, total }
 }
 

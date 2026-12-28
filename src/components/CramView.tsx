@@ -185,6 +185,43 @@ export function CramView({ route }: { route: Route }) {
   const title = section.title || section.id
   const generated = pack ? new Date(pack.createdAt).toLocaleDateString(ar ? 'ar-EG' : 'en-GB') : ''
 
+  // A sheet is only worth printing if something is on it. A pack that saved with
+  // five of nine parts empty used to print a title, the deck name and the
+  // boilerplate line, which is a blank sheet that looks legitimate - worse than
+  // an error, because a student could walk into an exam with it.
+  const printable = Boolean(
+    study.keyPoints?.length ||
+      study.practical?.length ||
+      study.examPrediction?.length ||
+      study.questions?.length ||
+      study.tables?.length ||
+      study.flashcards?.length ||
+      study.mindMap?.length ||
+      study.summary?.trim(),
+  )
+  if (!printable) {
+    return (
+      <div className="mx-auto w-full max-w-3xl p-4">
+        <Card className="p-4">
+          <p className="text-[13px] font-semibold text-ink">{ar ? 'الورقة دي فاضية' : 'This sheet is empty'}</p>
+          <p className="mt-1 text-[12px] leading-6 text-inksoft">
+            {ar
+              ? 'الجزء ده متحفظ، بس كل الأجزاء اللي بتتطبع منها لسه ما اتولدتش. ولّدها الأول من «ذاكر محاضرة»، وبعدها الورقة هتتطبع.'
+              : 'This section is saved, but every part this sheet prints from is still empty. Generate them in Study first, and then this sheet prints.'}
+          </p>
+          <div className="mt-3 flex gap-2">
+            <SecondaryButton className="!min-h-0 !py-1 text-[11px]" onClick={() => (window.location.hash = '#/study')}>
+              {ar ? 'افتح المذاكرة' : 'Open Study'}
+            </SecondaryButton>
+            <SecondaryButton className="!min-h-0 !py-1 text-[11px]" onClick={() => (window.location.hash = '#/cram')}>
+              {ar ? 'اختار جزء تاني' : 'Pick another section'}
+            </SecondaryButton>
+          </div>
+        </Card>
+      </div>
+    )
+  }
+
   return (
     <div className="mx-auto w-full max-w-4xl p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 print:hidden">

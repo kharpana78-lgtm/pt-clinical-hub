@@ -16,6 +16,7 @@ import {
   migrateLegacyLectures,
   repairStoredLectures,
   displayTitle,
+  packIsComplete,
   packIsThin,
   readLecture,
   recordAttempt,
@@ -665,7 +666,11 @@ export function StudyView() {
             ) : null}
             <ul className="mt-2 space-y-1">
               {lecture.sections.map((section) => {
-                const done = Boolean(studies[section.id])
+                // Green means the section is whole. A pack with parts missing is
+                // work still to do, and it is the reason a section could read as
+                // done with five of nine parts empty.
+                const saved = lecture.packs[section.id]
+                const done = saved ? packIsComplete(saved) : Boolean(studies[section.id])
                 return (
                   <li key={section.id}>
                     <button
@@ -763,7 +768,9 @@ export function StudyView() {
               />
             ) : (
               <Card className="p-4">
-                {currentSection && partials[currentSection.id] ? (
+                {currentSection &&
+                (partials[currentSection.id] ||
+                  (lecture?.packs[currentSection.id] && !packIsComplete(lecture.packs[currentSection.id]))) ? (
                   <div className="mb-3 rounded-xl border border-warn bg-panel p-2.5">
                     <p className="text-[12px] font-semibold text-ink">{t('studyPartialTitle')}</p>
                     <p className="mt-1 text-[11.5px] leading-5 text-inksoft">{t('studyPartialBody')}</p>
