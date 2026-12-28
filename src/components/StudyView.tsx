@@ -659,8 +659,15 @@ export function StudyView() {
                   {t('studyTextPages')} {lecture.textPages ?? 0} / {lecture.pageCount}
                 </p>
                 <p className="mt-1 text-[11px] leading-5 text-inksoft">
-                  {t('studyBlankPages')} {lecture.blankPages.slice(0, 12).join('، ')}
-                  {lecture.blankPages.length > 12 ? '…' : ''}
+                  {/* The count, spelled the way Arabic spells it: 3-10 take صفحات,
+                      eleven and up take صفحة, and one and two are their own words. */}
+                  {(() => {
+                    const n = lecture.blankPages.length
+                    if (lang === 'ar') return n === 1 ? 'صفحة واحدة' : n === 2 ? 'صفحتان' : n <= 10 ? `${n} صفحات` : `${n} صفحة`
+                    return n === 1 ? '1 page' : `${n} pages`
+                  })()}{' '}
+                  {t('studyBlankPages')} {lecture.blankPages.slice(0, 8).join('، ')}
+                  {lecture.blankPages.length > 8 ? '…' : ''}
                 </p>
               </div>
             ) : null}
