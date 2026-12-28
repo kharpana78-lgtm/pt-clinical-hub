@@ -534,6 +534,13 @@ Deno.serve(async (req: Request) => {
     const marker = userText.indexOf('SECTION TEXT:')
     return marker === -1 ? userText : userText.slice(marker + 'SECTION TEXT:'.length)
   })()
+  // How much there is to ask about. A 1,100-character section cannot carry six
+  // questions and a comparison table, and a model that is asked for them anyway
+  // returns the keys it can fill and leaves the rest out - which then reads as a
+  // missing part on every lane. The floors scale with the source, and the prompt
+  // says the same thing, so the ask and the check agree at both sizes.
+  const sourceChars = sourceText.replace(/\s/g, '').length
+  const isShortSource = sourceChars < 1200
   const listedTerms: string[] = (() => {
     const found: string[] = []
     for (const sentence of sourceText.split(/[.\n\u2022;]/)) {
@@ -680,7 +687,7 @@ Deno.serve(async (req: Request) => {
       // went missing.
       ok: (value) =>
         Array.isArray(value) &&
-        distinctItems(value, 20).length >= 5 &&
+        distinctItems(value, 20).length >= (isShortSource ? 3 : 5) &&
         mostlyInArabic(value, 0.75) &&
         (listedTerms.length < 3 || listCoverage(value.join(' ')) >= 0.5),
     },
@@ -712,19 +719,26 @@ Deno.serve(async (req: Request) => {
           )
         })
         const stems = new Set(usable.map((item) => normalise(String((item as { stem?: unknown }).stem ?? ''))))
-        return usable.length >= 2 && stems.size >= 2
+        const floor = isShortSource ? 1 : 2
+        return usable.length >= floor && stems.size >= floor
       },
     },
     exam: {
       key: 'examPrediction',
       label: 'exam predictions',
-      ok: (value) => Array.isArray(value) && distinctItems(value, 10).length >= 2 && mostlyInArabic(value, 0.75),
+      ok: (value) =>
+        Array.isArray(value) &&
+        distinctItems(value, 10).length >= (isShortSource ? 1 : 2) &&
+        mostlyInArabic(value, 0.75),
     },
     tables: {
       key: 'tables',
       label: 'tables',
+      // A comparison table needs two things to compare. On a short section there is
+      // nothing to compare, and an empty list is the honest answer.
       ok: (value) =>
         Array.isArray(value) &&
+        (sourceChars < 1500 ||
         value.filter((item) => {
           const table = item as { title?: unknown; columns?: unknown; rows?: unknown }
           return (
@@ -735,7 +749,7 @@ Deno.serve(async (req: Request) => {
             Array.isArray(table.rows) &&
             table.rows.length >= 2
           )
-        }).length >= 1,
+        }).length >= 1),
     },
     cards: {
       key: 'flashcards',
@@ -843,6 +857,7 @@ Deno.serve(async (req: Request) => {
     usage: Record<string, unknown>
     finish?: string
     flagged: Array<{ term: string; expected: string }>
+    issues: string[]
   } | null = null
   const deadRungs = new Set<string>()
   let emptyStreak = 0
@@ -903,22 +918,27 @@ Deno.serve(async (req: Request) => {
       // with a flagged word in it: he would rather see the error and fix it. The
       // answer is kept as a fallback and only used if nothing clean answers, so a
       // lane that gets it right still wins.
-      if (
-        result.ok &&
-        renamed.length > 0 &&
-        missing.length === 0 &&
-        looksUsable(result.text) &&
-        looksHealthy(result.text, askedInArabic)
-      ) {
-        const entry = {
-          text: result.text,
-          model: result.model,
-          provider: provider.name,
-          usage: result.usage,
-          finish: result.finish,
-          flagged: renamed.map((phrase) => ({ term: phrase, expected: suggestEnglish(phrase) })),
+      // The same rule for every other defect: an answer that is real JSON but
+      // thin, English, or short of a part is kept as a fallback. A part that can
+      // never land is worse than a part with a visible problem, and a hole is worse
+      // than both - his words, and they apply to the language floor exactly as they
+      // apply to a renamed structure.
+      if (result.ok && looksUsable(result.text) && looksHealthy(result.text, askedInArabic)) {
+        const issues = missing.map((part) => PART_RULES[part]?.label ?? part)
+        if (renamed.length || issues.length) {
+          const entry = {
+            text: result.text,
+            model: result.model,
+            provider: provider.name,
+            usage: result.usage,
+            finish: result.finish,
+            flagged: renamed.map((phrase) => ({ term: phrase, expected: suggestEnglish(phrase) })),
+            issues,
+          }
+          const score = entry.flagged.length + entry.issues.length
+          const best = flaggedAnswer ? flaggedAnswer.flagged.length + flaggedAnswer.issues.length : Number.POSITIVE_INFINITY
+          if (score < best) flaggedAnswer = entry
         }
-        if (!flaggedAnswer || entry.flagged.length < flaggedAnswer.flagged.length) flaggedAnswer = entry
       }
       if (result.ok && !result.text.trim()) deadRungs.add(provider.name)
       if (!result.ok && /ran out of budget while reasoning/i.test(result.error)) deadRungs.add(provider.name)
@@ -983,6 +1003,7 @@ Deno.serve(async (req: Request) => {
       finish: flaggedAnswer.finish,
       attempts,
       flagged: flaggedAnswer.flagged,
+      issues: flaggedAnswer.issues,
     })
   }
 

@@ -33,6 +33,8 @@ export interface AiReply {
    * flagged answer beats a hole in the pack.
    */
   flagged?: Array<{ term: string; expected: string }>
+  /** Parts this answer did not deliver, named for the reader. */
+  issues?: string[]
 }
 
 const KEY_STORE = 'ai.key'
@@ -163,9 +165,19 @@ async function proxyChat(
     response = await attempt(deadline - firstStarted)
   } catch (error) {
     const spent = Date.now() - firstStarted
-    void recordUsage({ ok: false, ms: Date.now() - started })
+    // A failure record has to say what failed and why, or the log cannot answer
+    // the only question worth asking about a hung part: which endpoint, and was it
+    // the clock or the network. "No provider" was the state of every failure row
+    // tonight, and it is why the 80-second lane took an hour to name.
+    const abortedNow = /abort|timeout|timed out/i.test(String(error))
+    void recordUsage({
+      ok: false,
+      ms: Date.now() - started,
+      model: abortedNow ? `client timeout at ${Math.round(spent / 1000)}s` : 'client network failure',
+      provider: options.heavy ? 'heavy lane (aborted client-side)' : 'light lane (aborted client-side)',
+    })
     if (options.signal?.aborted) throw new Error('The run was stopped')
-    const aborted = /abort/i.test(String(error))
+    const aborted = abortedNow
     // A retry is for a connection that dropped at once - Safari's "Load failed"
     // when the page went to the background, or a host that refused. A call that
     // used its whole window is not retried: the lane is slow or down, and asking
@@ -202,6 +214,7 @@ async function proxyChat(
         detail?: string
         attempts?: Array<{ provider?: string; error?: string }>
         flagged?: Array<{ term?: string; expected?: string }>
+        issues?: string[]
       }
     | null
   const ms = Date.now() - started
@@ -260,7 +273,12 @@ async function proxyChat(
   const flagged = (body.flagged ?? [])
     .map((entry) => ({ term: String(entry?.term ?? '').trim(), expected: String(entry?.expected ?? '').trim() }))
     .filter((entry) => entry.term)
-  return flagged.length ? { text: body.text, usage, flagged } : { text: body.text, usage }
+  const issues = (body.issues ?? []).map((issue) => String(issue ?? '').trim()).filter(Boolean)
+  const extra = {
+    ...(flagged.length ? { flagged } : {}),
+    ...(issues.length ? { issues } : {}),
+  }
+  return Object.keys(extra).length ? { text: body.text, usage, ...extra } : { text: body.text, usage }
 }
 
 /** Set when a saved key could not answer and the project proxy took over. */

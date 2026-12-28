@@ -77,6 +77,7 @@ Rules you never break:
 - When the source lists conditions, structures or types (polyneuropathy, proximal tibial and sciatic neuropathy, lumbosacral plexopathy, S1 root lesions), the summary carries every item of that list as its own item. Never summarise a list of five into two.
 - Never copy a source sentence in English into a list item. Every item is Arabic explanation with the terms left in English.
 - No item may repeat another, and no item may stop mid-phrase.
+- Size the pack to the material. A short section gets fewer questions and fewer points, and never a comparison table it has nothing to compare: return an empty array for a part the text does not support, rather than inventing one.
 - A named structure keeps its English name. Never write an Arabic name for a nerve, muscle, root, ligament or reflex: write the English term inside the Arabic sentence.
 - This is the exact mistake to avoid: "proximal tibial and sciatic neuropathy" must not become "الاعتلال القريب للعصب الشظوي والعصعلي". It becomes "proximal tibial and sciatic neuropathy" with the Arabic explanation around it, and both nerves stay in the sentence - never drop one.
 - If you are unsure of the English spelling, copy the source's wording character for character. Do not translate it, do not approximate it, and do not leave it out.
@@ -479,7 +480,7 @@ const PART_INSTRUCTION: Record<StudyPart, string> = {
 
 
 /** Bump when the prompt changes, so old answers are not reused. */
-export const PROMPT_VERSION = 'v5'
+export const PROMPT_VERSION = 'v6'
 /**
  * The pack cache lives in the same IndexedDB-backed store as the saved lectures
  * rather than in localStorage. localStorage fills at a few megabytes, and when it
