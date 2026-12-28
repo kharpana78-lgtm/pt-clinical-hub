@@ -1,4 +1,5 @@
 import type { QuizQuestion } from '../types'
+import { stablePermutation } from './permute'
 
 export interface QuizScoreDetail {
   questionId: string
@@ -47,18 +48,6 @@ export function scoreQuiz(questions: QuizQuestion[], answers: Record<string, str
 export function displayOrder(question: QuizQuestion): QuizQuestion {
   if (!Array.isArray(question.options) || question.options.length < 2) return question
   const stem = typeof question.stem === 'string' ? question.stem : `${question.stem?.en ?? ''}${question.stem?.ar ?? ''}`
-  let seed = 2166136261
-  for (const ch of `${question.id}${stem}`) {
-    seed ^= ch.codePointAt(0) ?? 0
-    seed = Math.imul(seed, 16777619)
-  }
-  const order = question.options.map((_, index) => index)
-  for (let i = order.length - 1; i > 0; i -= 1) {
-    seed = (Math.imul(seed ^ (seed >>> 15), 2246822507) + 1) >>> 0
-    const j = seed % (i + 1)
-    const swap = order[i]
-    order[i] = order[j]
-    order[j] = swap
-  }
+  const order = stablePermutation(question.options.length, `${question.id}${stem}`)
   return { ...question, options: order.map((index) => question.options[index]) }
 }

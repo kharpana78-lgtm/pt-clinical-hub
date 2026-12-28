@@ -274,23 +274,14 @@ export function openIssuesFor(
  * the stem: the same question always looks the same on the next visit, and a pack
  * already saved with every answer on B cannot bring the pattern back.
  */
+import { stablePermutation } from './permute'
+
 export function varyOptions<T extends { stem?: string; options: string[]; answer: number }>(question: T): T {
   if (!Array.isArray(question.options) || question.answer < 0 || question.answer >= question.options.length) return question
-  let seed = 2166136261
-  for (const ch of question.stem ?? '') {
-    seed ^= ch.codePointAt(0) ?? 0
-    seed = Math.imul(seed, 16777619)
-  }
-  const order = question.options.map((_, index) => index)
-  for (let i = order.length - 1; i > 0; i -= 1) {
-    seed = (Math.imul(seed ^ (seed >>> 15), 2246822507) + 1) >>> 0
-    const j = seed % (i + 1)
-    const swap = order[i]
-    order[i] = order[j]
-    order[j] = swap
-  }
+  const order = stablePermutation(question.options.length, `${question.stem ?? ''}|${question.options.join('|')}`)
   return { ...question, options: order.map((index) => question.options[index]), answer: order.indexOf(question.answer) }
 }
+
 
 /** Words a technique section uses; the function's floor uses the same list. */
 export const TECHNIQUE_TEXT =
