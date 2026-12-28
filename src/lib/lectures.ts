@@ -100,7 +100,11 @@ export async function listLectures(): Promise<SavedLecture[]> {
   const stored = await getKV<Record<string, SavedLecture>>('lecture.index', {})
   const ids = Object.keys(stored)
   if (!ids.length) return []
-  const found = await Promise.all(ids.map((id) => readLecture(id)))
+  // The index keeps a copy of every lecture, and a lecture whose own record is gone
+  // used to disappear from here entirely - it still showed in some places and was
+  // invisible in others, so a past exam could not be matched against a lecture the
+  // list was still showing. The index copy is the fallback.
+  const found = await Promise.all(ids.map(async (id) => (await readLecture(id)) ?? stored[id] ?? null))
   return found
     .filter((item): item is SavedLecture => Boolean(item))
     .sort((a, b) => (b.openedAt || b.updatedAt) - (a.openedAt || a.updatedAt))

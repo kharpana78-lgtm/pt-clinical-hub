@@ -166,7 +166,7 @@ interface IndexedSection {
   terms: Set<string>
 }
 
-function indexLectures(lectures: SavedLecture[]): IndexedSection[] {
+export function indexLectures(lectures: SavedLecture[]): IndexedSection[] {
   const out: IndexedSection[] = []
   // The same deck uploaded twice is one section, not two: duplicate texts used to tie
   // with each other on every term, and the rule that a match has to win clearly then
