@@ -131,7 +131,7 @@ export interface CaseOption {
 
 export interface CaseStep {
   id: string
-  kind: 'history' | 'tests' | 'imaging' | 'differential' | 'rehab'
+  kind: 'history' | 'tests' | 'imaging' | 'differential' | 'rehab' | 'assessment' | 'exam' | 'plan' | 'redflag'
   prompt: LocalizedText
   options: CaseOption[]
 }
@@ -141,4 +141,8 @@ export interface ClinicalCase {
   title: LocalizedText
   summary: LocalizedText
   steps: CaseStep[]
+  /** What the case turns out to be, named at the end where a bare score is a dead end. */
+  diagnosis?: LocalizedText
+  /** Two or three things this case exists to teach. */
+  takeaways?: LocalizedText[]
 }

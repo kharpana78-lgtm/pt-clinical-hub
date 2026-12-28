@@ -16,6 +16,10 @@ const stepKeys: Record<CaseStep['kind'], StringKey> = {
   imaging: 'caseStepImaging',
   differential: 'caseStepDifferential',
   rehab: 'caseStepRehab',
+  assessment: 'caseStepAssessment',
+  exam: 'caseStepExam',
+  plan: 'caseStepPlan',
+  redflag: 'caseStepRedflag',
 }
 
 interface Props {
@@ -117,6 +121,45 @@ export function CaseView({ route, onNavigate }: Props) {
           <p className="text-[13px] text-inksoft">
             {t('correctSteps')}: {Math.round((correctCount / total) * 100)}%
           </p>
+          {/* The case ends where it should teach, not on a bare score. A student who
+              got a step wrong has already scrolled past the evidence that explains
+              it, so the diagnosis, the correct path and the takeaways are printed
+              here rather than left behind. */}
+          {active.diagnosis ? (
+            <div className="mt-4 rounded-xl border border-accent/40 bg-accentsoft p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">{t('caseDiagnosis')}</p>
+              <p className="mt-0.5 text-[14px] font-semibold leading-6 text-ink">
+                <LockedText text={sanitizeText(L(active.diagnosis))} />
+              </p>
+            </div>
+          ) : null}
+          <div className="mt-4">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">{t('caseCorrectPath')}</p>
+            <ol className="mt-1.5 list-decimal space-y-1 ps-5">
+              {active.steps.map((item) => {
+                const right = item.options.find((option) => option.correct)
+                return (
+                  <li key={item.id} className="text-[12.5px] leading-6 text-inksoft">
+                    <span className="text-muted">{t(stepKeys[item.kind])}: </span>
+                    <LockedText text={sanitizeText(right ? L(right.text) : '')} />
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
+          {active.takeaways?.length ? (
+            <div className="mt-4">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">{t('caseTakeaways')}</p>
+              <ul className="mt-1.5 space-y-1">
+                {active.takeaways.map((item, index) => (
+                  <li key={index} className="text-[12.5px] leading-6 text-inksoft">
+                    <span className="text-muted">· </span>
+                    <LockedText text={sanitizeText(L(item))} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <div className="mt-4 flex flex-wrap gap-2">
             <PrimaryButton
               onClick={() => {

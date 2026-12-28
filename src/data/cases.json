@@ -301,6 +301,24 @@
             }
           ]
         }
+      ],
+      "diagnosis": {
+        "en": "Full-thickness supraspinatus tear with night pain and weakness, in a shoulder that can be loaded again before anyone operates.",
+        "ar": "تمزق كامل في الوتر فوق الشوكي مع ألم ليلي وضعف، في كتف يمكن تحميله من جديد قبل أي تفكير في الجراحة."
+      },
+      "takeaways": [
+        {
+          "en": "A tear is not the same as a painful tear: the diagnosis is the tendon plus the pain and weakness it causes, and the plan treats both.",
+          "ar": "التمزق مش هو المشكلة لوحده: التشخيص هو الوتر زائد الألم والضعف اللي بسببه، والخطة تعالج الاتنين."
+        },
+        {
+          "en": "Drop arm and the external rotation lag sign test what the tendon does; imaging only confirms what the examination already suspected.",
+          "ar": "Drop arm و External rotation lag sign بيقيسوا شغل الوتر، والتصوير بيأكد اللي الفحص شك فيه."
+        },
+        {
+          "en": "Night pain and weakness change the plan. Pain with full strength does not.",
+          "ar": "الألم الليلي والضعف بيغيّروا الخطة. ألم مع قوة كاملة لأ."
+        }
       ]
     },
     {
@@ -603,6 +621,24 @@
               }
             }
           ]
+        }
+      ],
+      "diagnosis": {
+        "en": "Knee osteoarthritis with mechanical symptoms and no inflammatory pattern.",
+        "ar": "خشونة الركبة مع أعراض ميكانيكية ونمط غير التهابي."
+      },
+      "takeaways": [
+        {
+          "en": "Stiffness under 30 minutes that eases with movement is a mechanical knee, not an inflamed one.",
+          "ar": "تيبس أقل من 30 دقيقة ويتحسن بالحركة معناه ركبة ميكانيكية، مش ملتهبة."
+        },
+        {
+          "en": "Exercise is the treatment. Imaging is not needed to start, and a normal X-ray would not change the plan.",
+          "ar": "العلاج هو التمرين، والتصوير مش لازم للبدء، وصورة عادية سليمة مش هتغيّر الخطة."
+        },
+        {
+          "en": "Measure what he wants back: walking distance and the thirty-second chair stand, repeated the same way each visit.",
+          "ar": "قيس اللي هو عايز يرجع له: مسافة المشي والوقوف من الكرسي 30 ثانية، ويتعادوا بنفس الطريقة كل زيارة."
         }
       ]
     },
@@ -907,6 +943,24 @@
             }
           ]
         }
+      ],
+      "diagnosis": {
+        "en": "Acute anterior cruciate ligament rupture with a likely lateral meniscal tear, in a knee that needs the effusion and full extension controlled first.",
+        "ar": "تمزق حاد في الرباط الصليبي الأمامي مع إصابة هلالية وحشية محتملة، وركبة محتاجة السيطرة على الانصباب والبسط الكامل الأول."
+      },
+      "takeaways": [
+        {
+          "en": "A pop at the moment of injury, swelling within hours and giving way on turning is the ACL pattern until proven otherwise.",
+          "ar": "فرقعة وقت الإصابة وتورم في خلال ساعات وخيانة عند اللف = نمط الرباط الصليبي لحد ما يثبت العكس."
+        },
+        {
+          "en": "Lachman at 20-30 degrees of flexion gives you more than any other test on the first visit.",
+          "ar": "Lachman عند 20-30 درجة ثني بيديك معلومات أكتر من أي اختبار تاني في أول زيارة."
+        },
+        {
+          "en": "Radiographs first to exclude a fracture, then MRI for the ligament and the menisci. The first two weeks are effusion, extension and a quadriceps that fires.",
+          "ar": "أشعة عادية الأول لاستبعاد الكسر، وبعدها رنين للرباط والهلالي. أول أسبوعين انصباب وبسط وتفعيل للرباعية."
+        }
       ]
     },
     {
@@ -1186,6 +1240,24 @@
             }
           ]
         }
+      ],
+      "diagnosis": {
+        "en": "Right hemiplegia after a left middle cerebral artery stroke, with a painful shoulder that must be supported and examined before it is exercised.",
+        "ar": "شلل نصفي أيمن بعد جلطة في الشريان المخي الأوسط الأيسر، مع كتف مؤلمة لازم تتسند وتتفحص قبل ما تتحرك."
+      },
+      "takeaways": [
+        {
+          "en": "Support the arm before you move it. A hanging hemiplegic arm is how a shoulder starts to hurt.",
+          "ar": "سند الذراع قبل ما تحركها. الذراع المشلولة المرتخية هي بداية ألم الكتف."
+        },
+        {
+          "en": "Examine before handling: subluxation, tone, and whether the pain is the joint or the soft tissue.",
+          "ar": "افحص قبل ما تلمس: انخلاع جزئي، نغمة، والألم من المفصل ولا من الأنسجة الرخوة."
+        },
+        {
+          "en": "The progression is supported activity, then reach, then task practice, then strength. Not the other way round.",
+          "ar": "التدرج نشاط مسنود، ثم مد، ثم تدريب مهام، ثم قوة. مش العكس."
+        }
       ]
     },
     {
@@ -1464,6 +1536,24 @@
               }
             }
           ]
+        }
+      ],
+      "diagnosis": {
+        "en": "Parkinson's disease with freezing of gait and falls that happen while turning.",
+        "ar": "مرض باركنسون مع تجمد في المشي وسقوط بيحصل أثناء الالتفات."
+      },
+      "takeaways": [
+        {
+          "en": "Freezing responds to external cues and big steps, not to asking him to try harder.",
+          "ar": "التجمد بيستجيب لإشارات خارجية وخطوة كبيرة، مش لإنك تقوله ركّز أكتر."
+        },
+        {
+          "en": "Two falls in a month means exclude the other causes: orthostatic hypotension and the timing of his levodopa.",
+          "ar": "سقطتين في شهر معناه استبعد الأسباب التانية: هبوط الضغط الانتصابي وتوقيت الليفودوبا."
+        },
+        {
+          "en": "The programme is balance, turning, step length, strength and dual task, and it is measured by falls, not by how he feels in the clinic.",
+          "ar": "البرنامج توازن ودوران وطول خطوة وقوة ومهام مزدوجة، وبيتقاس بالسقوط مش بإحساسه في العيادة."
         }
       ]
     },
@@ -1768,6 +1858,24 @@
             }
           ]
         }
+      ],
+      "diagnosis": {
+        "en": "Autonomic dysreflexia from bladder distension in a complete T6 spinal cord injury.",
+        "ar": "عسر المقوية الذاتية بسبب احتباس البول في إصابة كاملة للنخاع عند T6."
+      },
+      "takeaways": [
+        {
+          "en": "Above T6, a pounding headache with sweating and a systolic rise of 20-40 mmHg is an emergency, not a headache.",
+          "ar": "فوق T6، صداع شديد مع تعرق وارتفاع في الضغط الانقباضي 20-40 مم زئبق حالة طارئة، مش صداع عادي."
+        },
+        {
+          "en": "Sit him up, loosen what is tight, and look for the trigger. The bladder is the commonest one, so the catheter comes first.",
+          "ar": "أجلسه منتصباً، ارخِ الضيق، ودوّر على السبب. المثانة أشهر سبب، فالقسطرة الأول."
+        },
+        {
+          "en": "The prevention is the person and his carers knowing the signs and checking the catheter before anything else.",
+          "ar": "الوقاية إنه هو ومقدمي رعايته يعرفوا العلامات ويفحصوا القسطرة قبل أي حاجة."
+        }
       ]
     },
     {
@@ -2046,6 +2154,24 @@
               }
             }
           ]
+        }
+      ],
+      "diagnosis": {
+        "en": "Common peroneal nerve palsy at the fibular neck after knee surgery, with a drop foot and numbness over the dorsum of the foot.",
+        "ar": "شلل في العصب الشظوي المشترك عند عنق الشظية بعد جراحة الركبة، مع قدم ساقطة وتنميل على ظهر القدم."
+      },
+      "takeaways": [
+        {
+          "en": "Weak dorsiflexion and eversion with numbness over the dorsum of the foot puts the lesion at the fibular neck.",
+          "ar": "ضعف بسط الظهر والقلب مع تنميل على ظهر القدم بيحدد الإصابة عند عنق الشظية."
+        },
+        {
+          "en": "L5 radiculopathy is the alternative to exclude: it keeps inversion and follows a back pain story.",
+          "ar": "اعتلال جذر L5 هو البديل اللي تستبعده: القلب للداخل بيفضل سليم، وفي قصة ألم ظهر."
+        },
+        {
+          "en": "While the nerve recovers: an ankle-foot orthosis, full range, sensory retraining, and a skin check at every visit.",
+          "ar": "أثناء تعافي العصب: دعامة كاحل وقدم، ومدى كامل، وإعادة تدريب الإحساس، وفحص جلد في كل زيارة."
         }
       ]
     },
@@ -2338,6 +2464,24 @@
             }
           ]
         }
+      ],
+      "diagnosis": {
+        "en": "Guillain-Barré syndrome with bulbar and respiratory involvement developing now.",
+        "ar": "متلازمة جيان باري مع مشاركة بصليّة وتنفسية بتتطور دلوقتي."
+      },
+      "takeaways": [
+        {
+          "en": "A quiet voice is a respiratory sign. Oxygen saturation stays normal until late, so measure forced vital capacity.",
+          "ar": "الصوت الهادي علامة تنفسية. تشبع الأكسجين بيفضل طبيعي لحد متأخر، فقيس السعة الحيوية القسرية."
+        },
+        {
+          "en": "Admit for serial vital capacity, bulbar and autonomic monitoring. Falling toward 20 mL/kg or a rising CO2 is the decision point.",
+          "ar": "أدخله المستشفى لقياس متكرر للسعة الحيوية ومراقبة البصلة والجهاز الذاتي. الهبوط نحو 20 مل/كغ أو ارتفاع ثاني أكسيد الكربون هو نقطة القرار."
+        },
+        {
+          "en": "Exclude hypokalaemia today. It mimics the picture closely and it is treatable in minutes.",
+          "ar": "استبعد نقص البوتاسيوم النهاردة. بيعمل صورة شبهها وهو بيتعالج في دقايق."
+        }
       ]
     },
     {
@@ -2628,6 +2772,24 @@
               }
             }
           ]
+        }
+      ],
+      "diagnosis": {
+        "en": "Uhthoff phenomenon in relapsing-remitting multiple sclerosis, not a relapse.",
+        "ar": "ظاهرة Uhthoff في التصلب المتعدد الانتكاسي الهدأة، وليست انتكاسة."
+      },
+      "takeaways": [
+        {
+          "en": "Worsening with heat that settles within an hour of cooling is a temperature effect, not new disease.",
+          "ar": "زيادة الأعراض بالحرارة وتهدأ في خلال ساعة من التبريد = تأثير حرارة، مش مرض جديد."
+        },
+        {
+          "en": "A relapse is symptoms that last beyond 24 hours and do not settle with cooling.",
+          "ar": "الانتكاسة أعراض تستمر أكثر من 24 ساعة وما بتهدأش بالتبريد."
+        },
+        {
+          "en": "Train in short bouts with cooling and manage fatigue. Do not stop exercise because of the heat.",
+          "ar": "درّب في جلسات قصيرة مع تبريد وإدارة للتعب. متوقفش التمرين بسبب الحر."
         }
       ]
     },
@@ -2932,6 +3094,24 @@
             }
           ]
         }
+      ],
+      "diagnosis": {
+        "en": "Hip osteoarthritis with a capsular pattern and pain that reproduces on FADIR.",
+        "ar": "خشونة مفصل الورك بنمط محفظي وألم بيتكرر مع FADIR."
+      },
+      "takeaways": [
+        {
+          "en": "Groin and anterior thigh pain is the hip until proven otherwise, whatever the age.",
+          "ar": "ألم الأربية وأمام الفخذ هو الورك لحد ما يثبت العكس، مهما كان السن."
+        },
+        {
+          "en": "Internal rotation limited first, then abduction, then flexion, with FADIR positive, is a joint-driven restriction.",
+          "ar": "التدوير الداخلي بيتحدد الأول، بعده التبعيد، بعده الثني، مع FADIR إيجابي = تحديد من المفصل نفسه."
+        },
+        {
+          "en": "She does not need an X-ray to start. The clinical picture is enough, and imaging is for an unclear picture or a surgical decision.",
+          "ar": "مش محتاجة أشعة عشان تبدأ. الصورة السريرية كفاية، والتصوير للحالات غير الواضحة أو لقرار جراحي."
+        }
       ]
     },
     {
@@ -3234,6 +3414,24 @@
               }
             }
           ]
+        }
+      ],
+      "diagnosis": {
+        "en": "Gluteal tendinopathy kept sore by daily stretching that compresses the tendon against the greater trochanter.",
+        "ar": "اعتلال أوتار الألية مستمر في الألم بسبب شد يومي بيضغط الوتر على المدور الكبير."
+      },
+      "takeaways": [
+        {
+          "en": "Lateral hip pain lying on that side and on stairs, with point tenderness over the trochanter, is the tendinopathy pattern.",
+          "ar": "ألم وحشي في الورك عند النوم على الجانب وعند الدرج مع إيلام نقطي على المدور = نمط الاعتلال."
+        },
+        {
+          "en": "Pain on twenty seconds of single-leg stance tells you the abductors fail under compression. That is the target.",
+          "ar": "الألم بعد عشرين ثانية وقوف على رجل واحدة معناه إن المبعّدات بتفشل تحت الضغط، وده هو الهدف."
+        },
+        {
+          "en": "Stretching makes it worse, so isometric loading replaces it, then progressive abduction. Run short of the provoking distance and stay off that side at night.",
+          "ar": "الشد بيزوده، فيتحول لـ Isometric ثم تحميل تدريجي للتبعيد. اجري أقل من المسافة اللي بتستفزه ونام مش على الجانب ده."
         }
       ]
     },
@@ -3538,6 +3736,24 @@
             }
           ]
         }
+      ],
+      "diagnosis": {
+        "en": "L5 radiculopathy from a disc herniation, with no red flags and no progressive deficit.",
+        "ar": "اعتلال جذر L5 من انزلاق غضروفي، بدون علامات حمراء وبدون عجز متزايد."
+      },
+      "takeaways": [
+        {
+          "en": "Pain below the knee, numbness over the dorsum of the foot, weak dorsiflexion and a straight leg raise at 35 degrees is L5.",
+          "ar": "ألم أسفل الركبة وتنميل على ظهر القدم وضعف بسط الظهر و Straight leg raise عند 35 درجة = L5."
+        },
+        {
+          "en": "No imaging now. Imaging is for red flags, a progressive deficit, or no improvement over weeks.",
+          "ar": "مفيش تصوير دلوقتي. التصوير للعلامات الحمراء أو العجز المتزايد أو عدم التحسن خلال أسابيع."
+        },
+        {
+          "en": "Directional preference, positions that rest the nerve, and a graded return to lifting. He is not told to avoid lifting for life.",
+          "ar": "Directional preference وأوضاع بترتاح فيها العصب وعودة تدريجية للرفع. مش بنقوله ابعد عن الرفع للأبد."
+        }
       ]
     },
     {
@@ -3840,6 +4056,24 @@
               }
             }
           ]
+        }
+      ],
+      "diagnosis": {
+        "en": "Lumbar spinal stenosis with neurogenic claudication.",
+        "ar": "ضيق القناة القطنية مع عرج عصبي المنشأ."
+      },
+      "takeaways": [
+        {
+          "en": "Relief leaning forward, and little relief from standing still, separates it from vascular claudication.",
+          "ar": "الراحة بالانحناء للأمام وراحة قليلة بالوقوف دون حركة بيفرقه عن Vascular claudication."
+        },
+        {
+          "en": "Equal palpable pulses support stenosis. They do not prove it, so the examination still has to reproduce the symptoms.",
+          "ar": "النبضات المتساوية بتدعم Stenosis ومش بتيأكده، فالفحص لسه لازم يعيد إنتاج الأعراض."
+        },
+        {
+          "en": "The measure is the distance before symptoms start, and how often he can repeat it.",
+          "ar": "المقياس هو المسافة قبل بدء الأعراض، وعدد مرات تكرارها."
         }
       ]
     },
@@ -4144,6 +4378,24 @@
             }
           ]
         }
+      ],
+      "diagnosis": {
+        "en": "C6 radiculopathy from a cervical disc, with no red flags and no weakness.",
+        "ar": "اعتلال جذر C6 من غضروف عنقي، بدون علامات حمراء وبدون ضعف."
+      },
+      "takeaways": [
+        {
+          "en": "Pain in a strip to the thumb and index finger with a reduced brachioradialis reflex is C6.",
+          "ar": "ألم في شريط نازل للإبهام والسبابة مع منعكس العضدية الكعبرية منخفض = C6."
+        },
+        {
+          "en": "Spurling reproducing the arm pain and distraction easing it together point to a compressive root.",
+          "ar": "Spurling بيعيد ألم الذراع و Distraction بيخففه، والاتنين مع بعض بيشيروا لجذر مضغوط."
+        },
+        {
+          "en": "No imaging without weakness, gait change or failure to improve. Positioning and graded loading come first.",
+          "ar": "مفيش تصوير بدون ضعف أو تغير مشية أو عدم تحسن. الأوضاع والتحميل التدريجي الأول."
+        }
       ]
     },
     {
@@ -4446,6 +4698,24 @@
               }
             }
           ]
+        }
+      ],
+      "diagnosis": {
+        "en": "Cervical myelopathy, found in a visit that was booked for neck pain.",
+        "ar": "اعتلال نخاع عنقي، اتكشف في زيارة كانت محجوزة لألم في العنق."
+      },
+      "takeaways": [
+        {
+          "en": "Clumsy hands with a stiff shuffling gait is a cord screen, not a neck case.",
+          "ar": "يدين غير ماهرتين مع مشية متيبسة وجارّة = فحص للنخاع، مش حالة عنق."
+        },
+        {
+          "en": "Hyperreflexia, a positive Hoffman and brisk arm reflexes mean upper motor neuron involvement.",
+          "ar": "فرط المنعكسات و Hoffman إيجابي ومنعكسات ذراع نشطة = مشاركة العصبون الحركي العلوي."
+        },
+        {
+          "en": "Urgent MRI referral, and physiotherapy only within the specialist's limits.",
+          "ar": "إحالة عاجلة لرنين، والعلاج الطبيعي في حدود المختص بس."
         }
       ]
     },
@@ -4750,6 +5020,24 @@
             }
           ]
         }
+      ],
+      "diagnosis": {
+        "en": "Lateral ankle sprain with an anterior talofibular ligament injury and no fracture.",
+        "ar": "التواء الكاحل الوحشي مع إصابة الرباط الأمامي الظنبوبي الشظوي وبدون كسر."
+      },
+      "takeaways": [
+        {
+          "en": "Four steps of weight bearing and no bone tenderness make a fracture unlikely. That is the Ottawa rule in one line.",
+          "ar": "أربع خطوات بتحمل الوزن وبدون إيلام عظمي = الكسر مستبعد. دي قاعدة Ottawa في سطر."
+        },
+        {
+          "en": "More anterior shift than the other side with an equal talar tilt puts the injury on the ATFL.",
+          "ar": "زيادة الانزياح الأمامي عن الجانب التاني مع Talar tilt متساوي = الإصابة على ATFL."
+        },
+        {
+          "en": "Return needs balance, hopping and cutting drills. Pain-free walking is not the test.",
+          "ar": "العودة محتاجة توازن وقفز وتدريبات تغيير اتجاه. المشي بدون ألم مش هو الاختبار."
+        }
       ]
     },
     {
@@ -5052,6 +5340,24 @@
               }
             }
           ]
+        }
+      ],
+      "diagnosis": {
+        "en": "Mid-portion Achilles tendinopathy in a runner, with the tendon continuous.",
+        "ar": "اعتلال وتر Achilles في وسطه عند عدّاء، والوتر متصل."
+      },
+      "takeaways": [
+        {
+          "en": "First-step pain in the morning with a thickened, tender mid-tendon is the clinical diagnosis.",
+          "ar": "ألم الخطوة الأولى صباحاً مع تسمك وإيلام في وسط الوتر هو التشخيص السريري."
+        },
+        {
+          "en": "A negative Thompson test means the tendon is continuous, so this is a loading problem, not a rupture.",
+          "ar": "Thompson سلبي معناه الوتر متصل، فالمشكلة تحميل مش تمزق."
+        },
+        {
+          "en": "Heavy slow resistance two to three times a week, and running goes up only when pain stays at 3 of 10 or less and settles within 24 hours.",
+          "ar": "مقاومة ثقيلة بطيئة مرتين لثلاث أسبوعياً، والجري بيزيد بس لما الألم يفضل 3 من 10 أو أقل ويهدأ خلال 24 ساعة."
         }
       ]
     },
@@ -5356,6 +5662,24 @@
             }
           ]
         }
+      ],
+      "diagnosis": {
+        "en": "Adhesive capsulitis with a capsular pattern after a fall on the outstretched hand.",
+        "ar": "التهاب محفظة لاصق بنمط محفظي بعد سقوط على يد ممدودة."
+      },
+      "takeaways": [
+        {
+          "en": "Progressive loss in every direction, with active equal to passive, is a capsular pattern.",
+          "ar": "فقدان تدريجي في كل الاتجاهات، والنشط زي السلبي، = نمط محفظي."
+        },
+        {
+          "en": "A painful arc in the middle of elevation with a full passive range on the other side points somewhere else.",
+          "ar": "قوس مؤلم في وسط الرفع مع مدى سلبي كامل في الجانب التاني بيشير لحاجة تانية."
+        },
+        {
+          "en": "If external rotation has not moved at eight weeks, change the dose and the technique, and consider a guided injection to unlock the stretch.",
+          "ar": "لو التدوير الخارجي ما اتحركش بعد ثمانية أسابيع، غيّر الجرعة والتقنية، وفكر في حقن موجّه يفتح الإطالة."
+        }
       ]
     },
     {
@@ -5659,6 +5983,24 @@
             }
           ]
         }
+      ],
+      "diagnosis": {
+        "en": "Superior labral lesion at the biceps anchor in a throwing athlete, with no instability.",
+        "ar": "آفة في الجزء العلوي من الشفّة عند مثبت Biceps في رياضي رمي، وبدون عدم استقرار."
+      },
+      "takeaways": [
+        {
+          "en": "Pain only at the end of a throw with a full range otherwise points away from the cuff.",
+          "ar": "ألم في نهاية الرمي بس مع مدى كامل غير كده بيبعد التشخيص عن الكفة."
+        },
+        {
+          "en": "Speed and O'Brien with the forearm pronated together suggest a labral lesion at the biceps anchor.",
+          "ar": "Speed و O'Brien مع كب اليد بيدعموا آفة Labral عند مثبت Biceps."
+        },
+        {
+          "en": "Return to throwing is decided by a staged programme with measured velocity and the next-day response, not by a pain-free day.",
+          "ar": "العودة للرمي بتتقرر ببرنامج متدرج مع قياس السرعة والاستجابة في اليوم التالي، مش بيوم بدون ألم."
+        }
       ]
     },
     {
@@ -5961,6 +6303,24 @@
               }
             }
           ]
+        }
+      ],
+      "diagnosis": {
+        "en": "Acromioclavicular joint injury with the clavicle displaced less than one clavicle width and no fracture.",
+        "ar": "إصابة المفصل الأخرمي الترقوي مع إزاحة الترقوة أقل من عرض ترقوة وبدون كسر."
+      },
+      "takeaways": [
+        {
+          "en": "Check the skin and the point tenderness on the clavicle before anything else. An open joint changes the plan.",
+          "ar": "افحص الجلد والإيلام النقطي على الترقوة قبل أي حاجة. المفصل المفتوح بيغيّر الخطة."
+        },
+        {
+          "en": "Pain crossing the arm over the chest at shoulder height, with no pain on resisted elbow flexion, puts it on the AC joint.",
+          "ar": "ألم عند مد الذراع عبر الصدر بمستوى الكتف، وبدون ألم مع مقاومة ثني الكوع، = المفصل الأخرمي الترقوي."
+        },
+        {
+          "en": "A sling for comfort, early gentle range and isometric cuff work. At six weeks the joint is loaded through a pain-monitoring model from angles that do not hurt.",
+          "ar": "حمالة للراحة ومدى لطيف مبكر وعمل ثابت للكفة. في الأسبوع السادس بيتحمّل المفصل وفق نموذج مراقبة الألم من زوايا ما بتألمش."
         }
       ]
     }
