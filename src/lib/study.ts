@@ -124,6 +124,31 @@ export function buildSplitPrompt(
 This is slice ${index} of ${count} of the text above. Cover only this slice and ignore the rest. Answer at full size for the material in this slice: the full count of every part, not a share of it. Do not summarise the whole section, and do not say anything about the other slices.`
 }
 
+/**
+ * How much of each part a section of this size can carry.
+ *
+ * The pack used to be asked for a fixed compact count ("3 questions, 5 key
+ * points") whenever a section was split, so a split came back complete and thin,
+ * and a short section was asked for almost nothing at all: the Electro USES
+ * section, 1,116 characters of real material, produced 5 key points where a full
+ * run of the same section produced 16. The count now comes from the source, and
+ * the proxy's floors are computed from the same numbers, so the ask and the check
+ * describe the same pack at every size.
+ */
+export function packTargets(sourceChars: number, questionCount = 6) {
+  const per = (chars: number, floor: number, ceiling: number) =>
+    Math.max(floor, Math.min(ceiling, Math.round(sourceChars / chars)))
+  return {
+    points: per(70, 6, 20),
+    questions: Math.max(questionCount, per(140, 4, 12)),
+    practical: per(300, 2, 6),
+    exam: per(200, 3, 10),
+    tables: per(700, 1, 4),
+    cards: per(120, 5, 15),
+    mapBranches: per(250, 3, 6),
+  }
+}
+
 export function buildUserPrompt(
   section: PdfSection,
   lectureTitle: string,
@@ -131,9 +156,12 @@ export function buildUserPrompt(
   part: { index: number; count: number; text: string } = { index: 1, count: 1, text: section.text },
   parts: StudyPart[] = ALL_STUDY_PARTS,
 ): string {
+  const chars = part.text.replace(/\s/g, '').length
+  const target = packTargets(chars, questionCount)
+  const countLine = `Give the full count for the text you are given: ${target.points} key points, ${target.questions} questions, ${target.practical} practical points, ${target.exam} exam predictions, ${target.tables} comparison ${target.tables === 1 ? 'table' : 'tables'}, ${target.cards} flashcards, a mind map with a centre and ${target.mapBranches} branches, and a spoken summary. A count is what this part can carry, not a share of a bigger pack: never answer one part with fewer.`
   const partNote =
     part.count > 1
-      ? `This is part ${part.index} of ${part.count} of the section. Cover only what is in this part, and keep the pack compact: 3 questions, 5 key points, 3 practical points, 2 exam predictions, 1 table, 3 flashcards, and a mind map with a centre and three branches.`
+      ? `This is part ${part.index} of ${part.count} of the section. Cover only what is in this part.`
       : ''
   const wanted = parts.length && parts.length < ALL_STUDY_PARTS.length
     ? `Fill only these keys, and leave the others out: ${parts.map((id) => PART_INSTRUCTION[id]).join(', ')}.`
@@ -142,9 +170,10 @@ export function buildUserPrompt(
 Section: ${section.title}
 Pages: ${section.pages.join(', ')}
 ${partNote}
+${countLine}
 ${wanted}
 
-Produce ${questionCount} multiple-choice questions with four options each when questions are asked for.
+Produce ${target.questions} multiple-choice questions with four options each when questions are asked for.
 
 SECTION TEXT:
 ${part.text}`

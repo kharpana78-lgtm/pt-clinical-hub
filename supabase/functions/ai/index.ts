@@ -583,7 +583,26 @@ Deno.serve(async (req: Request) => {
   // missing part on every lane. The floors scale with the source, and the prompt
   // says the same thing, so the ask and the check agree at both sizes.
   const sourceChars = sourceText.replace(/\s/g, '').length
-  const isShortSource = sourceChars < 1200
+  // The same counts the page asks for, computed from the same text, so the floor
+  // and the ask describe one pack. The page's numbers live in packTargets() in
+  // src/lib/study.ts; these have to move together.
+  const target = (() => {
+    const per = (chars: number, floor: number, ceiling: number) =>
+      Math.max(floor, Math.min(ceiling, Math.round(sourceChars / chars)))
+    return {
+      points: per(70, 6, 20),
+      questions: per(140, 4, 12),
+      practical: per(300, 2, 6),
+      exam: per(200, 3, 10),
+      tables: per(700, 1, 4),
+      cards: per(120, 5, 15),
+      mapBranches: per(250, 3, 6),
+    }
+  })()
+  // A floor at half the ask: low enough that a lane writing a real pack clears it,
+  // high enough that the thin answer which passed at 3 points on a section that
+  // asks for 16 does not. The ask says the number, so the check can hold it.
+  const half = (count: number) => Math.max(1, Math.round(count / 2))
   const listedTerms: string[] = (() => {
     const found: string[] = []
     for (const sentence of sourceText.split(/[.\n\u2022;]/)) {
@@ -730,7 +749,7 @@ Deno.serve(async (req: Request) => {
       // went missing.
       ok: (value) =>
         Array.isArray(value) &&
-        distinctItems(value, 20).length >= (isShortSource ? 3 : 5) &&
+        distinctItems(value, 20).length >= Math.max(3, half(target.points)) &&
         mostlyInArabic(value, 0.75) &&
         (listedTerms.length < 3 || listCoverage(value.join(' ')) >= 0.5),
     },
@@ -762,7 +781,7 @@ Deno.serve(async (req: Request) => {
           )
         })
         const stems = new Set(usable.map((item) => normalise(String((item as { stem?: unknown }).stem ?? ''))))
-        const floor = isShortSource ? 1 : 2
+        const floor = Math.max(2, half(target.questions))
         return usable.length >= floor && stems.size >= floor
       },
     },
@@ -771,17 +790,20 @@ Deno.serve(async (req: Request) => {
       label: 'exam predictions',
       ok: (value) =>
         Array.isArray(value) &&
-        distinctItems(value, 10).length >= (isShortSource ? 1 : 2) &&
+        distinctItems(value, 10).length >= Math.max(2, half(target.exam)) &&
         mostlyInArabic(value, 0.75),
     },
     tables: {
       key: 'tables',
       label: 'tables',
-      // A comparison table needs two things to compare. On a short section there is
-      // nothing to compare, and an empty list is the honest answer.
+      // A comparison table needs two things to compare, and a short section still
+      // has them: the Electro USES section is 1,116 characters and it compares a
+      // reflex with a potential. This used to accept an empty list on any source
+      // under 1,500 characters, which the prompt never asked for - the ask says
+      // "1 table" at every size, so the floor has to hold at every size too. A
+      // table with no rows is a hole he would revise from and find nothing in.
       ok: (value) =>
         Array.isArray(value) &&
-        (sourceChars < 1500 ||
         value.filter((item) => {
           const table = item as { title?: unknown; columns?: unknown; rows?: unknown }
           return (
@@ -792,7 +814,7 @@ Deno.serve(async (req: Request) => {
             Array.isArray(table.rows) &&
             table.rows.length >= 2
           )
-        }).length >= 1),
+        }).length >= Math.max(1, half(target.tables)),
     },
     cards: {
       key: 'flashcards',
@@ -808,7 +830,7 @@ Deno.serve(async (req: Request) => {
         })
         const fronts = new Set(cards.map((item) => normalise(String((item as { front?: unknown }).front ?? ''))))
         const backs = cards.filter((item) => inArabic((item as { back?: unknown }).back))
-        return fronts.size >= 3 && backs.length / Math.max(1, cards.length) >= 0.6
+        return fronts.size >= Math.max(3, half(target.cards)) && backs.length / Math.max(1, cards.length) >= 0.6
       },
     },
     map: {
