@@ -91,6 +91,29 @@ Answer with one JSON object and nothing else, no code fence, matching exactly th
   "spokenSummary": "60-90 second spoken summary in Modern Standard Arabic for text-to-speech, no markdown, no lists"
 }`
 
+/**
+ * The prompt for one slice of a split part.
+ *
+ * Deliberately not the compact multi-part note: a slice is asked for the full count
+ * of every part over the material it covers, because a split is about fitting the
+ * ask under the ceiling, not about shipping a smaller pack. The slice boundary is
+ * named so two slices do not answer the same half twice.
+ */
+export function buildSplitPrompt(
+  section: PdfSection,
+  lectureTitle: string,
+  questionCount: number,
+  text: string,
+  index: number,
+  count: number,
+  parts: StudyPart[] = ALL_STUDY_PARTS,
+): string {
+  const base = buildUserPrompt(section, lectureTitle, questionCount, { index: 1, count: 1, text }, parts)
+  return `${base}
+
+This is slice ${index} of ${count} of the text above. Cover only this slice and ignore the rest. Answer at full size for the material in this slice: the full count of every part, not a share of it. Do not summarise the whole section, and do not say anything about the other slices.`
+}
+
 export function buildUserPrompt(
   section: PdfSection,
   lectureTitle: string,
@@ -637,6 +660,7 @@ export async function studySection(
     ]
     let attempt = 0
     let split = false
+    let splitCount = 2
     // The output cap is the ask, and the ask is what makes a request slow: the
     // same model answered a summary in 1,228 tokens and 19 seconds where a
     // 6,000-token multi-part answer took 143. Only the questions need the room.
@@ -701,7 +725,10 @@ export async function studySection(
           // Only the list-shaped parts split this way; a summary cut in half is
           // two half-summaries, which is not a summary.
           const splittable = task.group.every((one) => SPLITTABLE_PARTS.includes(one))
-          if (!split && splittable && !permanent && !options.signal?.aborted && task.text.length > 400) {
+          if (splittable && !permanent && !options.signal?.aborted && task.text.length > 400 && splitCount < 4) {
+            // Two slices first; a second failure at that grain goes to three, then
+            // four. The ask gets finer, the target size never shrinks.
+            splitCount = split ? Math.min(splitCount + 1, 4) : 2
             split = true
             options.onProgress?.({ part: done.count + 1, parts: tasks.length, retrying: true })
             // Half the OUTPUT, not half the source. The first version of this cut
@@ -710,19 +737,19 @@ export async function studySection(
             // the rest of the list because it was not given it. Both asks now see
             // the whole part and each is asked to cover its own half of it, which
             // is the smaller ask without the smaller source.
+            // Full size per slice, not a share of it. His rule is quality first and
+            // nothing half-done: a split exists so each ask fits under the ceiling,
+            // never so the pack comes back thinner. Each slice is asked for the full
+            // count of every part, and the merge keeps the size. If two slices still
+            // time out, the next attempt uses three rather than asking for less.
+            const slices = splitCount
             const merged: SectionStudy[] = []
-            for (let index = 0; index < 2; index += 1) {
+            for (let index = 0; index < slices; index += 1) {
               merged.push(
                 await askGroup(
                   task.group,
                   budget,
-                  buildUserPrompt(
-                    section,
-                    lectureTitle,
-                    options.questionCount ?? 6,
-                    { index: index + 1, count: 2, text: task.text },
-                    task.group,
-                  ),
+                  buildSplitPrompt(section, lectureTitle, options.questionCount ?? 6, task.text, index + 1, slices, task.group),
                 ),
               )
             }
