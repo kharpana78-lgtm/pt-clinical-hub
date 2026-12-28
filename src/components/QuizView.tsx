@@ -3,7 +3,7 @@ import { useLang } from '../i18n/LanguageProvider'
 import { LockedText } from '../i18n/termLock'
 import quizData from '../data/quiz.json'
 import type { Quiz } from '../types'
-import { scoreQuiz } from '../lib/quiz'
+import { displayOrder, scoreQuiz } from '../lib/quiz'
 import { setKV } from '../lib/storage'
 import { sanitizeText } from '../lib/sanitize'
 import { Badge, Card, CheckIcon, PrimaryButton, SectionHeading, XIcon, cx } from './ui'
@@ -20,7 +20,8 @@ export function QuizView() {
   const [finished, setFinished] = useState(false)
 
   const score = useMemo(() => scoreQuiz(quiz.questions, answers), [answers, quiz.questions])
-  const question = quiz.questions[index]
+  // The bank puts the right answer first in most questions; the page does not.
+  const question = useMemo(() => displayOrder(quiz.questions[index]), [quiz.questions, index])
   const selected = answers[question.id]
   const isChecked = checked[question.id] === true
 
