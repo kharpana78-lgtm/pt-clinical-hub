@@ -201,8 +201,13 @@ export function matchQuestion(question: string, sections: IndexedSection[], weig
     if (!best || score > best.score) best = { section, shared, score, strong }
   }
   if (!best) return null
-  if (best.strong < 1 || best.score < 2.5) return null
-  if (ownStrong.length && best.strong / ownStrong.length < 0.25) return null
+  if (best.strong < 1) return null
+  // A short question can carry one strong term and nothing else ("the root value of
+  // the radial nerve"), so the bar is not a flat score: a question whose strong terms
+  // are all matched passes, and a longer one has to earn it.
+  const covered = ownStrong.length ? best.strong / ownStrong.length : 1
+  const enough = best.score >= 2.2 || (ownStrong.length <= 2 && covered === 1)
+  if (!enough || covered < 0.25) return null
   let why = ''
   let whyScore = 0
   for (const line of best.section.lines) {
