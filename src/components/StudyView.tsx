@@ -32,6 +32,7 @@ import {
 } from '../lib/lectures'
 import { triggerDownload } from '../lib/download'
 import { RedactionSettings } from './RedactionSettings'
+import { summarizeLecture, summaryParts } from '../lib/lectureSummary'
 import { bestArabicVoice, buildSpeakPlan, pickArabicVoices } from '../lib/speech'
 import { Card, DownloadIcon, EmptyState, PrimaryButton, SecondaryButton, SectionHeading, SparkIcon, UploadIcon, cx, inputClass } from './ui'
 
@@ -126,6 +127,8 @@ export function StudyView() {
   const [rows, setRows] = useState<LectureRow[]>([])
   // The rename field. One row at a time, and the draft lives here so a re-render
   // of the list cannot wipe what he is typing.
+  const [summaryBusy, setSummaryBusy] = useState(false)
+  const [summaryError, setSummaryError] = useState('')
   const [editingTitle, setEditingTitle] = useState<string | null>(null)
   const [draftTitle, setDraftTitle] = useState('')
   const [refresh, setRefresh] = useState(0)
@@ -189,6 +192,32 @@ export function StudyView() {
     setDraftTitle('')
     setRows(await lectureRows())
     if (saved && lecture?.id === id) setLecture(saved)
+  }
+
+  // What the whole-lecture summary can be written from, and what is still missing.
+  const summarySource = useMemo(
+    () => (lecture ? summaryParts(lecture) : { ready: [], missing: [] as string[] }),
+    [lecture],
+  )
+
+  /**
+   * One request, one document. The part summaries stay exactly where they are: this
+   * writes a new field beside them, so nothing he already reads is replaced.
+   */
+  const buildLectureSummary = async () => {
+    if (!lecture || summaryBusy) return
+    setSummaryBusy(true)
+    setSummaryError('')
+    try {
+      const summary = await summarizeLecture(lecture)
+      const saved = await writeLecture({ ...lecture, summary })
+      setLecture(saved)
+      setRows(await lectureRows())
+    } catch (error) {
+      setSummaryError(error instanceof Error ? error.message : lang === 'ar' ? 'الملخص فشل. جرّب تاني.' : 'The summary failed. Try again.')
+    } finally {
+      setSummaryBusy(false)
+    }
   }
 
   const removeLecture = useCallback(
@@ -997,10 +1026,73 @@ export function StudyView() {
                   </span>
                 ) : null}
               </div>
+              {/* One summary for the whole lecture, beside the per-part packs. It is
+                  a different thing from generating a part, so it sits on its own
+                  line with its own price, and it says what it will cost before the
+                  press like everything else here. */}
+              <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-line pt-2">
+                <SecondaryButton
+                  className="!min-h-0 !py-1.5 text-[12px]"
+                  onClick={() => void buildLectureSummary()}
+                  disabled={summaryBusy || Boolean(busy) || summarySource.missing.length > 0 || !summarySource.ready.length}
+                >
+                  {summaryBusy
+                    ? lang === 'ar'
+                      ? 'بكتب الملخص…'
+                      : 'Writing the summary…'
+                    : lecture?.summary
+                      ? lang === 'ar'
+                        ? 'جدّد ملخص المحاضرة'
+                        : 'Rebuild the lecture summary'
+                      : lang === 'ar'
+                        ? 'ملخص واحد للمحاضرة'
+                        : 'One summary for the lecture'}
+                </SecondaryButton>
+                <span className="text-[11px] text-muted">
+                  {lang === 'ar' ? 'طلب واحد' : 'One request'} ·{' '}
+                  {lang === 'ar'
+                    ? 'بياخد ملخصات الأجزاء ويكتب منهم صفحة واحدة'
+                    : 'takes the part summaries and writes one page from them'}
+                </span>
+              </div>
+              {summarySource.missing.length ? (
+                <p className="mt-1 text-[11px] leading-5 text-warn">
+                  {lang === 'ar'
+                    ? `لسه فيه ${summarySource.missing.length} جزء من غير ملخص (${summarySource.missing.slice(0, 3).join('، ')}${summarySource.missing.length > 3 ? '…' : ''}). ولّده الأول، والملخص الواحد بيغطي المحاضرة كلها.`
+                    : `${summarySource.missing.length} part(s) have no summary yet (${summarySource.missing.slice(0, 3).join(', ')}${summarySource.missing.length > 3 ? '…' : ''}). Generate those first; the single summary covers the whole lecture.`}
+                </p>
+              ) : null}
+              {summaryError ? <p className="mt-1 text-[11px] text-bad">{summaryError}</p> : null}
             </div>
           </Card>
 
           <div>
+            {lecture?.summary ? (
+              <Card className="mb-3 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[12.5px] font-semibold text-ink">
+                    {lang === 'ar' ? 'ملخص المحاضرة كلها' : 'Summary of the whole lecture'}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[10.5px] text-muted">
+                      {lecture.summary.covered.length} {lang === 'ar' ? 'جزء' : 'parts'} · {formatWhen(lecture.summary.at, lang)}
+                    </span>
+                    <SecondaryButton className="!min-h-0 !py-1 text-[11px]" onClick={() => window.print()}>
+                      {lang === 'ar' ? 'اطبع' : 'Print'}
+                    </SecondaryButton>
+                    <SecondaryButton
+                      className="!min-h-0 !py-1 text-[11px]"
+                      onClick={() =>
+                        triggerDownload(anchorRef.current, `${displayTitle(lecture)}-summary.txt`, lecture.summary!.text)
+                      }
+                    >
+                      <DownloadIcon className="h-3.5 w-3.5" /> {lang === 'ar' ? 'نزّل نص' : 'Download text'}
+                    </SecondaryButton>
+                  </div>
+                </div>
+                <p className="mt-2 whitespace-pre-line text-[13px] leading-7 text-ink">{lecture.summary.text}</p>
+              </Card>
+            ) : null}
             {busy ? (
               <Card className="p-4">
                 <p className="text-[12.5px] font-medium text-ink">{t('studyWorking')} {progress}</p>

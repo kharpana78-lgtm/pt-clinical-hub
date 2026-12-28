@@ -47,6 +47,8 @@ export interface LecturePack {
   tokens?: { prompt?: number; completion?: number }
 }
 
+import type { LectureSummary } from './lectureSummary'
+
 export interface LectureAttempt {
   at: number
   reason: string
@@ -83,6 +85,11 @@ export interface SavedLecture {
   packs: Record<string, LecturePack>
   /** Failed or thin generations, kept so a retry sits beside the good pack. */
   attempts: Record<string, LectureAttempt[]>
+  /**
+   * One summary for the whole lecture, written from the part summaries. Stored
+   * beside them, never instead of them: the parts stay exactly as they were.
+   */
+  summary?: LectureSummary
   /**
    * True when the lecture's own record is gone and this row was rebuilt from the
    * index copy. Such a row has no sections to open, so the list names it instead
