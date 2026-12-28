@@ -42,6 +42,18 @@ describe('reading a past paper', () => {
     expect(match?.shared).toContain('latency')
   })
 
+  it('refuses a match built on words every section shares', () => {
+    // The real failure: "Which muscle will be paralyzed in Axillary nerve lesion?"
+    // matched an H-reflex section on muscle, nerve and lesion.
+    const other = {
+      lectureId: 'l2', lectureTitle: 'Other', sectionId: 's2', sectionTitle: 'Random',
+      terms: new Set(termsOf('The muscle and the nerve and the lesion are examined.')),
+      lines: [{ text: 'The muscle and the nerve and the lesion are examined in the clinic.', terms: new Set(termsOf('The muscle and the nerve and the lesion are examined in the clinic.')) }],
+    }
+    const match = matchQuestion('Which muscle will be paralyzed in Axillary nerve lesion?', [SECTION, other])
+    expect(match).toBeNull()
+  })
+
   it('says no match rather than forcing one', () => {
     const match = matchQuestion('Which antibiotic is first line for acute osteomyelitis in an adult?', [SECTION])
     expect(match).toBeNull()

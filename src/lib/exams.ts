@@ -62,6 +62,22 @@ const EMPTY = new Set([
   'الذي', 'التي', 'هذا', 'هذه', 'ذلك', 'تكون', 'يكون', 'أفضل', 'أكثر', 'أقل', 'جميع', 'كل', 'غير',
 ])
 
+/**
+ * Medical words that appear in every section of every lecture.
+ *
+ * They are the reason a question about an axillary nerve lesion landed under an
+ * H-reflex section: three shared words, none of them evidence. They are weighted
+ * near zero wherever they appear, so a match has to rest on a term that actually
+ * belongs to one part of the material.
+ */
+const GENERIC = new Set([
+  'muscle', 'muscles', 'nerve', 'nerves', 'lesion', 'lesions', 'joint', 'joints', 'pain', 'test', 'tests',
+  'treatment', 'patient', 'patients', 'clinical', 'sign', 'signs', 'syndrome', 'disease', 'injury',
+  'therapy', 'exercise', 'exercises', 'range', 'motion', 'movement', 'strength', 'weakness', 'normal',
+  'increase', 'decrease', 'increased', 'decreased', 'following', 'which', 'these', 'there', 'their',
+  'عضلة', 'عضلات', 'عصب', 'أعصاب', 'مفصل', 'ألم', 'اختبار', 'علاج', 'مريض', 'حركة', 'قوة', 'ضعف',
+])
+
 /** The terms a question and a lecture can share: Latin words, Arabic words, numbers. */
 export function termsOf(text: string): string[] {
   const latin = (text.match(/[A-Za-z][A-Za-z0-9-]{3,}/g) ?? []).map((word) => word.toLowerCase())
@@ -144,26 +160,57 @@ function indexLectures(lectures: SavedLecture[]): IndexedSection[] {
  * under a section about the knee. When the best section does not clear that bar the
  * answer is "no match", which is a fact about his material, not a failure.
  */
-export function matchQuestion(question: string, sections: IndexedSection[]): ExamMatch | null {
+/** How much a term is worth: a term every section uses proves nothing. */
+export type TermWeights = (term: string) => number
+
+/** How much a shared term is worth as evidence. */
+export function termWeights(sections: IndexedSection[]): TermWeights {
+  const df = new Map<string, number>()
+  for (const section of sections) for (const term of section.terms) df.set(term, (df.get(term) ?? 0) + 1)
+  const total = Math.max(1, sections.length)
+  const rareCut = Math.max(1, Math.floor(total * 0.25))
+  return (term: string) => {
+    if (GENERIC.has(term)) return 0.15
+    if (/^\d/.test(term)) return 2
+    const seen = df.get(term) ?? 1
+    return seen <= rareCut ? 1.2 : 0.5
+  }
+}
+
+/**
+ * The section a question turns on, or nothing.
+ *
+ * Terms are weighted by what they prove: a number ("1.5 ms") belongs to one place,
+ * a term only a few sections use is evidence, and the medical words every section
+ * carries are worth almost nothing. A match needs a distinctive term and a score
+ * the common words cannot reach, so a question that has nothing to do with his
+ * lectures says so instead of being pushed into the nearest section.
+ */
+export function matchQuestion(question: string, sections: IndexedSection[], weights?: TermWeights): ExamMatch | null {
+  if (!sections.length) return null
+  const weight = weights ?? termWeights(sections)
   const own = termsOf(question)
   if (own.length < 2) return null
-  let best: { section: IndexedSection; shared: string[]; score: number } | null = null
+  const ownStrong = own.filter((term) => weight(term) >= 1.2)
+  let best: { section: IndexedSection; shared: string[]; score: number; strong: number } | null = null
   for (const section of sections) {
     const shared = own.filter((term) => section.terms.has(term))
-    if (shared.length < 2) continue
-    // A number in common is worth more than a word: "1.5 ms" appears in one place.
-    const score = shared.reduce((sum, term) => sum + (/^\d/.test(term) ? 2 : 1), 0)
-    if (!best || score > best.score) best = { section, shared, score }
+    if (!shared.length) continue
+    const score = shared.reduce((sum, term) => sum + weight(term), 0)
+    const strong = shared.filter((term) => weight(term) >= 1.2).length
+    if (!best || score > best.score) best = { section, shared, score, strong }
   }
   if (!best) return null
-  const coverage = best.shared.length / own.length
-  if (coverage < 0.2 || best.score < 3) return null
+  if (best.strong < 1 || best.score < 2.5) return null
+  if (ownStrong.length && best.strong / ownStrong.length < 0.25) return null
   let why = ''
-  let whyHits = 0
+  let whyScore = 0
   for (const line of best.section.lines) {
-    const hits = best.shared.filter((term) => line.terms.has(term)).length
-    if (hits > whyHits) {
-      whyHits = hits
+    const hits = best.shared.filter((term) => line.terms.has(term))
+    if (!hits.length) continue
+    const score = hits.reduce((sum, term) => sum + weight(term), 0)
+    if (score > whyScore) {
+      whyScore = score
       why = line.text
     }
   }
@@ -180,7 +227,8 @@ export function matchQuestion(question: string, sections: IndexedSection[]): Exa
 export async function matchExam(questions: ExamQuestion[]): Promise<ExamResult[]> {
   const lectures = await listLectures()
   const sections = indexLectures(lectures)
-  return questions.map((question) => ({ question, match: matchQuestion(question.text, sections) }))
+  const weights = termWeights(sections)
+  return questions.map((question) => ({ question, match: matchQuestion(question.text, sections, weights) }))
 }
 
 export async function listExams(): Promise<SavedExam[]> {
