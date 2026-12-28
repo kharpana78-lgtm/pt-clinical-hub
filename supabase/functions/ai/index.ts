@@ -921,7 +921,7 @@ Deno.serve(async (req: Request) => {
     return missing
   }
 
-  const attempts: Array<{ provider: string; error: string }> = []
+  const attempts: Array<{ provider: string; model?: string; error: string }> = []
   /** The best answer that only got the structure names wrong, kept as a last resort. */
   let flaggedAnswer: {
     text: string
@@ -1030,6 +1030,10 @@ Deno.serve(async (req: Request) => {
       }
       attempts.push({
         provider: provider.name,
+        // The model, not just the lane: "groq" is two different models with
+        // different latencies, and a failure record without the model cannot say
+        // which one held the request for 80 s.
+        model: provider.model,
         error: !result.ok
           ? result.error
           : missing.length
@@ -1093,5 +1097,17 @@ Deno.serve(async (req: Request) => {
   // The page shows this sentence, so it names what actually happened on each rung
   // rather than a generic failure: with one free lane there is no silent recovery.
   const reasons = attempts.map((a) => `${a.provider}: ${a.error}`).join(' · ')
-  return json({ error: `no model answered (${reasons})`, attempts }, 502)
+  // The lane that was actually last on the wire, so a failure row can name one
+  // provider and one model instead of repeating the whole rotation into the field
+  // that is supposed to hold the answer to "which lane dropped this".
+  const lastTried = [...attempts].reverse().find((attempt) => attempt.model)
+  return json(
+    {
+      error: `no model answered (${reasons})`,
+      attempts,
+      lastProvider: lastTried?.provider,
+      lastModel: lastTried?.model,
+    },
+    502,
+  )
 })

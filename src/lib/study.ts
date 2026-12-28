@@ -812,7 +812,10 @@ export async function studySection(
         break
       } catch (error) {
         attempt += 1
-        cost.requests += 1
+        // The failed call is still in the usage log, and it still spent quota, but
+        // it is not a request the pack delivered: counting it made the pack read
+        // "6 طلب" against an estimate of 5, and the extra one bought nothing. The
+        // count under the pack is the work he got, the log is the work he paid for.
         const message = error instanceof Error ? error.message : 'failed'
         // "ran out of budget while reasoning" belongs here: the rung was wrong for
         // this ask, so the next one is asked the same thing, not a bigger thing.

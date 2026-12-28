@@ -55,6 +55,12 @@ function numericFacts(study: SectionStudy, printed: string[], limit = 12): strin
   for (const line of source) {
     const text = String(line ?? '').trim()
     if (!text || looksCut(text)) continue
+    // An instruction is not a fact. The exam-prediction part is written as things
+    // to be asked, and one of them - "ذكر القيمة العتبة لفرق زمن الكمون (1.5 ms)
+    // وأهميتها السريرية" - has a number in it, so it printed in the numbers block
+    // as if it were a fact he could memorise. Anything that opens with a verb
+    // telling the reader to do something is a question in disguise.
+    if (/^(?:ذكر|اذكر|عدد|عدّد|قارن|ناقش|حدد|حدّد|عرّف|اشرح|اكتب|بيّن|وضح|اذكر|احسب|صنّف|اذكر|راجع)\b/.test(text)) continue
     if (!NUMBER_FACT.test(text) && !BIG_NUMBER.test(text)) continue
     const key = text.slice(0, 40).toLowerCase()
     if (seen.has(key)) continue

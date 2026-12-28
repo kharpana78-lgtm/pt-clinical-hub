@@ -217,7 +217,9 @@ async function proxyChat(
         finish?: string
         error?: string
         detail?: string
-        attempts?: Array<{ provider?: string; error?: string }>
+        attempts?: Array<{ provider?: string; model?: string; error?: string }>
+        lastProvider?: string
+        lastModel?: string
         flagged?: Array<{ term?: string; expected?: string }>
         issues?: string[]
         delivered?: string[]
@@ -230,12 +232,17 @@ async function proxyChat(
     // A failed call has to say which lanes it went through. Without this the usage
     // log records a failure with no provider at all, and the only question worth
     // asking about a failed part - which lane dropped it - has no answer.
-    const tried = (body?.attempts ?? []).map((attempt) => attempt.provider).filter(Boolean)
+    // One lane, not the rotation. The field holds the answer to "which lane dropped
+    // this", and a list of nine candidates is not an answer: the row read as a
+    // provider named "groq, groq-2, gemini, ..." with no model at all. The lane
+    // that was last on the wire is the one that gets the field; the rest stay in
+    // the message the reader can open.
+    const lastTried = [...(body?.attempts ?? [])].reverse().find((attempt) => attempt.provider)
     void recordUsage({
       ok: false,
       ms,
-      model: body?.model,
-      provider: body?.provider ?? (tried.length ? tried.join(', ') : undefined),
+      model: body?.model ?? body?.lastModel ?? lastTried?.model,
+      provider: body?.provider ?? body?.lastProvider ?? lastTried?.provider,
       promptTokens: body?.usage?.prompt_tokens,
       completionTokens: body?.usage?.completion_tokens,
     })

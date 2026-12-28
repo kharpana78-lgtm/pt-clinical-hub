@@ -52,6 +52,28 @@ const sample = sampleStudy as unknown as SectionStudy & { _meta?: { note?: strin
 
 type Tab = 'summary' | 'points' | 'practical' | 'questions' | 'exam' | 'tables' | 'cards' | 'map' | 'spoken'
 
+/**
+ * The function names a part in English ("tables", "key points"), and the banner
+ * printed that straight onto an Arabic page. The tab labels are the Arabic names,
+ * so the banner borrows them instead of inventing a second vocabulary.
+ */
+const ISSUE_TO_TAB: Record<string, string> = {
+  summary: 'summary',
+  'key points': 'points',
+  'practical points': 'practical',
+  questions: 'questions',
+  'exam predictions': 'exam',
+  tables: 'tables',
+  flashcards: 'cards',
+  'mind map': 'map',
+  'spoken summary': 'spoken',
+}
+
+function arabicIssueLabel(label: string, tabs: Array<{ id: string; label: string }>): string {
+  const tabId = ISSUE_TO_TAB[label]
+  return (tabId && tabs.find((tab) => tab.id === tabId)?.label) || label
+}
+
 export function StudyView() {
   const { t, lang } = useLang()
   const [lecture, setLecture] = useState<SavedLecture | null>(null)
@@ -826,7 +848,7 @@ export function StudyView() {
                   <div className="mb-3 rounded-xl border border-warn bg-panel p-2.5">
                     <p className="text-[12px] font-semibold text-ink">{t('studyIssuesTitle')}</p>
                     <p className="mt-1 text-[11.5px] leading-5 text-inksoft">
-                      {openIssues.join(' · ')}
+                      {openIssues.map((label) => arabicIssueLabel(label, tabs)).join(' · ')}
                     </p>
                   </div>
                 ) : null}
