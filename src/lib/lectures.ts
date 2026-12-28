@@ -60,6 +60,12 @@ export interface LectureAttempt {
 export interface SavedLecture {
   id: string
   title: string
+  /**
+   * A name he typed himself. It wins over the file name and over every guess this
+   * code makes, and nothing but the rename field writes it. The record, its
+   * sections and its packs are untouched by a rename.
+   */
+  customTitle?: string
   fileName: string
   sizeBytes: number
   pageCount: number
@@ -250,6 +256,21 @@ export async function writeLecture(lecture: SavedLecture): Promise<SavedLecture>
   return merge()
 }
 
+/**
+ * Give a lecture a name he typed.
+ *
+ * The title is the only field this writes: the file, the sections, the packs and
+ * the attempts are carried through untouched, so a rename costs nothing and can
+ * never make a paid pack look like a different lecture.
+ */
+export async function renameLecture(id: string, title: string): Promise<SavedLecture | null> {
+  const lecture = await readLecture(id)
+  if (!lecture) return null
+  const name = title.replace(/\s+/g, ' ').trim().slice(0, 80)
+  const next: SavedLecture = { ...lecture, customTitle: name || undefined }
+  return writeLecture(next)
+}
+
 /** Deleting a lecture is the reader's decision and nothing else removes one. */
 const DELETED_KEY = 'lecture.deleted'
 
@@ -354,6 +375,11 @@ const NOT_A_NAME =
   /will be able to|by the end of|^page \d+$|[:.]$|^[\d\s.,·-]+$|^[IVX]{1,4}\.\s|^(list|identify|describe|discuss|explain|define|enumerate|outline|recognise|recognize|understand)\b/i
 
 export function displayTitle(lecture: SavedLecture, options: { ignoreStored?: boolean } = {}): string {
+  // A name he typed is the name. Nothing below may override it: the file name, the
+  // first heading and the repair pass are all guesses, and a guess does not get to
+  // win over the reader's own word.
+  const typed = (lecture.customTitle ?? '').replace(/\s+/g, ' ').trim()
+  if (typed) return typed.slice(0, 80)
   const fromFile = (lecture.fileName ?? '').replace(/\.pdf$/i, '').trim()
   // "file-e4471e31" is an upload id, not a name. Two decks then look identical in
   // the list and neither says what it is about, so an id-shaped name falls back to
@@ -525,7 +551,8 @@ export async function repairStoredLectures(): Promise<number> {
   for (const lecture of lectures) {
     // Retitling costs nothing and it is the first thing he sees, so it runs on
     // every lecture; only the re-split is limited to the oversized ones.
-    const better = displayTitle(lecture, { ignoreStored: !lecture.fileName })
+    // A name he typed is left exactly as it is; only guesses are recomputed.
+    const better = lecture.customTitle ? lecture.title : displayTitle(lecture, { ignoreStored: !lecture.fileName })
     // Section names are recomputed on every lecture, whatever its size: the guard
     // below exists to avoid re-paying for a re-split, and a name costs nothing.
     const namedSections = (lecture.sections ?? []).map((section, index) => {

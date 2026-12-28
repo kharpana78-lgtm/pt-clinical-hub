@@ -15,6 +15,7 @@ import { setUsageContext, usageLog } from '../lib/usage'
 import {
   deleteLecture,
   lectureId,
+  renameLecture,
   lectureRows,
   migrateLegacyLectures,
   repairStoredLectures,
@@ -123,6 +124,10 @@ export function StudyView() {
   const [keyFallback, setKeyFallback] = useState<{ at: number; reason: string } | null>(null)
   const [fileMeta, setFileMeta] = useState<FileMeta | null>(null)
   const [rows, setRows] = useState<LectureRow[]>([])
+  // The rename field. One row at a time, and the draft lives here so a re-render
+  // of the list cannot wipe what he is typing.
+  const [editingTitle, setEditingTitle] = useState<string | null>(null)
+  const [draftTitle, setDraftTitle] = useState('')
   const [refresh, setRefresh] = useState(0)
   const [tab, setTab] = useState<Tab>('summary')
   const [openSection, setOpenSection] = useState<string>('')
@@ -172,6 +177,19 @@ export function StudyView() {
     setPending(null)
     setRefresh((value) => value + 1)
   }, [])
+
+  // Renaming touches the name and nothing else: the same record comes back with
+  // its sections, packs and attempts, so the list, the review page and the oral
+  // page all read the new name without a single part being regenerated.
+  const saveTitle = async (id: string) => {
+    const name = draftTitle.trim()
+    if (!name) return
+    const saved = await renameLecture(id, name)
+    setEditingTitle(null)
+    setDraftTitle('')
+    setRows(await lectureRows())
+    if (saved && lecture?.id === id) setLecture(saved)
+  }
 
   const removeLecture = useCallback(
     async (row: LectureRow) => {
@@ -689,7 +707,31 @@ export function StudyView() {
           <ul className="mt-2 space-y-1">
             {rows.map((row) => (
               <li key={row.id} className="flex items-center gap-2 rounded-lg border border-line px-2 py-1.5">
-                {row.missing ? (
+                {editingTitle === row.id ? (
+                  <div className="flex min-w-0 flex-1 items-center gap-1.5">
+                    <input
+                      className={cx(inputClass, 'h-7 min-w-0 flex-1 text-[12px]')}
+                      value={draftTitle}
+                      autoFocus
+                      onChange={(e) => setDraftTitle(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') void saveTitle(row.id)
+                        if (e.key === 'Escape') setEditingTitle(null)
+                      }}
+                    />
+                    <button
+                      type="button"
+                      className="shrink-0 rounded-md border border-accent px-2 py-0.5 text-[11px] text-accent disabled:opacity-40"
+                      onClick={() => void saveTitle(row.id)}
+                      disabled={!draftTitle.trim()}
+                    >
+                      {t('studyRenameSave')}
+                    </button>
+                    <button type="button" className="shrink-0 text-[11px] text-muted" onClick={() => setEditingTitle(null)}>
+                      {t('studyCancel')}
+                    </button>
+                  </div>
+                ) : row.missing ? (
                   // The record is gone, so the parts are gone with it. A row that
                   // opened nothing when he pressed it looked like a broken page; it
                   // now says what happened and leaves only the delete.
@@ -708,6 +750,18 @@ export function StudyView() {
                     <span className="ms-auto shrink-0 text-[11px] text-muted">
                       {row.ready}/{row.total} · {row.pageCount} {t('studyPages')}
                     </span>
+                  </button>
+                )}
+                {editingTitle === row.id ? null : (
+                  <button
+                    type="button"
+                    className="shrink-0 text-[11px] text-inksoft hover:text-accent"
+                    onClick={() => {
+                      setEditingTitle(row.id)
+                      setDraftTitle(row.title)
+                    }}
+                  >
+                    {t('studyRename')}
                   </button>
                 )}
                 <button type="button" className="shrink-0 text-[11px] text-bad" onClick={() => void removeLecture(row)}>

@@ -586,6 +586,8 @@ export const S = {
   sections: { en: 'sections', ar: 'أقسام' },
   searchRegion: { en: 'Search this region', ar: 'ابحث في المنطقة دي' },
   studyTooShort: { en: 'too short', ar: 'أقصر من إنه يتولّد' },
+  studyRename: { en: 'Rename', ar: 'غيّر الاسم' },
+  studyRenameSave: { en: 'Save', ar: 'احفظ' },
   caseDiagnosis: { en: 'Diagnosis', ar: 'التشخيص' },
   caseCorrectPath: { en: 'The correct path, step by step', ar: 'المسار الصح، خطوة بخطوة' },
   caseTakeaways: { en: 'What this case teaches', ar: 'اللي الحالة دي بتعلمه' },
