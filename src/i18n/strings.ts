@@ -446,6 +446,11 @@ export const S = {
   qaTests: { en: 'Special tests for this region', ar: 'الاختبارات الخاصة لهذه المنطقة' },
   qaRehab: { en: 'Rehab protocol outline', ar: 'مخطط بروتوكول التأهيل' },
   qaSearch: { en: 'Search evidence for this region', ar: 'ابحث في الأدلة لهذه المنطقة' },
+  searchPubMed: { en: 'Search PubMed', ar: 'ابحث في PubMed' },
+  searchPubMedNote: {
+    en: 'Opens a PubMed search for this region. A search is not a reference.',
+    ar: 'بيفتح بحث في PubMed للمنطقة دي. البحث مش مرجع.',
+  },
   qaImaging: { en: 'Imaging to request', ar: 'التصوير المطلوب' },
   notBuilt: { en: 'Not in this prototype', ar: 'غير موجود في هذا النموذج' },
   termLockLabel: { en: 'Medical terms stay in English', ar: 'المصطلحات الطبية تبقى بالإنجليزية' },

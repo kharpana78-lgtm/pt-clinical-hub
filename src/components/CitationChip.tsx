@@ -13,6 +13,8 @@ export function CitationChip({ sources, sourceId, label }: { sources: SourceItem
   const index = citationIndex(sources, sourceId)
   if (!index) return null
   const source = sources[index - 1]
+  // A search is not a source: it never takes a citation number.
+  if (source?.kind === 'search') return null
   return (
     <button
       type="button"

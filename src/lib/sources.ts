@@ -30,7 +30,14 @@ export function regionSources(region: RegionRecord, lang: Lang): SourceItem[] {
   for (const row of region.testTable ?? []) {
     if (row.sourceId && !ids.includes(row.sourceId)) ids.push(row.sourceId)
   }
-  const items = ids.map((id) => sourceById(id, lang)).filter((item): item is SourceItem => item !== null)
+  // A PubMed search is not a paper. It used to be numbered among the page's
+  // references and chipped onto the statement beside it, so a reader saw a citation
+  // that was really a query - and the same query sat under a lumbar block and an
+  // ankle block. Searches are kept out of the reference list entirely and offered
+  // as a search action instead.
+  const items = ids
+    .map((id) => sourceById(id, lang))
+    .filter((item): item is SourceItem => item !== null && item.kind !== 'search')
   // Blocks can carry their own citation (open-access papers). Those belong in the
   // page's source list too, not only on the block.
   const seen = new Set(items.map((item) => item.url))
@@ -52,6 +59,17 @@ export function regionSources(region: RegionRecord, lang: Lang): SourceItem[] {
     }
   }
   return items
+}
+
+/**
+ * The evidence search for a region, as a search and not as a citation.
+ *
+ * It is built from the region's own name, so the query matches the page it sits on
+ * rather than the four fixed queries that were reused everywhere.
+ */
+export function regionSearchUrl(region: RegionRecord): string {
+  const term = `${region.name.en} physiotherapy evidence`.replace(/\s+/g, '+')
+  return `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(term).replace(/%2B/g, '+')}`
 }
 
 export function citationIndex(sources: SourceItem[], sourceId: string): number {

@@ -9,7 +9,7 @@ import type { ContentBlock, Lang, RegionRecord, RegionTab } from '../types'
 import { REGION_TABS } from '../lib/router'
 import type { Route, View } from '../lib/router'
 import type { StringKey } from '../i18n/strings'
-import { regionSources } from '../lib/sources'
+import { regionSearchUrl, regionSources } from '../lib/sources'
 import { buildStudyGuide, studyGuideToMarkdown } from '../lib/study-guide'
 import { usePanel } from '../lib/panel'
 import { sanitizeText } from '../lib/sanitize'
@@ -162,6 +162,19 @@ export function RegionView({ route, onNavigate }: Props) {
             <p className="text-[12.5px] text-muted">
               {region.placeholder ? `${t('placeholderBadge')} · ` : ''}
               {t('sections')}: {blocks.length} · {sources.length} {t('sources').toLowerCase()}
+              {' · '}
+              {/* The evidence search sits beside the reference count and is labelled
+                  as a search. It is not numbered with the references, because a
+                  query is not a paper. */}
+              <a
+                href={regionSearchUrl(region)}
+                target="_blank"
+                rel="noreferrer"
+                title={t('searchPubMedNote')}
+                className="text-accent underline decoration-dotted"
+              >
+                {t('searchPubMed')}
+              </a>
             </p>
           </div>
         </div>
