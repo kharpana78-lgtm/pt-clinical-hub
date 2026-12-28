@@ -446,6 +446,11 @@ export const S = {
   back: { en: 'Back', ar: 'رجوع' },
   sections: { en: 'sections', ar: 'أقسام' },
   searchRegion: { en: 'Search this region', ar: 'ابحث في المنطقة دي' },
+  studyTooShort: { en: 'too short', ar: 'أقصر من إنه يتولّد' },
+  studySectionTooShort: {
+    en: 'This section is too short to generate from: it is a leftover page, not material.',
+    ar: 'الجزء ده أقصر من إنه يتولّد منه: ده صفحة فاضلة، مش مادة.',
+  },
   progressSaved: { en: 'Saved on this device', ar: 'محفوظ على هذا الجهاز' },
   importDone: { en: 'Imported', ar: 'تم الاستيراد' },
   importFailed: { en: 'Import failed: not a hub export file', ar: 'فشل الاستيراد: الملف ليس نسخة من المركز' },

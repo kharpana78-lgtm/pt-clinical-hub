@@ -68,6 +68,15 @@ export interface StudyResult {
   incomplete?: string
 }
 
+/**
+ * A section shorter than this is a stray page, not material.
+ *
+ * A 42-character leftover - one line that survived the heading split - was offered
+ * its own pack at an estimate of five requests, and its print sheet was titled
+ * "# USES". Below this many characters there is nothing to ask nine parts about.
+ */
+export const MIN_SECTION_CHARS = 400
+
 /** One model call never carries more than this much section text. */
 export const CHUNK_CHARS = 4000
 
@@ -241,8 +250,8 @@ export function chunkSectionText(text: string, maxChars = CHUNK_CHARS): string[]
  * completeness count and a regenerate all read it.
  */
 /** The issues a pack should still show: only the parts it does not actually hold. */
-export function openIssuesFor(study: SectionStudy | null | undefined, issues: string[] | undefined): string[] {
-  const present = new Set(partsPresent(study))
+export function openIssuesFor(study: SectionStudy | null | undefined, issues: string[] | undefined, sourceText = ''): string[] {
+  const present = new Set(partsPresent(study, sourceText))
   return (issues ?? []).filter((label) => {
     const part = (Object.keys(PART_LABEL_TO_PART) as StudyPart[]).find((id) => PART_LABEL_TO_PART[id] === label)
     return part ? !present.has(part) : true
@@ -277,7 +286,11 @@ export function varyOptions<T extends { stem?: string; options: string[]; answer
   return { ...question, options: order.map((index) => question.options[index]), answer: order.indexOf(question.answer) }
 }
 
-export function partsPresent(study: SectionStudy | null | undefined): StudyPart[] {
+/** Words a technique section uses; the function's floor uses the same list. */
+export const TECHNIQUE_TEXT =
+  /\b(technique|position of the patient|patient position|hand placement|place your hand|apply|press|hold|resist|resistance|grade [ivx1-5]|maneuver|procedure|steps?\b|repeat|instruction|exercise)/i
+
+export function partsPresent(study: SectionStudy | null | undefined, sourceText = ''): StudyPart[] {
   if (!study) return []
   const present: StudyPart[] = []
   // 150, the same number the function's floor uses. At 200 a summary the model
@@ -288,7 +301,10 @@ export function partsPresent(study: SectionStudy | null | undefined): StudyPart[
   // list, and the prompt asks it to. Counting that as a missing part kept "العملي
   // ناقص" on a pack that was complete and kept it in the estimate as work to do.
   // The chip shows the count, so an empty one reads as "العملي0", not as a hole.
-  if (Array.isArray(study.practical)) present.push('practical')
+  // An empty practical is an answer only when the section is not a technique.
+  // On a technique section it is a part nothing answered, and counting it as
+  // delivered read العملي0 on a pack where nothing had produced it.
+  if (Array.isArray(study.practical) && (study.practical.length > 0 || !TECHNIQUE_TEXT.test(sourceText))) present.push('practical')
   if (
     (study.questions ?? []).filter(
       (item) => String(item?.stem ?? '').trim().length > 10 && Array.isArray(item?.options) && item.options.length >= 3,
@@ -939,8 +955,8 @@ export async function studySection(
   // and a later lane can fill it, and the banner then named parts the reader was
   // looking at on the same screen - "أجزاء رجعت ناقصة" over a pack that held them
   // all. An issue survives only if the merged pack really lacks that part.
-  const presentNow = new Set(partsPresent(study))
-  const issues = openIssuesFor(study, openIssues)
+  const presentNow = new Set(partsPresent(study, section.text))
+  const issues = openIssuesFor(study, openIssues, section.text)
   const complete = landed.length === tasks.length
   // Only a complete pack is worth caching as an answer: caching a partial one
   // makes the next press a cache hit that returns the same holes for free.

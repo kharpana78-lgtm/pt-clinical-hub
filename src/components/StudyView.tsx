@@ -7,7 +7,7 @@ import sampleStudy from '../data/sample-study.json'
 
 import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type PdfSection } from '../lib/pdf'
 import { ocrPdf } from '../lib/ocr'
-import { ALL_STUDY_PARTS, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor, varyOptions } from '../lib/study'
+import { ALL_STUDY_PARTS, MIN_SECTION_CHARS, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor, varyOptions } from '../lib/study'
 import { saveItem } from '../lib/storage'
 import { setUsageContext, usageLog } from '../lib/usage'
 import {
@@ -284,8 +284,11 @@ export function StudyView() {
     // Generating a whole deck in one press is what made a lecture cost hundreds
     // of requests, so the default target is one section.
     let targets = chosen.length ? chosen : lecture.sections.filter((section) => section.id === openSection)
+    // A stray page is not a section: it has no material to ask nine parts about,
+    // and offering it a pack spends requests on nothing.
+    targets = targets.filter((section) => (section.text ?? '').trim().length >= MIN_SECTION_CHARS)
     if (!targets.length) {
-      setError(t('studyNoSection'))
+      setError(t('studySectionTooShort'))
       return
     }
     // A whole 121-page deck is ~276 requests and more than half the day's
@@ -522,7 +525,12 @@ export function StudyView() {
   // The banner reads the pack against itself, so a saved pack from an older build
   // cannot name a part the reader is looking at on the same screen.
   const openIssues = useMemo(
-    () => openIssuesFor(lecture?.packs[openSection]?.study, lecture?.packs[openSection]?.issues),
+    () =>
+      openIssuesFor(
+        lecture?.packs[openSection]?.study,
+        lecture?.packs[openSection]?.issues,
+        lecture?.sections.find((section) => section.id === openSection)?.text ?? '',
+      ),
     [lecture, openSection],
   )
 
@@ -744,6 +752,7 @@ export function StudyView() {
                 // done with five of nine parts empty.
                 const saved = lecture.packs[section.id]
                 const done = saved ? packIsComplete(saved) : Boolean(studies[section.id])
+                const tooShort = (section.text ?? '').trim().length < MIN_SECTION_CHARS
                 return (
                   <li key={section.id}>
                     <button
@@ -756,6 +765,7 @@ export function StudyView() {
                     >
                       <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', done ? 'bg-ok' : 'bg-line')} />
                       <span className="break-words text-start leading-5 line-clamp-2">{section.title}</span>
+                      {tooShort ? <span className="ms-auto text-[10px] text-muted">{t('studyTooShort')}</span> : null}
                       {busy === section.id ? <span className="ms-auto text-[10px] text-accent">…</span> : null}
                     </button>
                   </li>

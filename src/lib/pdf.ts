@@ -176,7 +176,7 @@ function perPageSections(pages: PdfPage[], furniture: Set<string> = new Set()): 
         .find((line) => line && looksLikeHeading(line) && !furniture.has(normaliseLine(line)))
       return {
         id: `s${index + 1}`,
-        title: (heading ?? `Page ${page.page}`).replace(/^#\s*/, '').slice(0, 80),
+        title: (heading ?? `Page ${page.page}`).replace(/^#{1,6}\s*/, '').slice(0, 80),
         text: page.text,
         pages: [page.page],
       }
@@ -238,7 +238,7 @@ export function sectionise(pages: PdfPage[]): PdfSection[] {
     for (const line of lines) {
       if (isHeading(line)) {
         flush()
-        current = { id: `s${sections.length + 1}`, title: line.replace(/^#\s*/, '').trim(), text: '', pages: [page.page] }
+        current = { id: `s${sections.length + 1}`, title: line.replace(/^#{1,6}\s*/, '').trim(), text: '', pages: [page.page] }
         continue
       }
       if (!current) {

@@ -113,10 +113,36 @@ async function writeIndex(lecture: SavedLecture): Promise<void> {
 }
 
 export async function writeLecture(lecture: SavedLecture): Promise<SavedLecture> {
-  const next: SavedLecture = { ...lecture, updatedAt: Date.now() }
-  await setKV(key(next.id), next)
-  await writeIndex(next)
-  return next
+  // A saved pack is paid work he cannot get back without spending again, so a
+  // write never replaces a record it did not see. Two sessions on the same
+  // profile - a re-upload and a regeneration - each held a copy read before the
+  // other saved, and the later write dropped s1 entirely. The write now merges
+  // per section key, and the lock makes the read-merge-write atomic across tabs.
+  const merge = async (): Promise<SavedLecture> => {
+    const stored = await getKV<SavedLecture | null>(key(lecture.id), null)
+    const next: SavedLecture = { ...lecture, updatedAt: Date.now() }
+    if (stored) {
+      const sections = [...(lecture.sections ?? [])]
+      for (const section of stored.sections ?? []) {
+        if (!sections.some((item) => item.id === section.id)) sections.push(section)
+      }
+      next.sections = sections
+      next.packs = { ...(stored.packs ?? {}), ...(lecture.packs ?? {}) }
+      next.attempts = { ...(stored.attempts ?? {}), ...(lecture.attempts ?? {}) }
+    }
+    await setKV(key(next.id), next)
+    await writeIndex(next)
+    return next
+  }
+  const locks = (typeof navigator !== 'undefined' ? (navigator as unknown as { locks?: { request: (name: string, fn: () => Promise<SavedLecture>) => Promise<SavedLecture> } }).locks : undefined)
+  if (locks?.request) {
+    try {
+      return await locks.request(`pt-hub-lecture:${lecture.id}`, merge)
+    } catch {
+      /* a browser without a working lock still gets the merge */
+    }
+  }
+  return merge()
 }
 
 /** Deleting a lecture is the reader's decision and nothing else removes one. */

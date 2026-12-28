@@ -723,6 +723,11 @@ Deno.serve(async (req: Request) => {
    * that keeps two items of a five-item list is a failure like any other, so the
    * part goes to another lane instead of landing in the pack.
    */
+  // Words a technique section uses. Two of them is a technique; a section about a
+  // reflex or a definition has none and may answer the practical part with nothing.
+  const TECHNIQUE_TEXT =
+    /\b(technique|position of the patient|patient position|hand placement|place your hand|apply|press|hold|resist|resistance|grade [ivx1-5]|maneuver|procedure|steps?\b|repeat|instruction|exercise)/i
+
   const PART_RULES: Record<string, { key: string; ok: (value: unknown) => boolean; label: string }> = {
     summary: {
       key: 'summary',
@@ -756,11 +761,18 @@ Deno.serve(async (req: Request) => {
     practical: {
       key: 'practical',
       label: 'practical points',
-      // A section that is not a technique answers with an empty list on purpose,
-      // and that is an answer, not a hole.
-      ok: (value) =>
-        Array.isArray(value) &&
-        (value.length === 0 || (distinctItems(value, 10).length >= 2 && mostlyInArabic(value, 0.75))),
+      // An empty list is an answer only when the section is not a technique. The
+      // page cannot tell "nothing to compare" from "the model skipped it", and it
+      // was recording a skipped part as delivered: the chip read العملي0 on a pack
+      // where nothing had answered it, so nothing retried it and the student was
+      // never told. The source decides: a section that talks about positioning,
+      // hands, resistance or steps is a technique, and an empty practical there is
+      // a hole, not an answer.
+      ok: (value) => {
+        if (!Array.isArray(value)) return false
+        if (value.length === 0) return !TECHNIQUE_TEXT.test(sourceText)
+        return distinctItems(value, 10).length >= 2 && mostlyInArabic(value, 0.75)
+      },
     },
     questions: {
       key: 'questions',
