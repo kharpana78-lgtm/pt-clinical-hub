@@ -393,6 +393,48 @@ export const HEAVY_PARTS: StudyPart[] = ['practical', 'cards', 'map', 'spoken']
  * split. This is what a part falls back to when it has died twice at the 112-second
  * gateway ceiling: the ask gets smaller, not the ceiling.
  */
+const PART_KEY: Record<StudyPart, keyof SectionStudy> = {
+  summary: 'summary',
+  points: 'keyPoints',
+  practical: 'practical',
+  questions: 'questions',
+  exam: 'examPrediction',
+  tables: 'tables',
+  cards: 'flashcards',
+  map: 'mindMap',
+  spoken: 'spokenSummary',
+}
+
+/**
+ * Keeps only the keys this ask was for.
+ *
+ * A model asked for the fast group will happily return a mindMap as well, and the
+ * merge took it: a real pack showed eleven English mind-map nodes that no floor
+ * ever saw, because the map had been asked for separately and that ask had been
+ * rejected. An unasked part is not a part of the pack, and the only way to keep
+ * the floors honest is to drop it here rather than sort it out later.
+ */
+export function pickAskedParts(study: SectionStudy, asked: StudyPart[]): SectionStudy {
+  if (!asked.length) return study
+  const keep = new Set(asked.map((part) => PART_KEY[part]))
+  const out: SectionStudy = {
+    summary: keep.has('summary') ? study.summary : '',
+    keyPoints: keep.has('keyPoints') ? study.keyPoints : [],
+    practical: keep.has('practical') ? study.practical : [],
+    questions: keep.has('questions') ? study.questions : [],
+    examPrediction: keep.has('examPrediction') ? study.examPrediction : [],
+    tables: keep.has('tables') ? study.tables : [],
+    flashcards: keep.has('flashcards') ? study.flashcards : [],
+    mindMap: keep.has('mindMap') ? study.mindMap : [],
+    spokenSummary: keep.has('spokenSummary') ? study.spokenSummary : '',
+  }
+  Object.defineProperty(out, 'droppedQuestions', {
+    value: (study as unknown as { droppedQuestions?: number }).droppedQuestions ?? 0,
+    enumerable: false,
+  })
+  return out
+}
+
 export const SPLITTABLE_PARTS: StudyPart[] = ['points', 'practical', 'questions', 'exam', 'tables', 'cards', 'map']
 
 const PART_INSTRUCTION: Record<StudyPart, string> = {
@@ -612,7 +654,7 @@ export async function studySection(
       cost.requests += 1
       usage = reply.usage
       noteModel(reply.usage)
-      const parsed = parseStudyJson(reply.text)
+      const parsed = pickAskedParts(parseStudyJson(reply.text), group)
       cost.dropped += Number((parsed as unknown as { droppedQuestions?: number }).droppedQuestions ?? 0)
       return parsed
     }

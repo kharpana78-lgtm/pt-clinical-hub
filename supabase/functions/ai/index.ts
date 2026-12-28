@@ -322,7 +322,11 @@ Deno.serve(async (req: Request) => {
   // dropped socket at 112.3 s). A budget that leaves only two seconds for the
   // function to write its own answer is a budget that still dies as a dropped
   // connection, which is the failure this whole change exists to remove.
-  const TOTAL_BUDGET_MS = payload.heavy === true ? 95_000 : 30_000
+  //
+  // 80 s: the socket was cut at 96.8 s on two different parts after the budget was
+  // set to 95, so the wall on this project is nearer 97 s than 112 s. The budget
+  // has to sit well under the wall, not beside it.
+  const TOTAL_BUDGET_MS = payload.heavy === true ? 80_000 : 30_000
   const budgetStarted = Date.now()
   const remainingBudget = () => TOTAL_BUDGET_MS - (Date.now() - budgetStarted)
   const CALL_TIMEOUT_MS = payload.heavy === true ? 40_000 : 20_000
