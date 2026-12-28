@@ -53,6 +53,7 @@ export function parseRoute(hash: string): Route {
   else if (view === 'study') route.view = 'study'
   else if (view === 'sources') route.view = 'sources'
   else if (view === 'muscles') route.view = 'muscles'
+  else if (view === 'mistakes') route.view = 'mistakes'
   else if (view === '3d') {
     route.view = 'anatomy3d'
     // #/3d/knee keeps the region, so the stage can open framed on it.
@@ -96,6 +97,8 @@ export function routeToHash(route: Route): string {
       return '#/sources'
     case 'muscles':
       return '#/muscles'
+    case 'mistakes':
+      return '#/mistakes'
     case 'anatomy3d':
       return route.region ? `#/3d/${route.region}` : '#/3d'
     case 'home':
