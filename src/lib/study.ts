@@ -162,7 +162,11 @@ export function chunkSectionText(text: string, maxChars = CHUNK_CHARS): string[]
 export function estimateWork(section: PdfSection, parts: StudyPart[] = ALL_STUDY_PARTS): { chunks: number; groups: number; tasks: number } {
   const chunks = Math.max(1, chunkSectionText(section.text).length)
   const wanted = parts.length ? parts : ALL_STUDY_PARTS
-  const groups = Math.max(1, Math.ceil(wanted.length / 3))
+  // One request per weight class per chunk, which is what the run actually sends.
+  const groups = Math.max(
+    1,
+    (wanted.some((part) => FAST_PARTS.includes(part)) ? 1 : 0) + (wanted.some((part) => HEAVY_PARTS.includes(part)) ? 1 : 0),
+  )
   return { chunks, groups, tasks: chunks * groups }
 }
 
@@ -317,6 +321,11 @@ export type StudyPart = 'summary' | 'points' | 'practical' | 'questions' | 'exam
 
 export const ALL_STUDY_PARTS: StudyPart[] = ['summary', 'points', 'practical', 'questions', 'exam', 'tables', 'cards', 'map', 'spoken']
 
+/** The short asks: a fast model answers these without rushing. */
+export const FAST_PARTS: StudyPart[] = ['summary', 'points', 'exam', 'tables', 'questions']
+/** The long asks: these need a model that will write at length. */
+export const HEAVY_PARTS: StudyPart[] = ['practical', 'cards', 'map', 'spoken']
+
 const PART_INSTRUCTION: Record<StudyPart, string> = {
   summary: 'summary',
   points: 'keyPoints',
@@ -463,10 +472,19 @@ export async function studySection(
   // Three parts per request, not two. The nine parts are the fixed cost of every
   // chunk, so pairing them made a 46-section deck cost 460 requests; three at a
   // time cuts that by 40% and changes nothing else about the pack.
-  const GROUPS: StudyPart[][] = []
-  for (let index = 0; index < wanted.length; index += 3) GROUPS.push(wanted.slice(index, index + 3))
+  // Parts are routed by weight, not batched by position. The light parts (summary,
+  // points, exam predictions, tables, questions) are one short ask that the fast
+  // free lane answers in seconds; the heavy parts (practical items, flashcards,
+  // mind map, spoken summary) are the ones that come back empty when a fast model
+  // is hurried, so they go to the lane that writes long answers.
+  const routes: Array<{ group: StudyPart[]; route: 'fast' | 'heavy' }> = (
+    [
+      { group: wanted.filter((part) => FAST_PARTS.includes(part)), route: 'fast' as const },
+      { group: wanted.filter((part) => HEAVY_PARTS.includes(part)), route: 'heavy' as const },
+    ] satisfies Array<{ group: StudyPart[]; route: 'fast' | 'heavy' }>
+  ).filter((entry) => entry.group.length > 0)
   const tasks = chunks.flatMap((text, chunkIndex) =>
-    GROUPS.map((group) => ({ text, chunkIndex, group })),
+    routes.map((entry) => ({ text, chunkIndex, group: entry.group, route: entry.route })),
   )
   // Every answer is kept as it lands. A section that runs out of time keeps what
   // it already paid for, and the next attempt starts from there instead of
@@ -505,7 +523,7 @@ export async function studySection(
         [{ role: 'system', content: messages[0].content }, { role: 'user', content: asked }],
         // A pack part asks for a large structured answer; marking it heavy is what
         // gives it the long provider cap on the function and the long deadline here.
-        { maxTokens: tokens, signal: options.signal, heavy: true, parts: group },
+        { maxTokens: tokens, signal: options.signal, heavy: true, parts: group, route: task.route },
       )
       cost.requests += 1
       usage = reply.usage

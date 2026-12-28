@@ -104,6 +104,8 @@ async function proxyChat(
     heavy?: boolean
     /** The pack parts this request asks for, so the proxy can check the answer. */
     parts?: string[]
+    /** Which weight class this ask belongs to, so the proxy can order providers. */
+    route?: string
   },
 ): Promise<AiReply> {
   const started = Date.now()
@@ -115,6 +117,7 @@ async function proxyChat(
     heavy: options.heavy === true,
     // Without this the proxy cannot tell a pack with holes from a complete one.
     parts: options.parts,
+    route: options.route,
   })
   // A stalled upstream must not become a silent wait. The proxy holds its own
   // timeout per provider; this is the backstop for the whole call, and it is
@@ -266,6 +269,7 @@ export async function aiChat(
     json?: boolean
     heavy?: boolean
     parts?: string[]
+    route?: string
   } = {},
 ): Promise<AiReply> {
   const config = readAiConfig()
@@ -297,6 +301,7 @@ async function directChat(
     json?: boolean
     heavy?: boolean
     parts?: string[]
+    route?: string
   },
 ): Promise<AiReply> {
   const response = await fetch(`${config.baseUrl}/chat/completions`, {
