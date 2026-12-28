@@ -353,7 +353,11 @@ export function StudyView() {
         })
         current = saved.lecture
         setLecture(current)
-        setStudies((now) => ({ ...now, [section.id]: result.study }))
+        // The page shows what the pack holds, not what this one run asked for.
+        // Reading the run's own answer here is why a complete pack could render
+        // with five chips marked ناقص: the record was whole and the screen was
+        // showing the last request.
+        setStudies((now) => ({ ...now, [section.id]: mergedStudy }))
         setPartials((now) => {
           const next = { ...now }
           delete next[section.id]
