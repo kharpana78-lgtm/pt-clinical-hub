@@ -147,6 +147,8 @@ Deno.serve(async (req: Request) => {
     late?: boolean
     /** Workers AI answers with { result: { response } }, not OpenAI choices. */
     workersAi?: boolean
+    /** The endpoint takes no key at all, so no Authorization header is sent. */
+    anonymous?: boolean
   }
 
   const providers: Provider[] = []
@@ -281,6 +283,27 @@ Deno.serve(async (req: Request) => {
     }
   }
 
+  // Kilo's gateway, unauthenticated, one model by name.
+  //
+  // The last free rung: it holds no place in FAST_ORDER or HEAVY_ORDER, it is not
+  // part of the cycles, and it runs once after every cycle has been walked and
+  // before the paid lane. Its value is headroom - it stops a request falling to
+  // the paid lane when the six ahead are spent.
+  //
+  // One model, named. Their router (kilo-auto/free) was measured sending the ask
+  // to nvidia/nemotron-3.5-super-vl:free, and Recursive's terms say they train on
+  // what is sent to them. He was told that plainly and chose to keep the rung; the
+  // redaction layer in the page runs in front of it like every other lane.
+  providers.push({
+    name: 'kilo',
+    url: 'https://ai-gateway.kilo.ai/api/v1/chat/completions',
+    key: '',
+    model: 'recursive/flint-v1.1:free',
+    jsonFormat: true,
+    anonymous: true,
+    deadlineMs: 25_000,
+  })
+
   // The paid lane is kept apart on purpose: it is never reached until every free
   // provider has been tried, twice over, in order.
   const paid: Provider[] = []
@@ -299,6 +322,10 @@ Deno.serve(async (req: Request) => {
    * service that is already down. A cycle is nvidia, then gemini, then groq,
    * then cerebras, and the second cycle starts at the top.
    */
+  // Kilo is not part of the cycles: it is the last resort, run once after every
+  // free cycle, with its own reserved slot.
+  const lastResort: Provider[] = providers.filter((provider) => provider.name === 'kilo')
+
   const groups: Array<{ label: string; rungs: Provider[] }> = []
   const groupOf = (label: string) => groups.find((group) => group.label === label)
   const addToGroup = (label: string, provider: Provider) => {
@@ -306,7 +333,10 @@ Deno.serve(async (req: Request) => {
     if (found) found.rungs.push(provider)
     else groups.push({ label, rungs: [provider] })
   }
-  for (const provider of providers) addToGroup(provider.name.replace(/-\d+$/, '').replace(/-alt$/, ''), provider)
+  for (const provider of providers) {
+    if (provider.name === 'kilo') continue
+    addToGroup(provider.name.replace(/-\d+$/, '').replace(/-alt$/, ''), provider)
+  }
 
   // Speed first, and his call: Groq answers the same ask in a fraction of the time
   // the NVIDIA lane takes (0.1-0.3 s against 3-20 s measured on the same probe), so
@@ -387,7 +417,12 @@ Deno.serve(async (req: Request) => {
   // A retry pass gets the room the slow lane needs (88 s) and still finishes
   // under the wall measured at ~97 s; a first pass gets 45 s, because its job is
   // to find the lane that answers in seconds, not to wait out the slow one.
-  const TOTAL_BUDGET_MS = payload.heavy === true ? (attemptNo >= 2 ? 92_000 : 45_000) : 30_000
+  // The last free rung gets a slot of its own: the lanes ahead of it spend the
+  // whole budget before it is reached, and without this the rung was recorded as
+  // "not tried (out of time)" every time - a lane that exists and never answers.
+  const KILO_RESERVE_MS = lastResort.length ? 42_000 : 0
+  const TOTAL_BUDGET_MS =
+    (payload.heavy === true ? (attemptNo >= 2 ? 92_000 : 45_000) : 30_000) + KILO_RESERVE_MS
   const budgetStarted = Date.now()
   const remainingBudget = () => TOTAL_BUDGET_MS - (Date.now() - budgetStarted)
   const CALL_TIMEOUT_MS = payload.heavy === true ? 40_000 : 20_000
@@ -413,7 +448,7 @@ Deno.serve(async (req: Request) => {
         signal: AbortSignal.timeout(Math.max(5_000, Math.min(cap, left))),
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${provider.key}`,
+          ...(provider.anonymous ? {} : { Authorization: `Bearer ${provider.key}` }),
           'Content-Type': 'application/json',
           ...(provider.headers ?? {}),
           ...(provider.openrouter ? { 'HTTP-Referer': 'https://kharpana78-lgtm.github.io/pt-clinical-hub/', 'X-Title': 'PT Clinical Hub' } : {}),
@@ -422,7 +457,10 @@ Deno.serve(async (req: Request) => {
           model: provider.model,
           messages: payload.messages,
           temperature: payload.temperature ?? 0.2,
-          max_tokens: Math.min(maxTokens, 16000),
+          // The Kilo rung thinks before it writes and its thinking is charged to the
+          // same ceiling; at the lane's normal ceiling it finished "length" with no
+          // content at all. It gets room for the reasoning and the answer.
+          max_tokens: Math.min(provider.name === 'kilo' ? Math.max(maxTokens, 3000) : maxTokens, 16000),
           // Only the providers that document this field get it. NVIDIA's endpoint
           // answers 503 when it receives a field it does not expect, which is how
           // the free lane looked "down" while it was answering curl perfectly.
@@ -1134,13 +1172,14 @@ Deno.serve(async (req: Request) => {
   // free lanes have been walked four full times, so a request that ends up costing
   // him money has had every free chance first.
   const FREE_CYCLES = 4
-  for (let cycle = 1; cycle <= FREE_CYCLES; cycle += 1) {
+  cycles: for (let cycle = 1; cycle <= FREE_CYCLES; cycle += 1) {
     // Each cycle starts clean: what was empty a minute ago may answer now, and the
     // second cycle exists precisely to give it that chance.
     deadRungs.clear()
     emptyStreak = 0
     for (const group of groups) {
       for (const rung of group.rungs) {
+        if (KILO_RESERVE_MS && remainingBudget() <= KILO_RESERVE_MS) break cycles
         // The slow rung is the retry lane. On the first pass it is skipped with a
         // name, not silently dropped, so the attempt list still says what exists.
         if (rung.late && attemptNo < 2) {
@@ -1151,6 +1190,10 @@ Deno.serve(async (req: Request) => {
         if (reply) return reply
       }
     }
+  }
+  for (const rung of lastResort) {
+    const reply = await tryRung(rung)
+    if (reply) return reply
   }
   for (const rung of paid) {
     const reply = await tryRung(rung)
