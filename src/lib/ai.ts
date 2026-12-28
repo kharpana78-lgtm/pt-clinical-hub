@@ -35,6 +35,8 @@ export interface AiReply {
   flagged?: Array<{ term: string; expected: string }>
   /** Parts this answer did not deliver, named for the reader. */
   issues?: string[]
+  /** The parts the function accepted for this ask. */
+  delivered?: string[]
 }
 
 const KEY_STORE = 'ai.key'
@@ -215,6 +217,7 @@ async function proxyChat(
         attempts?: Array<{ provider?: string; error?: string }>
         flagged?: Array<{ term?: string; expected?: string }>
         issues?: string[]
+        delivered?: string[]
       }
     | null
   const ms = Date.now() - started
@@ -274,9 +277,11 @@ async function proxyChat(
     .map((entry) => ({ term: String(entry?.term ?? '').trim(), expected: String(entry?.expected ?? '').trim() }))
     .filter((entry) => entry.term)
   const issues = (body.issues ?? []).map((issue) => String(issue ?? '').trim()).filter(Boolean)
+  const delivered = (body.delivered ?? []).map((part) => String(part ?? '').trim()).filter(Boolean)
   const extra = {
     ...(flagged.length ? { flagged } : {}),
     ...(issues.length ? { issues } : {}),
+    ...(delivered.length ? { delivered } : {}),
   }
   return Object.keys(extra).length ? { text: body.text, usage, ...extra } : { text: body.text, usage }
 }

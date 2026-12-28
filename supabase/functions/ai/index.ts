@@ -911,6 +911,9 @@ Deno.serve(async (req: Request) => {
           // cannot see for itself.
           finish: result.finish,
           attempts,
+          // What the function actually accepted, so the client never has to guess
+          // with a second, slightly different set of floors.
+          delivered: askedParts,
         })
       }
       // A renamed structure is the one defect that must not cost the part. Every
@@ -1004,6 +1007,7 @@ Deno.serve(async (req: Request) => {
       attempts,
       flagged: flaggedAnswer.flagged,
       issues: flaggedAnswer.issues,
+      delivered: askedParts.filter((part) => !flaggedAnswer.issues.includes(PART_RULES[part]?.label ?? part)),
     })
   }
 

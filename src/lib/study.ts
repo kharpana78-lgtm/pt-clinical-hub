@@ -54,6 +54,10 @@ export interface StudyResult {
   models?: string[]
   /** Structures the pack named in Arabic, with the English they should have been. */
   flagged?: Array<{ term: string; expected: string }>
+  /** Parts the function flagged as thin or wrong, named for the reader. */
+  issues?: string[]
+  /** The parts the function accepted, so the pack's record is the function's verdict. */
+  delivered?: string[]
   /** Model calls this pack actually cost, retries included. */
   requests?: number
   /** Questions thrown away because their answer key could not be read exactly. */
@@ -652,6 +656,11 @@ export async function studySection(
   // Structures a lane wrote in Arabic, collected across the parts so the pack can
   // say which words to fix instead of hiding them.
   const flaggedStructures: Array<{ term: string; expected: string }> = []
+  // The parts the function accepted, per ask. The client used to judge this again
+  // with its own floors and disagree: a table the function passed as "nothing to
+  // compare" still showed as ناقص because the client wanted at least one.
+  const deliveredParts = new Set<StudyPart>()
+  const openIssues: string[] = []
   const noteModel = (next: AiUsage | undefined) => {
     const label = [next?.provider, next?.model].filter(Boolean).join(' · ')
     if (label && !usedModels.includes(label)) usedModels.push(label)
@@ -687,6 +696,10 @@ export async function studySection(
       cost.requests += 1
       usage = reply.usage
       noteModel(reply.usage)
+      for (const part of (reply.delivered ?? []) as StudyPart[]) deliveredParts.add(part)
+      for (const issue of reply.issues ?? []) {
+        if (!openIssues.includes(issue)) openIssues.push(issue)
+      }
       for (const flag of reply.flagged ?? []) {
         if (!flaggedStructures.some((entry) => entry.term === flag.term)) flaggedStructures.push(flag)
       }
@@ -847,6 +860,8 @@ export async function studySection(
     usage,
     models: usedModels,
     flagged: flaggedStructures,
+    issues: openIssues,
+    delivered: [...deliveredParts],
     requests: cost.requests,
     droppedQuestions: cost.dropped,
     cached: cacheWritten,

@@ -37,6 +37,8 @@ export interface LecturePack {
   models?: string[]
   /** Structures written in Arabic, with the English they should have been. */
   flagged?: Array<{ term: string; expected: string }>
+  /** Parts the function shipped with a flag, named for the reader. */
+  issues?: string[]
   /** Questions dropped because their answer key could not be read exactly. */
   droppedQuestions?: number
   /** The parts this run asked for, so thinness is judged against them. */

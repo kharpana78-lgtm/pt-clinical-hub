@@ -332,7 +332,8 @@ export function StudyView() {
         const saved = await savePack(current, section.id, {
           study: mergedStudy,
           // What the pack holds, not what was asked for.
-          parts: partsPresent(mergedStudy),
+          // The function's verdict on each part, unioned with what the pack holds.
+          parts: Array.from(new Set([...partsPresent(mergedStudy), ...(result.delivered ?? [])])) as StudyPart[],
           // What this run actually asked for, so a deliberately small pack is not
           // judged thin by the parts it never requested.
           // What the section as a whole should hold: the parts already there plus
@@ -345,6 +346,7 @@ export function StudyView() {
           provider: result.usage?.provider,
           models: result.models,
           flagged: result.flagged,
+          issues: result.issues,
           costUsd: result.usage?.cost ?? null,
           droppedQuestions: result.droppedQuestions ?? 0,
           tokens: { prompt: result.usage?.promptTokens, completion: result.usage?.completionTokens },
@@ -801,6 +803,17 @@ export function StudyView() {
               />
             ) : (
               <Card className="p-4">
+                {currentSection && (lecture?.packs[currentSection.id]?.issues ?? []).length ? (
+                  // A part that shipped thin or in the wrong language says so here.
+                  // The part is in the pack because a hole is worse, but the reader
+                  // is never left to find it himself.
+                  <div className="mb-3 rounded-xl border border-warn bg-panel p-2.5">
+                    <p className="text-[12px] font-semibold text-ink">{t('studyIssuesTitle')}</p>
+                    <p className="mt-1 text-[11.5px] leading-5 text-inksoft">
+                      {(lecture?.packs[currentSection.id]?.issues ?? []).join(' · ')}
+                    </p>
+                  </div>
+                ) : null}
                 {currentSection && (lecture?.packs[currentSection.id]?.flagged ?? []).length ? (
                   // A part that shipped with an Arabic structure name says so here,
                   // with the English it should have been. A visible error he can fix

@@ -303,6 +303,10 @@ export const S = {
   // The cost is appended from the same computation the button uses. A number in
   // copy is a number that cannot change, and this one was wrong on every section
   // that was not exactly one chunk with the default parts.
+  studyIssuesTitle: {
+    en: 'Some parts came back short and are marked here',
+    ar: 'أجزاء رجعت ناقصة وهي مكتوبة هنا',
+  },
   studyFlaggedTitle: {
     en: 'These terms were written in Arabic and should stay in English',
     ar: 'المصطلحات دي اتكتبت بالعربي ولازم تفضل بالإنجليزي',
