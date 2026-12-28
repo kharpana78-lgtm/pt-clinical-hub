@@ -99,6 +99,39 @@ export function buildReview(lectures: SavedLecture[], onlyIds?: Set<string>): Re
     if (sections.length) doc.lectures.push({ lectureId: lecture.id, lectureTitle, sections })
     else doc.lecturesWithoutParts.push(lectureTitle)
   }
+  // The same lecture uploaded more than once leaves several records under one
+  // title - twelve of them on his device, each with the same part and nothing in
+  // it, so the contents printed that line twelve times. One title is one lecture
+  // in a review document: the parts are merged and a part that exists anywhere is
+  // the one kept.
+  const merged: typeof doc.lectures = []
+  for (const lecture of doc.lectures) {
+    const same = merged.find((entry) => entry.lectureTitle === lecture.lectureTitle)
+    if (!same) {
+      merged.push({ ...lecture, sections: [...lecture.sections] })
+      continue
+    }
+    for (const section of lecture.sections) {
+      const existing = same.sections.find((entry) => entry.sectionTitle === section.sectionTitle)
+      if (!existing) {
+        same.sections.push(section)
+        continue
+      }
+      if (existing.missing && !section.missing) {
+        const index = same.sections.indexOf(existing)
+        same.sections[index] = section
+      }
+    }
+  }
+  doc.lectures = merged
+  doc.lecturesWithoutParts = Array.from(new Set(doc.lecturesWithoutParts))
+  // Counted after the merge, so twelve copies of one empty part read as one.
+  doc.total = doc.lectures.reduce((count, lecture) => count + lecture.sections.length, 0)
+  doc.included = doc.lectures.reduce(
+    (count, lecture) => count + lecture.sections.filter((section) => !section.missing).length,
+    0,
+  )
+  doc.missing = doc.total - doc.included
   return doc
 }
 
