@@ -239,6 +239,7 @@ export const S = {
   studyFromCache: { en: 'parts generated earlier', ar: 'أجزاء متولدة قبل كده' },
   studyCram: { en: 'Cram sheet', ar: 'ورقة المراجعة' },
   studyPartMissing: { en: 'missing', ar: 'ناقص' },
+  studyNothingMissing: { en: 'every part is already there', ar: 'كل الأجزاء موجودة بالفعل' },
   studyKeyFallbackTitle: {
     en: 'The model key saved on this device is not working',
     ar: 'المفتاح المحفوظ على الجهاز مش شغال',

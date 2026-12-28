@@ -35,6 +35,8 @@ export interface LecturePack {
   provider?: string
   /** Questions dropped because their answer key could not be read exactly. */
   droppedQuestions?: number
+  /** The parts this run asked for, so thinness is judged against them. */
+  asked?: string[]
   costUsd?: number | null
   tokens?: { prompt?: number; completion?: number }
 }
@@ -117,12 +119,28 @@ export async function deleteLecture(id: string): Promise<void> {
 }
 
 /** A pack the reader would not want to study from is worse than no pack. */
-export function packIsThin(study: SectionStudy | undefined | null): boolean {
+export function packIsThin(study: SectionStudy | undefined | null, asked?: string[]): boolean {
   if (!study) return true
   const summary = (study.summary ?? '').trim()
   const points = Array.isArray(study.keyPoints) ? study.keyPoints.filter((point) => String(point ?? '').trim()).length : 0
   const questions = Array.isArray(study.questions) ? study.questions.length : 0
   const cards = Array.isArray(study.flashcards) ? study.flashcards.length : 0
+  // Judged against what was asked for. A reader who asks for the summary alone
+  // and gets a good summary has a pack, not a failure: the old check called it
+  // thin because it had no points or cards, and threw the answer away silently.
+  if (asked && asked.length) {
+    const wanted = new Set(asked)
+    if (wanted.has('summary') && summary.length >= 200) return false
+    if (wanted.has('points') && points >= 3) return false
+    if (wanted.has('questions') && questions >= 2) return false
+    if (wanted.has('cards') && cards >= 3) return false
+    if (wanted.has('practical') && (study.practical ?? []).filter((item) => String(item ?? '').trim().length > 10).length >= 2) return false
+    if (wanted.has('exam') && (study.examPrediction ?? []).filter((item) => String(item ?? '').trim().length > 10).length >= 2) return false
+    if (wanted.has('tables') && (study.tables ?? []).length >= 1) return false
+    if (wanted.has('map') && (study.mindMap ?? []).length >= 3) return false
+    if (wanted.has('spoken') && (study.spokenSummary ?? '').trim().length >= 120) return false
+    return true
+  }
   if (!summary && !points) return true
   if (summary && summary.length < 120 && points < 3) return true
   return points + questions + cards === 0
@@ -140,7 +158,7 @@ export async function savePack(
   pack: LecturePack,
 ): Promise<{ lecture: SavedLecture; kept: 'saved' | 'kept-existing'; reason?: string }> {
   const existing = lecture.packs[sectionId]
-  const thin = packIsThin(pack.study)
+  const thin = packIsThin(pack.study, pack.asked ?? pack.parts)
   if (thin) {
     const reason = 'the answer was too thin to study from'
     const attempts = { ...lecture.attempts, [sectionId]: [...(lecture.attempts[sectionId] ?? []), { at: Date.now(), reason }] }

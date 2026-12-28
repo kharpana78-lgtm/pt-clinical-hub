@@ -260,9 +260,19 @@ export function StudyView() {
     const failed: string[] = []
     let current = lecture
     for (const [position, section] of targets.entries()) {
+      // A section that already holds some parts asks only for the ones it is
+      // missing. Without this a half-generated section re-ran the same ask, hit the
+      // same cache and returned the same partial for free, forever.
+      const held = new Set(partsPresent(lecture.packs[section.id]?.study))
+      const missing = parts.filter((part) => !held.has(part))
+      const askParts = missing.length ? missing : parts
+      if (held.size && !missing.length) {
+        failed.push(`${section.title}: ${t('studyNothingMissing')}`)
+        continue
+      }
       setBusy(section.id)
       setProgress(`${position + 1}/${targets.length}`)
-      const work = estimateWork(section, parts)
+      const work = estimateWork(section, askParts)
       // The deadline is sized to the work instead of a flat 150 seconds: one
       // request per chunk per pair of parts, at the 30-90 seconds a request takes.
       // Answers already paid for are kept per chunk, so a timeout resumes.
@@ -277,7 +287,7 @@ export function StudyView() {
       try {
         const result = await Promise.race([studySection(section as PdfSection, current.title, {
           signal: deadline.signal,
-          parts,
+          parts: askParts,
           onPart: (partial) => {
             setStudies((now) => ({ ...now, [section.id]: partial }))
             setPartials((now) => ({ ...now, [section.id]: true }))
@@ -294,6 +304,9 @@ export function StudyView() {
           study: result.study,
           // What the pack holds, not what was asked for.
           parts: partsPresent(result.study),
+          // What this run actually asked for, so a deliberately small pack is not
+          // judged thin by the parts it never requested.
+          asked: askParts,
           promptVersion: PROMPT_VERSION,
           createdAt: Date.now(),
           requests: result.requests ?? work.tasks,
