@@ -277,10 +277,17 @@ export function openIssuesFor(
  */
 import { stablePermutation } from './permute'
 
-export function varyOptions<T extends { stem?: string; options: string[]; answer: number }>(question: T): T {
+export function varyOptions<T extends { stem?: string; options: string[]; answer: number; whyWrong?: string[] }>(question: T): T {
   if (!Array.isArray(question.options) || question.answer < 0 || question.answer >= question.options.length) return question
   const order = stablePermutation(question.options.length, `${question.stem ?? ''}|${question.options.join('|')}`)
-  return { ...question, options: order.map((index) => question.options[index]), answer: order.indexOf(question.answer) }
+  // The reasons move with their options. They did not, so every reason under a
+  // permuted option list described a different option: the sheet said "0.5 ms is
+  // below the threshold" under the option that said 2.5 ms. A reason that points
+  // at the wrong line is worse than no reason.
+  const whyWrong = Array.isArray(question.whyWrong) && question.whyWrong.length === question.options.length
+    ? order.map((index) => question.whyWrong![index])
+    : question.whyWrong
+  return { ...question, options: order.map((index) => question.options[index]), answer: order.indexOf(question.answer), whyWrong }
 }
 
 
