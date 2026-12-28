@@ -37,14 +37,17 @@ interface Props {
 export function CaseView({ route, onNavigate }: Props) {
   const { t, L } = useLang()
   const active = cases.find((item) => item.id === route.caseId)
-  const [stepIndex, setStepIndex] = useState(0)
+  // A mistakes file links back to the exact step, not just the case.
+  const [stepIndex, setStepIndex] = useState(() =>
+    route.caseStep > 0 ? Math.min(route.caseStep - 1, (cases.find((item) => item.id === route.caseId)?.steps.length ?? 1) - 1) : 0,
+  )
   const [selected, setSelected] = useState<string | null>(null)
   const [checked, setChecked] = useState(false)
   const [correctCount, setCorrectCount] = useState(0)
   const [finished, setFinished] = useState(false)
 
   useEffect(() => {
-    setStepIndex(0)
+    setStepIndex(route.caseStep > 0 ? Math.max(0, route.caseStep - 1) : 0)
     setSelected(null)
     setChecked(false)
     setCorrectCount(0)
@@ -102,6 +105,8 @@ export function CaseView({ route, onNavigate }: Props) {
         correct: right ? L(right.text) : '',
         why: L(chosen.evidence),
         origin: `${L(active.title)} · ${stepName(step, t, L)}`,
+        caseId: active.id,
+        caseStep: stepIndex + 1,
       })
     }
   }

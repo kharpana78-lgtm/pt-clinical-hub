@@ -96,7 +96,7 @@ function Shell() {
       case 'flashcards':
         return <FlashcardsView />
       case 'quiz':
-        return <QuizView />
+        return <QuizView route={route} />
       case 'library':
         return <LibraryView />
       case 'home':

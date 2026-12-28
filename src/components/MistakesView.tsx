@@ -4,6 +4,14 @@ import { LockedText } from '../i18n/termLock'
 import { sanitizeText } from '../lib/sanitize'
 import { clearMistakes, groupMistakes, listMistakes, removeMistake, type Mistake } from '../lib/mistakes'
 import { formatDay } from '../lib/when'
+
+/** Where an entry sends him back to: its sheet, its quiz, or its case step. */
+function backLink(row: Mistake): string {
+  if (row.lectureId && row.sectionId) return `#/cram/${row.lectureId}/${row.sectionId}`
+  if (row.quizId) return `#/quiz/${row.quizId}`
+  if (row.caseId) return `#/case/${row.caseId}${row.caseStep ? `/${row.caseStep}` : ''}`
+  return ''
+}
 import { Card, PrimaryButton, SecondaryButton, SectionHeading } from './ui'
 
 /**
@@ -113,18 +121,29 @@ export function MistakesView() {
                       <span className="font-semibold">{t('mistakesRightAnswer')}: </span>
                       <LockedText text={sanitizeText(row.correct)} />
                     </p>
-                    {row.why ? (
+                    {row.why || row.whyRight ? (
                       <p className="mt-1 text-[11.5px] leading-5 text-inksoft">
                         <span className="font-semibold text-ink">{t('mistakesWhy')}: </span>
-                        <LockedText text={sanitizeText(row.why)} />
+                        <LockedText
+                          text={sanitizeText(
+                            // A generated pack's own line about the wrong option often
+                            // only restates its number ("3.5 ms is above the threshold"),
+                            // which does not tell him why he was wrong. The line that
+                            // names the distinction is the one about the right answer,
+                            // so the two print together.
+                            row.why && row.whyRight && row.whyRight !== row.why
+                              ? `${row.why} · ${row.whyRight}`
+                              : row.why || row.whyRight || '',
+                          )}
+                        />
                       </p>
                     ) : null}
                     <div className="mt-1 flex items-center justify-between gap-2">
-                      {row.lectureId && row.sectionId ? (
-                        <a
-                          href={`#/cram/${row.lectureId}/${row.sectionId}`}
-                          className="text-[11px] text-accent underline decoration-dotted"
-                        >
+                      {/* Every entry can take him back: the pack's section sheet,
+                          the quiz it came from, or the case at that very step. An
+                          entry with nowhere to go was half a revision note. */}
+                      {backLink(row) ? (
+                        <a href={backLink(row) as string} className="text-[11px] text-accent underline decoration-dotted">
                           {t('mistakesGoBack')}
                         </a>
                       ) : <span />}

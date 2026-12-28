@@ -3,6 +3,7 @@ import { useLang } from '../i18n/LanguageProvider'
 import { LockedText } from '../i18n/termLock'
 import quizData from '../data/quiz.json'
 import type { Quiz } from '../types'
+import type { Route } from '../lib/router'
 import { displayOrder, scoreQuiz } from '../lib/quiz'
 import { setKV } from '../lib/storage'
 import { recordMistake } from '../lib/mistakes'
@@ -11,9 +12,14 @@ import { Badge, Card, CheckIcon, PrimaryButton, SectionHeading, XIcon, cx } from
 
 const quizzes = quizData.quizzes as Quiz[]
 
-export function QuizView() {
+export function QuizView({ route }: { route: Route }) {
   const { t, L } = useLang()
-  const [quizIndex, setQuizIndex] = useState(0)
+  // A mistakes file links back to the quiz it came from, so the page opens on that
+  // quiz instead of the first one.
+  const [quizIndex, setQuizIndex] = useState(() => {
+    const found = quizzes.findIndex((item) => item.id === route.quizId)
+    return found >= 0 ? found : 0
+  })
   const quiz = quizzes[quizIndex] ?? quizzes[0]
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [checked, setChecked] = useState<Record<string, boolean>>({})
@@ -42,6 +48,7 @@ export function QuizView() {
         correct: L(right.text),
         why: chosen.why ? L(chosen.why) : L(question.explanation),
         origin: L(quiz.title),
+        quizId: quiz.id,
       })
     }
   }

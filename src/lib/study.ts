@@ -107,6 +107,7 @@ Answer with one JSON object and nothing else, no code fence, matching exactly th
   "keyPoints": ["8-14 short exam-ready points, Arabic with English terms"],
   "practical": ["ordered steps, hand placement, sequence, what to tell the patient; if this section has no procedure, one Arabic sentence that says so - never an empty array"],
   "questions": [{"stem": "exam-style question", "options": ["a","b","c","d"], "answer": 0, "whyRight": "why this one is right", "whyWrong": ["why a is wrong","why b is wrong","why c is wrong"]}],
+Every "whyWrong" line names the distinction that makes that option wrong: what it confuses with what, which structure or rule it breaks, or which side of the line it falls on. Never restate the option's own number or value - "3.5 ms is above the threshold" tells a student nothing about why they were wrong, while "3.5 ms is a made-up value; the text states 1.5 ms" does.
   "examPrediction": ["5-8 things most likely to be asked, as statements"],
   "tables": [{"title": "comparison title", "columns": ["c1","c2"], "rows": [["r1c1","r1c2"]]}],
   "flashcards": [{"front": "question", "back": "short answer"}],

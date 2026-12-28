@@ -13,6 +13,10 @@ export interface Route {
   /** The lecture and section a cram sheet is built from. */
   cramLecture: string
   cramSection: string
+  /** Which quiz a mistake came from, so a mistakes file can open it. */
+  quizId: string
+  /** Which step of a case a mistake came from. */
+  caseStep: number
 }
 
 export const REGION_IDS: RegionId[] = ['shoulder', 'lumbar', 'knee', 'hip', 'cervical', 'ankle', 'neuro']
@@ -28,6 +32,8 @@ export const DEFAULT_ROUTE: Route = {
   caseId: '',
   cramLecture: '',
   cramSection: '',
+  quizId: '',
+  caseStep: 0,
 }
 
 export function parseRoute(hash: string): Route {
@@ -48,7 +54,10 @@ export function parseRoute(hash: string): Route {
   else if (view === 'home') route.view = 'home'
   else if (view === 'search') route.view = 'search'
   else if (view === 'flashcards') route.view = 'flashcards'
-  else if (view === 'quiz') route.view = 'quiz'
+  else if (view === 'quiz') {
+    route.view = 'quiz'
+    route.quizId = a ?? ''
+  }
   else if (view === 'library') route.view = 'library'
   else if (view === 'study') route.view = 'study'
   else if (view === 'sources') route.view = 'sources'
@@ -64,6 +73,8 @@ export function parseRoute(hash: string): Route {
   else if (view === 'case') {
     route.view = 'case'
     route.caseId = a ?? ''
+    const step = Number(b)
+    route.caseStep = Number.isFinite(step) && step > 0 ? Math.floor(step) : 0
   } else if (view === 'cram') {
     route.view = 'cram'
     route.cramLecture = a ?? ''
@@ -88,7 +99,7 @@ export function routeToHash(route: Route): string {
     case 'flashcards':
       return '#/flashcards'
     case 'quiz':
-      return '#/quiz'
+      return route.quizId ? `#/quiz/${route.quizId}` : '#/quiz'
     case 'library':
       return '#/library'
     case 'study':
@@ -104,7 +115,7 @@ export function routeToHash(route: Route): string {
     case 'home':
       return '#/home'
     case 'case':
-      return route.caseId ? `#/case/${route.caseId}` : '#/case'
+      return route.caseId ? `#/case/${route.caseId}${route.caseStep ? `/${route.caseStep}` : ''}` : '#/case'
     case 'cram':
       return route.cramLecture ? `#/cram/${route.cramLecture}/${route.cramSection}` : '#/cram'
     default:

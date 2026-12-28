@@ -31,6 +31,12 @@ export interface Mistake {
   sectionTitle?: string
   /** The case, or the quiz, it came from when there is no lecture. */
   origin?: string
+  /** Where to send him back to: the quiz, or the case at that step. */
+  quizId?: string
+  caseId?: string
+  caseStep?: number
+  /** Why the right answer is right, when the source has that line. */
+  whyRight?: string
 }
 
 const KEY = 'mistakes.v1'

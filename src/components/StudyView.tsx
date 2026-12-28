@@ -1167,7 +1167,10 @@ export function StudyView() {
                                 <li key={oi}>
                                   <button
                                     type="button"
-                                    disabled={!practiceOn || answered}
+                                    // Answering does not lock the question: a revision
+                                    // tool that will not let him try again is the wrong
+                                    // shape, so another pick simply re-answers it.
+                                    disabled={!practiceOn}
                                     onClick={() => {
                                       setPractice((current) => ({ ...current, [qi]: oi }))
                                       if (!right) {
@@ -1177,6 +1180,7 @@ export function StudyView() {
                                           chosen: option,
                                           correct: question.options[question.answer] ?? '',
                                           why: question.whyWrong?.[oi] || question.whyRight || '',
+                                          whyRight: question.whyRight || '',
                                           lectureId: lecture?.id,
                                           lectureTitle: lecture ? displayTitle(lecture) : '',
                                           sectionId: currentSection?.id,
