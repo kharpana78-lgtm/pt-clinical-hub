@@ -127,6 +127,8 @@ export function StudyView() {
   const [rows, setRows] = useState<LectureRow[]>([])
   // The rename field. One row at a time, and the draft lives here so a re-render
   // of the list cannot wipe what he is typing.
+  const [autoFill, setAutoFill] = useState('')
+  const autoFilledRef = useRef('')
   const [summaryBusy, setSummaryBusy] = useState(false)
   const [summaryError, setSummaryError] = useState('')
   const [editingTitle, setEditingTitle] = useState<string | null>(null)
@@ -351,12 +353,20 @@ export function StudyView() {
   // cost him the section he already paid for.
   const resumeRef = useRef<{ sectionId: string; parts: string[]; tried: boolean } | null>(null)
 
-  const generate = async () => {
+  /**
+   * @param overrides.sectionId fill exactly this section
+   * @param overrides.parts     ask for exactly these parts
+   * @param overrides.silent    this is the page repairing itself, not a press
+   */
+  const generate = async (overrides: { sectionId?: string; parts?: StudyPart[]; silent?: boolean } = {}) => {
     if (!lecture) return
     setError('')
     setFailure('')
     setUnavailable(false)
-    const chosen = lecture.sections.filter((section) => selected[section.id])
+    const askPartsBase = overrides.parts ?? parts
+    const chosen = overrides.sectionId
+      ? lecture.sections.filter((section) => section.id === overrides.sectionId)
+      : lecture.sections.filter((section) => selected[section.id])
     // ONE PRESS COVERS THE WHOLE LECTURE. It used to fill only the section whose
     // tab was open, so a six-part lecture needed six presses and the list sat at
     // 1/6 with nothing on the page saying why - he would have had to work that out
@@ -374,8 +384,8 @@ export function StudyView() {
     // A whole 121-page deck is ~276 requests and more than half the day's
     // allowance. That is allowed, but never without being asked in a sentence that
     // carries the number.
-    const planned = targets.reduce((sum, section) => sum + estimateWork(section, parts).tasks, 0)
-    if (planned > 150 && targets.length > 1) {
+    const planned = targets.reduce((sum, section) => sum + estimateWork(section, askPartsBase).tasks, 0)
+    if (planned > 150 && targets.length > 1 && !overrides.sectionId) {
       const message =
         lang === 'ar'
           ? `ده هيستهلك حوالي ${planned} طلب لكل أجزاء المحاضرة، وهو أكتر من نص حصة اليوم. تحب تولّد الجزء المفتوح بس (${estimateWork(lecture.sections.find((section) => section.id === openSection) ?? targets[0], parts).tasks} طلب)؟`
@@ -397,8 +407,8 @@ export function StudyView() {
       const prior = lecture.packs[section.id]
       const priorUsable = prior && prior.promptVersion === PROMPT_VERSION ? prior : null
       const held = new Set(partsPresent(priorUsable?.study, section.text, priorUsable?.asked ?? []))
-      const missing = parts.filter((part) => !held.has(part))
-      const askParts = missing.length ? missing : parts
+      const missing = askPartsBase.filter((part) => !held.has(part))
+      const askParts = missing.length ? missing : askPartsBase
       if (held.size && !missing.length) {
         failed.push(`${section.title}: ${t('studyNothingMissing')}`)
         continue
@@ -659,6 +669,32 @@ export function StudyView() {
       .map((part) => (PART_LABEL[part] ?? part) as string)
     return Array.from(new Set([...named, ...missing]))
   }, [lecture, openSection])
+
+  // A saved pack with a hole in it is repaired when it is opened, not when someone
+  // remembers to press. The hole is usually one part, which is one request, and the
+  // page says what it is doing and what it costs while it does it. A bigger gap is
+  // his decision: the button prices it and waits for the press.
+  useEffect(() => {
+    if (!lecture || !openSection || busy) return
+    const section = lecture.sections.find((item) => item.id === openSection)
+    const pack = lecture.packs[openSection]
+    if (!section || !pack?.study) return
+    const held = new Set(partsPresent(pack.study, section.text, pack.asked ?? []))
+    const missing = ALL_STUDY_PARTS.filter((part) => !held.has(part))
+    if (!missing.length) return
+    const cost = estimateWork(section, missing).tasks
+    if (cost > 2) return
+    const stamp = `${lecture.id}:${section.id}:${missing.join(',')}:${pack.createdAt}`
+    if (autoFilledRef.current === stamp) return
+    autoFilledRef.current = stamp
+    const names = missing.map((part) => PART_LABEL[part] ?? part).join('، ')
+    setAutoFill(
+      lang === 'ar'
+        ? `الجزء ده محفوظ ناقص (${names}). بكمّله دلوقتي: ${cost} طلب.`
+        : `This saved part is missing ${names}. Filling it now: ${cost} request.`,
+    )
+    void generate({ sectionId: section.id, parts: missing, silent: true }).finally(() => setAutoFill(''))
+  }, [lecture, openSection, busy, lang])
 
   const tabs: Array<{ id: Tab; label: string; count: number; delivered: boolean }> = useMemo(() => {
     const study = currentStudy
@@ -1067,6 +1103,11 @@ export function StudyView() {
           </Card>
 
           <div>
+            {autoFill ? (
+              <Card className="mb-3 p-3">
+                <p className="text-[11.5px] leading-5 text-muted">{autoFill}</p>
+              </Card>
+            ) : null}
             {lecture?.summary ? (
               <Card className="mb-3 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">

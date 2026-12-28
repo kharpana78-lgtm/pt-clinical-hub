@@ -352,6 +352,13 @@ export function reasonsByOption(options: string[], answer: number, whyWrong?: st
 export const TECHNIQUE_TEXT =
   /\b(technique|position of the patient|patient position|hand placement|place your hand|apply|press|hold|resist|resistance|grade [ivx1-5]|maneuver|procedure|steps?\b|repeat|instruction|exercise)/i
 
+/** A pack is whole only when every part it was asked for is really in it. */
+export function packIsWhole(study: SectionStudy | null | undefined, text: string, asked: StudyPart[]): boolean {
+  if (!study) return false
+  const present = new Set(partsPresent(study, text, asked))
+  return asked.every((part) => present.has(part))
+}
+
 export function partsPresent(study: SectionStudy | null | undefined, sourceText = '', asked: string[] = []): StudyPart[] {
   if (!study) return []
   const present: StudyPart[] = []
@@ -779,10 +786,21 @@ export async function studySection(
   const wanted = options.parts && options.parts.length ? options.parts : ALL_STUDY_PARTS
   const cacheKey = await sectionCacheKey(section, wanted, options.questionCount ?? 6)
   const cached = await readCachedStudy(cacheKey)
-  if (cached) {
+  // A cached pack that is missing a part is not a finished pack. It was saved by a
+  // run that counted "every ask returned" as complete, so a section whose practical
+  // came back empty sat in the cache as an answer, and every device that opened it
+  // was shown the gap with a notice. Such an entry is read as what it is - work
+  // with a hole in it - and the hole is filled on the next read.
+  const cachedPresent = cached ? partsPresent(cached, section.text, wanted) : []
+  const cachedWhole = packIsWhole(cached, section.text, wanted)
+  if (cached && cachedWhole) {
     options.onProgress?.({ part: 1, parts: 1, cached: true })
     return { sectionId: section.id, title: section.title, study: cached, usage: { model: 'cache' }, requests: 0 }
   }
+  const seed = cached && !cachedWhole ? cached : null
+  const seedParts = new Set(cachedPresent)
+  // What is left to ask for: everything, or only what the cached pack lacks.
+  const target = seed ? wanted.filter((part) => !seedParts.has(part)) : wanted
   if (!hasModel()) throw new Error('No model key saved on this device and no cloud proxy configured')
   // Names leave the device only if he turned this off. The list is local, the
   // replacement happens here, and the answer is restored before anything is
@@ -814,8 +832,8 @@ export async function studySection(
   // ONE PER REQUEST: asked together they are a four-part long answer, and the lane
   // that writes them takes 60-90 seconds a call, which put the whole request past
   // the client's ceiling and aborted it at 150 seconds with nothing saved.
-  const fastGroup = wanted.filter((part) => FAST_PARTS.includes(part))
-  const heavyGroups = wanted.filter((part) => HEAVY_PARTS.includes(part)).map((part) => [part])
+  const fastGroup = target.filter((part) => FAST_PARTS.includes(part))
+  const heavyGroups = target.filter((part) => HEAVY_PARTS.includes(part)).map((part) => [part])
   const routes: Array<{ group: StudyPart[]; route: 'fast' | 'heavy' }> = (
     [
       ...(fastGroup.length ? [{ group: fastGroup, route: 'fast' as const }] : []),
@@ -1136,15 +1154,20 @@ export async function studySection(
   if (!landed.length) {
     throw new Error(failures[0] ?? 'no part came back')
   }
-  const study = mergeStudies(section, landed)
+  // The parts the cache already held are part of this pack, not discarded: the run
+  // asked only for the hole, and the answer is the whole section.
+  const study = mergeStudies(section, seed ? [seed, ...landed] : landed)
   // One verdict per part, and it is the pack's own: a lane can call a part short
   // and a later lane can fill it, and the banner then named parts the reader was
   // looking at on the same screen - "أجزاء رجعت ناقصة" over a pack that held them
   // all. An issue survives only if the merged pack really lacks that part.
-  const askedAll = Array.from(new Set(tasks.flatMap((task) => task.group)))
+  const askedAll = Array.from(new Set([...wanted, ...tasks.flatMap((task) => task.group)]))
   const presentNow = new Set(partsPresent(study, section.text, askedAll))
   const issues = openIssuesFor(study, openIssues, section.text, askedAll)
-  const complete = landed.length === tasks.length
+  // Complete means every part the caller asked for is really in the pack - not
+  // that every request came back. A request that returns an empty practical is an
+  // answer, and treating it as a finished pack is what put the gap in the cache.
+  const complete = landed.length === tasks.length && packIsWhole(study, section.text, wanted)
   // Only a complete pack is worth caching as an answer: caching a partial one
   // makes the next press a cache hit that returns the same holes for free.
   const cacheWritten = complete ? await writeCachedStudy(cacheKey, study) : false
