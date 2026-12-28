@@ -183,15 +183,19 @@ export function RegionView({ route, onNavigate }: Props) {
             onClick={() => setDepth(mode)}
             className={
               'h-[72px] flex-1 rounded-xl2 border px-4 text-start transition-colors ' +
+              // The same mistake as the toggle above, one layer down: bg-ink is
+              // near-white in the dark theme, so the selected card was a white
+              // panel with white text - the "skeleton that never resolved" he saw
+              // on every region page.
               (depth === mode
-                ? 'border-ink bg-ink text-white'
-                : 'border-line bg-bg text-inksoft hover:border-ink/40')
+                ? 'border-accent bg-accentsoft'
+                : 'border-line bg-bg hover:border-ink/40')
             }
           >
-            <span className={'block text-[16px] font-medium ' + (depth === mode ? 'text-white' : 'text-ink')}>
+            <span className={'block text-[16px] font-medium ' + (depth === mode ? 'text-accent' : 'text-ink')}>
               {t(mode === 'quick' ? 'depthQuick' : 'depthDeep')}
             </span>
-            <span className={'block text-[13px] ' + (depth === mode ? 'text-white/70' : 'text-muted')}>
+            <span className={'block text-[13px] ' + (depth === mode ? 'text-inksoft' : 'text-muted')}>
               {t(mode === 'quick' ? 'depthQuickNote' : 'depthDeepNote')}
             </span>
           </button>
