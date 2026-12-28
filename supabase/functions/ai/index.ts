@@ -145,6 +145,8 @@ Deno.serve(async (req: Request) => {
     deadlineMs?: number
     /** Tried only on a retry pass, where it can have the whole budget. */
     late?: boolean
+    /** Workers AI answers with { result: { response } }, not OpenAI choices. */
+    workersAi?: boolean
   }
 
   const providers: Provider[] = []
@@ -256,6 +258,29 @@ Deno.serve(async (req: Request) => {
     }
   }
 
+  // Cloudflare Workers AI. Its endpoint is per account, and its answer is not an
+  // OpenAI response: it returns { result: { response } }, so it carries its own
+  // shape flag. It is a retry lane until it has been measured on a real part: the
+  // whole point of the ladder's order is that nothing enters the first pass on
+  // reputation, and an unmeasured lane in the critical path is how an 80-second
+  // hang got in. It sits behind every measured lane and ahead of the paid rung.
+  const cfAccount = Deno.env.get('CLOUDFLARE_ACCOUNT_ID') ?? ''
+  const cfToken = Deno.env.get('CLOUDFLARE_API_TOKEN') ?? ''
+  if (cfAccount && cfToken) {
+    for (const model of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct']) {
+      providers.push({
+        name: model.includes('70b') ? 'cloudflare' : 'cloudflare-2',
+        url: `https://api.cloudflare.com/client/v4/accounts/${cfAccount}/ai/run/${model}`,
+        key: cfToken,
+        model,
+        jsonFormat: true,
+        late: true,
+        deadlineMs: 30_000,
+        workersAi: true,
+      })
+    }
+  }
+
   // The paid lane is kept apart on purpose: it is never reached until every free
   // provider has been tried, twice over, in order.
   const paid: Provider[] = []
@@ -295,12 +320,16 @@ Deno.serve(async (req: Request) => {
   // the fast lane, the heavy parts to the lane that writes at length. A part that
   // comes back empty or short is judged on its own below, so the request moves on
   // to the next provider rather than the pack saving with a hole.
-  const FAST_ORDER = ['groq', 'gemini', 'nvidia-free', 'openrouter', 'cerebras']
+  const FAST_ORDER = ['groq', 'gemini', 'nvidia-free', 'openrouter', 'cerebras', 'cloudflare']
   // Heavy asks used to open on NVIDIA, which takes 60-150 s a call and failed the
   // same two parts nine times in a row on a real deck. It now opens on the lanes
   // that answer in seconds; the per-part floor rejects a thin answer and the
   // request moves on, so a dead lane is abandoned in seconds, not minutes.
-  const HEAVY_ORDER = ['gemini', 'groq', 'nvidia-free', 'openrouter', 'cerebras']
+  // cloudflare stays last until it has answered once. It was put first on the retry
+  // pass to be measured, and the measurement came back 401: the credential is not
+  // accepted, so it is a lane that cannot answer yet and must not lead anything.
+  // Measurement build: cloudflare leads the RETRY pass so one call measures it.
+  const HEAVY_ORDER = ['cloudflare', 'gemini', 'groq', 'nvidia-free', 'openrouter', 'cerebras']
   const route = String(payload.route ?? '')
   const order = route === 'heavy' ? HEAVY_ORDER : FAST_ORDER
   groups.sort((a, b) => {
@@ -412,6 +441,28 @@ Deno.serve(async (req: Request) => {
         choices?: Array<{ finish_reason?: string; message?: { content?: string | Array<{ text?: string }>; reasoning_content?: string } }>
         model?: string
         usage?: Record<string, unknown>
+        result?: { response?: string }
+        success?: boolean
+        errors?: Array<{ message?: string }>
+      }
+      // Workers AI: one shape of its own, and a failure that arrives with a 200.
+      if (provider.workersAi) {
+        if (parsed.success === false) {
+          return { ok: false as const, error: `${provider.name} ${parsed.errors?.[0]?.message ?? 'rejected the request'}`, detail: raw.slice(0, 200) }
+        }
+        const result = parsed.result as
+          | { response?: string; choices?: Array<{ message?: { content?: string } }>; usage?: Record<string, unknown> }
+          | undefined
+        const answer =
+          (typeof result?.response === 'string' && result.response) ||
+          (typeof result?.choices?.[0]?.message?.content === 'string' ? result.choices[0].message.content : '')
+        if (!answer.trim()) {
+          // Say what came back, not just that it was empty: an empty answer with a
+          // 200 has a shape, and without the keys the next look is a guess.
+          const shape = JSON.stringify(parsed).slice(0, 240)
+          return { ok: false as const, error: `${provider.name} empty answer (shape: ${shape})`, detail: '' }
+        }
+        return { ok: true as const, text: answer, model: provider.model, usage: result?.usage ?? {}, finish: 'stop' }
       }
       const choice = parsed.choices?.[0]
       const content = choice?.message?.content

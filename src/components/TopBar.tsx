@@ -129,19 +129,24 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
           }}
           role="search"
         >
-          <SearchIcon className="pointer-events-none absolute inset-y-0 start-3 my-auto h-4 w-4 text-muted" />
+
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t('searchPlaceholder')}
             aria-label={t('searchPlaceholder')}
-            className="h-11 w-full rounded-full border border-line bg-bg ps-9 pe-20 text-[14px] text-ink placeholder:text-muted focus:border-accent focus:bg-surface focus:outline-none"
+            className="h-11 w-full rounded-full border border-line bg-bg ps-4 pe-14 text-[14px] text-ink placeholder:text-muted focus:border-accent focus:bg-surface focus:outline-none"
           />
+          {/* One action, not two. The field and a pink "بحث" beside it read as two
+              ways to do one thing; the submit is the magnifier at the end of the
+              field, named for a screen reader and for a long press. */}
           <button
             type="submit"
-            className="absolute bottom-0 end-0 top-0 rounded-full bg-accent px-4 text-[12.5px] font-semibold text-accentink"
+            aria-label={t('searchButton')}
+            title={t('searchButton')}
+            className="absolute bottom-1.5 end-1.5 top-1.5 grid w-9 place-items-center rounded-full bg-accent text-accentink"
           >
-            {t('searchButton')}
+            <SearchIcon className="h-4 w-4" />
           </button>
         </form>
 

@@ -140,10 +140,6 @@ export function LeftRail({ route, onNavigate }: Props) {
         </div>
       </div>
 
-      <div className="flex items-center justify-center border-t border-line px-3 py-2.5 md:justify-start">
-        <p className="hidden text-[10.5px] leading-4 text-muted md:block">{t('progressSaved')}</p>
-        <span className="h-1.5 w-1.5 rounded-full bg-muted md:hidden" aria-hidden="true" />
-      </div>
     </nav>
   )
 }

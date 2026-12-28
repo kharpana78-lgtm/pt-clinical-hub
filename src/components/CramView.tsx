@@ -49,6 +49,59 @@ function Bidi({ text }: { text: string }) {
   )
 }
 
+
+/**
+ * The key points in the source's own clusters, each with a short heading.
+ *
+ * Twelve long lines in one run is a wall, and it was the only part on the sheet
+ * printed flat: the source already groups its material under headings, so the
+ * sheet follows the source instead of inventing a shape. A point is placed in the
+ * cluster whose text shares the most medical terms with it; anything that matches
+ * nothing stays in an "other" cluster at the end, and a source with fewer than two
+ * clusters prints flat, exactly as before.
+ */
+function groupedPoints(points: string[], source: string): Array<{ heading: string; items: string[] }> {
+  const lines = String(source ?? '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+  const clusters: Array<{ heading: string; body: string }> = []
+  for (const line of lines) {
+    // A heading is short, has no sentence end, and is followed by prose. The same
+    // shape the parser uses, without importing the parser's furniture rules.
+    const heading = /^#{1,6}\s+/.test(line) || (line.length > 2 && line.length < 60 && !/[.!?؟؛:]$/.test(line) && line.split(' ').length <= 6 && /[A-Za-z\u0600-\u06FF]/.test(line))
+    if (heading) {
+      clusters.push({ heading: cleanSectionTitle(line.replace(/^#{1,6}\s*/, '')), body: '' })
+    } else if (clusters.length) {
+      clusters[clusters.length - 1].body += ` ${line}`
+    } else {
+      clusters.push({ heading: '', body: line })
+    }
+  }
+  const usable = clusters.filter((cluster) => cluster.heading && cluster.body.trim().length > 40)
+  if (usable.length < 2) return [{ heading: '', items: points }]
+  const terms = (text: string) => new Set((text.match(/[A-Za-z][A-Za-z-]{4,}/g) ?? []).map((word) => word.toLowerCase()))
+  const groups = usable.map((cluster) => ({ heading: cluster.heading, items: [] as string[], vocab: terms(cluster.body + ' ' + cluster.heading) }))
+  const other: string[] = []
+  for (const point of points) {
+    const own = terms(point)
+    let best = -1
+    let bestScore = 0
+    groups.forEach((group, index) => {
+      let score = 0
+      for (const term of own) if (group.vocab.has(term)) score += 1
+      if (score > bestScore) {
+        bestScore = score
+        best = index
+      }
+    })
+    if (best >= 0) groups[best].items.push(point)
+    else other.push(point)
+  }
+  const out = groups.filter((group) => group.items.length).map((group) => ({ heading: group.heading, items: group.items }))
+  if (other.length) out.push({ heading: '', items: other })
+  return out.length ? out : [{ heading: '', items: points }]
+}
+
 function numericFacts(study: SectionStudy, printed: string[], limit = 12): string[] {
   const source = [...(study.keyPoints ?? []), ...(study.practical ?? []), ...(study.examPrediction ?? [])]
   // The block is an extract of the numbers, so a line that also appears under أهم
@@ -128,6 +181,10 @@ export function CramView({ route }: { route: Route }) {
     [study],
   )
   const facts = useMemo(() => (study ? numericFacts(study, printedPoints) : []), [study, printedPoints])
+  const pointGroups = useMemo(
+    () => groupedPoints(printedPoints, section?.text ?? ''),
+    [printedPoints, section?.text],
+  )
 
   if (!ready) return <div className="p-6 text-[13px] text-muted">{ar ? 'بيحمّل...' : 'Loading...'}</div>
 
@@ -259,14 +316,21 @@ export function CramView({ route }: { route: Route }) {
         {study.keyPoints?.length ? (
           <section className="mt-3">
             <h2 className="text-[12px] font-semibold text-accent">{ar ? 'أهم النقط' : 'Key points'}</h2>
-            <ul className="mt-1 space-y-0.5">
-              {printedPoints.map((point, index) => (
-                  <li key={index} className="text-[11.5px] leading-[1.55]">
-                    <span className="text-muted">{index + 1}. </span>
-                    <Bidi text={point} />
-                  </li>
-                ))}
-            </ul>
+            {pointGroups.map((group, groupIndex) => (
+              <div key={groupIndex} className="mt-1.5">
+                {group.heading ? (
+                  <h3 className="text-[11px] font-semibold text-inksoft">{group.heading}</h3>
+                ) : null}
+                <ul className="mt-0.5 space-y-0.5">
+                  {group.items.map((point, index) => (
+                    <li key={index} className="text-[11.5px] leading-[1.55]">
+                      <span className="text-muted">{index + 1}. </span>
+                      <Bidi text={point} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </section>
         ) : null}
 
