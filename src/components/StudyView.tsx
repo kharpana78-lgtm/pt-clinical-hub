@@ -1208,9 +1208,14 @@ export function StudyView() {
                             <>
                               <p className="mt-2 text-[12.5px] text-ok"><LockedText text={question.whyRight} /></p>
                               <ul className="mt-1 space-y-1 text-[12px] text-muted">
-                                {question.whyWrong.map((why, wi) => (
-                                  <li key={wi}><LockedText text={why} /></li>
-                                ))}
+                                {question.whyWrong.map((why, wi) =>
+                                  why ? (
+                                    <li key={wi}>
+                                      <span className="font-semibold">{String.fromCharCode(65 + wi)}. </span>
+                                      <LockedText text={why} />
+                                    </li>
+                                  ) : null,
+                                )}
                               </ul>
                             </>
                           ) : null}

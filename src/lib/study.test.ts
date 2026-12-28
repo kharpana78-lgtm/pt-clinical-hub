@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SectionStudy } from './study'
-import { CHUNK_CHARS, buildUserPrompt, chunkSectionText, mergeStudies, parseStudyJson } from './study'
+import { CHUNK_CHARS, buildUserPrompt, chunkSectionText, mergeStudies, parseStudyJson, reasonsByOption, varyOptions } from './study'
 
 const sample = {
   summary: 'ملخص',
@@ -26,9 +26,12 @@ describe('parseStudyJson', () => {
     expect(parseStudyJson(raw).flashcards[0].front).toBe('f')
   })
 
-  it('clamps an out-of-range answer index', () => {
+  it('drops a question whose answer index cannot be read', () => {
+    // Clamping to the last option was the old behaviour and it taught the wrong
+    // answer: an index of 9 on four options became option D and read as correct.
+    // A question that cannot be read exactly is dropped instead.
     const bad = { ...sample, questions: [{ ...sample.questions[0], answer: 9 }] }
-    expect(parseStudyJson(JSON.stringify(bad)).questions[0].answer).toBe(3)
+    expect(parseStudyJson(JSON.stringify(bad)).questions).toHaveLength(0)
   })
 
   it('drops questions with no options instead of crashing', () => {
@@ -116,5 +119,25 @@ describe('mergeStudies', () => {
 
   it('refuses to return an empty pack', () => {
     expect(() => mergeStudies(section, [])).toThrow(/nothing/)
+  })
+})
+
+describe('a reason belongs to its own option', () => {
+  it('lays three reasons against the three wrong options of four', () => {
+    const reasons = reasonsByOption(['0.5 ms', '1.5 ms', '2.5 ms', '3.5 ms'], 1, ['a', 'b', 'c'])
+    expect(reasons).toEqual(['a', '', 'b', 'c'])
+  })
+
+  it('keeps a reason with its option when the options are permuted', () => {
+    const question = { stem: 'Q', options: ['0.5', '1.5', '2.5', '3.5'], answer: 1, whyRight: 'r', whyWrong: ['a', 'b', 'c'] }
+    const varied = varyOptions(question)
+    for (let index = 0; index < varied.options.length; index += 1) {
+      if (index === varied.answer) {
+        expect(varied.whyWrong[index]).toBe('')
+        continue
+      }
+      const original = question.options.indexOf(varied.options[index])
+      expect(varied.whyWrong[index]).toBe(reasonsByOption(question.options, question.answer, question.whyWrong)[original])
+    }
   })
 })
