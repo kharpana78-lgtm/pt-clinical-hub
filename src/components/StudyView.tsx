@@ -149,7 +149,16 @@ export function StudyView() {
       })
       const sections = sectionise(pages)
       if (!sections.length) throw new Error(t('studyScannedEmpty'))
-      setPending({ pageCount: pages.length, pages, sections })
+      // OCR runs over every page, so a page that comes out of it still empty is a
+      // page with nothing to read: the same warning applies after OCR as before it.
+      const emptyAfterOcr = pages.filter((page) => page.text.replace(/\s/g, '').length < 20).map((page) => page.page)
+      setPending({
+        pageCount: pages.length,
+        pages,
+        sections,
+        textPages: pages.length - emptyAfterOcr.length,
+        blankPages: emptyAfterOcr,
+      })
       setSelected(Object.fromEntries(sections.map((section) => [section.id, true])))
       setScanned(null)
     } catch (err) {
@@ -194,7 +203,14 @@ export function StudyView() {
     const existing = await readLecture(id)
     const sections = pending.sections
     const created: SavedLecture = existing
-      ? { ...existing, sections, updatedAt: Date.now(), openedAt: Date.now() }
+      ? {
+          ...existing,
+          sections,
+          textPages: pending.textPages,
+          blankPages: pending.blankPages,
+          updatedAt: Date.now(),
+          openedAt: Date.now(),
+        }
       : {
           id,
           // The file name is a better name than a section heading that happens to
@@ -203,6 +219,8 @@ export function StudyView() {
           fileName: fileMeta?.name ?? '',
           sizeBytes: fileMeta?.size ?? 0,
           pageCount: pending.pageCount,
+          textPages: pending.textPages,
+          blankPages: pending.blankPages,
           charCount: sections.reduce((sum, section) => sum + section.text.length, 0),
           sectionCount: sections.length,
           partCount: sections.reduce((sum, section) => sum + estimateWork(section).chunks, 0),
@@ -631,6 +649,20 @@ export function StudyView() {
             <p className="break-words text-[13px] font-semibold leading-5 text-ink line-clamp-2" title={lecture.title}>
               {displayTitle(lecture)}
             </p>
+            {lecture.blankPages && lecture.blankPages.length ? (
+              // The pack can only be as good as the text it is given. A deck where
+              // six of nineteen pages carry text produces a pack about six pages,
+              // and saying so before he spends a request is the honest thing to do.
+              <div className="mt-2 rounded-lg border border-warn bg-panel p-2">
+                <p className="text-[11.5px] font-semibold text-ink">
+                  {t('studyTextPages')} {lecture.textPages ?? 0} / {lecture.pageCount}
+                </p>
+                <p className="mt-1 text-[11px] leading-5 text-inksoft">
+                  {t('studyBlankPages')} {lecture.blankPages.slice(0, 12).join('، ')}
+                  {lecture.blankPages.length > 12 ? '…' : ''}
+                </p>
+              </div>
+            ) : null}
             <ul className="mt-2 space-y-1">
               {lecture.sections.map((section) => {
                 const done = Boolean(studies[section.id])

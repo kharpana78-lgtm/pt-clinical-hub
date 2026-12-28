@@ -194,6 +194,14 @@ export const S = {
   studySampleSection: { en: 'Rotator cuff (sample)', ar: 'الكفة المدورة (نموذج)' },
   studySampleNoteShort: { en: 'Generated from the section text only', ar: 'متولد من نص الجزء فقط' },
   studyUpload: { en: 'Upload lecture PDF', ar: 'ارفع محاضرة PDF' },
+  studyTextPages: {
+    en: 'Text was read from',
+    ar: 'النص اتقرا من',
+  },
+  studyBlankPages: {
+    en: 'pages have no text layer (they are pictures of words), so the pack cannot cover them:',
+    ar: 'صفحة من غير نص (صور لكلام)، فالحزمة مش هتقدر تشملها. الصفحات:',
+  },
   studyUploadHint: { en: 'PDF only. It stays on this device until you ask the model.', ar: 'PDF فقط. الملف يفضل على الجهاز لحد ما تطلب من الموديل.' },
   studyExtracting: { en: 'Reading the PDF...', ar: 'جارٍ قراءة الـ PDF...' },
   studyExtractFailed: { en: 'Could not read that PDF', ar: 'تعذّرت قراءة هذا الـ PDF. تأكد أنه ملف نصي غير محمي بكلمة سر ثم أعد المحاولة.' },

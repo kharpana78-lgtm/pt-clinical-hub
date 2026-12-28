@@ -59,6 +59,9 @@ export interface SavedLecture {
   fileName: string
   sizeBytes: number
   pageCount: number
+  /** Pages whose text layer carried something, and the ones that carried nothing. */
+  textPages?: number
+  blankPages?: number[]
   charCount: number
   sectionCount: number
   /** Chunks across all sections: one request pair is generated per chunk. */

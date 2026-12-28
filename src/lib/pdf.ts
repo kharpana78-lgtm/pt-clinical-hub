@@ -20,6 +20,15 @@ export interface ExtractedLecture {
   pageCount: number
   pages: PdfPage[]
   sections: PdfSection[]
+  /** Pages whose text layer carried something a reader could study. */
+  textPages: number
+  /**
+   * Pages with no text layer at all. They are pictures of words: nothing in them
+   * reaches the model, so the pack cannot cover them however good the model is.
+   * A deck of nineteen pages where six have text produces a pack about six pages,
+   * and the reader has to be told that before they spend a request on it.
+   */
+  blankPages: number[]
 }
 
 const HEADING_MAX_CHARS = 90
@@ -363,5 +372,14 @@ export async function extractPdf(
   // Scanned slides carry images, not text. Twenty characters a page across the
   // document means there is nothing to read, and OCR is the only way in.
   if (pages.length && characters / pages.length < 20) throw new NoTextLayerError(pages.length)
-  return { pageCount: doc.numPages, pages, sections: sectionise(pages) }
+  // Per page, not per document: a slide deck usually has a few pages of real text
+  // and a lot of images, and an average hides exactly that.
+  const blankPages = pages.filter((page) => page.text.replace(/\s/g, '').length < 20).map((page) => page.page)
+  return {
+    pageCount: doc.numPages,
+    pages,
+    sections: sectionise(pages),
+    textPages: pages.length - blankPages.length,
+    blankPages,
+  }
 }
