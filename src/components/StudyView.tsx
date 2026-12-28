@@ -393,11 +393,19 @@ export function StudyView() {
   // What the button will spend, before it is pressed: one request per chunk per
   // pair of parts. He should never be able to spend a day's allowance without
   // seeing the number first.
+  // What the button will spend: the same missing-part list the run uses, so the
+  // number cannot promise five requests for a section that has already paid for
+  // three. The banner says the finished parts are free; the estimate has to agree.
   const plannedRequests = useMemo(() => {
     if (!lecture) return 0
     const chosen = lecture.sections.filter((section) => selected[section.id])
     const targets = chosen.length ? chosen : lecture.sections.filter((section) => section.id === openSection)
-    return targets.reduce((sum, section) => sum + estimateWork(section, parts).tasks, 0)
+    return targets.reduce((sum, section) => {
+      const held = new Set(partsPresent(lecture.packs[section.id]?.study))
+      const missing = parts.filter((part) => !held.has(part))
+      if (held.size && !missing.length) return sum
+      return sum + estimateWork(section, missing.length ? missing : parts).tasks
+    }, 0)
   }, [lecture, selected, openSection, parts])
 
   const currentStudy = lecture ? studies[openSection] : undefined
