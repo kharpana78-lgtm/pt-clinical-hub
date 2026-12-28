@@ -88,6 +88,8 @@ Rules you never break:
 
 The mind map is a centre node plus at least three branch nodes, and each of those carries at least two children. One node with two children is not a mind map.
 
+Spread the correct answers across the four positions. The first version of this prompt put twelve of fifteen answers on B, which teaches a student to pick B. Vary "answer" between 0 and 3 across the questions you write, and never let one position carry more than half of them.
+
 Answer with one JSON object and nothing else, no code fence, matching exactly this shape:
 {
   "summary": "6-10 lines of Arabic explanation of the section",
@@ -245,6 +247,34 @@ export function openIssuesFor(study: SectionStudy | null | undefined, issues: st
     const part = (Object.keys(PART_LABEL_TO_PART) as StudyPart[]).find((id) => PART_LABEL_TO_PART[id] === label)
     return part ? !present.has(part) : true
   })
+}
+
+/**
+ * Options in an order the model did not choose.
+ *
+ * Measured on the Electro deck: 15 questions, the correct index was B twelve
+ * times, C twice, D once and A never. The answers were right; only their position
+ * was wrong, and picking B every time scored 12 of 15. A student revising from
+ * that learns the wrong instinct, so the display order is permuted here, keyed by
+ * the stem: the same question always looks the same on the next visit, and a pack
+ * already saved with every answer on B cannot bring the pattern back.
+ */
+export function varyOptions<T extends { stem?: string; options: string[]; answer: number }>(question: T): T {
+  if (!Array.isArray(question.options) || question.answer < 0 || question.answer >= question.options.length) return question
+  let seed = 2166136261
+  for (const ch of question.stem ?? '') {
+    seed ^= ch.codePointAt(0) ?? 0
+    seed = Math.imul(seed, 16777619)
+  }
+  const order = question.options.map((_, index) => index)
+  for (let i = order.length - 1; i > 0; i -= 1) {
+    seed = (Math.imul(seed ^ (seed >>> 15), 2246822507) + 1) >>> 0
+    const j = seed % (i + 1)
+    const swap = order[i]
+    order[i] = order[j]
+    order[j] = swap
+  }
+  return { ...question, options: order.map((index) => question.options[index]), answer: order.indexOf(question.answer) }
 }
 
 export function partsPresent(study: SectionStudy | null | undefined): StudyPart[] {

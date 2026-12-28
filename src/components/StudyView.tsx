@@ -7,7 +7,7 @@ import sampleStudy from '../data/sample-study.json'
 
 import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type PdfSection } from '../lib/pdf'
 import { ocrPdf } from '../lib/ocr'
-import { ALL_STUDY_PARTS, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor } from '../lib/study'
+import { ALL_STUDY_PARTS, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor, varyOptions } from '../lib/study'
 import { saveItem } from '../lib/storage'
 import { setUsageContext, usageLog } from '../lib/usage'
 import {
@@ -1033,7 +1033,11 @@ export function StudyView() {
                   ) : null}
                   {tab === 'questions' ? (
                     <div className="space-y-4">
-                      {currentStudy.questions.map((question, qi) => (
+                      {currentStudy.questions.map((stored, qi) => {
+                        // Display order, not the model's order: the correct answer
+                        // landed on B in twelve of fifteen questions.
+                        const question = varyOptions(stored)
+                        return (
                         <div key={qi} className="rounded-xl border border-line p-3">
                           <p className="font-medium"><LockedText text={question.stem} /></p>
                           <ul className="mt-2 space-y-1">
@@ -1056,7 +1060,8 @@ export function StudyView() {
                             ))}
                           </ul>
                         </div>
-                      ))}
+                        )
+                      })}
                     </div>
                   ) : null}
                   {tab === 'exam' ? (
