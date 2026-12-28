@@ -304,7 +304,7 @@
       ],
       "diagnosis": {
         "en": "Full-thickness supraspinatus tear with night pain and weakness, in a shoulder that can be loaded again before anyone operates.",
-        "ar": "تمزق كامل في الوتر فوق الشوكي مع ألم ليلي وضعف، في كتف يمكن تحميله من جديد قبل أي تفكير في الجراحة."
+        "ar": "تمزق كامل في الوتر فوق الشوكي، مع ألم ليلي وضعف، وكتف ينفع نحمّله من جديد قبل أي كلام عن جراحة."
       },
       "takeaways": [
         {
@@ -625,7 +625,7 @@
       ],
       "diagnosis": {
         "en": "Knee osteoarthritis with mechanical symptoms and no inflammatory pattern.",
-        "ar": "خشونة الركبة مع أعراض ميكانيكية ونمط غير التهابي."
+        "ar": "خشونة في الركبة بأعراض ميكانيكية، ومن غير أي نمط التهابي."
       },
       "takeaways": [
         {
@@ -946,7 +946,7 @@
       ],
       "diagnosis": {
         "en": "Acute anterior cruciate ligament rupture with a likely lateral meniscal tear, in a knee that needs the effusion and full extension controlled first.",
-        "ar": "تمزق حاد في الرباط الصليبي الأمامي مع إصابة هلالية وحشية محتملة، وركبة محتاجة السيطرة على الانصباب والبسط الكامل الأول."
+        "ar": "تمزق حاد في الرباط الصليبي الأمامي، وغالباً معاه إصابة في الهلالي الوحشي، وركبة محتاجة السيطرة على الانصباب والبسط الكامل الأول."
       },
       "takeaways": [
         {
@@ -1540,7 +1540,7 @@
       ],
       "diagnosis": {
         "en": "Parkinson's disease with freezing of gait and falls that happen while turning.",
-        "ar": "مرض باركنسون مع تجمد في المشي وسقوط بيحصل أثناء الالتفات."
+        "ar": "باركنسون مع تجمد في المشي، وسقوط بيحصل وهو بيلف."
       },
       "takeaways": [
         {
@@ -1861,7 +1861,7 @@
       ],
       "diagnosis": {
         "en": "Autonomic dysreflexia from bladder distension in a complete T6 spinal cord injury.",
-        "ar": "عسر المقوية الذاتية بسبب احتباس البول في إصابة كاملة للنخاع عند T6."
+        "ar": "عسر المقوية الذاتية بسبب احتباس البول، في إصابة كاملة للنخاع عند T6."
       },
       "takeaways": [
         {
@@ -2467,7 +2467,7 @@
       ],
       "diagnosis": {
         "en": "Guillain-Barré syndrome with bulbar and respiratory involvement developing now.",
-        "ar": "متلازمة جيان باري مع مشاركة بصليّة وتنفسية بتتطور دلوقتي."
+        "ar": "متلازمة جيان باري، ومشاركة بصليّة وتنفسية بتتطور دلوقتي."
       },
       "takeaways": [
         {
@@ -2776,7 +2776,7 @@
       ],
       "diagnosis": {
         "en": "Uhthoff phenomenon in relapsing-remitting multiple sclerosis, not a relapse.",
-        "ar": "ظاهرة Uhthoff في التصلب المتعدد الانتكاسي الهدأة، وليست انتكاسة."
+        "ar": "ظاهرة Uhthoff في التصلب المتعدد الانتكاسي الهدأة، ومش انتكاسة."
       },
       "takeaways": [
         {
@@ -3097,7 +3097,7 @@
       ],
       "diagnosis": {
         "en": "Hip osteoarthritis with a capsular pattern and pain that reproduces on FADIR.",
-        "ar": "خشونة مفصل الورك بنمط محفظي وألم بيتكرر مع FADIR."
+        "ar": "خشونة في مفصل الورك بنمط محفظي، والألم بيتكرر مع FADIR."
       },
       "takeaways": [
         {
@@ -3418,7 +3418,7 @@
       ],
       "diagnosis": {
         "en": "Gluteal tendinopathy kept sore by daily stretching that compresses the tendon against the greater trochanter.",
-        "ar": "اعتلال أوتار الألية مستمر في الألم بسبب شد يومي بيضغط الوتر على المدور الكبير."
+        "ar": "اعتلال في أوتار الألية، والشّد اليومي هو اللي مخلّيه سخن، لأنه بيضغط الوتر على المدور الكبير."
       },
       "takeaways": [
         {
@@ -3739,7 +3739,7 @@
       ],
       "diagnosis": {
         "en": "L5 radiculopathy from a disc herniation, with no red flags and no progressive deficit.",
-        "ar": "اعتلال جذر L5 من انزلاق غضروفي، بدون علامات حمراء وبدون عجز متزايد."
+        "ar": "اعتلال جذر L5 من انزلاق غضروفي، من غير علامات حمراء ومن غير عجز متزايد."
       },
       "takeaways": [
         {
@@ -4060,7 +4060,7 @@
       ],
       "diagnosis": {
         "en": "Lumbar spinal stenosis with neurogenic claudication.",
-        "ar": "ضيق القناة القطنية مع عرج عصبي المنشأ."
+        "ar": "ضيق في القناة القطنية مع عرج عصبي المنشأ."
       },
       "takeaways": [
         {
@@ -4381,7 +4381,7 @@
       ],
       "diagnosis": {
         "en": "C6 radiculopathy from a cervical disc, with no red flags and no weakness.",
-        "ar": "اعتلال جذر C6 من غضروف عنقي، بدون علامات حمراء وبدون ضعف."
+        "ar": "اعتلال جذر C6 من غضروف في العنق، من غير علامات حمراء ومن غير ضعف."
       },
       "takeaways": [
         {
@@ -4702,7 +4702,7 @@
       ],
       "diagnosis": {
         "en": "Cervical myelopathy, found in a visit that was booked for neck pain.",
-        "ar": "اعتلال نخاع عنقي، اتكشف في زيارة كانت محجوزة لألم في العنق."
+        "ar": "اعتلال نخاع عنقي، واتكشف في زيارة كانت أصلاً لألم في العنق."
       },
       "takeaways": [
         {
@@ -5023,7 +5023,7 @@
       ],
       "diagnosis": {
         "en": "Lateral ankle sprain with an anterior talofibular ligament injury and no fracture.",
-        "ar": "التواء الكاحل الوحشي مع إصابة الرباط الأمامي الظنبوبي الشظوي وبدون كسر."
+        "ar": "التواء في الكاحل الوحشي مع إصابة في الرباط الأمامي الظنبوبي الشظوي، ومن غير كسر."
       },
       "takeaways": [
         {
@@ -5344,7 +5344,7 @@
       ],
       "diagnosis": {
         "en": "Mid-portion Achilles tendinopathy in a runner, with the tendon continuous.",
-        "ar": "اعتلال وتر Achilles في وسطه عند عدّاء، والوتر متصل."
+        "ar": "اعتلال في وسط وتر Achilles عند عدّاء، والوتر لسه متصل."
       },
       "takeaways": [
         {
@@ -5665,7 +5665,7 @@
       ],
       "diagnosis": {
         "en": "Adhesive capsulitis with a capsular pattern after a fall on the outstretched hand.",
-        "ar": "التهاب محفظة لاصق بنمط محفظي بعد سقوط على يد ممدودة."
+        "ar": "التهاب محفظة لاصق بنمط محفظي، بعد سقوط على يد ممدودة."
       },
       "takeaways": [
         {
@@ -5986,7 +5986,7 @@
       ],
       "diagnosis": {
         "en": "Superior labral lesion at the biceps anchor in a throwing athlete, with no instability.",
-        "ar": "آفة في الجزء العلوي من الشفّة عند مثبت Biceps في رياضي رمي، وبدون عدم استقرار."
+        "ar": "آفة في الجزء العلوي من الشفّة عند مثبت Biceps، عند رياضي رمي، ومن غير عدم استقرار."
       },
       "takeaways": [
         {
@@ -6307,7 +6307,7 @@
       ],
       "diagnosis": {
         "en": "Acromioclavicular joint injury with the clavicle displaced less than one clavicle width and no fracture.",
-        "ar": "إصابة المفصل الأخرمي الترقوي مع إزاحة الترقوة أقل من عرض ترقوة وبدون كسر."
+        "ar": "إصابة في المفصل الأخرمي الترقوي، والترقوة مرتفعة أقل من عرض ترقوة، ومن غير كسر."
       },
       "takeaways": [
         {
