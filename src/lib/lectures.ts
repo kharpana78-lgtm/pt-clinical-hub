@@ -147,6 +147,19 @@ export async function compactLectures(): Promise<{ before: number; after: number
       keep.add(bucket[0].id)
       continue
     }
+    // Every copy of this title has lost its file: they are copies of one lecture,
+    // not several lectures, so one of them carries everything there is.
+    if (bucket.every((entry) => !entry.record)) {
+      const ranked = [...bucket].sort((a, b) => {
+        const diff = weight(b) - weight(a)
+        if (diff) return diff
+        const at = (entry: { record: SavedLecture | null; copy: SavedLecture | null }) =>
+          (entry.record ?? entry.copy)?.updatedAt ?? 0
+        return at(b) - at(a)
+      })
+      keep.add(ranked[0].id)
+      continue
+    }
     // More than one record of this title holding real content: two lectures, not
     // duplicates. Leave every one of them alone.
     const withContent = bucket.filter((entry) => weight(entry) > 0)
@@ -175,7 +188,8 @@ export async function compactLectures(): Promise<{ before: number; after: number
 /** Every saved lecture, most recently opened first. */
 export async function listLectures(): Promise<SavedLecture[]> {
   const stored = await getKV<Record<string, SavedLecture>>('lecture.index', {})
-  const ids = Object.keys(stored)
+  const gone = new Set(await deletedIds())
+  const ids = Object.keys(stored).filter((id) => !gone.has(id))
   if (!ids.length) return []
   // The index keeps a copy of every lecture, and a lecture whose own record is gone
   // used to disappear from here entirely - it still showed in some places and was
@@ -195,7 +209,10 @@ export async function listLectures(): Promise<SavedLecture[]> {
 }
 
 async function writeIndex(lecture: SavedLecture): Promise<void> {
+  const gone = await deletedIds()
+  if (gone.includes(lecture.id)) return
   const index = await getKV<Record<string, SavedLecture>>('lecture.index', {})
+  if (gone.some((id) => index[id])) for (const id of gone) delete index[id]
   index[lecture.id] = lecture
   await setKV('lecture.index', index)
 }
@@ -234,11 +251,29 @@ export async function writeLecture(lecture: SavedLecture): Promise<SavedLecture>
 }
 
 /** Deleting a lecture is the reader's decision and nothing else removes one. */
+const DELETED_KEY = 'lecture.deleted'
+
+/**
+ * The ids he deleted, so a stale copy cannot bring them back.
+ *
+ * Deleting a lecture removed its record and its index entry, but the index is
+ * written whole by every save: a page that had read the index before the delete
+ * wrote it back afterwards, and fourteen deleted test decks reappeared in his list
+ * as rows that could not open. A delete now leaves a mark that every later write
+ * respects.
+ */
+async function deletedIds(): Promise<string[]> {
+  const rows = await getKV<string[]>(DELETED_KEY, [])
+  return Array.isArray(rows) ? rows : []
+}
+
 export async function deleteLecture(id: string): Promise<void> {
   await deleteKV(key(id))
   const index = await getKV<Record<string, SavedLecture>>('lecture.index', {})
   delete index[id]
   await setKV('lecture.index', index)
+  const gone = await deletedIds()
+  if (!gone.includes(id)) await setKV(DELETED_KEY, [...gone, id])
 }
 
 /** A pack the reader would not want to study from is worse than no pack. */
