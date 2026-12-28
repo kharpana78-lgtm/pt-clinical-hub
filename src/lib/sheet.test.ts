@@ -74,6 +74,16 @@ describe('the cram sheet follows the source', () => {
     expect(new Set(printed).size).toBe(POINTS.length)
   })
 
+  it('never prints a markdown hash in a group heading', () => {
+    // The PDF's text layer can write a heading with a leading "# ", and the sheet
+    // printed it as "# Measurements" - a note to self on a sheet he hands around.
+    const hashed = SOURCE.replace(/^Measurements$/m, '# Measurements').replace(/^USES$/m, '# USES')
+    const headings = groupedPoints(POINTS, hashed).map((group) => group.heading)
+    expect(headings).toContain('Measurements')
+    expect(headings).toContain('USES')
+    expect(headings.some((heading) => heading.startsWith('#'))).toBe(false)
+  })
+
   it('never prints a number that the key points already state', () => {
     const facts = numericFacts(
       {
