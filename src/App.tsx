@@ -17,6 +17,7 @@ import { StudyView } from './components/StudyView'
 import { CramView } from './components/CramView'
 import { MistakesView } from './components/MistakesView'
 import { ExamsView } from './components/ExamsView'
+import { ReviewView } from './components/ReviewView'
 import { SourcesView } from './components/SourcesView'
 import { MuscleIndex } from './components/MuscleIndex'
 import { LandingHero } from './components/LandingHero'
@@ -117,6 +118,8 @@ function Shell() {
         return <MistakesView />
       case 'exams':
         return <ExamsView />
+      case 'review':
+        return <ReviewView />
       case 'sources':
         return <SourcesView />
       case 'muscles':

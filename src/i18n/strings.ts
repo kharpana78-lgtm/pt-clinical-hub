@@ -30,6 +30,33 @@ export const S = {
   chipLibrary: { en: 'My library', ar: 'مكتبتي' },
   regions: { en: 'Regions', ar: 'المناطق' },
   studyTools: { en: 'Study tools', ar: 'أدوات الدراسة' },
+  reviewNav: { en: 'Whole subject', ar: 'مراجعة المادة' },
+  reviewTitle: { en: 'The whole subject in one file', ar: 'مراجعة المادة كلها في ملف واحد' },
+  reviewIntro: {
+    en: 'Every section you have already generated, in the order of your lectures, as one printable document: the summary, the key points, and what is expected in the exam.',
+    ar: 'كل جزء ولّدته، بترتيب محاضراتك، في مستند واحد يتطبع: الملخص، وأهم النقط، والمتوقع في الامتحان.',
+  },
+  reviewFileHeading: { en: 'Read this before the exam', ar: 'اقرا ده قبل الامتحان' },
+  reviewSectionsIn: { en: 'sections are in the file', ar: 'جزء داخل الملف' },
+  reviewSectionsMissing: { en: 'are not generated yet', ar: 'جزء لسه ما اتولدش' },
+  reviewMissingNote: {
+    en: 'A section with nothing generated is named in the contents as missing, and nothing is printed under it. Generate it in Study and it joins this file.',
+    ar: 'أي جزء لسه ما اتولدش بيتكتب في المحتويات إنه ناقص، ومفيش حاجة بتتطبع تحته. ولّده من «ذاكر محاضرة» وهيدخل الملف.',
+  },
+  reviewSectionNotGenerated: { en: 'not generated yet', ar: 'لسه ما اتولدش' },
+  reviewNoParts: { en: 'no parts generated yet', ar: 'مفيش أجزاء متولدة لسه' },
+  reviewPoints: { en: 'points', ar: 'نقطة' },
+  reviewExpected: { en: 'expected in the exam', ar: 'متوقع في الامتحان' },
+  reviewEmptyTitle: { en: 'No lectures on this device yet', ar: 'لسه مفيش محاضرات على الجهاز ده' },
+  reviewEmptyBody: {
+    en: 'Upload a lecture, generate a section, and this file builds itself from what you generated.',
+    ar: 'ارفع محاضرة، ولّد جزء، والملف ده بيتجمع لوحده من اللي ولّدته.',
+  },
+  reviewNothingGenerated: { en: 'Nothing generated yet', ar: 'لسه مفيش حاجة متولدة' },
+  reviewNothingBody: {
+    en: 'Your lectures are here, but none of their sections has a pack yet. Generate one and it prints in this file.',
+    ar: 'محاضراتك موجودة، بس مفيش جزء متولد. ولّد جزء وهيتطبع في الملف ده.',
+  },
   examsNav: { en: 'Past exams', ar: 'امتحانات قديمة' },
   examsTitle: { en: 'Past exams', ar: 'امتحانات قديمة' },
   examsIntro: {
