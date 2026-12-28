@@ -27,6 +27,12 @@ export interface AiUsage {
 export interface AiReply {
   text: string
   usage: AiUsage
+  /**
+   * Structures the answer named in Arabic, with the English they should have been.
+   * The part still ships: every lane was tried and this is the best of them, and a
+   * flagged answer beats a hole in the pack.
+   */
+  flagged?: Array<{ term: string; expected: string }>
 }
 
 const KEY_STORE = 'ai.key'
@@ -195,6 +201,7 @@ async function proxyChat(
         error?: string
         detail?: string
         attempts?: Array<{ provider?: string; error?: string }>
+        flagged?: Array<{ term?: string; expected?: string }>
       }
     | null
   const ms = Date.now() - started
@@ -249,7 +256,11 @@ async function proxyChat(
     completionTokens: usage.completionTokens,
     costUsd: usage.cost ?? null,
   })
-  return { text: body.text, usage }
+  // A flagged answer is still an answer: it ships, with the words to fix named.
+  const flagged = (body.flagged ?? [])
+    .map((entry) => ({ term: String(entry?.term ?? '').trim(), expected: String(entry?.expected ?? '').trim() }))
+    .filter((entry) => entry.term)
+  return flagged.length ? { text: body.text, usage, flagged } : { text: body.text, usage }
 }
 
 /** Set when a saved key could not answer and the project proxy took over. */

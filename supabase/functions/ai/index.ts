@@ -568,7 +568,77 @@ Deno.serve(async (req: Request) => {
     `(?:[\u0648\u0641\u0628\u0644\u0643]{0,2})(?:ال)?(?:${STRUCTURE_NOUNS})[\s\u0640]+(?:ال)?(?:${STRUCTURE_ADJECTIVES})`,
     'g',
   )
-  const arabicStructureHits = (text: string): number => (text.match(ARABIC_STRUCTURE) ?? []).length
+  const arabicStructureHits = (text: string): string[] => [...new Set(text.match(ARABIC_STRUCTURE) ?? [])]
+  // What the English should have been, so the flag he reads is actionable rather
+  // than a complaint: "العصب الشظوي" is "peroneal nerve".
+  const NOUN_EN: Record<string, string> = {
+    عصب: 'nerve',
+    أعصاب: 'nerves',
+    عضلة: 'muscle',
+    عضلات: 'muscles',
+    جذر: 'root',
+    جذور: 'roots',
+    رباط: 'ligament',
+    أربطة: 'ligaments',
+    عظم: 'bone',
+    عظام: 'bones',
+    شريان: 'artery',
+    وريد: 'vein',
+    وتر: 'tendon',
+    أوتار: 'tendons',
+    منعكس: 'reflex',
+    انعكاس: 'reflex',
+    مسار: 'tract',
+  }
+  const ADJECTIVE_EN: Record<string, string> = {
+    شظوي: 'peroneal',
+    عصعلي: 'coccygeal',
+    وركي: 'sciatic',
+    فخذي: 'femoral',
+    عضدي: 'brachial',
+    كعبري: 'radial',
+    زندي: 'ulnar',
+    ناصف: 'median',
+    إنسي: 'medial',
+    وحشي: 'lateral',
+    سطحاني: 'superficial',
+    عميق: 'deep',
+    أمامي: 'anterior',
+    خلفي: 'posterior',
+    علوي: 'superior',
+    سفلي: 'inferior',
+    صدري: 'thoracic',
+    قطني: 'lumbar',
+    عنقي: 'cervical',
+    عجزي: 'sacral',
+    ترقوي: 'clavicular',
+    حرابي: 'xiphoid',
+    رأسي: 'cranial',
+    وجهي: 'facial',
+    بلعومي: 'pharyngeal',
+    حنجري: 'laryngeal',
+    إبطي: 'axillary',
+    شقري: 'scapular',
+    رباعية: 'quadriceps',
+    ثلاثية: 'triceps',
+    صدرية: 'pectoral',
+    ظهرية: 'dorsal',
+    عريضة: 'latissimus',
+    مستديرة: 'teres',
+    دالية: 'deltoid',
+  }
+  /** "للعصب الشظوي" -> "peroneal nerve", so the flag names the fix. */
+  const suggestEnglish = (phrase: string): string => {
+    const clean = phrase.replace(/^[\u0648\u0641\u0628\u0644\u0643]{1,2}/, '').replace(/^ال/, '')
+    for (const [ar, en] of Object.entries(ADJECTIVE_EN)) {
+      if (!clean.includes(ar)) continue
+      for (const [nounAr, nounEn] of Object.entries(NOUN_EN)) {
+        if (clean.startsWith(nounAr)) return `${en} ${nounEn}`
+      }
+      return en
+    }
+    return ''
+  }
 
   /**
    * Does the answer actually contain every part that was asked for, and is each
@@ -765,6 +835,15 @@ Deno.serve(async (req: Request) => {
   }
 
   const attempts: Array<{ provider: string; error: string }> = []
+  /** The best answer that only got the structure names wrong, kept as a last resort. */
+  let flaggedAnswer: {
+    text: string
+    model?: string
+    provider: string
+    usage: Record<string, unknown>
+    finish?: string
+    flagged: Array<{ term: string; expected: string }>
+  } | null = null
   const deadRungs = new Set<string>()
   let emptyStreak = 0
   // One rung, tried at most twice for a transient failure. Returns the reply to
@@ -798,12 +877,12 @@ Deno.serve(async (req: Request) => {
         !r.ok && /429|503|unreachable|non-JSON|content safety/i.test(r.error)
       if (transient(result)) result = await call(provider, budget)
       const missing = result.ok ? missingParts(result.text, askedParts) : []
-      const renamed = result.ok ? arabicStructureHits(result.text) : 0
+      const renamed = result.ok ? arabicStructureHits(result.text) : []
       if (
         result.ok &&
         looksUsable(result.text) &&
         looksHealthy(result.text, askedInArabic) &&
-        renamed === 0 &&
+        renamed.length === 0 &&
         missing.length === 0
       ) {
         return json({
@@ -818,6 +897,28 @@ Deno.serve(async (req: Request) => {
           finish: result.finish,
           attempts,
         })
+      }
+      // A renamed structure is the one defect that must not cost the part. Every
+      // free lane can make it, and a part that can never land is worse than a part
+      // with a flagged word in it: he would rather see the error and fix it. The
+      // answer is kept as a fallback and only used if nothing clean answers, so a
+      // lane that gets it right still wins.
+      if (
+        result.ok &&
+        renamed.length > 0 &&
+        missing.length === 0 &&
+        looksUsable(result.text) &&
+        looksHealthy(result.text, askedInArabic)
+      ) {
+        const entry = {
+          text: result.text,
+          model: result.model,
+          provider: provider.name,
+          usage: result.usage,
+          finish: result.finish,
+          flagged: renamed.map((phrase) => ({ term: phrase, expected: suggestEnglish(phrase) })),
+        }
+        if (!flaggedAnswer || entry.flagged.length < flaggedAnswer.flagged.length) flaggedAnswer = entry
       }
       if (result.ok && !result.text.trim()) deadRungs.add(provider.name)
       if (!result.ok && /ran out of budget while reasoning/i.test(result.error)) deadRungs.add(provider.name)
@@ -837,8 +938,8 @@ Deno.serve(async (req: Request) => {
           ? result.error
           : missing.length
             ? `missing ${missing.join(', ')}`
-            : renamed
-              ? `renamed ${renamed} structure${renamed > 1 ? 's' : ''} in Arabic`
+            : renamed.length
+              ? `renamed ${renamed.length} structure${renamed.length > 1 ? 's' : ''} in Arabic`
               : looksUsable(result.text)
                 ? 'unusable answer (quality)'
                 : 'unusable answer',
@@ -867,6 +968,22 @@ Deno.serve(async (req: Request) => {
   for (const rung of paid) {
     const reply = await tryRung(rung)
     if (reply) return reply
+  }
+
+  // Every lane is exhausted. If one of them answered everything but wrote a
+  // structure name in Arabic, that answer ships with the flag rather than leaving a
+  // hole in the pack: he asked for a visible error over a missing part.
+  if (flaggedAnswer) {
+    return json({
+      text: flaggedAnswer.text,
+      model: flaggedAnswer.model,
+      provider: flaggedAnswer.provider,
+      usage: flaggedAnswer.usage,
+      fellBack: true,
+      finish: flaggedAnswer.finish,
+      attempts,
+      flagged: flaggedAnswer.flagged,
+    })
   }
 
   // The page shows this sentence, so it names what actually happened on each rung

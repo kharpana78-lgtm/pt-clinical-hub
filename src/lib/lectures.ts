@@ -35,6 +35,8 @@ export interface LecturePack {
   provider?: string
   /** Every model that wrote a part, when the pack was split across lanes. */
   models?: string[]
+  /** Structures written in Arabic, with the English they should have been. */
+  flagged?: Array<{ term: string; expected: string }>
   /** Questions dropped because their answer key could not be read exactly. */
   droppedQuestions?: number
   /** The parts this run asked for, so thinness is judged against them. */

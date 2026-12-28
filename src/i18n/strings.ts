@@ -301,6 +301,10 @@ export const S = {
   // The cost is appended from the same computation the button uses. A number in
   // copy is a number that cannot change, and this one was wrong on every section
   // that was not exactly one chunk with the default parts.
+  studyFlaggedTitle: {
+    en: 'These terms were written in Arabic and should stay in English',
+    ar: 'المصطلحات دي اتكتبت بالعربي ولازم تفضل بالإنجليزي',
+  },
   studyPartialTitle: { en: 'This pack is not saved yet', ar: 'الحزمة دي لسه ما اتحفظتش' },
   studyPartialBody: {
     en: 'Only the parts that finished are shown here. Press generate again and it carries on from where it stopped, without paying for those parts twice.',

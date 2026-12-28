@@ -52,6 +52,8 @@ export interface StudyResult {
   usage: AiUsage
   /** Every provider and model that wrote a part of this pack, in order. */
   models?: string[]
+  /** Structures the pack named in Arabic, with the English they should have been. */
+  flagged?: Array<{ term: string; expected: string }>
   /** Model calls this pack actually cost, retries included. */
   requests?: number
   /** Questions thrown away because their answer key could not be read exactly. */
@@ -75,7 +77,9 @@ Rules you never break:
 - When the source lists conditions, structures or types (polyneuropathy, proximal tibial and sciatic neuropathy, lumbosacral plexopathy, S1 root lesions), the summary carries every item of that list as its own item. Never summarise a list of five into two.
 - Never copy a source sentence in English into a list item. Every item is Arabic explanation with the terms left in English.
 - No item may repeat another, and no item may stop mid-phrase.
-- A named structure keeps its English name. Never write an Arabic name for a nerve, muscle, root, ligament or reflex (not العصب الشظوي, not الجذر العنقي): write the English term inside the Arabic sentence. If you are unsure of the English spelling, keep the source's own wording rather than translating it.
+- A named structure keeps its English name. Never write an Arabic name for a nerve, muscle, root, ligament or reflex: write the English term inside the Arabic sentence.
+- This is the exact mistake to avoid: "proximal tibial and sciatic neuropathy" must not become "الاعتلال القريب للعصب الشظوي والعصعلي". It becomes "proximal tibial and sciatic neuropathy" with the Arabic explanation around it, and both nerves stay in the sentence - never drop one.
+- If you are unsure of the English spelling, copy the source's wording character for character. Do not translate it, do not approximate it, and do not leave it out.
 
 The mind map is a centre node plus at least three branch nodes, and each of those carries at least two children. One node with two children is not a mind map.
 
@@ -475,7 +479,7 @@ const PART_INSTRUCTION: Record<StudyPart, string> = {
 
 
 /** Bump when the prompt changes, so old answers are not reused. */
-export const PROMPT_VERSION = 'v4'
+export const PROMPT_VERSION = 'v5'
 /**
  * The pack cache lives in the same IndexedDB-backed store as the saved lectures
  * rather than in localStorage. localStorage fills at a few megabytes, and when it
@@ -644,6 +648,9 @@ export async function studySection(
   // lane: four parts went to gemini and one to groq on a real section, and the
   // line under the pack named a single model. The set is what the line reports.
   const usedModels: string[] = []
+  // Structures a lane wrote in Arabic, collected across the parts so the pack can
+  // say which words to fix instead of hiding them.
+  const flaggedStructures: Array<{ term: string; expected: string }> = []
   const noteModel = (next: AiUsage | undefined) => {
     const label = [next?.provider, next?.model].filter(Boolean).join(' · ')
     if (label && !usedModels.includes(label)) usedModels.push(label)
@@ -679,6 +686,9 @@ export async function studySection(
       cost.requests += 1
       usage = reply.usage
       noteModel(reply.usage)
+      for (const flag of reply.flagged ?? []) {
+        if (!flaggedStructures.some((entry) => entry.term === flag.term)) flaggedStructures.push(flag)
+      }
       const parsed = pickAskedParts(parseStudyJson(reply.text), group)
       cost.dropped += Number((parsed as unknown as { droppedQuestions?: number }).droppedQuestions ?? 0)
       return parsed
@@ -835,6 +845,7 @@ export async function studySection(
     study,
     usage,
     models: usedModels,
+    flagged: flaggedStructures,
     requests: cost.requests,
     droppedQuestions: cost.dropped,
     cached: cacheWritten,

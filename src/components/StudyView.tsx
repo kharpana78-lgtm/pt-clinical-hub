@@ -344,6 +344,7 @@ export function StudyView() {
           model: result.usage?.model,
           provider: result.usage?.provider,
           models: result.models,
+          flagged: result.flagged,
           costUsd: result.usage?.cost ?? null,
           droppedQuestions: result.droppedQuestions ?? 0,
           tokens: { prompt: result.usage?.promptTokens, completion: result.usage?.completionTokens },
@@ -800,6 +801,23 @@ export function StudyView() {
               />
             ) : (
               <Card className="p-4">
+                {currentSection && (lecture?.packs[currentSection.id]?.flagged ?? []).length ? (
+                  // A part that shipped with an Arabic structure name says so here,
+                  // with the English it should have been. A visible error he can fix
+                  // is better than a part that never lands, and both are better than
+                  // a pack that quietly teaches the wrong term.
+                  <div className="mb-3 rounded-xl border border-warn bg-panel p-2.5">
+                    <p className="text-[12px] font-semibold text-ink">{t('studyFlaggedTitle')}</p>
+                    <ul className="mt-1 space-y-0.5">
+                      {(lecture?.packs[currentSection.id]?.flagged ?? []).slice(0, 6).map((flag) => (
+                        <li key={flag.term} className="text-[11.5px] leading-5 text-inksoft">
+                          {flag.term}
+                          {flag.expected ? ` → ${flag.expected}` : ''}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
                 {currentSection &&
                 (partials[currentSection.id] ||
                   (lecture?.packs[currentSection.id] && !packIsComplete(lecture.packs[currentSection.id]))) ? (
