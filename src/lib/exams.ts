@@ -1,0 +1,223 @@
+import { getKV, setKV } from './storage'
+import { displayTitle, listLectures, type SavedLecture } from './lectures'
+import { sectionHeading } from './pdf'
+
+/**
+ * امتحانات قديمة: a past exam read against his own lectures.
+ *
+ * The question this answers is the one he asks the night before a paper: which
+ * parts of the lecture does the examiner keep coming back to. So each question is
+ * matched to the section of his own lecture it turns on, and the match carries the
+ * line that decides it - a section name alone is a guess dressed as an answer.
+ *
+ * The matching is deliberately plain and local: the shared medical terms and the
+ * numbers. That keeps it free, offline, and explainable ("these three terms, this
+ * line"), and it makes the honest answer possible - a question that shares nothing
+ * with his lectures says so instead of being pushed into the nearest section.
+ */
+
+export interface ExamQuestion {
+  /** The number it carries in the paper, as printed. */
+  n: string
+  text: string
+}
+
+export interface ExamMatch {
+  lectureId: string
+  lectureTitle: string
+  sectionId: string
+  sectionTitle: string
+  /** The line of his lecture the question turns on. */
+  why: string
+  /** The terms the match is built on, so he can check it himself. */
+  shared: string[]
+}
+
+export interface ExamResult {
+  question: ExamQuestion
+  match: ExamMatch | null
+}
+
+export interface SavedExam {
+  id: string
+  name: string
+  at: number
+  pages: number
+  /** True when the pages had to be read as images. */
+  scanned: boolean
+  questions: ExamQuestion[]
+  results: ExamResult[]
+}
+
+const KEY = 'exams.v1'
+
+/** Words that carry no subject and would match every section equally. */
+const EMPTY = new Set([
+  'with', 'that', 'this', 'from', 'which', 'what', 'when', 'where', 'their', 'there', 'these', 'those',
+  'patient', 'patients', 'following', 'most', 'least', 'best', 'true', 'false', 'except', 'about',
+  'into', 'than', 'then', 'they', 'have', 'has', 'been', 'will', 'would', 'should', 'could', 'your',
+  'which', 'while', 'because', 'after', 'before', 'during', 'between', 'within', 'under', 'over',
+  'answer', 'question', 'correct', 'incorrect', 'statement', 'statements', 'option', 'options',
+  'سبب', 'التالي', 'الآتي', 'أي', 'اى', 'ما', 'هو', 'هي', 'في', 'من', 'على', 'عن', 'إلى', 'الى',
+  'الذي', 'التي', 'هذا', 'هذه', 'ذلك', 'تكون', 'يكون', 'أفضل', 'أكثر', 'أقل', 'جميع', 'كل', 'غير',
+])
+
+/** The terms a question and a lecture can share: Latin words, Arabic words, numbers. */
+export function termsOf(text: string): string[] {
+  const latin = (text.match(/[A-Za-z][A-Za-z0-9-]{3,}/g) ?? []).map((word) => word.toLowerCase())
+  const arabic = (text.match(/[\u0621-\u064A]{4,}/g) ?? []).map((word) => word)
+  const numbers = (text.match(/\d+(?:[.,]\d+)?\s?(?:ms|mm|cm|kg|mg|ml|%|°|hz|nm|sec|min)?/gi) ?? []).map((value) =>
+    value.replace(/\s+/g, '').toLowerCase(),
+  )
+  return [...new Set([...latin, ...arabic, ...numbers])].filter((term) => term.length >= 3 && !EMPTY.has(term))
+}
+
+/**
+ * The questions of a paper, in the order they are printed.
+ *
+ * A paper numbers its questions and a scanner does not respect the layout, so the
+ * rule is: a line that starts a number, then the text that follows it until the
+ * next number. A numbered line with no words after it is a page artefact, not a
+ * question, and is dropped.
+ */
+export function splitQuestions(text: string): ExamQuestion[] {
+  const lines = text.split(/\r?\n/).map((line) => line.replace(/\s+/g, ' ').trim())
+  const out: ExamQuestion[] = []
+  let current: ExamQuestion | null = null
+  for (const line of lines) {
+    if (!line) continue
+    const numbered = /^(\d{1,3})\s*[.)\-–:]\s*(.*)$/.exec(line)
+    const bare = /^(\d{1,3})\s+(.{8,})$/.exec(line)
+    const hit = numbered ?? bare
+    if (hit) {
+      if (current && current.text.trim().length >= 12) out.push(current)
+      current = { n: hit[1], text: (hit[2] ?? '').trim() }
+      continue
+    }
+    if (current) current.text = `${current.text} ${line}`.trim()
+  }
+  if (current && current.text.trim().length >= 12) out.push(current)
+  return out.filter((question) => question.text.split(' ').length >= 4)
+}
+
+interface IndexedSection {
+  lectureId: string
+  lectureTitle: string
+  sectionId: string
+  sectionTitle: string
+  lines: Array<{ text: string; terms: Set<string> }>
+  terms: Set<string>
+}
+
+function indexLectures(lectures: SavedLecture[]): IndexedSection[] {
+  const out: IndexedSection[] = []
+  for (const lecture of lectures) {
+    const lectureTitle = displayTitle(lecture)
+    for (const section of lecture.sections ?? []) {
+      const text = String(section.text ?? '')
+      if (text.trim().length < 40) continue
+      const lines = text
+        .split(/\r?\n/)
+        .map((line) => line.replace(/\s+/g, ' ').trim())
+        .filter((line) => line.length >= 25)
+        .map((line) => ({ text: line, terms: new Set(termsOf(line)) }))
+      const terms = new Set(termsOf(text))
+      if (!terms.size) continue
+      out.push({
+        lectureId: lecture.id,
+        lectureTitle,
+        sectionId: section.id,
+        sectionTitle: sectionHeading(section, (lecture.sections ?? []).findIndex((item) => item.id === section.id)),
+        lines,
+        terms,
+      })
+    }
+  }
+  return out
+}
+
+/**
+ * The section a question turns on, or nothing.
+ *
+ * A match needs two shared terms at least, and it needs to carry a real share of
+ * the question: a single word in common is how a question about the ankle ends up
+ * under a section about the knee. When the best section does not clear that bar the
+ * answer is "no match", which is a fact about his material, not a failure.
+ */
+export function matchQuestion(question: string, sections: IndexedSection[]): ExamMatch | null {
+  const own = termsOf(question)
+  if (own.length < 2) return null
+  let best: { section: IndexedSection; shared: string[]; score: number } | null = null
+  for (const section of sections) {
+    const shared = own.filter((term) => section.terms.has(term))
+    if (shared.length < 2) continue
+    // A number in common is worth more than a word: "1.5 ms" appears in one place.
+    const score = shared.reduce((sum, term) => sum + (/^\d/.test(term) ? 2 : 1), 0)
+    if (!best || score > best.score) best = { section, shared, score }
+  }
+  if (!best) return null
+  const coverage = best.shared.length / own.length
+  if (coverage < 0.2 || best.score < 3) return null
+  let why = ''
+  let whyHits = 0
+  for (const line of best.section.lines) {
+    const hits = best.shared.filter((term) => line.terms.has(term)).length
+    if (hits > whyHits) {
+      whyHits = hits
+      why = line.text
+    }
+  }
+  return {
+    lectureId: best.section.lectureId,
+    lectureTitle: best.section.lectureTitle,
+    sectionId: best.section.sectionId,
+    sectionTitle: best.section.sectionTitle,
+    why: why.length > 200 ? `${why.slice(0, 197).trimEnd()}...` : why,
+    shared: best.shared.slice(0, 6),
+  }
+}
+
+export async function matchExam(questions: ExamQuestion[]): Promise<ExamResult[]> {
+  const lectures = await listLectures()
+  const sections = indexLectures(lectures)
+  return questions.map((question) => ({ question, match: matchQuestion(question.text, sections) }))
+}
+
+export async function listExams(): Promise<SavedExam[]> {
+  const rows = await getKV<SavedExam[]>(KEY, [])
+  return Array.isArray(rows) ? [...rows].sort((a, b) => b.at - a.at) : []
+}
+
+export async function saveExam(exam: SavedExam): Promise<void> {
+  const rows = await listExams()
+  const kept = rows.filter((row) => row.id !== exam.id)
+  kept.push(exam)
+  await setKV(KEY, kept.slice(-20))
+}
+
+export async function deleteExam(id: string): Promise<void> {
+  const rows = await listExams()
+  await setKV(KEY, rows.filter((row) => row.id !== id))
+}
+
+/** The results grouped the way he revises: by lecture, then by the part it came from. */
+export function groupResults(results: ExamResult[]): Array<{
+  lectureTitle: string
+  sectionTitle: string
+  items: ExamResult[]
+  matched: boolean
+}> {
+  const groups: Array<{ lectureTitle: string; sectionTitle: string; items: ExamResult[]; matched: boolean }> = []
+  for (const result of results) {
+    const lectureTitle = result.match?.lectureTitle ?? ''
+    const sectionTitle = result.match?.sectionTitle ?? ''
+    const found = groups.find((group) => group.lectureTitle === lectureTitle && group.sectionTitle === sectionTitle)
+    if (found) found.items.push(result)
+    else groups.push({ lectureTitle, sectionTitle, items: [result], matched: Boolean(result.match) })
+  }
+  // The parts he must read first are the ones the paper returns to most.
+  return groups.sort((a, b) => {
+    if (a.matched !== b.matched) return a.matched ? -1 : 1
+    return b.items.length - a.items.length
+  })
+}
