@@ -802,17 +802,25 @@ Deno.serve(async (req: Request) => {
       // under 1,500 characters, which the prompt never asked for - the ask says
       // "1 table" at every size, so the floor has to hold at every size too. A
       // table with no rows is a hole he would revise from and find nothing in.
+      // One definition of a table, shared with the page: two columns and two rows.
+      // This check used to demand an Arabic title as well, while the page counted
+      // any two-by-two table, so a table the page showed as 1 was named as missing
+      // in the same pack - two verdicts on one answer, which is the defect this
+      // whole pass keeps coming back to. The language rule stays, on the table's
+      // own words rather than on one field: a table of bare English terms teaches
+      // nothing in the language he studies in.
       ok: (value) =>
         Array.isArray(value) &&
         value.filter((item) => {
           const table = item as { title?: unknown; columns?: unknown; rows?: unknown }
+          const cells = [table?.title, ...(Array.isArray(table?.columns) ? table.columns : []), ...(Array.isArray(table?.rows) ? table.rows.flat() : [])]
+            .filter((cell): cell is string => typeof cell === 'string')
           return (
-            typeof table?.title === 'string' &&
-            inArabic(table.title) &&
-            Array.isArray(table.columns) &&
+            Array.isArray(table?.columns) &&
             table.columns.length >= 2 &&
-            Array.isArray(table.rows) &&
-            table.rows.length >= 2
+            Array.isArray(table?.rows) &&
+            table.rows.length >= 2 &&
+            cells.some((cell) => inArabic(cell))
           )
         }).length >= Math.max(1, half(target.tables)),
     },

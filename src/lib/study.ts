@@ -438,6 +438,19 @@ export function parseStudyJson(raw: string): SectionStudy {
   return study
 }
 
+/** The function's issue labels, mapped back to the part they name. */
+const PART_LABEL_TO_PART: Record<StudyPart, string> = {
+  summary: 'summary',
+  points: 'key points',
+  practical: 'practical points',
+  questions: 'questions',
+  exam: 'exam predictions',
+  tables: 'tables',
+  cards: 'flashcards',
+  map: 'mind map',
+  spoken: 'spoken summary',
+}
+
 export type StudyPart = 'summary' | 'points' | 'practical' | 'questions' | 'exam' | 'tables' | 'cards' | 'map' | 'spoken'
 
 export const ALL_STUDY_PARTS: StudyPart[] = ['summary', 'points', 'practical', 'questions', 'exam', 'tables', 'cards', 'map', 'spoken']
@@ -880,6 +893,15 @@ export async function studySection(
     throw new Error(failures[0] ?? 'no part came back')
   }
   const study = mergeStudies(section, landed)
+  // One verdict per part, and it is the pack's own: a lane can call a part short
+  // and a later lane can fill it, and the banner then named parts the reader was
+  // looking at on the same screen - "أجزاء رجعت ناقصة" over a pack that held them
+  // all. An issue survives only if the merged pack really lacks that part.
+  const presentNow = new Set(partsPresent(study))
+  const issues = openIssues.filter((label) => {
+    const part = (Object.keys(PART_LABEL_TO_PART) as StudyPart[]).find((id) => PART_LABEL_TO_PART[id] === label)
+    return part ? !presentNow.has(part) : true
+  })
   const complete = landed.length === tasks.length
   // Only a complete pack is worth caching as an answer: caching a partial one
   // makes the next press a cache hit that returns the same holes for free.
@@ -892,8 +914,8 @@ export async function studySection(
     usage,
     models: usedModels,
     flagged: flaggedStructures,
-    issues: openIssues,
-    delivered: [...deliveredParts],
+    issues,
+    delivered: [...presentNow],
     requests: cost.requests,
     droppedQuestions: cost.dropped,
     cached: cacheWritten,
