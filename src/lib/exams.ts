@@ -213,10 +213,19 @@ export type TermWeights = (term: string) => number
 
 /** How much a shared term is worth as evidence. */
 export function termWeights(sections: IndexedSection[]): TermWeights {
+  // Counted per lecture, not per section. A lecture with six sections says "rotator
+  // cuff" six times, and counting sections made its own subject terms look common -
+  // which is how a rotator-cuff exam matched nothing in a rotator-cuff lecture.
+  const perLecture = new Map<string, Set<string>>()
+  for (const section of sections) {
+    const bucket = perLecture.get(section.lectureId) ?? new Set<string>()
+    for (const term of section.terms) bucket.add(term)
+    perLecture.set(section.lectureId, bucket)
+  }
   const df = new Map<string, number>()
-  for (const section of sections) for (const term of section.terms) df.set(term, (df.get(term) ?? 0) + 1)
-  const total = Math.max(1, sections.length)
-  const rareCut = Math.max(1, Math.floor(total * 0.25))
+  for (const terms of perLecture.values()) for (const term of terms) df.set(term, (df.get(term) ?? 0) + 1)
+  const total = Math.max(1, perLecture.size)
+  const rareCut = Math.max(1, Math.floor(total * 0.5))
   return (term: string) => {
     if (GENERIC.has(term)) return 0.15
     if (/^\d/.test(term)) return 2.5
