@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { formatDay } from '../lib/when'
 import { useLang } from '../i18n/LanguageProvider'
 import { LockedText } from '../i18n/termLock'
 import flashcardsData from '../data/flashcards.json'
@@ -257,7 +258,7 @@ export function FlashcardsView() {
         <p className="text-[11px] leading-5 text-muted">
           {t('progressSaved')}
           {dueOnly ? ` · ${t('reviewingDue')}` : ''}
-          {card && states[card.id] ? ` · ${t('nextReview')}: ${new Date(states[card.id].due).toLocaleDateString()}` : ''}
+          {card && states[card.id] ? ` · ${t('nextReview')}: ${formatDay(states[card.id].due, lang)}` : ''}
         </p>
       </Card>
     </div>

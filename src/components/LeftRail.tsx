@@ -2,7 +2,7 @@ import { useLang } from '../i18n/LanguageProvider'
 import regionsData from '../data/regions.json'
 import type { RegionRecord } from '../types'
 import type { Route, View } from '../lib/router'
-import { cx, CardsIcon, QuizIcon, CaseIcon, FolderIcon, BookIcon, SparkIcon, CubeIcon } from './ui'
+import { cx, CardsIcon, QuizIcon, CaseIcon, FolderIcon, BookIcon, SparkIcon, CubeIcon, MuscleIcon } from './ui'
 
 const regions = regionsData as RegionRecord[]
 
@@ -83,21 +83,23 @@ export function LeftRail({ route, onNavigate }: Props) {
         key={view}
         type="button"
         onClick={() => onNavigate({ view })}
+        title={label}
+        aria-label={label}
         className={cx(
-          'min-h-[44px] flex w-full items-center justify-center gap-2.5 rounded-xl px-2 py-2 text-start text-[13px] font-medium transition-colors lg:justify-start lg:px-2.5',
+          'min-h-[44px] flex w-full items-center justify-center gap-2.5 rounded-xl px-2 py-2 text-start text-[13px] font-medium transition-colors md:justify-start md:px-2.5',
           active ? 'bg-accentsoft text-accent' : 'text-inksoft hover:bg-bg hover:text-ink',
         )}
       >
         <span className={cx('shrink-0', active ? 'text-accent' : 'text-muted')}>{icon}</span>
-        <span className="hidden min-w-0 leading-4 lg:inline">{label}</span>
+        <span className="hidden min-w-0 leading-4 md:inline">{label}</span>
       </button>
     )
   }
 
   return (
-    <nav className="hidden w-14 shrink-0 flex-col border-e border-line bg-panel sm:flex lg:w-[172px]">
+    <nav className="hidden w-14 shrink-0 flex-col border-e border-line bg-panel sm:flex md:w-[172px]">
       <div className="min-h-0 flex-1 overflow-y-auto scroll-area px-2.5 py-3">
-        <p className="hidden px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted lg:block">{t('regions')}</p>
+        <p className="hidden px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted md:block">{t('regions')}</p>
         <div className="space-y-0.5">
           {regions.map((region) => {
             const active = route.view === 'region' && route.region === region.id
@@ -106,27 +108,29 @@ export function LeftRail({ route, onNavigate }: Props) {
                 key={region.id}
                 type="button"
                 onClick={() => onNavigate({ view: 'region', region: region.id, tab: 'anatomy' })}
+                title={L(region.name)}
+                aria-label={L(region.name)}
                 className={cx(
-                  'min-h-[44px] flex w-full items-center justify-center gap-2.5 rounded-xl px-2 py-2 text-start text-[13px] font-medium transition-colors lg:justify-start lg:px-2.5',
+                  'min-h-[44px] flex w-full items-center justify-center gap-2.5 rounded-xl px-2 py-2 text-start text-[13px] font-medium transition-colors md:justify-start md:px-2.5',
                   active ? 'bg-accentsoft text-accent' : 'text-inksoft hover:bg-bg hover:text-ink',
                 )}
               >
                 <span className={cx('shrink-0', active ? 'text-accent' : 'text-muted')}>
                   <RegionGlyph region={region.id} />
                 </span>
-                <span className="hidden min-w-0 leading-4 lg:inline">{L(region.name)}</span>
+                <span className="hidden min-w-0 leading-4 md:inline">{L(region.name)}</span>
                 {region.placeholder ? (
-                  <span className="ms-auto hidden h-1.5 w-1.5 shrink-0 rounded-full bg-warn lg:block" title={t('placeholderBadge')} />
+                  <span className="ms-auto hidden h-1.5 w-1.5 shrink-0 rounded-full bg-warn md:block" title={t('placeholderBadge')} />
                 ) : null}
               </button>
             )
           })}
         </div>
 
-        <p className="mt-5 hidden px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted lg:block">{t('studyTools')}</p>
+        <p className="mt-5 hidden px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted md:block">{t('studyTools')}</p>
         <div className="space-y-0.5">
           {tool('anatomy3d', t('threeDNav'), <CubeIcon className="h-[18px] w-[18px]" />)}
-          {tool('muscles', t('musclesNav'), <CubeIcon className="h-[18px] w-[18px]" />)}
+          {tool('muscles', t('musclesNav'), <MuscleIcon className="h-[18px] w-[18px]" />)}
           {tool('study', t('studyNav'), <SparkIcon className="h-[18px] w-[18px]" />)}
           {tool('flashcards', t('flashcards'), <CardsIcon className="h-[18px] w-[18px]" />)}
           {tool('quiz', t('quiz'), <QuizIcon className="h-[18px] w-[18px]" />)}
@@ -136,9 +140,9 @@ export function LeftRail({ route, onNavigate }: Props) {
         </div>
       </div>
 
-      <div className="flex items-center justify-center border-t border-line px-3 py-2.5 lg:justify-start">
-        <p className="hidden text-[10.5px] leading-4 text-muted lg:block">{t('progressSaved')}</p>
-        <span className="h-1.5 w-1.5 rounded-full bg-muted lg:hidden" aria-hidden="true" />
+      <div className="flex items-center justify-center border-t border-line px-3 py-2.5 md:justify-start">
+        <p className="hidden text-[10.5px] leading-4 text-muted md:block">{t('progressSaved')}</p>
+        <span className="h-1.5 w-1.5 rounded-full bg-muted md:hidden" aria-hidden="true" />
       </div>
     </nav>
   )

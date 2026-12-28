@@ -142,7 +142,7 @@ export function QuizView() {
                         ? 'border-bad bg-badsoft text-ink'
                         : isSelected
                           ? 'border-accent bg-accentsoft text-ink'
-                          : 'border-line bg-surface text-inksoft hover:border-accent',
+                          : 'border-line bg-bg text-ink hover:border-accent',
                   )}
                 >
                   <span
@@ -192,9 +192,14 @@ export function QuizView() {
                 {index + 1 >= quiz.questions.length ? t('seeResults') : t('nextQuestion')}
               </PrimaryButton>
             ) : (
-              <PrimaryButton onClick={check} disabled={!selected}>
-                {t('checkAnswer')}
-              </PrimaryButton>
+              <div className="flex items-center gap-2">
+                {/* A disabled button with no reason reads as broken. This says the
+                    one thing that is missing: an answer. */}
+                {selected ? null : <span className="text-[11px] text-muted">{t('quizPickFirst')}</span>}
+                <PrimaryButton onClick={check} disabled={!selected}>
+                  {t('checkAnswer')}
+                </PrimaryButton>
+              </div>
             )}
           </div>
         </Card>

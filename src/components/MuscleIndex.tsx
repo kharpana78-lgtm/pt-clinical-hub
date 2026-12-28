@@ -138,7 +138,8 @@ export function MuscleIndex({ onNavigate }: { onNavigate: (next: { view: View } 
       <SectionHeading
         title={t('muscleIndexTitle')}
         subtitle={t('muscleIndexHint')}
-        actions={<Badge>{rows ? `${rows.length}` : '…'}</Badge>}
+        // A bare number beside a title says nothing about what it counts.
+        actions={<Badge>{rows ? `${rows.length} ${t('muscleCountWord')}` : '…'}</Badge>}
       />
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -212,7 +213,10 @@ export function MuscleIndex({ onNavigate }: { onNavigate: (next: { view: View } 
                         .join(' · ')}
                     </span>
                     <span className="ms-auto text-[11.5px] text-ink">
-                      <span className="text-muted">{t('muscleNerveLabel')}: </span>
+                      {/* The space has to be its own text node: a trailing space
+                          inside an inline span disappears at the bidi boundary and
+                          every one of the 166 rows read "التعصيب:Axillary nerve". */}
+                      <span className="text-muted">{t('muscleNerveLabel')}:</span>{' '}
                       {row.detail.nerve || t('muscleIndexNoNerve')}
                     </span>
                   </div>

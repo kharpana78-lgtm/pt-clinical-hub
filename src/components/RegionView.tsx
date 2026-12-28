@@ -114,9 +114,13 @@ export function RegionView({ route, onNavigate }: Props) {
                 key={mode}
                 type="button"
                 onClick={() => setDepth(mode)}
+                // bg-ink is near-white in the dark theme, so text-white on it was a
+                // white label on a white pill - the brightest thing on the page and
+                // unreadable. The selected pill now uses the accent pair the rest of
+                // the site uses for a selected control.
                 className={
                   depth === mode
-                    ? 'rounded-md bg-ink px-2 py-1 font-semibold text-white'
+                    ? 'rounded-md bg-accentsoft px-2 py-1 font-semibold text-accent'
                     : 'rounded-md px-2 py-1 text-muted hover:text-ink'
                 }
               >

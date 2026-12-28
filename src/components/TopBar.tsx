@@ -120,7 +120,9 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
         </button>
 
         <form
-          className="relative mx-auto hidden w-full min-w-0 max-w-xl min-[900px]:block"
+          // 800px, not 900: at 820 the field was hidden while its chips stayed,
+          // which left a row of filters and a pink button with nothing to filter.
+          className="relative mx-auto hidden w-full min-w-0 max-w-xl min-[800px]:block"
           onSubmit={(event) => {
             event.preventDefault()
             onNavigate({ view: 'search', q: query.trim(), chip: 'all' })
@@ -215,7 +217,7 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
       ) : null}
 
       {!overlay && showChips ? (
-        <div className="flex items-center gap-2 overflow-x-auto px-3 pb-2.5 no-scrollbar sm:px-4">
+        <div className="hidden items-center gap-2 overflow-x-auto px-3 pb-2.5 no-scrollbar min-[800px]:flex sm:px-4">
           {CHIPS.map((chip) => (
             <button
               key={chip}

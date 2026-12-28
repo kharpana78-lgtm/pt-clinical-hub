@@ -116,6 +116,7 @@ export const S = {
   startQuiz: { en: 'Start quiz', ar: 'ابدأ الاختبار' },
   question: { en: 'Question', ar: 'سؤال' },
   checkAnswer: { en: 'Check answer', ar: 'تحقق من الإجابة' },
+  quizPickFirst: { en: 'Pick an answer first', ar: 'اختار إجابة الأول' },
   correct: { en: 'Correct', ar: 'إجابة صحيحة' },
   incorrect: { en: 'Not quite', ar: 'إجابة غير صحيحة' },
   explanation: { en: 'Explanation', ar: 'التوضيح' },
@@ -201,6 +202,22 @@ export const S = {
   studyBlankPages: {
     en: 'pages have no text layer (they are pictures of words), so the pack cannot cover them:',
     ar: 'صفحة من غير نص (صور لكلام)، فالحزمة مش هتقدر تشملها. الصفحات:',
+  },
+  studyNoLectureTitle: {
+    en: 'No lecture yet',
+    ar: 'مفيش محاضرة لسه',
+  },
+  studyNoLectureBody: {
+    en: 'Upload a PDF above. It stays on this device, and nothing is sent anywhere until you press generate.',
+    ar: 'ارفع PDF من فوق. الملف يفضل على الجهاز، ومفيش أي حاجة بتتبعت لحد ما تضغط توليد.',
+  },
+  studyNoLectureOpenTitle: {
+    en: 'Pick a lecture',
+    ar: 'اختار محاضرة',
+  },
+  studyNoLectureOpenBody: {
+    en: 'Choose one from your lectures above to see its sections, or upload a new PDF.',
+    ar: 'اختار واحدة من محاضراتك فوق تشوف أجزاءها، أو ارفع PDF جديد.',
   },
   studyUploadHint: { en: 'PDF only. It stays on this device until you ask the model.', ar: 'PDF فقط. الملف يفضل على الجهاز لحد ما تطلب من الموديل.' },
   studyExtracting: { en: 'Reading the PDF...', ar: 'جارٍ قراءة الـ PDF...' },
@@ -349,6 +366,7 @@ export const S = {
   sourcesLine: { en: 'Sources', ar: 'المصادر' },
   muscleRowSource: { en: 'This muscle', ar: 'هذه العضلة' },
   muscleNerveSource: { en: 'Nerve line', ar: 'سطر العصب' },
+  muscleCountWord: { en: 'muscles', ar: 'عضلة' },
   muscleNerveLabel: { en: 'Nerve', ar: 'التعصيب' },
   musclesNav: { en: 'Muscle index', ar: 'فهرس العضلات' },
   muscleIndexTitle: { en: 'Muscle index', ar: 'فهرس العضلات' },

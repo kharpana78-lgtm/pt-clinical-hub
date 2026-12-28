@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { formatWhen } from '../lib/when'
 import { useLang } from '../i18n/LanguageProvider'
 import { LockedText } from '../i18n/termLock'
 import type { SearchResult, SourceItem, SummaryMode } from '../types'
@@ -264,7 +265,7 @@ export function SearchView({ route, onNavigate }: Props) {
           <div className="flex flex-wrap items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2">
             <Badge tone="accent">{t('cachedResults')}</Badge>
             <p className="text-[11.5px] text-muted">
-              {t('offlineBadge')} · {t('cachedAt')} {new Date(cached!.savedAt).toLocaleString()}
+              {t('offlineBadge')} · {t('cachedAt')} {formatWhen(cached!.savedAt, lang)}
             </p>
           </div>
         )

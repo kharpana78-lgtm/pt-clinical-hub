@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useLang } from '../i18n/LanguageProvider'
+import { formatWhen } from '../lib/when'
 import { ensureSyncCode, readStatus, readSyncCode, setSyncCode, syncNow, type SyncStatus } from '../lib/sync'
 import { CloudIcon, InfoIcon, PrimaryButton, SecondaryButton, cx } from './ui'
 
 export function SyncBanner() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const [status, setStatus] = useState<SyncStatus | null>(null)
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -46,7 +47,7 @@ export function SyncBanner() {
   const label = () => {
     if (status.state === 'error') return t('syncError')
     if (status.state === 'syncing' || busy) return t('syncing')
-    if (status.lastSync) return `${t('lastSync')}: ${new Date(status.lastSync).toLocaleString()}`
+    if (status.lastSync) return `${t('lastSync')}: ${formatWhen(status.lastSync, lang)}`
     return status.hasCode ? t('syncReady') : t('syncOffTitle')
   }
 

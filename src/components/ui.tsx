@@ -309,6 +309,13 @@ export const CubeIcon = ({ className }: IconProps) => (
   </svg>
 )
 
+export const MuscleIcon = ({ className }: IconProps) => (
+  <svg {...svgProps(className)}>
+    <path d="M5 15.5c0-2 .8-3.4 2.2-4.6C8.7 9.7 9.4 8.6 9.4 7c0-1 .6-1.7 1.5-1.7 1.1 0 1.8.8 1.8 2 0 1-.3 1.8-.8 2.6" />
+    <path d="M12 9.9c1.6-1 3-1.4 4.4-1.4 1.7 0 2.9.9 3.4 2.4.4 1.3.1 2.7-.8 4.1-.9 1.4-2 2.6-3.4 3.5-1.4.9-3 1.3-4.7 1.3-2 0-3.5-.5-4.6-1.6" />
+  </svg>
+)
+
 export const FolderIcon = ({ className }: IconProps) => (
   <svg {...svgProps(className)}>
     <path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.2l1.6 2h8.2a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z" />

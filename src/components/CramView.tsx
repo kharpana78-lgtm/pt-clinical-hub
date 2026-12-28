@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { formatDay } from '../lib/when'
 import { useLang } from '../i18n/LanguageProvider'
 import type { Route } from '../lib/router'
 import { listLectures, readLecture, type LecturePack, type SavedLecture } from '../lib/lectures'
@@ -183,7 +184,7 @@ export function CramView({ route }: { route: Route }) {
   }
 
   const title = section.title || section.id
-  const generated = pack ? new Date(pack.createdAt).toLocaleDateString(ar ? 'ar-EG' : 'en-GB') : ''
+  const generated = pack ? formatDay(pack.createdAt, lang) : ''
 
   // A sheet is only worth printing if something is on it. A pack that saved with
   // five of nine parts empty used to print a title, the deck name and the

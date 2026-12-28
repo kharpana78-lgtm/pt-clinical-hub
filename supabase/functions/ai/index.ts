@@ -557,11 +557,17 @@ Deno.serve(async (req: Request) => {
   // renamed in Arabic and the sciatic nerve fell out of the list entirely. His rule
   // is Arabic explanation with the term left in English, so an Arabic name for a
   // named nerve, muscle, root or ligament fails the part like any other defect.
-  const STRUCTURE_NOUNS =
-    'العصب|الأعصاب|العضلة|العضلات|الجذر|الجذور|الرباط|الأربطة|العظم|العظام|الشريان|الوريد|الوتر|الأوتار|المنعكس|الانعكاس|المسار'
+  // Arabic glues its prepositions to the noun - للعصب, بالعصب, والعصب - so the
+  // noun is matched without its article and with up to two proclitics in front.
+  // Without that the exact string he reported ("للعصب الشظوي") slipped through a
+  // pattern that only knew "العصب".
+  const STRUCTURE_NOUNS = 'عصب|أعصاب|عضلة|عضلات|جذر|جذور|رباط|أربطة|عظم|عظام|شريان|وريد|وتر|أوتار|منعكس|انعكاس|مسار'
   const STRUCTURE_ADJECTIVES =
-    'شظوي|عصعلي|وركي|فخذي|عضدي|كعبري|زندي|ناصف|إنسي|وحشي|سطحاني|عميق|أمامي|خلفي|علوي|سفلي|صدري|قطني|عنقي|عجزي|ترقوي|حرابي|رأسي|وجهي|بلعومي|حنجري|إبطي|شقري'
-  const ARABIC_STRUCTURE = new RegExp(`(?:${STRUCTURE_NOUNS})\\s+(?:ال)?(?:${STRUCTURE_ADJECTIVES})`, 'g')
+    'شظوي|عصعلي|وركي|فخذي|عضدي|كعبري|زندي|ناصف|إنسي|وحشي|سطحاني|عميق|أمامي|خلفي|علوي|سفلي|صدري|قطني|عنقي|عجزي|ترقوي|حرابي|رأسي|وجهي|بلعومي|حنجري|إبطي|شقري|رباعية|ثلاثية|صدرية|ظهرية|عريضة|مستديرة|دالية'
+  const ARABIC_STRUCTURE = new RegExp(
+    `(?:[\u0648\u0641\u0628\u0644\u0643]{0,2})(?:ال)?(?:${STRUCTURE_NOUNS})[\s\u0640]+(?:ال)?(?:${STRUCTURE_ADJECTIVES})`,
+    'g',
+  )
   const arabicStructureHits = (text: string): number => (text.match(ARABIC_STRUCTURE) ?? []).length
 
   /**

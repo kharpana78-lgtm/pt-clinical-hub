@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { formatWhen } from '../lib/when'
 import { useLang } from '../i18n/LanguageProvider'
 import { clearAiConfig, clearKeyFallback, readKeyFallback } from '../lib/ai'
 import { LockedText } from '../i18n/termLock'
@@ -557,7 +558,7 @@ export function StudyView() {
             >
               {t('studyKeyFallbackClear')}
             </SecondaryButton>
-            <span className="text-[10.5px] text-muted">{new Date(keyFallback.at).toLocaleString()}</span>
+            <span className="text-[10.5px] text-muted">{formatWhen(keyFallback.at, lang)}</span>
           </div>
         </Card>
       ) : null}
@@ -652,6 +653,19 @@ export function StudyView() {
               {t('studyCancel')}
             </SecondaryButton>
           </div>
+        </Card>
+      ) : null}
+
+      {/* Nothing open and nothing pending is a real state, not a blank page: say
+          what to do next instead of leaving two thirds of the screen empty. */}
+      {!lecture && !pending ? (
+        <Card className="mt-4 p-4">
+          <p className="text-[13px] font-semibold text-ink">
+            {rows.length ? t('studyNoLectureOpenTitle') : t('studyNoLectureTitle')}
+          </p>
+          <p className="mt-1 text-[12px] leading-6 text-inksoft">
+            {rows.length ? t('studyNoLectureOpenBody') : t('studyNoLectureBody')}
+          </p>
         </Card>
       ) : null}
 
