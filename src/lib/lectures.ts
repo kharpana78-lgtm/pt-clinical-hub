@@ -77,6 +77,12 @@ export interface SavedLecture {
   packs: Record<string, LecturePack>
   /** Failed or thin generations, kept so a retry sits beside the good pack. */
   attempts: Record<string, LectureAttempt[]>
+  /**
+   * True when the lecture's own record is gone and this row was rebuilt from the
+   * index copy. Such a row has no sections to open, so the list names it instead
+   * of offering a click that does nothing.
+   */
+  recordMissing?: boolean
 }
 
 const key = (id: string) => `${PREFIX}${id}`
@@ -104,7 +110,14 @@ export async function listLectures(): Promise<SavedLecture[]> {
   // used to disappear from here entirely - it still showed in some places and was
   // invisible in others, so a past exam could not be matched against a lecture the
   // list was still showing. The index copy is the fallback.
-  const found = await Promise.all(ids.map(async (id) => (await readLecture(id)) ?? stored[id] ?? null))
+  const found = await Promise.all(
+    ids.map(async (id) => {
+      const record = await readLecture(id)
+      if (record) return record
+      const copy = stored[id] ?? null
+      return copy ? { ...copy, recordMissing: true } : null
+    }),
+  )
   return found
     .filter((item): item is SavedLecture => Boolean(item))
     .sort((a, b) => (b.openedAt || b.updatedAt) - (a.openedAt || a.updatedAt))
@@ -331,6 +344,8 @@ export interface LectureRow {
   updatedAt: number
   openedAt: number
   attempts: number
+  /** The record is gone: the row can be deleted but not opened. */
+  missing: boolean
 }
 
 export async function lectureRows(): Promise<LectureRow[]> {
@@ -355,6 +370,7 @@ export async function lectureRows(): Promise<LectureRow[]> {
       sectionCount: lecture.sectionCount,
       ready: progress.ready,
       total: progress.total,
+      missing: Boolean(lecture.recordMissing),
       updatedAt: lecture.updatedAt,
       openedAt: lecture.openedAt,
       attempts: Object.values(lecture.attempts ?? {}).reduce((sum, list) => sum + list.length, 0),

@@ -677,17 +677,27 @@ export function StudyView() {
           <ul className="mt-2 space-y-1">
             {rows.map((row) => (
               <li key={row.id} className="flex items-center gap-2 rounded-lg border border-line px-2 py-1.5">
-                <button
-                  type="button"
-                  className="flex min-w-0 flex-1 items-center gap-2 text-start"
-                  onClick={() => void openLecture(row.id)}
-                >
-                  <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', row.ready ? 'bg-ok' : 'bg-line')} />
-                  <span className="truncate text-[12.5px] text-ink">{row.title}</span>
-                  <span className="ms-auto shrink-0 text-[11px] text-muted">
-                    {row.ready}/{row.total} · {row.pageCount} {t('studyPages')}
+                {row.missing ? (
+                  // The record is gone, so the parts are gone with it. A row that
+                  // opened nothing when he pressed it looked like a broken page; it
+                  // now says what happened and leaves only the delete.
+                  <span className="flex min-w-0 flex-1 flex-col text-start">
+                    <span className="truncate text-[12.5px] text-ink">{row.title}</span>
+                    <span className="text-[10.5px] leading-4 text-warn">{t('studyRecordMissing')}</span>
                   </span>
-                </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="flex min-w-0 flex-1 items-center gap-2 text-start"
+                    onClick={() => void openLecture(row.id)}
+                  >
+                    <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', row.ready ? 'bg-ok' : 'bg-line')} />
+                    <span className="truncate text-[12.5px] text-ink">{row.title}</span>
+                    <span className="ms-auto shrink-0 text-[11px] text-muted">
+                      {row.ready}/{row.total} · {row.pageCount} {t('studyPages')}
+                    </span>
+                  </button>
+                )}
                 <button type="button" className="shrink-0 text-[11px] text-bad" onClick={() => void removeLecture(row)}>
                   {lang === 'ar' ? 'حذف' : 'Delete'}
                 </button>

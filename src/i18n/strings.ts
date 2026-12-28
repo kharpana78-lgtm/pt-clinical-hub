@@ -45,6 +45,10 @@ export const S = {
   },
   reviewSectionNotGenerated: { en: 'not generated yet', ar: 'لسه ما اتولدش' },
   reviewNoParts: { en: 'no parts generated yet', ar: 'مفيش أجزاء متولدة لسه' },
+  studyRecordMissing: {
+    en: 'The file is no longer on this device - upload it again to open it.',
+    ar: 'الملف مش موجود على الجهاز ده خلاص — ارفعه تاني عشان تفتحه.',
+  },
   reviewPoints: { en: 'points', ar: 'نقطة' },
   reviewExpected: { en: 'expected in the exam', ar: 'متوقع في الامتحان' },
   reviewEmptyTitle: { en: 'No lectures on this device yet', ar: 'لسه مفيش محاضرات على الجهاز ده' },
