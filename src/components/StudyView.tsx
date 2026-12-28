@@ -6,7 +6,7 @@ import sampleStudy from '../data/sample-study.json'
 
 import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type PdfSection } from '../lib/pdf'
 import { ocrPdf } from '../lib/ocr'
-import { ALL_STUDY_PARTS, PROMPT_VERSION, estimateWork, explainLine, studySection, type SectionStudy, type StudyPart, partsPresent } from '../lib/study'
+import { ALL_STUDY_PARTS, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent } from '../lib/study'
 import { saveItem } from '../lib/storage'
 import { setUsageContext, usageLog } from '../lib/usage'
 import {
@@ -282,7 +282,12 @@ export function StudyView() {
       // A section that already holds some parts asks only for the ones it is
       // missing. Without this a half-generated section re-ran the same ask, hit the
       // same cache and returned the same partial for free, forever.
-      const held = new Set(partsPresent(lecture.packs[section.id]?.study))
+      // A pack written by a different prompt is not a source of parts: the
+      // instructions changed, so its parts were not asked the same question. It
+      // is treated as absent, which is why a prompt change regenerates a section.
+      const prior = lecture.packs[section.id]
+      const priorUsable = prior && prior.promptVersion === PROMPT_VERSION ? prior : null
+      const held = new Set(partsPresent(priorUsable?.study))
       const missing = parts.filter((part) => !held.has(part))
       const askParts = missing.length ? missing : parts
       if (held.size && !missing.length) {
@@ -319,13 +324,19 @@ export function StudyView() {
           },
         }), stop])
         clearTimeout(timer)
+        // The new parts are merged with what the section already held, not written
+        // over them. A run that asks only for the one missing part used to replace
+        // a pack of eight with a pack of one, which loses work he already paid for.
+        const mergedStudy = priorUsable ? mergeStudies(section, [priorUsable.study, result.study]) : result.study
         const saved = await savePack(current, section.id, {
-          study: result.study,
+          study: mergedStudy,
           // What the pack holds, not what was asked for.
-          parts: partsPresent(result.study),
+          parts: partsPresent(mergedStudy),
           // What this run actually asked for, so a deliberately small pack is not
           // judged thin by the parts it never requested.
-          asked: askParts,
+          // What the section as a whole should hold: the parts already there plus
+          // the ones this run asked for.
+          asked: Array.from(new Set([...partsPresent(priorUsable?.study), ...askParts])),
           promptVersion: PROMPT_VERSION,
           createdAt: Date.now(),
           requests: result.requests ?? work.tasks,

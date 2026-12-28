@@ -710,10 +710,21 @@ Deno.serve(async (req: Request) => {
         if (usable.length < 3) return false
         // The labels are the explanation, so they are Arabic with the terms left
         // in English; a map of bare English terms is the failure this catches.
-        // 0.85, not 0.7: a map whose centre and first branches are English and
-        // whose leaves are Arabic is an English map with Arabic decoration, and
-        // that is what a real pack came back with.
-        return mostlyInArabic(usable.map((node) => node.label), 0.85)
+        // Structure, and Arabic around the terms - not a ratio of Arabic letters
+        // in the labels. A map of neuromuscular disorders legitimately carries
+        // pure medical terms as node names, and his rule is that those stay in
+        // English; a label ratio either rejects that map or pushes the model into
+        // translating anatomy, which is the error this whole pass exists to remove.
+        // What fails here is a map that is English prose with no Arabic anywhere:
+        // the map needs Arabic connective text, at least two strings of it.
+        const strings: string[] = []
+        for (const node of usable) {
+          if (typeof node.label === 'string') strings.push(node.label)
+          if (Array.isArray(node.children)) for (const child of node.children) if (typeof child === 'string') strings.push(child)
+        }
+        const withArabic = strings.filter((value) => arabicCount(value) >= 6).length
+        const arabicTotal = strings.reduce((sum, value) => sum + arabicCount(value), 0)
+        return withArabic >= 2 && arabicTotal >= 24
       },
     },
     spoken: {
