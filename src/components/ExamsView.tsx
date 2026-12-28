@@ -5,8 +5,8 @@ import { sanitizeText } from '../lib/sanitize'
 import { extractPdf, NoTextLayerError } from '../lib/pdf'
 import { hashFile, ocrPdf } from '../lib/ocr'
 import { randomHex } from '../lib/random'
-import { deleteExam, groupResults, listExams, matchExam, saveExam, splitQuestions, type SavedExam } from '../lib/exams'
-import { formatDay } from '../lib/when'
+import { deleteExam, groupResults, listExams, matchExam, repairExamQuotes, saveExam, splitQuestions, type SavedExam } from '../lib/exams'
+import { formatDay, formatWhen } from '../lib/when'
 import { Card, PrimaryButton, SecondaryButton, SectionHeading, cx } from './ui'
 
 /**
@@ -31,6 +31,9 @@ export function ExamsView() {
     let alive = true
     void (async () => {
       try {
+        // A paper saved before the quote was cut at a sentence still holds the old
+        // broken line; the repair runs once, locally, before anything is drawn.
+        await repairExamQuotes()
         const found = await listExams()
         if (alive) {
           setExams(found)
@@ -139,51 +142,60 @@ export function ExamsView() {
       ) : (
         <>
           <div className="mb-3 flex flex-wrap gap-1.5 print:hidden">
+            {/* Each paper carries its own date and its own delete. The chips used to
+                be name and count only, so twelve copies of one paper were twelve
+                identical chips with a single delete at the far end. */}
             {exams.map((exam) => (
-              <button
+              <span
                 key={exam.id}
-                type="button"
-                onClick={() => setOpen(exam.id)}
                 className={cx(
-                  'rounded-full border px-2.5 py-1 text-[11.5px]',
-                  active?.id === exam.id ? 'border-accent bg-accentsoft text-accent' : 'border-line text-inksoft hover:border-accent',
+                  'flex items-center rounded-full border',
+                  active?.id === exam.id ? 'border-accent bg-accentsoft text-accent' : 'border-line text-inksoft',
                 )}
               >
-                {exam.name} · {exam.questions.length}
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setOpen(exam.id)}
+                  dir="auto"
+                  className="max-w-[15rem] truncate px-2.5 py-1 text-[11.5px] hover:text-accent"
+                >
+                  {exam.name} · {exam.questions.length} · {formatDay(exam.at, lang)}
+                </button>
+                <button
+                  type="button"
+                  aria-label={ar ? 'امسح الامتحان' : 'Delete exam'}
+                  onClick={async () => {
+                    await deleteExam(exam.id)
+                    const rest = await listExams()
+                    setExams(rest)
+                    setOpen((current) => (current === exam.id ? rest[0]?.id ?? '' : current))
+                  }}
+                  className="px-1.5 py-1 text-[12px] leading-none text-muted hover:text-bad"
+                >
+                  ×
+                </button>
+              </span>
             ))}
-            {active ? (
-              <button
-                type="button"
-                onClick={async () => {
-                  await deleteExam(active.id)
-                  const rest = await listExams()
-                  setExams(rest)
-                  setOpen(rest[0]?.id ?? '')
-                }}
-                className="rounded-full border border-line px-2.5 py-1 text-[11.5px] text-muted hover:border-bad hover:text-bad"
-              >
-                {ar ? 'امسح الامتحان' : 'Delete exam'}
-              </button>
-            ) : null}
           </div>
 
           {active ? (
             <article className="cram-sheet rounded-xl border border-line bg-surface p-5 text-ink">
               <header className="border-b border-line pb-2">
                 <p className="text-[10.5px] uppercase tracking-wide text-muted">{t('examsTitle')}</p>
-                <h1 className="mt-0.5 text-[17px] font-semibold leading-6">{active.name}</h1>
+                <h1 dir="auto" className="mt-0.5 text-[17px] font-semibold leading-6">
+                  {active.name}
+                </h1>
                 <p className="text-[11px] text-muted">
                   {active.questions.length} {t('examsQuestions')} · {matched} {t('examsMatched')} ·{' '}
                   {active.questions.length - matched} {t('examsUnmatched')}
-                  {active.scanned ? ` · ${t('examsScanned')}` : ''} · {formatDay(active.at, lang)}
+                  {active.scanned ? ` · ${t('examsScanned')}` : ''} · {formatWhen(active.at, lang)}
                 </p>
               </header>
 
               {groups.map((group) => (
                 <section key={`${group.lectureTitle}|${group.sectionTitle}`} className="mt-3 break-inside-avoid">
                   <h2 className="flex flex-wrap items-baseline justify-between gap-2 text-[12px] font-semibold text-accent">
-                    <span>
+                    <span dir="auto">
                       {group.matched ? `${group.lectureTitle} · ${group.sectionTitle}` : t('examsNoMatchHeading')}
                     </span>
                     <span className="text-[11px] text-muted">
@@ -193,15 +205,24 @@ export function ExamsView() {
                   <ol className="mt-1 space-y-2">
                     {group.items.map((result) => (
                       <li key={`${result.question.n}-${result.question.text.slice(0, 24)}`} className="rounded-lg border border-line p-2">
+                        {/* A past paper is English inside an Arabic page. Without its
+                            own direction the question mark jumps to the front of the
+                            line and the number lands at the wrong end. */}
                         <p className="text-[12.5px] leading-6 text-ink">
-                          <span className="text-muted">{result.question.n}. </span>
-                          <LockedText text={sanitizeText(result.question.text)} />
+                          <span className="text-muted" dir="ltr">
+                            {result.question.n}.{' '}
+                          </span>
+                          <span dir="auto">
+                            <LockedText text={sanitizeText(result.question.text)} />
+                          </span>
                         </p>
                         {result.match ? (
                           <>
                             <p className="mt-1 text-[11.5px] leading-5 text-inksoft">
                               <span className="font-semibold text-ink">{t('examsWhy')}: </span>
-                              <LockedText text={sanitizeText(result.match.why)} />
+                              <span dir="auto">
+                                <LockedText text={sanitizeText(result.match.why)} />
+                              </span>
                             </p>
                             <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10.5px] text-muted">
                               {/* One rare term carrying a match is honest evidence, but it
@@ -216,7 +237,7 @@ export function ExamsView() {
                               >
                                 {result.match.confidence === 'strong' ? t('examsStrong') : t('examsWeak')}
                               </span>
-                              <span>{result.match.shared.join(' · ')}</span>
+                              <span dir="ltr">{result.match.shared.join(' · ')}</span>
                             </p>
                           </>
                         ) : (

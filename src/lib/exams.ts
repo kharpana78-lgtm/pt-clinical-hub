@@ -44,6 +44,8 @@ export interface SavedExam {
   id: string
   name: string
   at: number
+  /** The paper's questions, hashed: the same paper uploaded twice is one exam. */
+  fingerprint?: string
   pages: number
   /** True when the pages had to be read as images. */
   scanned: boolean
@@ -300,9 +302,28 @@ export function matchQuestion(question: string, sections: IndexedSection[], weig
     lectureTitle: best.section.lectureTitle,
     sectionId: best.section.sectionId,
     sectionTitle: best.section.sectionTitle,
-    why: why.length > 200 ? `${why.slice(0, 197).trimEnd()}...` : why,
+    why: quoteLine(why, 240),
     shared: best.shared.slice(0, 6),
   }
+}
+
+/**
+ * A quoted lecture line, cut where it still reads as a sentence.
+ *
+ * The quote used to be cut at 200 characters wherever that landed, and on his own
+ * paper it landed on a comma in the middle of the rotator cuff list: "…centre the
+ * humeral head in the glenoid: supraspinatus,". A quote that stops mid-clause
+ * reads as a mistake, so the cut goes to the last full stop that fits, and only
+ * when there is none does it fall back to a word boundary with an ellipsis.
+ */
+export function quoteLine(text: string, limit: number): string {
+  const line = String(text ?? '').replace(/\s+/g, ' ').trim()
+  if (line.length <= limit) return line
+  const window = line.slice(0, limit)
+  const stop = Math.max(window.lastIndexOf('. '), window.lastIndexOf('؟ '), window.lastIndexOf('! '))
+  if (stop > limit * 0.35) return window.slice(0, stop + 1).trim()
+  const space = window.lastIndexOf(' ')
+  return `${window.slice(0, space > 0 ? space : limit).trimEnd()}…`
 }
 
 export async function matchExam(questions: ExamQuestion[]): Promise<ExamResult[]> {
@@ -312,16 +333,71 @@ export async function matchExam(questions: ExamQuestion[]): Promise<ExamResult[]
   return questions.map((question) => ({ question, match: matchQuestion(question.text, sections, weights) }))
 }
 
+/**
+ * What makes two uploads the same paper: its questions, not its file name.
+ *
+ * Uploading the same past paper again used to add a second exam, so his device
+ * held fifteen records for two files and the page drew twelve identical chips.
+ * The same questions are the same paper, whichever day they were read.
+ */
+export function examFingerprint(questions: ExamQuestion[]): string {
+  const text = questions.map((question) => question.text.replace(/\s+/g, ' ').trim().toLowerCase()).join('|')
+  let hash = 5381
+  for (let index = 0; index < text.length; index += 1) {
+    hash = ((hash << 5) + hash + text.charCodeAt(index)) >>> 0
+  }
+  return `${questions.length}-${hash.toString(36)}`
+}
+
+function fingerprintOf(exam: SavedExam): string {
+  return exam.fingerprint ?? examFingerprint(exam.questions)
+}
+
 export async function listExams(): Promise<SavedExam[]> {
   const rows = await getKV<SavedExam[]>(KEY, [])
-  return Array.isArray(rows) ? [...rows].sort((a, b) => b.at - a.at) : []
+  if (!Array.isArray(rows)) return []
+  // One row per paper, newest kept: the records written before this rule existed
+  // are folded here, so his fifteen become two without him re-uploading anything.
+  const byPrint = new Map<string, SavedExam>()
+  for (const exam of [...rows].sort((a, b) => b.at - a.at)) {
+    const print = fingerprintOf(exam)
+    if (!byPrint.has(print)) byPrint.set(print, { ...exam, fingerprint: print })
+  }
+  return [...byPrint.values()].sort((a, b) => b.at - a.at)
 }
 
 export async function saveExam(exam: SavedExam): Promise<void> {
-  const rows = await listExams()
-  const kept = rows.filter((row) => row.id !== exam.id)
-  kept.push(exam)
+  const rows = await getKV<SavedExam[]>(KEY, [])
+  const print = fingerprintOf(exam)
+  const next = { ...exam, fingerprint: print }
+  const kept = (Array.isArray(rows) ? rows : []).filter(
+    (row) => row.id !== exam.id && fingerprintOf(row) !== print,
+  )
+  kept.push(next)
   await setKV(KEY, kept.slice(-20))
+}
+
+/**
+ * Re-quotes the papers already on his device.
+ *
+ * The quote was stored cut at 200 characters, so fixing the cut in the matcher
+ * alone would leave his two saved papers showing the old broken line forever.
+ * Matching is local work - no model, no quota - so a paper whose quote was cut is
+ * simply matched again and saved once.
+ */
+export async function repairExamQuotes(): Promise<void> {
+  const rows = await getKV<SavedExam[]>(KEY, [])
+  if (!Array.isArray(rows) || !rows.length) return
+  const cut = /(\.\.\.|…)$/
+  const stale = rows.filter((row) =>
+    (row.results ?? []).some((result) => result.match && cut.test(result.match.why)),
+  )
+  if (!stale.length) return
+  const fresh = await Promise.all(
+    stale.map(async (row) => ({ ...row, results: await matchExam(row.questions) })),
+  )
+  const byId = new Map(fresh.map((row) => [row.id, row]))
+  await setKV(KEY, rows.map((row) => byId.get(row.id) ?? row))
 }
 
 export async function deleteExam(id: string): Promise<void> {
