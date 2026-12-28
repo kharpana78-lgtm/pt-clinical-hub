@@ -139,9 +139,19 @@ export function RegionView({ route, onNavigate }: Props) {
       ) : null}
       <div ref={titleRef} className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-2xl border border-line bg-surface text-accent">
+          {/* The region's mark used to sit in a button's box with no label, no role
+              and no action: it looked like a control and did nothing when pressed,
+              which is worse than either being one or being plainly decoration. It
+              is a real search now, named for a screen reader and for a long press. */}
+          <button
+            type="button"
+            onClick={() => onNavigate({ view: 'search', q: L(region.name), chip: 'all' })}
+            aria-label={`${t('searchRegion')}: ${L(region.name)}`}
+            title={`${t('searchRegion')}: ${L(region.name)}`}
+            className="grid h-11 w-11 place-items-center rounded-2xl border border-line bg-surface text-accent transition hover:border-accent/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
             <RegionGlyph region={region.id} className="h-6 w-6" />
-          </span>
+          </button>
           <div>
             <p className="mb-1 text-[13px] text-muted">
               {t('appName')} / {t('tabAnatomy')} / <span className="text-inksoft">{L(region.name)}</span>

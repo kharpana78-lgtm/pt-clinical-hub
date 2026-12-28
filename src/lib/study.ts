@@ -691,7 +691,10 @@ export async function studySection(
         [{ role: 'system', content: messages[0].content }, { role: 'user', content: asked }],
         // A pack part asks for a large structured answer; marking it heavy is what
         // gives it the long provider cap on the function and the long deadline here.
-        { maxTokens: tokens, signal: options.signal, heavy: true, parts: group, route: task.route },
+        // `attempt` is the pass, so the proxy knows a retry can spend the clock on
+        // the one lane that writes at length. Without it the slow rung and the fast
+        // rung competed on every pass, and the slow one won by being first.
+        { maxTokens: tokens, signal: options.signal, heavy: true, parts: group, route: task.route, attempt: attempt + 1 },
       )
       cost.requests += 1
       usage = reply.usage

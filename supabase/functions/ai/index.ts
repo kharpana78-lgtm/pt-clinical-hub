@@ -92,7 +92,7 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'too many requests, slow down' }, 429)
   }
 
-  let payload: { messages?: unknown; maxTokens?: number; temperature?: number; model?: string; json?: boolean; heavy?: boolean }
+  let payload: { messages?: unknown; maxTokens?: number; temperature?: number; model?: string; json?: boolean; heavy?: boolean; attempt?: number }
   const raw = await req.text()
   if (raw.length > MAX_BODY_BYTES) return json({ error: 'request too large' }, 413)
   try {
@@ -126,6 +126,12 @@ Deno.serve(async (req: Request) => {
   const wantsJson = payload.json === true
   const askedInArabic = /[\u0600-\u06FF]/.test(JSON.stringify(payload.messages ?? ''))
   const heavy = payload.heavy === true
+  // Which pass this is for the part it asks about. The page retries a part that
+  // failed, and the retry is the only place a slow lane can have the whole clock
+  // to itself: on the first pass a rung that needs 80 s would eat every other
+  // rung's turn, which is exactly how a section hung at 80.7 s four times in a row
+  // while a lane that answers in 8 s sat behind it in the same group.
+  const attemptNo = Math.max(1, Number(payload.attempt ?? 1))
 
   interface Provider {
     name: string
@@ -135,6 +141,10 @@ Deno.serve(async (req: Request) => {
     openrouter?: boolean
     jsonFormat?: boolean
     headers?: Record<string, string>
+    /** Measured worst case for this rung, when it is far from the default cap. */
+    deadlineMs?: number
+    /** Tried only on a retry pass, where it can have the whole budget. */
+    late?: boolean
   }
 
   const providers: Provider[] = []
@@ -218,14 +228,33 @@ Deno.serve(async (req: Request) => {
   // read 28 December 2026): gpt-oss-120b and qwen3.8-27b both carry 10 RPM, 100 RPD,
   // 8K TPM, 200K TPD. allam-2-7b is not on that table, so it is not a free model and
   // it is out of the free chain.
+  // qwen leads its own group: measured on the Electro deck it answered in 8.2,
+  // 8.5 and 15.6 s where gpt-oss-120b took 81.7 s for the same kind of ask. The
+  // id order in this list used to decide the order tried, so the 82-second rung
+  // went first and every part behind it paid for it. The slow rung stays in the
+  // chain as the retry lane, with a deadline above its own worst case.
   addOpenAiCompatible('groq', 'https://api.groq.com/openai/v1/chat/completions', Deno.env.get('GROQ_API_KEY') ?? '', [
-    'openai/gpt-oss-120b',
     'qwen/qwen3.8-27b',
+    'openai/gpt-oss-120b',
   ])
   addOpenAiCompatible('cerebras', 'https://api.cerebras.ai/v1/chat/completions', Deno.env.get('CEREBRAS_API_KEY') ?? '', [
     'llama3.3-70b',
     'llama3.1-8b',
   ])
+
+  // The rung whose real latency is ~82 s, measured twice on the student's own deck
+  // (81.7 s and a success at the same second, against failures at 80.7-81.7 s).
+  // It is not slow, it is large: it is the strongest free writer in the chain and
+  // the one that produced the full-size pack. It gets a deadline above its own
+  // worst case and it only runs on a retry pass, where nothing else is competing
+  // for the clock.
+  const LATE_DEADLINE_MS = 88_000
+  for (const provider of providers) {
+    if (provider.model === 'openai/gpt-oss-120b') {
+      provider.late = true
+      provider.deadlineMs = LATE_DEADLINE_MS
+    }
+  }
 
   // The paid lane is kept apart on purpose: it is never reached until every free
   // provider has been tried, twice over, in order.
@@ -326,7 +355,10 @@ Deno.serve(async (req: Request) => {
   // 80 s: the socket was cut at 96.8 s on two different parts after the budget was
   // set to 95, so the wall on this project is nearer 97 s than 112 s. The budget
   // has to sit well under the wall, not beside it.
-  const TOTAL_BUDGET_MS = payload.heavy === true ? 80_000 : 30_000
+  // A retry pass gets the room the slow lane needs (88 s) and still finishes
+  // under the wall measured at ~97 s; a first pass gets 45 s, because its job is
+  // to find the lane that answers in seconds, not to wait out the slow one.
+  const TOTAL_BUDGET_MS = payload.heavy === true ? (attemptNo >= 2 ? 92_000 : 45_000) : 30_000
   const budgetStarted = Date.now()
   const remainingBudget = () => TOTAL_BUDGET_MS - (Date.now() - budgetStarted)
   const CALL_TIMEOUT_MS = payload.heavy === true ? 40_000 : 20_000
@@ -336,9 +368,20 @@ Deno.serve(async (req: Request) => {
     if (left < 12_000) {
       return { ok: false as const, error: `${provider.name} not tried (out of time)`, detail: '' }
     }
+    // A rung whose own measured worst case cannot fit in what is left is not
+    // started: starting it is what turned a slow lane into a cut call at the
+    // budget's edge, which the page could only report as a timeout with no model.
+    const cap = provider.deadlineMs ?? CALL_TIMEOUT_MS
+    if (provider.deadlineMs && left < provider.deadlineMs) {
+      return {
+        ok: false as const,
+        error: `${provider.name} not tried (needs ${Math.round(provider.deadlineMs / 1000)}s, ${Math.round(left / 1000)}s left)`,
+        detail: '',
+      }
+    }
     try {
       response = await fetch(provider.url, {
-        signal: AbortSignal.timeout(Math.min(CALL_TIMEOUT_MS, left)),
+        signal: AbortSignal.timeout(Math.max(5_000, Math.min(cap, left))),
         method: 'POST',
         headers: {
           Authorization: `Bearer ${provider.key}`,
@@ -983,6 +1026,12 @@ Deno.serve(async (req: Request) => {
     emptyStreak = 0
     for (const group of groups) {
       for (const rung of group.rungs) {
+        // The slow rung is the retry lane. On the first pass it is skipped with a
+        // name, not silently dropped, so the attempt list still says what exists.
+        if (rung.late && attemptNo < 2) {
+          attempts.push({ provider: rung.name, error: `${rung.model} held for the retry pass` })
+          continue
+        }
         const reply = await tryRung(rung)
         if (reply) return reply
       }

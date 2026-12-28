@@ -116,6 +116,8 @@ async function proxyChat(
     parts?: string[]
     /** Which weight class this ask belongs to, so the proxy can order providers. */
     route?: string
+    /** Which pass this is for the part. A retry is where a slow lane gets its turn. */
+    attempt?: number
   },
 ): Promise<AiReply> {
   const started = Date.now()
@@ -128,6 +130,7 @@ async function proxyChat(
     // Without this the proxy cannot tell a pack with holes from a complete one.
     parts: options.parts,
     route: options.route,
+    attempt: options.attempt ?? 1,
   })
   // A stalled upstream must not become a silent wait. The proxy holds its own
   // timeout per provider; this is the backstop for the whole call, and it is
@@ -325,6 +328,7 @@ export async function aiChat(
     heavy?: boolean
     parts?: string[]
     route?: string
+    attempt?: number
   } = {},
 ): Promise<AiReply> {
   const config = readAiConfig()
@@ -357,6 +361,7 @@ async function directChat(
     heavy?: boolean
     parts?: string[]
     route?: string
+    attempt?: number
   },
 ): Promise<AiReply> {
   const response = await fetch(`${config.baseUrl}/chat/completions`, {

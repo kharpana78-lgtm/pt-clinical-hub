@@ -445,6 +445,7 @@ export const S = {
   open: { en: 'Open', ar: 'فتح' },
   back: { en: 'Back', ar: 'رجوع' },
   sections: { en: 'sections', ar: 'أقسام' },
+  searchRegion: { en: 'Search this region', ar: 'ابحث في المنطقة دي' },
   progressSaved: { en: 'Saved on this device', ar: 'محفوظ على هذا الجهاز' },
   importDone: { en: 'Imported', ar: 'تم الاستيراد' },
   importFailed: { en: 'Import failed: not a hub export file', ar: 'فشل الاستيراد: الملف ليس نسخة من المركز' },
