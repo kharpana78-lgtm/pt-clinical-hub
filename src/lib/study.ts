@@ -638,7 +638,13 @@ export async function studySection(
         const truncated = /JSON|no text back|empty|cut off|budget while reasoning|did not answer in time/i.test(message)
         // Retrying the expensive failures is the one thing not to do: a 429 or a
         // rejected key spends quota and will answer the same way the second time.
-        const permanent = /429|401|403|quota|rate.?limit|unauthori[sz]ed|invalid api key|too many requests/i.test(message)
+        // The function's own 502 lists every rung it tried, and one of them is
+        // often a 429 that the chain already recovered from. Reading that as
+        // "permanent" is what stopped a stuck part from ever being split: the
+        // message contained a 429 from a lane nobody was waiting on any more.
+        const rungList = /^no model answered/i.test(message)
+        const permanent =
+          !rungList && /429|401|403|quota|rate.?limit|unauthori[sz]ed|invalid api key|too many requests/i.test(message)
         if (permanent || attempt >= 2 || options.signal?.aborted) {
           // A part that has died twice at the ceiling is too big for the ceiling,
           // not unlucky with lanes. The gateway cuts every request at about 112 s

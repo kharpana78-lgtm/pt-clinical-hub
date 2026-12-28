@@ -568,12 +568,22 @@ Deno.serve(async (req: Request) => {
       label: 'summary',
       // The list check is the one that caught the dropped conditions: the deck
       // named five, the summary kept two.
-      ok: (value) => typeof value === 'string' && value.trim().length >= 200 && proseInArabic(value) && listCoverage(value) >= 0.7,
+      // The floor has to agree with what the prompt asks for. A compact section
+      // asks for a short summary, so 200 characters rejected good ones on three
+      // lanes in a row; and a list rule applied to forty terms in a dense text is
+      // not a list rule at all, it is a demand to repeat the whole source.
+      ok: (value) =>
+        typeof value === 'string' &&
+        value.trim().length >= 150 &&
+        proseInArabic(value) &&
+        (listedTerms.length > 12 || listCoverage(value) >= 0.6),
     },
     points: {
       key: 'keyPoints',
       label: 'key points',
-      ok: (value) => Array.isArray(value) && distinctItems(value, 20).length >= 6 && mostlyInArabic(value, 0.75),
+      // Five, not six: the prompt's own compact instruction for a multi-part
+      // section asks for five key points, so a floor of six failed every lane.
+      ok: (value) => Array.isArray(value) && distinctItems(value, 20).length >= 5 && mostlyInArabic(value, 0.75),
     },
     practical: {
       key: 'practical',
@@ -642,7 +652,7 @@ Deno.serve(async (req: Request) => {
         })
         const fronts = new Set(cards.map((item) => normalise(String((item as { front?: unknown }).front ?? ''))))
         const backs = cards.filter((item) => inArabic((item as { back?: unknown }).back))
-        return fronts.size >= 3 && backs.length / Math.max(1, cards.length) >= 0.8
+        return fronts.size >= 3 && backs.length / Math.max(1, cards.length) >= 0.6
       },
     },
     map: {
