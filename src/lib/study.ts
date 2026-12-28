@@ -908,11 +908,20 @@ export async function studySection(
         let decided = false
         let failed = 0
         let hedgeTimer: ReturnType<typeof setTimeout> | null = null
-        const finish = (win: Awaited<ReturnType<typeof askRaw>>, loser: AbortController) => {
+        // Every lane except the winner is aborted here, and the winner is left
+        // alone: aborting the winner's own controller marked a good answer as
+        // cancelled and left the real loser running to completion, which spent the
+        // quota the abort was there to save.
+        const finish = (win: Awaited<ReturnType<typeof askRaw>>, winner: AbortController) => {
           if (decided) return
           decided = true
-          if (hedgeTimer) clearTimeout(hedgeTimer)
-          loser.abort()
+          if (hedgeTimer) {
+            clearTimeout(hedgeTimer)
+            hedgeTimer = null
+          }
+          controllers.forEach((controller) => {
+            if (controller !== winner) controller.abort()
+          })
           options.signal?.removeEventListener('abort', cancel)
           resolve(win)
         }
