@@ -73,6 +73,9 @@ const EMPTY = new Set([
   'also', 'more', 'most', 'much', 'many', 'some', 'any', 'all', 'both', 'each', 'every', 'other',
   'another', 'same', 'different', 'such', 'only', 'even', 'still', 'just', 'very', 'well', 'good',
   'best', 'worse', 'worst', 'better', 'common', 'commonly', 'rare', 'rarely', 'usual', 'usual',
+  'initially', 'finally', 'later', 'early', 'late', 'size', 'large', 'small', 'larger', 'smaller',
+  'high', 'low', 'higher', 'lower', 'first', 'second', 'third', 'next', 'last', 'new', 'old', 'once',
+  'twice', 'again', 'else', 'aspect', 'manner', 'way', 'ways', 'kind', 'sort', 'term', 'terms',
   'يكون', 'تكون', 'يتم', 'يوجد', 'حالة', 'حالات', 'شكل', 'مثال', 'أمثلة', 'قيمة', 'قيم', 'عدد',
   'أرقام', 'نوع', 'أنواع', 'جزء', 'أجزاء', 'جانب', 'مستوى', 'نتيجة', 'سبب', 'أسباب', 'تأثير',
 
@@ -239,10 +242,6 @@ export function matchQuestion(question: string, sections: IndexedSection[], weig
   // the wrong thing. A section that cannot offer two is a section the paper does not
   // point at.
   if (best.strong < 2 || best.score < 2.4) return null
-  // The question has to be about this section, not merely mention it: a long question
-  // that shares two of its twelve distinctive terms is passing through, not pointing.
-  const ownStrong = own.filter((term) => weight(term) >= 1.2)
-  if (ownStrong.length >= 4 && best.strong / ownStrong.length < 0.3) return null
   // Two parts of the same lecture can both own a question - the anatomy section and
   // the special-tests section of the rotator cuff - and a rule that demanded the
   // winner beat the runner-up by half threw every such question away. A close second
