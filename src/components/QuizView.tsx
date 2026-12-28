@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useLang } from '../i18n/LanguageProvider'
 import { LockedText } from '../i18n/termLock'
 import quizData from '../data/quiz.json'
@@ -25,6 +25,19 @@ export function QuizView({ route }: { route: Route }) {
   const [checked, setChecked] = useState<Record<string, boolean>>({})
   const [index, setIndex] = useState(0)
   const [finished, setFinished] = useState(false)
+
+  // A link to another quiz has to switch the page, not just the URL: the back-link
+  // in غلطاتك is followed from a page that may already be a quiz.
+  useEffect(() => {
+    if (!route.quizId) return
+    const found = quizzes.findIndex((item) => item.id === route.quizId)
+    if (found < 0) return
+    setQuizIndex((current) => (current === found ? current : found))
+    setAnswers({})
+    setChecked({})
+    setIndex(0)
+    setFinished(false)
+  }, [route.quizId])
 
   const score = useMemo(() => scoreQuiz(quiz.questions, answers), [answers, quiz.questions])
   // The bank puts the right answer first in most questions; the page does not.
