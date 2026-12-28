@@ -318,7 +318,7 @@ export function StudyView() {
       // is treated as absent, which is why a prompt change regenerates a section.
       const prior = lecture.packs[section.id]
       const priorUsable = prior && prior.promptVersion === PROMPT_VERSION ? prior : null
-      const held = new Set(partsPresent(priorUsable?.study))
+      const held = new Set(partsPresent(priorUsable?.study, section.text, priorUsable?.asked ?? []))
       const missing = parts.filter((part) => !held.has(part))
       const askParts = missing.length ? missing : parts
       if (held.size && !missing.length) {
@@ -363,12 +363,22 @@ export function StudyView() {
           study: mergedStudy,
           // What the pack holds, not what was asked for.
           // The function's verdict on each part, unioned with what the pack holds.
-          parts: Array.from(new Set([...partsPresent(mergedStudy), ...(result.delivered ?? [])])) as StudyPart[],
+          // Asked for, or holding something: a part this run never asked for is
+          // not "delivered" just because it is empty. That is how a points-only run
+          // recorded العملي as delivered with nothing in it.
+          parts: Array.from(
+            new Set([
+              ...partsPresent(mergedStudy, section.text, Array.from(new Set([...(prior?.asked ?? []), ...askParts]))),
+              ...(result.delivered ?? []),
+            ]),
+          ) as StudyPart[],
           // What this run actually asked for, so a deliberately small pack is not
           // judged thin by the parts it never requested.
           // What the section as a whole should hold: the parts already there plus
           // the ones this run asked for.
-          asked: Array.from(new Set([...partsPresent(priorUsable?.study), ...askParts])),
+          asked: Array.from(
+            new Set([...partsPresent(priorUsable?.study, section.text, priorUsable?.asked ?? []), ...askParts]),
+          ),
           promptVersion: PROMPT_VERSION,
           createdAt: Date.now(),
           requests: result.requests ?? work.tasks,
@@ -397,7 +407,7 @@ export function StudyView() {
         // A pack that saved without all its parts says which ones are missing and
         // keeps the rest: the reader does not lose what was already paid for.
         if (result.incomplete) {
-          const missingNow = ALL_STUDY_PARTS.filter((part) => !partsPresent(result.study).includes(part))
+          const missingNow = ALL_STUDY_PARTS.filter((part) => !partsPresent(result.study, section.text, askParts).includes(part))
           failed.push(
             `${section.title}: ${t('studyPartialSaved')}${missingNow.length ? ` (${missingNow.join(', ')})` : ''} — ${result.incomplete}`,
           )
@@ -480,7 +490,9 @@ export function StudyView() {
       (section) => (section.text ?? '').trim().length >= MIN_SECTION_CHARS,
     )
     return targets.reduce((sum, section) => {
-      const held = new Set(partsPresent(lecture.packs[section.id]?.study))
+      const held = new Set(
+        partsPresent(lecture.packs[section.id]?.study, section.text, lecture.packs[section.id]?.asked ?? []),
+      )
       const missing = parts.filter((part) => !held.has(part))
       if (held.size && !missing.length) return sum
       return sum + estimateWork(section, missing.length ? missing : parts).tasks
