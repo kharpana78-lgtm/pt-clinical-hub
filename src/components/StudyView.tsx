@@ -7,7 +7,7 @@ import sampleStudy from '../data/sample-study.json'
 
 import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type PdfSection } from '../lib/pdf'
 import { ocrPdf } from '../lib/ocr'
-import { ALL_STUDY_PARTS, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent } from '../lib/study'
+import { ALL_STUDY_PARTS, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor } from '../lib/study'
 import { saveItem } from '../lib/storage'
 import { setUsageContext, usageLog } from '../lib/usage'
 import {
@@ -497,6 +497,13 @@ export function StudyView() {
     for (const utterance of queue) synth.speak(utterance)
   }
 
+  // The banner reads the pack against itself, so a saved pack from an older build
+  // cannot name a part the reader is looking at on the same screen.
+  const openIssues = useMemo(
+    () => openIssuesFor(lecture?.packs[openSection]?.study, lecture?.packs[openSection]?.issues),
+    [lecture, openSection],
+  )
+
   const tabs: Array<{ id: Tab; label: string; count: number; delivered: boolean }> = useMemo(() => {
     const study = currentStudy
     // Whether a part was answered is the function's verdict, not the item count.
@@ -812,14 +819,14 @@ export function StudyView() {
               />
             ) : (
               <Card className="p-4">
-                {currentSection && (lecture?.packs[currentSection.id]?.issues ?? []).length ? (
+                {currentSection && openIssues.length ? (
                   // A part that shipped thin or in the wrong language says so here.
                   // The part is in the pack because a hole is worse, but the reader
                   // is never left to find it himself.
                   <div className="mb-3 rounded-xl border border-warn bg-panel p-2.5">
                     <p className="text-[12px] font-semibold text-ink">{t('studyIssuesTitle')}</p>
                     <p className="mt-1 text-[11.5px] leading-5 text-inksoft">
-                      {(lecture?.packs[currentSection.id]?.issues ?? []).join(' · ')}
+                      {openIssues.join(' · ')}
                     </p>
                   </div>
                 ) : null}

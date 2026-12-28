@@ -238,6 +238,15 @@ export function chunkSectionText(text: string, maxChars = CHUNK_CHARS): string[]
  * back with five. The record has to say what is in the pack, because the chips, the
  * completeness count and a regenerate all read it.
  */
+/** The issues a pack should still show: only the parts it does not actually hold. */
+export function openIssuesFor(study: SectionStudy | null | undefined, issues: string[] | undefined): string[] {
+  const present = new Set(partsPresent(study))
+  return (issues ?? []).filter((label) => {
+    const part = (Object.keys(PART_LABEL_TO_PART) as StudyPart[]).find((id) => PART_LABEL_TO_PART[id] === label)
+    return part ? !present.has(part) : true
+  })
+}
+
 export function partsPresent(study: SectionStudy | null | undefined): StudyPart[] {
   if (!study) return []
   const present: StudyPart[] = []
@@ -898,10 +907,7 @@ export async function studySection(
   // looking at on the same screen - "أجزاء رجعت ناقصة" over a pack that held them
   // all. An issue survives only if the merged pack really lacks that part.
   const presentNow = new Set(partsPresent(study))
-  const issues = openIssues.filter((label) => {
-    const part = (Object.keys(PART_LABEL_TO_PART) as StudyPart[]).find((id) => PART_LABEL_TO_PART[id] === label)
-    return part ? !presentNow.has(part) : true
-  })
+  const issues = openIssuesFor(study, openIssues)
   const complete = landed.length === tasks.length
   // Only a complete pack is worth caching as an answer: caching a partial one
   // makes the next press a cache hit that returns the same holes for free.
