@@ -650,9 +650,14 @@ export async function studySection(
           if (!split && splittable && !permanent && !options.signal?.aborted && task.text.length > 400) {
             split = true
             options.onProgress?.({ part: done.count + 1, parts: tasks.length, retrying: true })
-            const halves = chunkSectionText(task.text, Math.ceil(task.text.length / 2))
+            // Half the OUTPUT, not half the source. The first version of this cut
+            // the text in two, and the pack it produced said so out loud: "و
+            // مجموعتين أخريين لم تُذكر تفاصيلهما في النص" - the model could not see
+            // the rest of the list because it was not given it. Both asks now see
+            // the whole part and each is asked to cover its own half of it, which
+            // is the smaller ask without the smaller source.
             const merged: SectionStudy[] = []
-            for (const [index, half] of halves.entries()) {
+            for (let index = 0; index < 2; index += 1) {
               merged.push(
                 await askGroup(
                   task.group,
@@ -661,7 +666,7 @@ export async function studySection(
                     section,
                     lectureTitle,
                     options.questionCount ?? 6,
-                    { index: index + 1, count: halves.length, text: half },
+                    { index: index + 1, count: 2, text: task.text },
                     task.group,
                   ),
                 ),

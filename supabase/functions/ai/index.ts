@@ -677,7 +677,10 @@ Deno.serve(async (req: Request) => {
         if (usable.length < 3) return false
         // The labels are the explanation, so they are Arabic with the terms left
         // in English; a map of bare English terms is the failure this catches.
-        return mostlyInArabic(usable.map((node) => node.label), 0.7)
+        // 0.85, not 0.7: a map whose centre and first branches are English and
+        // whose leaves are Arabic is an English map with Arabic decoration, and
+        // that is what a real pack came back with.
+        return mostlyInArabic(usable.map((node) => node.label), 0.85)
       },
     },
     spoken: {
