@@ -602,6 +602,13 @@ Deno.serve(async (req: Request) => {
   // A floor at half the ask: low enough that a lane writing a real pack clears it,
   // high enough that the thin answer which passed at 3 points on a section that
   // asks for 16 does not. The ask says the number, so the check can hold it.
+  // A threshold is the fact a section usually exists to teach, and it was the one
+  // thing missing from a real pack: the source says any difference over 1.5 ms in
+  // latency is significant, and the whole pack - points, questions, predictions -
+  // contained no "1.5" at all. If the source carries a measurement, the points
+  // have to carry one too, or the part is not done.
+  const MEASURED = /\d+(?:[.,]\d+)?\s?(?:%|°|º|degrees?|mm|cm|kg|mg|ml|ms|sec|s\b|min|minutes?|hours?|Hz|Nm|reps?|sets?)/gi
+  const sourceMeasures = new Set((sourceText.match(MEASURED) ?? []).map((value) => value.replace(/\s/g, '').toLowerCase()))
   const half = (count: number) => Math.max(1, Math.round(count / 2))
   const listedTerms: string[] = (() => {
     const found: string[] = []
@@ -756,6 +763,11 @@ Deno.serve(async (req: Request) => {
         Array.isArray(value) &&
         distinctItems(value, 20).length >= Math.max(3, half(target.points)) &&
         mostlyInArabic(value, 0.75) &&
+        (sourceMeasures.size === 0 ||
+          value.some((point) => {
+            const text = String(point ?? '')
+            return (text.match(MEASURED) ?? []).some((found) => sourceMeasures.has(found.replace(/\s/g, '').toLowerCase()))
+          })) &&
         (listedTerms.length < 3 || listCoverage(value.join(' ')) >= 0.5),
     },
     practical: {

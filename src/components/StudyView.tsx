@@ -74,6 +74,11 @@ function arabicIssueLabel(label: string, tabs: Array<{ id: string; label: string
   return (tabId && tabs.find((tab) => tab.id === tabId)?.label) || label
 }
 
+/** Titles saved before the parser stripped them keep their hashes; show them clean. */
+function cleanTitle(title: string): string {
+  return String(title ?? '').replace(/^#{1,6}\s*/, '').trim()
+}
+
 export function StudyView() {
   const { t, lang } = useLang()
   const [lecture, setLecture] = useState<SavedLecture | null>(null)
@@ -460,10 +465,20 @@ export function StudyView() {
   // What the button will spend: the same missing-part list the run uses, so the
   // number cannot promise five requests for a section that has already paid for
   // three. The banner says the finished parts are free; the estimate has to agree.
+  // A section under the floor is refused, so it is not offered a price: the page
+  // said "too short to generate from" and, three lines lower, "press generate,
+  // about 5 requests" in the same panel.
+  const openTooShort = useMemo(() => {
+    const section = lecture?.sections.find((item) => item.id === openSection)
+    return Boolean(section) && (section?.text ?? '').trim().length < MIN_SECTION_CHARS
+  }, [lecture, openSection])
+
   const plannedRequests = useMemo(() => {
     if (!lecture) return 0
     const chosen = lecture.sections.filter((section) => selected[section.id])
-    const targets = chosen.length ? chosen : lecture.sections.filter((section) => section.id === openSection)
+    const targets = (chosen.length ? chosen : lecture.sections.filter((section) => section.id === openSection)).filter(
+      (section) => (section.text ?? '').trim().length >= MIN_SECTION_CHARS,
+    )
     return targets.reduce((sum, section) => {
       const held = new Set(partsPresent(lecture.packs[section.id]?.study))
       const missing = parts.filter((part) => !held.has(part))
@@ -689,7 +704,7 @@ export function StudyView() {
                   checked={Boolean(selected[section.id])}
                   onChange={(e) => setSelected((current) => ({ ...current, [section.id]: e.target.checked }))}
                 />
-                <span className="truncate text-[13px] text-ink">{section.title}</span>
+                <span className="truncate text-[13px] text-ink">{cleanTitle(section.title)}</span>
                 <span className="ms-auto shrink-0 text-[11px] text-muted">{section.text.split(/\s+/).length} {t('studyWords')}</span>
               </li>
             ))}
@@ -764,7 +779,7 @@ export function StudyView() {
                       )}
                     >
                       <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', done ? 'bg-ok' : 'bg-line')} />
-                      <span className="break-words text-start leading-5 line-clamp-2">{section.title}</span>
+                      <span className="break-words text-start leading-5 line-clamp-2">{cleanTitle(section.title)}</span>
                       {tooShort ? <span className="ms-auto text-[10px] text-muted">{t('studyTooShort')}</span> : null}
                       {busy === section.id ? <span className="ms-auto text-[10px] text-accent">…</span> : null}
                     </button>
@@ -814,10 +829,12 @@ export function StudyView() {
                 })}
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <PrimaryButton className="!min-h-0 !py-1.5 text-[12px]" onClick={generate} disabled={Boolean(busy)}>
+                <PrimaryButton className="!min-h-0 !py-1.5 text-[12px]" onClick={generate} disabled={Boolean(busy) || openTooShort}>
                   <SparkIcon className="h-4 w-4" /> {busy ? `${t('studyWorking')} ${progress}`.trim() : t('studyGenerate')}
                 </PrimaryButton>
-                {plannedRequests > 0 ? (
+                {openTooShort ? (
+                  <span className="text-[11px] text-muted">{t('studySectionTooShort')}</span>
+                ) : plannedRequests > 0 ? (
                   <span className="text-[11px] text-muted">
                     {t('studyWillSpend')} {plannedRequests} {t('studyRequests')}
                   </span>
@@ -842,7 +859,7 @@ export function StudyView() {
               </Card>
             ) : !currentStudy ? (
               <EmptyState
-                title={currentSection ? currentSection.title : t('studyEmptyTitle')}
+                title={currentSection ? cleanTitle(currentSection.title) : t('studyEmptyTitle')}
                 body={
                   currentSection
                     ? `${t('studySectionNotGenerated')}${plannedRequests ? ` — ${t('studyWillSpend')} ${plannedRequests} ${t('studyRequests')}` : ''}`

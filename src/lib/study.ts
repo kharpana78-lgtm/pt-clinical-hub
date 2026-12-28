@@ -90,6 +90,7 @@ Rules you never break:
 - When the source lists conditions, structures or types (polyneuropathy, proximal tibial and sciatic neuropathy, lumbosacral plexopathy, S1 root lesions), the summary carries every item of that list as its own item. Never summarise a list of five into two.
 - Never copy a source sentence in English into a list item. Every item is Arabic explanation with the terms left in English.
 - No item may repeat another, and no item may stop mid-phrase.
+- Every threshold, duration, angle, force or measurement in the source appears in the key points with its number and unit, in the sentence that says what it measures. A number the section exists to teach is never dropped and never rounded.
 - Size the pack to the material. A short section gets fewer questions and fewer points, and never a comparison table it has nothing to compare: return an empty array for a part the text does not support, rather than inventing one.
 - A named structure keeps its English name. Never write an Arabic name for a nerve, muscle, root, ligament or reflex: write the English term inside the Arabic sentence.
 - This is the exact mistake to avoid: "proximal tibial and sciatic neuropathy" must not become "الاعتلال القريب للعصب الشظوي والعصعلي". It becomes "proximal tibial and sciatic neuropathy" with the Arabic explanation around it, and both nerves stay in the sentence - never drop one.
@@ -250,8 +251,13 @@ export function chunkSectionText(text: string, maxChars = CHUNK_CHARS): string[]
  * completeness count and a regenerate all read it.
  */
 /** The issues a pack should still show: only the parts it does not actually hold. */
-export function openIssuesFor(study: SectionStudy | null | undefined, issues: string[] | undefined, sourceText = ''): string[] {
-  const present = new Set(partsPresent(study, sourceText))
+export function openIssuesFor(
+  study: SectionStudy | null | undefined,
+  issues: string[] | undefined,
+  sourceText = '',
+  asked: string[] = [],
+): string[] {
+  const present = new Set(partsPresent(study, sourceText, asked))
   return (issues ?? []).filter((label) => {
     const part = (Object.keys(PART_LABEL_TO_PART) as StudyPart[]).find((id) => PART_LABEL_TO_PART[id] === label)
     return part ? !present.has(part) : true
@@ -290,7 +296,7 @@ export function varyOptions<T extends { stem?: string; options: string[]; answer
 export const TECHNIQUE_TEXT =
   /\b(technique|position of the patient|patient position|hand placement|place your hand|apply|press|hold|resist|resistance|grade [ivx1-5]|maneuver|procedure|steps?\b|repeat|instruction|exercise)/i
 
-export function partsPresent(study: SectionStudy | null | undefined, sourceText = ''): StudyPart[] {
+export function partsPresent(study: SectionStudy | null | undefined, sourceText = '', asked: string[] = []): StudyPart[] {
   if (!study) return []
   const present: StudyPart[] = []
   // 150, the same number the function's floor uses. At 200 a summary the model
@@ -301,10 +307,15 @@ export function partsPresent(study: SectionStudy | null | undefined, sourceText 
   // list, and the prompt asks it to. Counting that as a missing part kept "العملي
   // ناقص" on a pack that was complete and kept it in the estimate as work to do.
   // The chip shows the count, so an empty one reads as "العملي0", not as a hole.
-  // An empty practical is an answer only when the section is not a technique.
-  // On a technique section it is a part nothing answered, and counting it as
-  // delivered read العملي0 on a pack where nothing had produced it.
-  if (Array.isArray(study.practical) && (study.practical.length > 0 || !TECHNIQUE_TEXT.test(sourceText))) present.push('practical')
+  // An empty practical is an answer only when it was asked for and the section is
+  // not a technique. Both halves matter: a technique section that answers nothing
+  // is a hole, and a pack that never asked for the part at all is not a pack with
+  // an empty practical, it is a pack without one - that one read العملي0 on a
+  // summary-and-points run, which says success for a part nothing produced.
+  if (Array.isArray(study.practical)) {
+    const askedPractical = asked.length === 0 || asked.includes('practical')
+    if (study.practical.length > 0 || (askedPractical && !TECHNIQUE_TEXT.test(sourceText))) present.push('practical')
+  }
   if (
     (study.questions ?? []).filter(
       (item) => String(item?.stem ?? '').trim().length > 10 && Array.isArray(item?.options) && item.options.length >= 3,
@@ -955,8 +966,9 @@ export async function studySection(
   // and a later lane can fill it, and the banner then named parts the reader was
   // looking at on the same screen - "أجزاء رجعت ناقصة" over a pack that held them
   // all. An issue survives only if the merged pack really lacks that part.
-  const presentNow = new Set(partsPresent(study, section.text))
-  const issues = openIssuesFor(study, openIssues, section.text)
+  const askedAll = Array.from(new Set(tasks.flatMap((task) => task.group)))
+  const presentNow = new Set(partsPresent(study, section.text, askedAll))
+  const issues = openIssuesFor(study, openIssues, section.text, askedAll)
   const complete = landed.length === tasks.length
   // Only a complete pack is worth caching as an answer: caching a partial one
   // makes the next press a cache hit that returns the same holes for free.
