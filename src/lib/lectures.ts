@@ -202,6 +202,16 @@ const NOT_A_NAME =
 
 export function displayTitle(lecture: SavedLecture, options: { ignoreStored?: boolean } = {}): string {
   const fromFile = (lecture.fileName ?? '').replace(/\.pdf$/i, '').trim()
+  // "file-e4471e31" is an upload id, not a name. Two decks then look identical in
+  // the list and neither says what it is about, so an id-shaped name falls back to
+  // the deck's own first heading.
+  const uploadId = /^file-[a-z0-9]{6,}$/i.test(fromFile)
+  if (uploadId) {
+    const heading = (lecture.sections ?? [])
+      .map((section) => (section.title ?? '').replace(/^#\s*/, '').trim())
+      .find((title) => title && !/^page \d+$/i.test(title) && title.length > 3)
+    if (heading) return heading.slice(0, 80)
+  }
   // A title this code wrote itself is not evidence of anything, so the repair pass
   // asks for it to be recomputed from the lecture's own text rather than trusted.
   const stored = options.ignoreStored ? '' : (lecture.title ?? '').trim()

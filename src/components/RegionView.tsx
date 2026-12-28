@@ -254,7 +254,11 @@ export function RegionView({ route, onNavigate }: Props) {
         </div>
       ) : null}
 
-      <div className="mt-4 flex gap-1.5 overflow-x-auto border-b border-line no-scrollbar">
+      {/* The strip scrolls, and at 820 the last tab sat half under the edge with
+          nothing to say there was more. A fade on the end says it. */}
+      <div className="relative mt-4">
+        <div className="pointer-events-none absolute inset-y-0 end-0 z-10 w-8 bg-gradient-to-s from-surface to-transparent" />
+        <div className="flex gap-1.5 overflow-x-auto border-b border-line no-scrollbar">
         {REGION_TABS.map((tab) => {
           const active = route.tab === tab
           const count = region.tabs[tab]?.length ?? 0
@@ -273,6 +277,7 @@ export function RegionView({ route, onNavigate }: Props) {
             </button>
           )
         })}
+        </div>
       </div>
 
       {route.tab === 'tests' && region.testTable?.length ? (

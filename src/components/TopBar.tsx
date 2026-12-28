@@ -160,7 +160,11 @@ export function TopBar({ route, onNavigate, onOpenPalette, theme, onToggleTheme,
             aria-label={t('commandPalette')}
             className="tap hidden items-center gap-1.5 rounded-full border border-line bg-bg px-2.5 text-[11px] font-semibold text-muted hover:text-accent min-[1100px]:flex"
           >
-            <span className="rounded border border-line bg-surface px-1 py-0.5 text-[10px]">⌘K</span>
+            {/* A keyboard shortcut is not a label. It shows what it opens, and the
+                shortcut rides along beside it for the people who use one. */}
+            <SearchIcon className="h-3.5 w-3.5" />
+            <span className="text-[11px]">{t('commandPalette')}</span>
+            <span className="hidden rounded border border-line bg-surface px-1 py-0.5 text-[10px] min-[1240px]:inline">⌘K</span>
           </button>
 
           <div className="flex items-center rounded-full border border-line bg-bg p-0.5" role="group" aria-label={t('language')}>

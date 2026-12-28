@@ -154,6 +154,10 @@ export const S = {
   syncError: { en: 'Sync failed', ar: 'فشلت المزامنة' },
   syncOffline: { en: 'No connection to the cloud - everything is still saved on this device.', ar: 'لا يوجد اتصال بالسحابة - كل شيء محفوظ على هذا الجهاز.' },
   dueToday: { en: 'Due today', ar: 'مستحق اليوم' },
+  flashcardsFooterHint: {
+    en: 'Your grades are saved as you go. Nothing here is sent anywhere.',
+    ar: 'تقييمك بيتحفظ أول بأول. ومفيش أي حاجة بتتبعت من هنا.',
+  },
   reviewDue: { en: 'Review what is due', ar: 'راجع المستحق' },
   reviewingDue: { en: 'reviewing what is due', ar: 'بتراجع المستحق' },
   nextReview: { en: 'next review', ar: 'المراجعة القادمة' },

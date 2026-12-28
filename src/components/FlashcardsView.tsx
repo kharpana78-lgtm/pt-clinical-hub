@@ -167,7 +167,7 @@ export function FlashcardsView() {
             <Badge tone="accent">
               {deckKnown}/{deck.cards.length} {t('known')}
             </Badge>
-            <Badge tone={dueCards.length ? 'warn' : 'neutral'}>
+            <Badge tone={dueCards.length ? 'accent' : 'neutral'}>
               {t('dueToday')}: {dueCards.length}
             </Badge>
             <SecondaryButton className="!min-h-0 !py-1 text-[11px]" onClick={reviewDue}>
@@ -256,8 +256,9 @@ export function FlashcardsView() {
 
       <Card className="mt-5 p-3">
         <p className="text-[11px] leading-5 text-muted">
-          {t('progressSaved')}
-          {dueOnly ? ` · ${t('reviewingDue')}` : ''}
+          {/* "Saved on this device" is already at the top of the page; saying it
+              twice made the footer look like a second, different promise. */}
+          {dueOnly ? t('reviewingDue') : t('flashcardsFooterHint')}
           {card && states[card.id] ? ` · ${t('nextReview')}: ${formatDay(states[card.id].due, lang)}` : ''}
         </p>
       </Card>
