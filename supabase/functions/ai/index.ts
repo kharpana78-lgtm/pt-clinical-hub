@@ -484,12 +484,14 @@ Deno.serve(async (req: Request) => {
     map: {
       key: 'mindMap',
       label: 'mind map',
+      // One node with two children is not a mind map. A usable one has a centre and
+      // at least three branches under it, so three nodes is the floor.
       ok: (value) =>
         Array.isArray(value) &&
         value.filter((item) => {
           const node = item as { label?: unknown; children?: unknown }
-          return typeof node?.label === 'string' && Array.isArray(node.children) && node.children.length >= 2
-        }).length >= 1,
+          return typeof node?.label === 'string' && node.label.trim().length > 2 && Array.isArray(node.children) && node.children.length >= 2
+        }).length >= 3,
     },
     spoken: {
       key: 'spokenSummary',

@@ -238,6 +238,7 @@ export const S = {
   studyFree: { en: 'free', ar: 'مجاني' },
   studyFromCache: { en: 'parts generated earlier', ar: 'أجزاء متولدة قبل كده' },
   studyCram: { en: 'Cram sheet', ar: 'ورقة المراجعة' },
+  studyPartMissing: { en: 'missing', ar: 'ناقص' },
   studyKeyFallbackTitle: {
     en: 'The model key saved on this device is not working',
     ar: 'المفتاح المحفوظ على الجهاز مش شغال',

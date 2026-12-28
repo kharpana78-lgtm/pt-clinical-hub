@@ -6,7 +6,7 @@ import sampleStudy from '../data/sample-study.json'
 
 import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type PdfSection } from '../lib/pdf'
 import { ocrPdf } from '../lib/ocr'
-import { ALL_STUDY_PARTS, PROMPT_VERSION, estimateWork, explainLine, studySection, type SectionStudy, type StudyPart } from '../lib/study'
+import { ALL_STUDY_PARTS, PROMPT_VERSION, estimateWork, explainLine, studySection, type SectionStudy, type StudyPart, partsPresent } from '../lib/study'
 import { saveItem } from '../lib/storage'
 import { setUsageContext, usageLog } from '../lib/usage'
 import {
@@ -292,7 +292,8 @@ export function StudyView() {
         clearTimeout(timer)
         const saved = await savePack(current, section.id, {
           study: result.study,
-          parts,
+          // What the pack holds, not what was asked for.
+          parts: partsPresent(result.study),
           promptVersion: PROMPT_VERSION,
           createdAt: Date.now(),
           requests: result.requests ?? work.tasks,
@@ -829,11 +830,22 @@ export function StudyView() {
                       onClick={() => setTab(item.id)}
                       className={cx(
                         'rounded-full border px-2.5 py-1 text-[11.5px] font-medium',
-                        tab === item.id ? 'border-accent bg-accentsoft text-accent' : 'border-line text-inksoft hover:border-accent',
+                        tab === item.id
+                          ? 'border-accent bg-accentsoft text-accent'
+                          : item.count
+                            ? 'border-line text-inksoft hover:border-accent'
+                            : 'border-warn text-warn hover:border-accent',
                       )}
                     >
                       {item.label}
-                      {item.count ? <span className="ms-1 text-muted">{item.count}</span> : null}
+                      {item.count ? (
+                        <span className="ms-1 text-muted">{item.count}</span>
+                      ) : (
+                        // A part with nothing in it is a state, not a blank: the
+                        // reader has to be able to tell "not generated" from
+                        // "generated and empty".
+                        <span className="ms-1 text-warn">{t('studyPartMissing')}</span>
+                      )}
                     </button>
                   ))}
                 </div>

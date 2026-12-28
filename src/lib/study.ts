@@ -159,6 +159,43 @@ export function chunkSectionText(text: string, maxChars = CHUNK_CHARS): string[]
  * The page uses this to size its own deadline instead of guessing 150 seconds
  * for work that is four requests or twenty.
  */
+/**
+ * Which parts the pack actually contains.
+ *
+ * What was asked for and what came back are different things: a model asked for
+ * the summary alone can return every key, and a pack asked for nine parts can come
+ * back with five. The record has to say what is in the pack, because the chips, the
+ * completeness count and a regenerate all read it.
+ */
+export function partsPresent(study: SectionStudy | null | undefined): StudyPart[] {
+  if (!study) return []
+  const present: StudyPart[] = []
+  if ((study.summary ?? '').trim().length >= 200) present.push('summary')
+  if ((study.keyPoints ?? []).filter((item) => String(item ?? '').trim().length > 20).length >= 3) present.push('points')
+  if ((study.practical ?? []).filter((item) => String(item ?? '').trim().length > 10).length >= 2) present.push('practical')
+  if (
+    (study.questions ?? []).filter(
+      (item) => String(item?.stem ?? '').trim().length > 10 && Array.isArray(item?.options) && item.options.length >= 3,
+    ).length >= 2
+  )
+    present.push('questions')
+  if ((study.examPrediction ?? []).filter((item) => String(item ?? '').trim().length > 10).length >= 2) present.push('exam')
+  if (
+    (study.tables ?? []).filter((table) => (table?.columns ?? []).length >= 2 && (table?.rows ?? []).length >= 2).length >= 1
+  )
+    present.push('tables')
+  if (
+    (study.flashcards ?? []).filter((card) => String(card?.front ?? '').trim().length > 3 && String(card?.back ?? '').trim().length > 3)
+      .length >= 3
+  )
+    present.push('cards')
+  // One node is not a mind map: a map needs a centre and at least two branches.
+  if ((study.mindMap ?? []).filter((node) => String(node?.label ?? '').trim() && (node?.children ?? []).length >= 2).length >= 3)
+    present.push('map')
+  if ((study.spokenSummary ?? '').trim().length >= 120) present.push('spoken')
+  return present
+}
+
 export function estimateWork(section: PdfSection, parts: StudyPart[] = ALL_STUDY_PARTS): { chunks: number; groups: number; tasks: number } {
   const chunks = Math.max(1, chunkSectionText(section.text).length)
   const wanted = parts.length ? parts : ALL_STUDY_PARTS
