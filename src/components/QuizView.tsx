@@ -124,7 +124,7 @@ export function QuizView() {
             <LockedText text={sanitizeText(L(question.stem))} />
           </p>
           <div className="mt-3 space-y-2">
-            {question.options.map((option) => {
+            {question.options.map((option, position) => {
               const isSelected = selected === option.id
               const isCorrect = option.id === question.correctId
               const showCorrect = isChecked && isCorrect
@@ -152,7 +152,7 @@ export function QuizView() {
                       isSelected ? 'border-accent text-accent' : 'border-line text-muted',
                     )}
                   >
-                    {option.id}
+                    {String.fromCharCode(65 + position)}
                   </span>
                   <span>
                     <LockedText text={sanitizeText(L(option.text))} />
