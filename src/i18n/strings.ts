@@ -204,8 +204,10 @@ export const S = {
     ar: 'النص اتقرا من',
   },
   studyBlankPages: {
+    // The count is rendered before this string, so it must not start with the word
+    // for "page" or the line reads "13 صفحة صفحة من غير نص".
     en: 'pages have no text layer (they are pictures of words), so the pack cannot cover them:',
-    ar: 'صفحة من غير نص (صور لكلام)، فالحزمة مش هتقدر تشملها. الصفحات:',
+    ar: 'من غير نص (صور لكلام)، فالحزمة مش هتقدر تشملها. الصفحات:',
   },
   studyNoLectureTitle: {
     en: 'No lecture yet',
