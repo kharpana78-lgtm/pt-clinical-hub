@@ -1,4 +1,5 @@
 import { aiChat } from './ai'
+import { readRedactionOn, readTerms, redact, restore, type RedactionMap } from './redact'
 import { displayTitle, listLectures, type SavedLecture } from './lectures'
 import { sectionHeading } from './pdf'
 import type { SectionStudy } from './study'
@@ -167,20 +168,23 @@ export async function gradeAnswer(
       verdict: 'مفيش إجابة تتقيّم. اتكلم تاني وجاوب على السؤال.',
     }
   }
+  // The examiner reads the same material the pack was built from, so it carries the
+  // same names; the list is applied here too, and the verdict is restored after.
+  const redactionOn = await readRedactionOn()
+  const terms = redactionOn ? await readTerms() : []
+  const ask = [
+    `السؤال: ${question.prompt}`,
+    '',
+    'النقط اللي الإجابة الكاملة لازم تحتوي عليها:',
+    ...question.expected.map((item, index) => `${index + 1}. ${item}`),
+    '',
+    `إجابة الطالب (محوّلة من صوته): ${spoken}`,
+  ].join('\n')
+  const safe: { text: string; map: RedactionMap } = terms.length ? redact(ask, terms) : { text: ask, map: {} }
   const reply = await aiChat(
     [
       { role: 'system', content: GRADE_PROMPT },
-      {
-        role: 'user',
-        content: [
-          `السؤال: ${question.prompt}`,
-          '',
-          'النقط اللي الإجابة الكاملة لازم تحتوي عليها:',
-          ...question.expected.map((item, index) => `${index + 1}. ${item}`),
-          '',
-          `إجابة الطالب (محوّلة من صوته): ${spoken}`,
-        ].join('\n'),
-      },
+      { role: 'user', content: safe.text },
     ],
     { maxTokens: 700, json: true, route: 'fast', signal: options.signal },
   )
@@ -190,11 +194,12 @@ export async function gradeAnswer(
   }
   const rawScore = Number(parsed.score)
   const score = Number.isFinite(rawScore) ? Math.max(0, Math.min(10, Math.round(rawScore))) : 0
+  const back = (value: string) => (Object.keys(safe.map).length ? restore(value, safe.map) : value)
   return {
     score,
-    covered: asList(parsed.covered),
-    missed: asList(parsed.missed),
-    verdict: clean(parsed.verdict) || 'خلّصت الإجابة.',
+    covered: asList(parsed.covered).map(back),
+    missed: asList(parsed.missed).map(back),
+    verdict: back(clean(parsed.verdict) || 'خلّصت الإجابة.'),
   }
 }
 

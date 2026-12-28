@@ -30,6 +30,7 @@ import {
   compactLectures,
 } from '../lib/lectures'
 import { triggerDownload } from '../lib/download'
+import { RedactionSettings } from './RedactionSettings'
 import { bestArabicVoice, buildSpeakPlan, pickArabicVoices } from '../lib/speech'
 import { Card, DownloadIcon, EmptyState, PrimaryButton, SecondaryButton, SectionHeading, SparkIcon, UploadIcon, cx, inputClass } from './ui'
 
@@ -717,6 +718,8 @@ export function StudyView() {
           </ul>
         </Card>
       ) : null}
+
+      <RedactionSettings />
 
       <Card className="mt-4 p-4">
           <div className="flex flex-wrap items-center gap-3">

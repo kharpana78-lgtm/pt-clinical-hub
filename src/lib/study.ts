@@ -5,6 +5,7 @@
  * style the student asked for: explanation in Modern Standard Arabic, every medical
  * term left in English, nothing invented beyond the section text.
  */
+import { readRedactionOn, readTerms, redact, restoreDeep, type RedactionMap } from './redact'
 import { aiChat, hasModel, type AiUsage } from './ai'
 import { getKV, setKV } from './storage'
 import type { PdfSection } from './pdf'
@@ -761,6 +762,19 @@ export async function studySection(
     return { sectionId: section.id, title: section.title, study: cached, usage: { model: 'cache' }, requests: 0 }
   }
   if (!hasModel()) throw new Error('No model key saved on this device and no cloud proxy configured')
+  // Names leave the device only if he turned this off. The list is local, the
+  // replacement happens here, and the answer is restored before anything is
+  // saved or drawn - so the pack he reads carries the real names, and the model
+  // never saw them.
+  const redactionOn = await readRedactionOn()
+  const terms = redactionOn ? await readTerms() : []
+  const redacted = terms.length ? redact(`${section.title}\n${section.text}`, terms) : { text: '', map: {} as RedactionMap }
+  const safeSection: PdfSection = redacted.text
+    ? { ...section, title: redact(section.title, terms).text, text: redacted.text }
+    : section
+  const redactionMap = redacted.map
+  const unredact = <T,>(value: T): T => (Object.keys(redactionMap).length ? restoreDeep(value, redactionMap) : value)
+
   const chunks = chunkSectionText(section.text)
   // A pack is structured output, so it is generated in small groups of sections
   // rather than one long JSON object: a single big answer is what a slow model
@@ -826,7 +840,7 @@ export async function studySection(
       { role: 'system' as const, content: SYSTEM_PROMPT },
       {
         role: 'user' as const,
-        content: buildUserPrompt(section, lectureTitle, options.questionCount ?? 6, part, task.group),
+        content: buildUserPrompt(safeSection, lectureTitle, options.questionCount ?? 6, part, task.group),
       },
     ]
     let attempt = 0
@@ -958,7 +972,7 @@ export async function studySection(
       return accept(answer)
     }
     const settle = async (study: SectionStudy) => {
-      answers[taskIndex] = study
+      answers[taskIndex] = unredact(study)
       done.count += 1
       await writePartialPack({ key: cacheKey, at: Date.now(), tasks: tasks.length, answers })
       options.onProgress?.({ part: done.count, parts: tasks.length })
@@ -1027,7 +1041,7 @@ export async function studySection(
                 await askGroup(
                   task.group,
                   budget,
-                  buildSplitPrompt(section, lectureTitle, options.questionCount ?? 6, task.text, index + 1, slices, task.group),
+                  buildSplitPrompt(safeSection, lectureTitle, options.questionCount ?? 6, task.text, index + 1, slices, task.group),
                 ),
               )
             }
@@ -1045,7 +1059,7 @@ export async function studySection(
           options.onProgress?.({ part: done.count + 1, parts: tasks.length, retrying: true })
           const singles: SectionStudy[] = []
           for (const one of task.group) {
-            singles.push(await askGroup([one], budget, buildUserPrompt(section, lectureTitle, options.questionCount ?? 6, part, [one])))
+            singles.push(await askGroup([one], budget, buildUserPrompt(safeSection, lectureTitle, options.questionCount ?? 6, part, [one])))
           }
           await settle(mergeStudies(section, singles))
           break
@@ -1137,12 +1151,19 @@ Six lines maximum. No preamble, no markdown, no lists.`
 /** Instant explanation of a single line or slide fragment, with the section as context. */
 export async function explainLine(line: string, context: string): Promise<string> {
   if (!hasModel()) throw new Error('No model key saved on this device and no cloud proxy configured')
+  // A single line can carry the lecturer's name just as a whole page can, so this
+  // path goes through the same list before the request leaves.
+  const redactionOn = await readRedactionOn()
+  const terms = redactionOn ? await readTerms() : []
+  const safeLine = terms.length ? redact(line, terms) : { text: line, map: {} as RedactionMap }
+  const safeContext = terms.length ? redact(context.slice(0, 4000), terms) : { text: context.slice(0, 4000), map: {} as RedactionMap }
+  const map = { ...safeContext.map, ...safeLine.map }
   const reply = await aiChat(
     [
       { role: 'system', content: EXPLAIN_PROMPT },
-      { role: 'user', content: `Section context (use only for grounding):\n${context.slice(0, 4000)}\n\nLine to explain:\n${line}` },
+      { role: 'user', content: `Section context (use only for grounding):\n${safeContext.text}\n\nLine to explain:\n${safeLine.text}` },
     ],
     { maxTokens: 600, temperature: 0.3 },
   )
-  return reply.text.trim()
+  return Object.keys(map).length ? restoreDeep(reply.text.trim(), map) : reply.text.trim()
 }
