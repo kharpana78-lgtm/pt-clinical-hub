@@ -444,42 +444,166 @@ Deno.serve(async (req: Request) => {
    * table with no rows, or an empty flashcard list fails the rung so the chunk goes
    * to the next provider, which is the whole reason the chain exists.
    */
+  // ---- the language and shape helpers every floor below uses ----------------
+  //
+  // His rule is Arabic explanation with the anatomical and technical terms kept
+  // in English or Latin, and it holds for every part of the pack. It was checked
+  // once for the whole answer, which is exactly how three parts came back in
+  // English while the other six were Arabic: the answer as a whole passed, and
+  // the parts were never looked at one by one.
+  const STOP_TERMS = new Set(
+    'about above after again against along among another around because been before being below between both cannot could does doing down during each every first following found from further have having here into itself just known last least less like made make many more most much must near need neither never next none nothing often only other over same second should since some such than that their them then there these they this those though three through thus together under until upon used using very were what when where whether which while will with within without would your also may might part parts case cases type types form forms side sides area areas level levels body normal abnormal increase increases decreased shown shows called means makes'.split(' ')
+  )
+  const arabicCount = (text: string) => count(text, ARABIC)
+  const latinCount = (text: string) => count(text, LATIN)
+  /** An item that carries Arabic prose, not a bare English term or a source line. */
+  const inArabic = (value: unknown): boolean => typeof value === 'string' && arabicCount(value) >= 6
+  /** Prose: mostly Arabic letters, with English terms allowed inside the sentence. */
+  const proseInArabic = (value: unknown): boolean => {
+    if (typeof value !== 'string') return false
+    const a = arabicCount(value)
+    const l = latinCount(value)
+    return a >= 20 && a / Math.max(1, a + l) >= 0.45
+  }
+  const mostlyInArabic = (items: unknown[], share = 0.8): boolean => {
+    const list = items.filter((item) => typeof item === 'string' && String(item).trim().length > 0)
+    if (!list.length) return false
+    return list.filter(inArabic).length / list.length >= share
+  }
+  const normalise = (value: string) => value.toLowerCase().replace(/[\s\u060C\u061B.,:;!?()\[\]"'\u00AB\u00BB\-\u2013\u2014]+/g, '')
+  /** A list item that stops mid-phrase is a cut source line, not a key point. */
+  const CUT_TAIL = /(?:\s|^)(?:and|or|of|in|to|the|with|by|for|from|as|at|\u0648|\u0623\u0648|\u0641\u064A|\u0645\u0646|\u0639\u0644\u0649|\u0639\u0646|\u0625\u0644\u0649|\u0645\u0639)$/i
+  const endsCut = (value: string): boolean => {
+    const text = value.trim()
+    if (!text) return false
+    if (CUT_TAIL.test(text)) return true
+    // "increases in Up": a Latin word cut to one or two letters at the end. Only
+    // for an item with no Arabic in it: an Arabic point can end on a two-letter
+    // term on purpose ("ألياف Ia"), and rejecting that would throw away good ones.
+    if (!/[\u0600-\u06FF]/.test(text) && /\s[A-Za-z]{1,2}$/.test(text)) return true
+    return false
+  }
+  /**
+   * The items worth keeping: long enough, not cut, and not a restatement of one
+   * already kept. A duplicate and a truncated line are the same failure as a
+   * short list, so they are dropped before the count is taken.
+   */
+  const distinctItems = (items: unknown[], minLength: number): string[] => {
+    const seen = new Set<string>()
+    const kept: string[] = []
+    for (const item of items) {
+      if (typeof item !== 'string') continue
+      const text = item.trim()
+      if (text.length < minLength) continue
+      if (endsCut(text)) continue
+      const key = normalise(text)
+      if (!key || seen.has(key)) continue
+      seen.add(key)
+      kept.push(text)
+    }
+    return kept
+  }
+
+  // A list in the source is a run of three or more Latin terms inside one
+  // sentence, separated by commas or "and". Those are the names he means when he
+  // says a list has to survive as a list. A term that also appears in the
+  // instructions is prompt vocabulary, not source vocabulary, and is dropped.
+  const userText = payload.messages
+    .filter((m) => m?.role !== 'system')
+    .map((m) => (typeof m.content === 'string' ? m.content : ''))
+    .join('\n')
+  const systemText = payload.messages
+    .filter((m) => m?.role === 'system')
+    .map((m) => (typeof m.content === 'string' ? m.content : ''))
+    .join('\n')
+    .toLowerCase()
+  // Only the section's own text counts as source vocabulary. The rest of the
+  // user message is the instruction ("keep the pack compact, 3 questions..."), and
+  // treating those words as source terms would demand them back in the summary.
+  const sourceText = (() => {
+    const marker = userText.indexOf('SECTION TEXT:')
+    return marker === -1 ? userText : userText.slice(marker + 'SECTION TEXT:'.length)
+  })()
+  const listedTerms: string[] = (() => {
+    const found: string[] = []
+    for (const sentence of sourceText.split(/[.\n\u2022;]/)) {
+      const terms = [...sentence.matchAll(/[A-Za-z][A-Za-z-]{4,}/g)]
+        .map((m) => m[0].toLowerCase())
+        .filter((w) => !STOP_TERMS.has(w) && !systemText.includes(w))
+      const unique = [...new Set(terms)]
+      const separators = (sentence.match(/,|\band\b|\u0648/g) ?? []).length
+      if (unique.length >= 3 && separators >= 2) found.push(...unique)
+    }
+    return [...new Set(found)].slice(0, 40)
+  })()
+  const listCoverage = (text: string): number => {
+    if (listedTerms.length < 3) return 1
+    const lower = text.toLowerCase()
+    return listedTerms.filter((term) => lower.includes(term)).length / listedTerms.length
+  }
+
+  /**
+   * Does the answer actually contain every part that was asked for, and is each
+   * part the thing it claims to be?
+   *
+   * Thresholds are per part and deliberately low: this is not a style judge, it is
+   * the difference between a pack with a hole and a pack. A summary of two lines, a
+   * table with no rows, or an empty flashcard list fails the rung so the chunk goes
+   * to the next provider, which is the whole reason the chain exists.
+   *
+   * Each rule also holds the part to his language rule and to its own shape: an
+   * English part, three copies of one flashcard, a cut source line or a summary
+   * that keeps two items of a five-item list is a failure like any other, so the
+   * part goes to another lane instead of landing in the pack.
+   */
   const PART_RULES: Record<string, { key: string; ok: (value: unknown) => boolean; label: string }> = {
     summary: {
       key: 'summary',
       label: 'summary',
-      ok: (value) => typeof value === 'string' && value.trim().length >= 200,
+      // The list check is the one that caught the dropped conditions: the deck
+      // named five, the summary kept two.
+      ok: (value) => typeof value === 'string' && value.trim().length >= 200 && proseInArabic(value) && listCoverage(value) >= 0.7,
     },
     points: {
       key: 'keyPoints',
       label: 'key points',
-      ok: (value) => Array.isArray(value) && value.filter((item) => String(item ?? '').trim().length > 20).length >= 3,
+      ok: (value) => Array.isArray(value) && distinctItems(value, 20).length >= 6 && mostlyInArabic(value, 0.75),
     },
     practical: {
       key: 'practical',
       label: 'practical points',
-      ok: (value) => Array.isArray(value) && value.filter((item) => String(item ?? '').trim().length > 10).length >= 2,
+      // A section that is not a technique answers with an empty list on purpose,
+      // and that is an answer, not a hole.
+      ok: (value) =>
+        Array.isArray(value) &&
+        (value.length === 0 || (distinctItems(value, 10).length >= 2 && mostlyInArabic(value, 0.75))),
     },
     questions: {
       key: 'questions',
       label: 'questions',
-      ok: (value) =>
-        Array.isArray(value) &&
-        value.filter((item) => {
-          const question = item as { stem?: unknown; options?: unknown; answer?: unknown }
+      ok: (value) => {
+        if (!Array.isArray(value)) return false
+        const usable = value.filter((item) => {
+          const question = item as { stem?: unknown; options?: unknown; answer?: unknown; whyRight?: unknown }
           return (
             typeof question?.stem === 'string' &&
             question.stem.trim().length > 10 &&
+            inArabic(question.stem) &&
             Array.isArray(question.options) &&
             question.options.length >= 3 &&
-            typeof question.answer === 'number'
+            typeof question.answer === 'number' &&
+            typeof question.whyRight === 'string' &&
+            inArabic(question.whyRight)
           )
-        }).length >= 2,
+        })
+        const stems = new Set(usable.map((item) => normalise(String((item as { stem?: unknown }).stem ?? ''))))
+        return usable.length >= 2 && stems.size >= 2
+      },
     },
     exam: {
       key: 'examPrediction',
       label: 'exam predictions',
-      ok: (value) => Array.isArray(value) && value.filter((item) => String(item ?? '').trim().length > 10).length >= 2,
+      ok: (value) => Array.isArray(value) && distinctItems(value, 10).length >= 2 && mostlyInArabic(value, 0.75),
     },
     tables: {
       key: 'tables',
@@ -487,19 +611,33 @@ Deno.serve(async (req: Request) => {
       ok: (value) =>
         Array.isArray(value) &&
         value.filter((item) => {
-          const table = item as { columns?: unknown; rows?: unknown }
-          return Array.isArray(table?.columns) && table.columns.length >= 2 && Array.isArray(table.rows) && table.rows.length >= 2
+          const table = item as { title?: unknown; columns?: unknown; rows?: unknown }
+          return (
+            typeof table?.title === 'string' &&
+            inArabic(table.title) &&
+            Array.isArray(table.columns) &&
+            table.columns.length >= 2 &&
+            Array.isArray(table.rows) &&
+            table.rows.length >= 2
+          )
         }).length >= 1,
     },
     cards: {
       key: 'flashcards',
       label: 'flashcards',
-      ok: (value) =>
-        Array.isArray(value) &&
-        value.filter((item) => {
+      // Three copies of one question is one card. The count is of distinct
+      // questions, and the back has to be Arabic prose: a bare English answer
+      // teaches nothing in the language he studies in.
+      ok: (value) => {
+        if (!Array.isArray(value)) return false
+        const cards = value.filter((item) => {
           const card = item as { front?: unknown; back?: unknown }
           return typeof card?.front === 'string' && card.front.trim().length > 3 && typeof card?.back === 'string' && card.back.trim().length > 3
-        }).length >= 3,
+        })
+        const fronts = new Set(cards.map((item) => normalise(String((item as { front?: unknown }).front ?? ''))))
+        const backs = cards.filter((item) => inArabic((item as { back?: unknown }).back))
+        return fronts.size >= 3 && backs.length / Math.max(1, cards.length) >= 0.8
+      },
     },
     map: {
       key: 'mindMap',
@@ -523,21 +661,23 @@ Deno.serve(async (req: Request) => {
         }
         if (Array.isArray(value)) value.forEach(walk)
         else walk(value)
-        return (
-          nodes.filter(
-            (node) =>
-              typeof node.label === 'string' &&
-              node.label.trim().length > 2 &&
-              Array.isArray(node.children) &&
-              node.children.length >= 2,
-          ).length >= 3
+        const usable = nodes.filter(
+          (node) =>
+            typeof node.label === 'string' &&
+            node.label.trim().length > 2 &&
+            Array.isArray(node.children) &&
+            node.children.length >= 2,
         )
+        if (usable.length < 3) return false
+        // The labels are the explanation, so they are Arabic with the terms left
+        // in English; a map of bare English terms is the failure this catches.
+        return mostlyInArabic(usable.map((node) => node.label), 0.7)
       },
     },
     spoken: {
       key: 'spokenSummary',
       label: 'spoken summary',
-      ok: (value) => typeof value === 'string' && value.trim().length >= 120,
+      ok: (value) => typeof value === 'string' && value.trim().length >= 120 && proseInArabic(value),
     },
   }
 

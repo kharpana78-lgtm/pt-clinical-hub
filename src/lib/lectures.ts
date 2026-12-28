@@ -33,6 +33,8 @@ export interface LecturePack {
   requests: number
   model?: string
   provider?: string
+  /** Every model that wrote a part, when the pack was split across lanes. */
+  models?: string[]
   /** Questions dropped because their answer key could not be read exactly. */
   droppedQuestions?: number
   /** The parts this run asked for, so thinness is judged against them. */

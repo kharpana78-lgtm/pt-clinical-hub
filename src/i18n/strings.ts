@@ -235,6 +235,7 @@ export const S = {
   },
   studyWillSpend: { en: 'This will spend about', ar: 'ده هيستهلك حوالي' },
   studyModel: { en: 'Model', ar: 'الموديل' },
+  studyModelMixed: { en: 'more than one model', ar: 'أكتر من موديل' },
   studyFree: { en: 'free', ar: 'مجاني' },
   studyFromCache: { en: 'parts generated earlier', ar: 'أجزاء متولدة قبل كده' },
   studyCram: { en: 'Cram sheet', ar: 'ورقة المراجعة' },

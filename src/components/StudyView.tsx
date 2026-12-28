@@ -312,6 +312,7 @@ export function StudyView() {
           requests: result.requests ?? work.tasks,
           model: result.usage?.model,
           provider: result.usage?.provider,
+          models: result.models,
           costUsd: result.usage?.cost ?? null,
           droppedQuestions: result.droppedQuestions ?? 0,
           tokens: { prompt: result.usage?.promptTokens, completion: result.usage?.completionTokens },
@@ -835,8 +836,18 @@ export function StudyView() {
                     {t('studyModel')}:{' '}
                     {lecture.packs[openSection].model === 'cache'
                       ? t('studyFromCache')
-                      : lecture.packs[openSection].model || '—'}
-                    {lecture.packs[openSection].model !== 'cache' && lecture.packs[openSection].provider
+                      : (lecture.packs[openSection].models ?? []).length > 1
+                        // One line cannot attribute nine parts to their lanes, so it
+                        // says the pack took more than one model and names them,
+                        // rather than naming whichever answered last.
+                        ? `${t('studyModelMixed')} (${(lecture.packs[openSection].models ?? [])
+                            .map((entry) => entry.split(' · ')[0])
+                            .filter((name, index, all) => all.indexOf(name) === index)
+                            .join(', ')})`
+                        : lecture.packs[openSection].model || '—'}
+                    {lecture.packs[openSection].model !== 'cache' &&
+                    (lecture.packs[openSection].models ?? []).length <= 1 &&
+                    lecture.packs[openSection].provider
                       ? ` · ${lecture.packs[openSection].provider}`
                       : ''}
                     {' · '}
