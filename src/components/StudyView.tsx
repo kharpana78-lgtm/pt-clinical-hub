@@ -304,10 +304,13 @@ export function StudyView() {
     setFailure('')
     setUnavailable(false)
     const chosen = lecture.sections.filter((section) => selected[section.id])
-    // Only what he asked for: the section he is reading, or the ones he ticked.
-    // Generating a whole deck in one press is what made a lecture cost hundreds
-    // of requests, so the default target is one section.
-    let targets = chosen.length ? chosen : lecture.sections.filter((section) => section.id === openSection)
+    // ONE PRESS COVERS THE WHOLE LECTURE. It used to fill only the section whose
+    // tab was open, so a six-part lecture needed six presses and the list sat at
+    // 1/6 with nothing on the page saying why - he would have had to work that out
+    // on his first real deck. Ticking parts still narrows what is asked for inside
+    // each section, and the cost line under the button prices the whole press
+    // before he makes it.
+    let targets = chosen.length ? chosen : lecture.sections
     // A stray page is not a section: it has no material to ask nine parts about,
     // and offering it a pack spends requests on nothing.
     targets = targets.filter((section) => (section.text ?? '').trim().length >= MIN_SECTION_CHARS)
@@ -322,9 +325,12 @@ export function StudyView() {
     if (planned > 150 && targets.length > 1) {
       const message =
         lang === 'ar'
-          ? `ده هيستهلك حوالي ${planned} طلب، وهو أكتر من نص حصة اليوم. تحب تولّد الجزء المفتوح بس (${estimateWork(targets[0], parts).tasks} طلب)؟`
+          ? `ده هيستهلك حوالي ${planned} طلب لكل أجزاء المحاضرة، وهو أكتر من نص حصة اليوم. تحب تولّد الجزء المفتوح بس (${estimateWork(lecture.sections.find((section) => section.id === openSection) ?? targets[0], parts).tasks} طلب)؟`
           : `This will spend about ${planned} requests, more than half the daily allowance. Generate only the open section instead (${estimateWork(targets[0], parts).tasks} requests)?`
-      if (window.confirm(message)) targets = targets.slice(0, 1)
+      if (window.confirm(message)) {
+        const openOnly = lecture.sections.find((section) => section.id === openSection)
+        targets = openOnly ? [openOnly] : targets.slice(0, 1)
+      }
     }
     const failed: string[] = []
     let current = lecture
@@ -508,7 +514,7 @@ export function StudyView() {
   const plannedRequests = useMemo(() => {
     if (!lecture) return 0
     const chosen = lecture.sections.filter((section) => selected[section.id])
-    const targets = (chosen.length ? chosen : lecture.sections.filter((section) => section.id === openSection)).filter(
+    const targets = (chosen.length ? chosen : lecture.sections).filter(
       (section) => (section.text ?? '').trim().length >= MIN_SECTION_CHARS,
     )
     return targets.reduce((sum, section) => {
