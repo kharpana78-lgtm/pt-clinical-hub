@@ -56,6 +56,8 @@ export interface StudyResult {
   droppedQuestions?: number
   /** False when the fast cache refused the pack: the lecture store still has it. */
   cached?: boolean
+  /** Set when some parts failed: the pack is worth saving, but it is not whole. */
+  incomplete?: string
 }
 
 /** One model call never carries more than this much section text. */
@@ -657,10 +659,25 @@ export async function studySection(
       await runTask(index)
     }
   })
-  await Promise.all(workers)
-  const study = mergeStudies(section, answers.filter((answer): answer is SectionStudy => Boolean(answer)))
-  const cacheWritten = await writeCachedStudy(cacheKey, study)
-  await clearPartialPack(cacheKey)
+  // A failed task must not throw the run away. The parts that landed are already
+  // paid for, so the run returns them flagged incomplete and the caller saves
+  // them; the missing parts are asked for again on the next press, from the cache
+  // that holds exactly the answers that did arrive.
+  const failures: string[] = []
+  const guarded = workers.map((worker) => worker.catch((error: unknown) => {
+    failures.push(error instanceof Error ? error.message : String(error))
+  }))
+  await Promise.all(guarded)
+  const landed = answers.filter((answer): answer is SectionStudy => Boolean(answer))
+  if (!landed.length) {
+    throw new Error(failures[0] ?? 'no part came back')
+  }
+  const study = mergeStudies(section, landed)
+  const complete = landed.length === tasks.length
+  // Only a complete pack is worth caching as an answer: caching a partial one
+  // makes the next press a cache hit that returns the same holes for free.
+  const cacheWritten = complete ? await writeCachedStudy(cacheKey, study) : false
+  if (complete) await clearPartialPack(cacheKey)
   return {
     sectionId: section.id,
     title: section.title,
@@ -669,6 +686,7 @@ export async function studySection(
     requests: cost.requests,
     droppedQuestions: cost.dropped,
     cached: cacheWritten,
+    incomplete: complete ? undefined : failures.join(' · '),
   }
 }
 

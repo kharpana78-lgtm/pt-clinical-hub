@@ -240,6 +240,7 @@ export const S = {
   studyCram: { en: 'Cram sheet', ar: 'ورقة المراجعة' },
   studyPartMissing: { en: 'missing', ar: 'ناقص' },
   studyNothingMissing: { en: 'every part is already there', ar: 'كل الأجزاء موجودة بالفعل' },
+  studyPartialSaved: { en: 'saved what came back, the rest is still missing', ar: 'اتحفظ اللي وصل، والباقي لسه ناقص' },
   studyKeyFallbackTitle: {
     en: 'The model key saved on this device is not working',
     ar: 'المفتاح المحفوظ على الجهاز مش شغال',

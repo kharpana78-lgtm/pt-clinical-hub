@@ -267,7 +267,11 @@ Deno.serve(async (req: Request) => {
   // comes back empty or short is judged on its own below, so the request moves on
   // to the next provider rather than the pack saving with a hole.
   const FAST_ORDER = ['groq', 'gemini', 'nvidia-free', 'openrouter', 'cerebras']
-  const HEAVY_ORDER = ['nvidia-free', 'openrouter', 'gemini', 'groq', 'cerebras']
+  // Heavy asks used to open on NVIDIA, which takes 60-150 s a call and failed the
+  // same two parts nine times in a row on a real deck. It now opens on the lanes
+  // that answer in seconds; the per-part floor rejects a thin answer and the
+  // request moves on, so a dead lane is abandoned in seconds, not minutes.
+  const HEAVY_ORDER = ['gemini', 'groq', 'nvidia-free', 'openrouter', 'cerebras']
   const route = String(payload.route ?? '')
   const order = route === 'heavy' ? HEAVY_ORDER : FAST_ORDER
   groups.sort((a, b) => {

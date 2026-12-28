@@ -325,6 +325,14 @@ export function StudyView() {
           return next
         })
         if (saved.kept === 'kept-existing') failed.push(`${section.title}: ${saved.reason ?? ''}`)
+        // A pack that saved without all its parts says which ones are missing and
+        // keeps the rest: the reader does not lose what was already paid for.
+        if (result.incomplete) {
+          const missingNow = ALL_STUDY_PARTS.filter((part) => !partsPresent(result.study).includes(part))
+          failed.push(
+            `${section.title}: ${t('studyPartialSaved')}${missingNow.length ? ` (${missingNow.join(', ')})` : ''} — ${result.incomplete}`,
+          )
+        }
       } catch (err) {
         clearTimeout(timer)
         const raw = err instanceof Error ? err.message : 'failed'

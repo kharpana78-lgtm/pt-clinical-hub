@@ -123,8 +123,12 @@ async function proxyChat(
   // timeout per provider; this is the backstop for the whole call, and it is
   // rebuilt per attempt so a retry gets its own window rather than the remains
   // of the first one.
-  const attempt = () => {
-    const timeout = AbortSignal.timeout(options.heavy ? 150000 : 45000)
+  // ONE window for the whole call, retries included. Giving the retry its own
+  // fresh timeout is how a single call grew to 301,200 ms: 150 s, a 1.2 s pause,
+  // another 150 s. A retry now gets whatever is left of this deadline.
+  const deadline = Date.now() + (options.heavy ? 150000 : 45000)
+  const attempt = (remainingMs: number) => {
+    const timeout = AbortSignal.timeout(Math.max(5000, remainingMs))
     const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout
     return fetch(`${supabaseUrl}/functions/v1/ai`, {
       method: 'POST',
@@ -141,21 +145,24 @@ async function proxyChat(
   // recorded like any other failure. Without this the attempt line reads
   // "requests 0" while quota was spent, which is the one number he trusts.
   let response: Response
+  const firstStarted = Date.now()
   try {
-    response = await attempt()
+    response = await attempt(deadline - firstStarted)
   } catch (error) {
+    const spent = Date.now() - firstStarted
     void recordUsage({ ok: false, ms: Date.now() - started })
     if (options.signal?.aborted) throw new Error('The run was stopped')
     const aborted = /abort/i.test(String(error))
-    // Safari reports a request it dropped as "Load failed", and that is what he
-    // saw: the page went to the background or the connection moved. It is worth
-    // one more ask, and if the browser says it is offline, waiting for the
-    // connection to come back is cheaper than failing the whole section.
-    if (!aborted) {
+    // A retry is for a connection that dropped at once - Safari's "Load failed"
+    // when the page went to the background, or a host that refused. A call that
+    // used its whole window is not retried: the lane is slow or down, and asking
+    // again only spends the reader's time twice.
+    const worthRetrying = !aborted && spent < 20000 && deadline - Date.now() > 10000
+    if (worthRetrying) {
       if (typeof navigator !== 'undefined' && navigator.onLine === false) await waitForOnline(20000)
       else await new Promise((resolve) => setTimeout(resolve, 1200))
       try {
-        response = await attempt()
+        response = await attempt(deadline - Date.now())
       } catch (second) {
         void recordUsage({ ok: false, ms: Date.now() - started })
         throw new Error(
@@ -164,8 +171,10 @@ async function proxyChat(
             : 'The connection dropped before the model answered',
         )
       }
-    } else {
+    } else if (aborted) {
       throw new Error('The model did not answer in time')
+    } else {
+      throw new Error('The connection dropped before the model answered')
     }
   }
 
