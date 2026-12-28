@@ -924,9 +924,7 @@ export function StudyView() {
                 {/* A section under the floor is not offered a button at all. A dead
                     button that the page has just told him cannot work is the same
                     unfinished look as a part that holds nothing: one sentence, once. */}
-                {openTooShort ? (
-                  <span className="text-[11px] text-muted">{t('studySectionTooShort')}</span>
-                ) : (
+                {openTooShort ? null : (
                   <PrimaryButton className="!min-h-0 !py-1.5 text-[12px]" onClick={generate} disabled={Boolean(busy)}>
                     <SparkIcon className="h-4 w-4" /> {busy ? `${t('studyWorking')} ${progress}`.trim() : t('studyGenerate')}
                   </PrimaryButton>
