@@ -591,6 +591,10 @@ export const S = {
   caseDiagnosis: { en: 'Diagnosis', ar: 'التشخيص' },
   caseCorrectPath: { en: 'The correct path, step by step', ar: 'المسار الصح، خطوة بخطوة' },
   caseTakeaways: { en: 'What this case teaches', ar: 'اللي الحالة دي بتعلمه' },
+  studySectionShortPage: {
+    en: 'This part is too short to build a pack from. Upload a page that carries more material.',
+    ar: 'الجزء ده قصير على إنه يتولّد منه. ارفع صفحة فيها مادة أكتر.',
+  },
   studySectionTooShort: {
     en: 'This section is too short to generate from: it is a leftover page, not material.',
     ar: 'الجزء ده أقصر من إنه يتولّد منه: ده صفحة فاضلة، مش مادة.',

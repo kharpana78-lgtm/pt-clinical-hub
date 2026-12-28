@@ -9,7 +9,7 @@ import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type P
 import { ocrPdf } from '../lib/ocr'
 import { sectionHeading } from '../lib/pdf'
 import { recordMistake } from '../lib/mistakes'
-import { ALL_STUDY_PARTS, MIN_SECTION_CHARS, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor, varyOptions } from '../lib/study'
+import { ALL_STUDY_PARTS, sectionIsBlank, sectionIsMaterial, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor, varyOptions } from '../lib/study'
 import { saveItem } from '../lib/storage'
 import { setUsageContext, usageLog } from '../lib/usage'
 import {
@@ -337,7 +337,7 @@ export function StudyView() {
     let targets = chosen.length ? chosen : lecture.sections
     // A stray page is not a section: it has no material to ask nine parts about,
     // and offering it a pack spends requests on nothing.
-    targets = targets.filter((section) => (section.text ?? '').trim().length >= MIN_SECTION_CHARS)
+    targets = targets.filter((section) => sectionIsMaterial(section.text))
     if (!targets.length) {
       setError(t('studySectionTooShort'))
       return
@@ -532,14 +532,22 @@ export function StudyView() {
   // about 5 requests" in the same panel.
   const openTooShort = useMemo(() => {
     const section = lecture?.sections.find((item) => item.id === openSection)
-    return Boolean(section) && (section?.text ?? '').trim().length < MIN_SECTION_CHARS
+    return Boolean(section) && !sectionIsMaterial(section?.text ?? '')
   }, [lecture, openSection])
+
+  // Two different facts wear the same face: a page with nothing on it, and a page
+  // with a heading and a few lines that is simply too short to build a pack from.
+  // A photographed handout is the second kind, and calling it blank is wrong.
+  const shortMessage = useMemo(() => {
+    const section = lecture?.sections.find((item) => item.id === openSection)
+    return sectionIsBlank(section?.text ?? '') ? t('studySectionTooShort') : t('studySectionShortPage')
+  }, [lecture, openSection, t])
 
   const plannedRequests = useMemo(() => {
     if (!lecture) return 0
     const chosen = lecture.sections.filter((section) => selected[section.id])
     const targets = (chosen.length ? chosen : lecture.sections).filter(
-      (section) => (section.text ?? '').trim().length >= MIN_SECTION_CHARS,
+      (section) => sectionIsMaterial(section.text),
     )
     return targets.reduce((sum, section) => {
       const held = new Set(
@@ -889,7 +897,7 @@ export function StudyView() {
                 // done with five of nine parts empty.
                 const saved = lecture.packs[section.id]
                 const done = saved ? packIsComplete(saved) : Boolean(studies[section.id])
-                const tooShort = (section.text ?? '').trim().length < MIN_SECTION_CHARS
+                const tooShort = !sectionIsMaterial(section.text)
                 return (
                   <li key={section.id}>
                     <button
@@ -1012,7 +1020,7 @@ export function StudyView() {
                 body={
                   currentSection
                     ? openTooShort
-                      ? t('studySectionTooShort')
+                      ? shortMessage
                       : `${t('studySectionNotGenerated')}${plannedRequests ? ` — ${t('studyWillSpend')} ${plannedRequests} ${t('studyRequests')}` : ''}`
                     : t('studyEmptyBody')
                 }

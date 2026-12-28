@@ -77,6 +77,28 @@ export interface StudyResult {
  * "# USES". Below this many characters there is nothing to ask nine parts about.
  */
 export const MIN_SECTION_CHARS = 400
+/** A photographed handout page can be a heading and four bullets: 311 characters,
+ *  59 words, and it is material. The word floor is what keeps a slide from being
+ *  called a blank page and refused. */
+export const MIN_SECTION_WORDS = 40
+/** Below this a page carries a title at most, and "blank" is the honest word. */
+export const BLANK_SECTION_WORDS = 10
+
+export function sectionWords(text: string): number {
+  return (text ?? '').split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length
+}
+
+/** Is there enough here to build study material from? */
+export function sectionIsMaterial(text: string): boolean {
+  const trimmed = (text ?? '').trim()
+  if (!trimmed) return false
+  return trimmed.length >= MIN_SECTION_CHARS || sectionWords(trimmed) >= MIN_SECTION_WORDS
+}
+
+/** A page with a line or two on it is not blank, it is just short. */
+export function sectionIsBlank(text: string): boolean {
+  return sectionWords(text) < BLANK_SECTION_WORDS
+}
 
 /** One model call never carries more than this much section text. */
 export const CHUNK_CHARS = 4000
