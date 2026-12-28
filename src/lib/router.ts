@@ -1,7 +1,7 @@
 import type { RegionId, RegionTab } from '../types'
 
 export type Chip = 'all' | 'research' | 'books' | '3d' | 'cases' | 'library'
-export type View = 'home' | 'region' | 'search' | 'flashcards' | 'quiz' | 'library' | 'case' | 'study' | 'anatomy3d' | 'sources' | 'muscles' | 'cram'
+export type View = 'home' | 'region' | 'search' | 'flashcards' | 'quiz' | 'library' | 'case' | 'study' | 'anatomy3d' | 'sources' | 'muscles' | 'cram' | 'mistakes'
 
 export interface Route {
   view: View

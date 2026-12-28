@@ -5,6 +5,7 @@ import quizData from '../data/quiz.json'
 import type { Quiz } from '../types'
 import { displayOrder, scoreQuiz } from '../lib/quiz'
 import { setKV } from '../lib/storage'
+import { recordMistake } from '../lib/mistakes'
 import { sanitizeText } from '../lib/sanitize'
 import { Badge, Card, CheckIcon, PrimaryButton, SectionHeading, XIcon, cx } from './ui'
 
@@ -28,6 +29,21 @@ export function QuizView() {
   const check = () => {
     if (!selected) return
     setChecked((current) => ({ ...current, [question.id]: true }))
+    // A wrong answer goes into غلطاتك the moment it is checked, with the line that
+    // explains the difference: the option's own reason when it has one, otherwise
+    // the question's explanation.
+    const right = question.options.find((option) => option.id === question.correctId)
+    const chosen = question.options.find((option) => option.id === selected)
+    if (right && chosen && chosen.id !== right.id) {
+      void recordMistake({
+        source: 'quiz',
+        stem: L(question.stem),
+        chosen: L(chosen.text),
+        correct: L(right.text),
+        why: chosen.why ? L(chosen.why) : L(question.explanation),
+        origin: L(quiz.title),
+      })
+    }
   }
 
   const next = () => {

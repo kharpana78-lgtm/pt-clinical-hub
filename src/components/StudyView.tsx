@@ -8,6 +8,7 @@ import sampleStudy from '../data/sample-study.json'
 import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type PdfSection } from '../lib/pdf'
 import { ocrPdf } from '../lib/ocr'
 import { sectionHeading } from '../lib/pdf'
+import { recordMistake } from '../lib/mistakes'
 import { ALL_STUDY_PARTS, MIN_SECTION_CHARS, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor, varyOptions } from '../lib/study'
 import { saveItem } from '../lib/storage'
 import { setUsageContext, usageLog } from '../lib/usage'
@@ -104,6 +105,8 @@ export function StudyView() {
   const [busy, setBusy] = useState<string>('')
   const [progress, setProgress] = useState<string>('')
   const [parts, setParts] = useState<StudyPart[]>(ALL_STUDY_PARTS)
+  const [practiceOn, setPracticeOn] = useState(false)
+  const [practice, setPractice] = useState<Record<number, number>>({})
   const [scanned, setScanned] = useState<{ file: File; pages: number } | null>(null)
   const [error, setError] = useState('')
   // The model that writes the pack is served from the backend. Until that is
@@ -1125,32 +1128,92 @@ export function StudyView() {
                   ) : null}
                   {tab === 'questions' ? (
                     <div className="space-y-4">
+                      {/* A pack's questions used to print with the answer already
+                          marked, so a student could read them but never get one
+                          wrong - and غلطاتك could only ever fill from the quiz bank.
+                          This switch turns them into questions he answers, and a
+                          wrong pick is recorded with the section it came from. */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 print:hidden">
+                        <p className="text-[11.5px] text-muted">{t('practiceHint')}</p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPracticeOn((current) => !current)
+                            setPractice({})
+                          }}
+                          className={cx(
+                            'rounded-full border px-2.5 py-1 text-[11.5px]',
+                            practiceOn ? 'border-accent bg-accentsoft text-accent' : 'border-line text-inksoft hover:border-accent',
+                          )}
+                        >
+                          {practiceOn ? t('practiceOn') : t('practiceOff')}
+                        </button>
+                      </div>
                       {currentStudy.questions.map((stored, qi) => {
                         // Display order, not the model's order: the correct answer
                         // landed on B in twelve of fifteen questions.
                         const question = varyOptions(stored)
+                        const picked = practice[qi]
+                        const answered = typeof picked === 'number'
                         return (
                         <div key={qi} className="rounded-xl border border-line p-3">
                           <p className="font-medium"><LockedText text={question.stem} /></p>
                           <ul className="mt-2 space-y-1">
-                            {question.options.map((option, oi) => (
-                              <li
-                                key={oi}
-                                className={cx(
-                                  'rounded-lg px-2 py-1',
-                                  oi === question.answer ? 'bg-oksoft text-ok' : 'text-inksoft',
-                                )}
-                              >
-                                <LockedText text={`${String.fromCharCode(65 + oi)}. ${option}`} />
-                              </li>
-                            ))}
+                            {question.options.map((option, oi) => {
+                              const right = oi === question.answer
+                              const chosenWrong = answered && oi === picked && !right
+                              const hidden = practiceOn && !answered
+                              return (
+                                <li key={oi}>
+                                  <button
+                                    type="button"
+                                    disabled={!practiceOn || answered}
+                                    onClick={() => {
+                                      setPractice((current) => ({ ...current, [qi]: oi }))
+                                      if (!right) {
+                                        void recordMistake({
+                                          source: 'pack',
+                                          stem: question.stem,
+                                          chosen: option,
+                                          correct: question.options[question.answer] ?? '',
+                                          why: question.whyWrong?.[oi] || question.whyRight || '',
+                                          lectureId: lecture?.id,
+                                          lectureTitle: lecture ? displayTitle(lecture) : '',
+                                          sectionId: currentSection?.id,
+                                          sectionTitle: currentSection ? cleanTitle(currentSection.title, undefined, currentSection.text) : '',
+                                        })
+                                      }
+                                    }}
+                                    className={cx(
+                                      'w-full rounded-lg px-2 py-1 text-start',
+                                      !practiceOn
+                                        ? right
+                                          ? 'bg-oksoft text-ok'
+                                          : 'text-inksoft'
+                                        : chosenWrong
+                                          ? 'bg-badsoft text-bad'
+                                          : answered && right
+                                            ? 'bg-oksoft text-ok'
+                                            : 'text-inksoft hover:bg-panel',
+                                    )}
+                                  >
+                                    <LockedText text={`${String.fromCharCode(65 + oi)}. ${option}`} />
+                                    {hidden ? null : null}
+                                  </button>
+                                </li>
+                              )
+                            })}
                           </ul>
-                          <p className="mt-2 text-[12.5px] text-ok"><LockedText text={question.whyRight} /></p>
-                          <ul className="mt-1 space-y-1 text-[12px] text-muted">
-                            {question.whyWrong.map((why, wi) => (
-                              <li key={wi}><LockedText text={why} /></li>
-                            ))}
-                          </ul>
+                          {!practiceOn || answered ? (
+                            <>
+                              <p className="mt-2 text-[12.5px] text-ok"><LockedText text={question.whyRight} /></p>
+                              <ul className="mt-1 space-y-1 text-[12px] text-muted">
+                                {question.whyWrong.map((why, wi) => (
+                                  <li key={wi}><LockedText text={why} /></li>
+                                ))}
+                              </ul>
+                            </>
+                          ) : null}
                         </div>
                         )
                       })}

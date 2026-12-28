@@ -6,6 +6,7 @@ import type { CaseStep, ClinicalCase, LocalizedText } from '../types'
 import type { Route, View } from '../lib/router'
 import type { StringKey } from '../i18n/strings'
 import { sanitizeText } from '../lib/sanitize'
+import { recordMistake } from '../lib/mistakes'
 import { Badge, Card, CheckIcon, PrimaryButton, SecondaryButton, SectionHeading, XIcon, cx } from './ui'
 
 const cases = casesData.cases as ClinicalCase[]
@@ -90,6 +91,19 @@ export function CaseView({ route, onNavigate }: Props) {
     if (!selected) return
     setChecked(true)
     if (chosen?.correct) setCorrectCount((current) => current + 1)
+    else if (chosen) {
+      // A wrong step is a mistake like any other, and the evidence line under the
+      // option is exactly the "why" the file needs.
+      const right = step.options.find((option) => option.correct)
+      void recordMistake({
+        source: 'case',
+        stem: `${L(step.prompt)}`,
+        chosen: L(chosen.text),
+        correct: right ? L(right.text) : '',
+        why: L(chosen.evidence),
+        origin: `${L(active.title)} · ${stepName(step, t, L)}`,
+      })
+    }
   }
 
   const next = () => {

@@ -1,0 +1,148 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useLang } from '../i18n/LanguageProvider'
+import { LockedText } from '../i18n/termLock'
+import { sanitizeText } from '../lib/sanitize'
+import { clearMistakes, groupMistakes, listMistakes, removeMistake, type Mistake } from '../lib/mistakes'
+import { formatDay } from '../lib/when'
+import { Card, PrimaryButton, SecondaryButton, SectionHeading } from './ui'
+
+/**
+ * غلطاتك: a file of his own mistakes, and nothing else.
+ *
+ * It is built to be short. Three mistakes print as three, with no introduction to
+ * read past and no padding to make the page look fuller than his revision is. The
+ * page is printed and carried, like the cram sheet, so the layout is the sheet's.
+ */
+export function MistakesView() {
+  const { t, lang } = useLang()
+  const ar = lang === 'ar'
+  const [rows, setRows] = useState<Mistake[]>([])
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    let alive = true
+    void (async () => {
+      try {
+        const found = await listMistakes()
+        if (alive) setRows(found)
+      } catch {
+        if (alive) setRows([])
+      } finally {
+        if (alive) setReady(true)
+      }
+    })()
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  const groups = useMemo(() => groupMistakes(rows), [rows])
+
+  const drop = async (id: string) => {
+    await removeMistake(id)
+    setRows(await listMistakes())
+  }
+
+  if (!ready) return <div className="p-6 text-[13px] text-muted">{ar ? 'بيحمّل...' : 'Loading...'}</div>
+
+  return (
+    <div className="mx-auto w-full max-w-4xl p-4">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 print:hidden">
+        <SectionHeading
+          title={t('mistakesTitle')}
+          subtitle={t('mistakesIntro')}
+        />
+        <div className="flex gap-2">
+          {rows.length ? (
+            <>
+              <PrimaryButton className="!min-h-0 !py-1 text-[11px]" onClick={() => window.print()}>
+                {ar ? 'طباعة / PDF' : 'Print / PDF'}
+              </PrimaryButton>
+              <SecondaryButton
+                className="!min-h-0 !py-1 text-[11px]"
+                onClick={async () => {
+                  await clearMistakes()
+                  setRows([])
+                }}
+              >
+                {ar ? 'امسح الكل' : 'Clear all'}
+              </SecondaryButton>
+            </>
+          ) : null}
+        </div>
+      </div>
+
+      {!rows.length ? (
+        <Card className="p-4">
+          <p className="text-[13px] font-semibold text-ink">{t('mistakesEmptyTitle')}</p>
+          <p className="mt-1 text-[12px] leading-6 text-inksoft">{t('mistakesEmptyBody')}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <a href="#/quiz" className="rounded-full border border-line px-2.5 py-1 text-[11.5px] text-inksoft hover:border-accent hover:text-accent">
+              {t('quiz')}
+            </a>
+            <a href="#/study" className="rounded-full border border-line px-2.5 py-1 text-[11.5px] text-inksoft hover:border-accent hover:text-accent">
+              {t('studyNav')}
+            </a>
+          </div>
+        </Card>
+      ) : (
+        <article className="cram-sheet rounded-xl border border-line bg-surface p-5 text-ink">
+          <header className="border-b border-line pb-2">
+            <p className="text-[10.5px] uppercase tracking-wide text-muted">{t('mistakesTitle')}</p>
+            <h1 className="mt-0.5 text-[17px] font-semibold leading-6">{t('mistakesFileHeading')}</h1>
+            <p className="text-[11px] text-muted">
+              {rows.length} {rows.length === 1 ? t('mistakesOne') : t('mistakesMany')} · {formatDay(rows[0].at, lang)}
+            </p>
+          </header>
+
+          {groups.map((group) => (
+            <section key={group.title || 'other'} className="mt-3 break-inside-avoid">
+              {group.title ? <h2 className="text-[12px] font-semibold text-accent">{group.title}</h2> : null}
+              <ol className="mt-1 space-y-2">
+                {group.items.map((row, index) => (
+                  <li key={row.id} className="rounded-lg border border-line p-2">
+                    <p className="text-[12.5px] font-medium leading-6 text-ink">
+                      <span className="text-muted">{index + 1}. </span>
+                      <LockedText text={sanitizeText(row.stem)} />
+                    </p>
+                    <p className="mt-1 text-[11.5px] leading-5 text-bad">
+                      <span className="font-semibold">{t('mistakesYourAnswer')}: </span>
+                      <LockedText text={sanitizeText(row.chosen)} />
+                    </p>
+                    <p className="text-[11.5px] leading-5 text-ok">
+                      <span className="font-semibold">{t('mistakesRightAnswer')}: </span>
+                      <LockedText text={sanitizeText(row.correct)} />
+                    </p>
+                    {row.why ? (
+                      <p className="mt-1 text-[11.5px] leading-5 text-inksoft">
+                        <span className="font-semibold text-ink">{t('mistakesWhy')}: </span>
+                        <LockedText text={sanitizeText(row.why)} />
+                      </p>
+                    ) : null}
+                    <div className="mt-1 flex items-center justify-between gap-2">
+                      {row.lectureId && row.sectionId ? (
+                        <a
+                          href={`#/cram/${row.lectureId}/${row.sectionId}`}
+                          className="text-[11px] text-accent underline decoration-dotted"
+                        >
+                          {t('mistakesGoBack')}
+                        </a>
+                      ) : <span />}
+                      <button
+                        type="button"
+                        onClick={() => void drop(row.id)}
+                        className="text-[11px] text-muted hover:text-bad print:hidden"
+                      >
+                        {t('mistakesLearned')}
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </article>
+      )}
+    </div>
+  )
+}
