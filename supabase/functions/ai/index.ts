@@ -262,10 +262,17 @@ Deno.serve(async (req: Request) => {
   // gemini flash-lite 2.1 s, nvidia 3-20 s, openrouter rate-limited on every probe.
   // His call put Groq ahead of NVIDIA and OpenRouter; gemini sits second on its
   // own measurement, not on preference.
-  const FREE_ORDER = ['groq', 'gemini', 'nvidia-free', 'openrouter', 'cerebras']
+  // Providers are ordered per ask, not globally. His split: the light parts go to
+  // the fast lane, the heavy parts to the lane that writes at length. A part that
+  // comes back empty or short is judged on its own below, so the request moves on
+  // to the next provider rather than the pack saving with a hole.
+  const FAST_ORDER = ['groq', 'gemini', 'nvidia-free', 'openrouter', 'cerebras']
+  const HEAVY_ORDER = ['nvidia-free', 'openrouter', 'gemini', 'groq', 'cerebras']
+  const route = String(payload.route ?? '')
+  const order = route === 'heavy' ? HEAVY_ORDER : FAST_ORDER
   groups.sort((a, b) => {
-    const left = FREE_ORDER.indexOf(a.label)
-    const right = FREE_ORDER.indexOf(b.label)
+    const left = order.indexOf(a.label)
+    const right = order.indexOf(b.label)
     return (left === -1 ? 99 : left) - (right === -1 ? 99 : right)
   })
 
