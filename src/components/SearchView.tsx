@@ -104,6 +104,11 @@ export function SearchView({ route, onNavigate }: Props) {
   const { setPageSources } = usePanel()
   const [query, setQuery] = useState(route.q)
   const [chip, setChip] = useState<Chip>(route.chip)
+  // The chip lives in the address, so a reload and a shared link land on the same
+  // filter instead of quietly dropping back to "all".
+  useEffect(() => {
+    setChip(route.chip)
+  }, [route.chip])
   const [response, setResponse] = useState<SearchResponse | null>(null)
   const [cached, setCached] = useState<CachedSearch | null>(null)
   const [loading, setLoading] = useState(false)
@@ -391,7 +396,14 @@ export function SearchView({ route, onNavigate }: Props) {
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {CHIPS.map((item) => (
-          <ChipButton key={item} active={chip === item} onClick={() => setChip(item)}>
+          <ChipButton
+            key={item}
+            active={chip === item}
+            onClick={() => {
+              setChip(item)
+              onNavigate({ view: 'search', q: query.trim(), chip: item })
+            }}
+          >
             {t(chipKeys[item])}
           </ChipButton>
         ))}

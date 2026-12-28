@@ -121,6 +121,7 @@ const GRADE_PROMPT = `أنت ممتحن شفوي في العلاج الطبيع�
 - اللي مش موجود في كلامه، حتى لو صح علميًا، يتحسب ناقص.
 - لو الجواب فاضي أو مش متعلق بالسؤال، الدرجة صفر والنقط الناقصة كلها.
 - verdict: جملة واحدة بالعامية المصرية تقول له أقرب حاجة ناقصة، من غير مجاملة.
+- الدرجة والـ verdict لازم يتفقوا: أي درجة أقل من 9 معناها إن الإجابة ناقصة، وممنوع تكتب إنها كاملة أو إنه جاوب على كل المطلوب.
 
 رد بـ JSON بس:
 {"score": 0-10, "covered": ["..."], "missed": ["..."], "verdict": "..."}`
@@ -145,6 +146,20 @@ function parseJson(text: string): Record<string, unknown> | null {
 function asList(value: unknown): string[] {
   if (!Array.isArray(value)) return []
   return value.map((item) => clean(item)).filter((item) => item.length > 1)
+}
+
+/**
+ * The sentence under a score.
+ *
+ * The grader's own sentence is only kept when the score says the answer is whole.
+ * Anywhere below that, the verdict is built from the points it listed as missing,
+ * so "5/10" can never arrive with "your answer is complete".
+ */
+export function verdictFor(score: number, missed: string[], spokenVerdict = ''): string {
+  const complete = score >= 9 && missed.length === 0
+  if (complete) return spokenVerdict || 'إجابة كاملة، جاوبت على كل النقط.'
+  if (missed.length) return `ناقص ${missed.slice(0, 2).join('، و')}.`
+  return 'الإجابة ناقصة. راجع النقط اللي تحت.'
 }
 
 /**
@@ -195,11 +210,18 @@ export async function gradeAnswer(
   const rawScore = Number(parsed.score)
   const score = Number.isFinite(rawScore) ? Math.max(0, Math.min(10, Math.round(rawScore))) : 0
   const back = (value: string) => (Object.keys(safe.map).length ? restore(value, safe.map) : value)
+  const covered = asList(parsed.covered).map(back)
+  const missed = asList(parsed.missed).map(back)
+  const spokenVerdict = back(clean(parsed.verdict) || '')
+  // The score decides the verdict, not the model's sentence. A grader that handed
+  // back 5/10 with "إجابتك صح ومكتملة" told him two opposite things in one card,
+  // and the sentence is the part he believes. Below a full answer, the verdict is
+  // built here from the points that are actually missing, so the two always agree.
   return {
     score,
-    covered: asList(parsed.covered).map(back),
-    missed: asList(parsed.missed).map(back),
-    verdict: back(clean(parsed.verdict) || 'خلّصت الإجابة.'),
+    covered,
+    missed,
+    verdict: verdictFor(score, missed, spokenVerdict),
   }
 }
 

@@ -38,6 +38,9 @@ export function OralView() {
   const [spoken, setSpoken] = useState(0)
   const [heard, setHeard] = useState('')
   const recogniser = useRef<Recogniser | null>(null)
+  /** Did any word arrive at all this attempt? */
+  const heardAny = useRef(false)
+  const silence = useRef<number | null>(null)
   const canSpeak = useMemo(() => speechAvailable(), [])
   const canListen = useMemo(() => recognitionAvailable(), [])
 
@@ -77,13 +80,27 @@ export function OralView() {
     if (current?.question) speak(current.question.prompt)
   }
 
+  // A microphone that opens but hears nothing looks exactly like one that is
+  // listening. Six seconds of silence is enough to know it is not picking anything
+  // up, and the page says so and points at the box instead of sitting on "بسمعك".
+  const SILENCE_MS = 6000
+  const clearSilence = () => {
+    if (silence.current !== null) {
+      window.clearTimeout(silence.current)
+      silence.current = null
+    }
+  }
+
   const startListening = () => {
     if (!current?.question) return
     stopSpeaking()
     setFailure('')
     setHeard('')
+    heardAny.current = false
+    clearSilence()
     const created = createRecogniser({
       onText: (text, final) => {
+        if (text.trim()) heardAny.current = true
         setHeard(text)
         if (text.trim()) setAnswer((prior) => (final ? `${prior} ${text}`.trim() : prior))
       },
@@ -95,7 +112,10 @@ export function OralView() {
             : `The microphone stopped (${code}). Try again or type your answer below.`,
         )
       },
-      onEnd: () => setListening(false),
+      onEnd: () => {
+        setListening(false)
+        clearSilence()
+      },
     })
     if (!created) {
       setFailure(ar ? 'المتصفح ده مش بيدعم تحويل الصوت لنص. اكتب إجابتك.' : 'This browser cannot turn speech into text. Type your answer.')
@@ -105,6 +125,16 @@ export function OralView() {
     try {
       created.start()
       setListening(true)
+      silence.current = window.setTimeout(() => {
+        if (heardAny.current) return
+        recogniser.current?.stop()
+        setListening(false)
+        setFailure(
+          ar
+            ? 'الميكروفون مش سامع حاجة. اتأكد إنه شغّال ومسموح للموقع، أو اكتب إجابتك في الخانة تحت.'
+            : 'The microphone is not picking anything up. Check it is on and allowed for this site, or type your answer below.',
+        )
+      }, SILENCE_MS)
     } catch {
       setListening(false)
       setFailure(ar ? 'الميكروفون مش راضي يفتح. اكتب إجابتك.' : 'The microphone would not start. Type your answer.')
@@ -112,6 +142,7 @@ export function OralView() {
   }
 
   const stopListening = () => {
+    clearSilence()
     recogniser.current?.stop()
     setListening(false)
     // Whatever was heard and not yet committed is still his answer.
