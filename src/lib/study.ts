@@ -179,9 +179,15 @@ export function chunkSectionText(text: string, maxChars = CHUNK_CHARS): string[]
 export function partsPresent(study: SectionStudy | null | undefined): StudyPart[] {
   if (!study) return []
   const present: StudyPart[] = []
-  if ((study.summary ?? '').trim().length >= 200) present.push('summary')
+  // 150, the same number the function's floor uses. At 200 a summary the model
+  // answered and the function accepted was still counted as missing here.
+  if ((study.summary ?? '').trim().length >= 150) present.push('summary')
   if ((study.keyPoints ?? []).filter((item) => String(item ?? '').trim().length > 20).length >= 3) present.push('points')
-  if ((study.practical ?? []).filter((item) => String(item ?? '').trim().length > 10).length >= 2) present.push('practical')
+  // A section that is not a technique answers the practical part with an empty
+  // list, and the prompt asks it to. Counting that as a missing part kept "العملي
+  // ناقص" on a pack that was complete and kept it in the estimate as work to do.
+  // The chip shows the count, so an empty one reads as "العملي0", not as a hole.
+  if (Array.isArray(study.practical)) present.push('practical')
   if (
     (study.questions ?? []).filter(
       (item) => String(item?.stem ?? '').trim().length > 10 && Array.isArray(item?.options) && item.options.length >= 3,
