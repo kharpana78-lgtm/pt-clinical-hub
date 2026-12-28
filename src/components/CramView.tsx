@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { formatDay } from '../lib/when'
 import { useLang } from '../i18n/LanguageProvider'
-import { cleanSectionTitle } from '../lib/pdf'
+import { sectionHeading } from '../lib/pdf'
+import { groupedPoints, looksCut, numericFacts } from '../lib/sheet'
 import type { Route } from '../lib/router'
 import { listLectures, readLecture, type LecturePack, type SavedLecture } from '../lib/lectures'
 import type { SectionStudy } from '../lib/study'
@@ -16,21 +17,6 @@ import { Card, PrimaryButton, SecondaryButton, cx } from './ui'
  * pack's own sentences. A cram sheet that invents a fact is worse than no sheet,
  * because it is the one thing he trusts without checking.
  */
-// A number that carries a unit, a percentage, or three or more digits. The last
-// case is what catches the epidemiological figures ("26.8 per 100000") that this
-// material asks for, where the unit is a word in Arabic rather than a suffix.
-const NUMBER_FACT =
-  /(\d+(?:[.,]\d+)?\s?(?:%|°|º|degrees?|mm|cm|kg|mg|ml|sec|min|minutes?|hours?|days?|weeks?|months?|years?|Hz|Nm|reps?|sets?))/i
-const BIG_NUMBER = /\d[\d.,]{2,}/
-
-/** A line that stops mid-word is a cut answer, not a fact worth printing. */
-function looksCut(text: string): boolean {
-  const value = text.trim()
-  if (!value) return true
-  if (/(?:^|\s)(?:ال|[A-Za-z\u0600-\u06FF])$/.test(value)) return true
-  return false
-}
-
 /** Renders a mixed Arabic and Latin string with each Latin run isolated. */
 function Bidi({ text }: { text: string }) {
   const runs = bidiRuns(text)
@@ -49,93 +35,6 @@ function Bidi({ text }: { text: string }) {
   )
 }
 
-
-/**
- * The key points in the source's own clusters, each with a short heading.
- *
- * Twelve long lines in one run is a wall, and it was the only part on the sheet
- * printed flat: the source already groups its material under headings, so the
- * sheet follows the source instead of inventing a shape. A point is placed in the
- * cluster whose text shares the most medical terms with it; anything that matches
- * nothing stays in an "other" cluster at the end, and a source with fewer than two
- * clusters prints flat, exactly as before.
- */
-function groupedPoints(points: string[], source: string): Array<{ heading: string; items: string[] }> {
-  if (points.length < 4) return [{ heading: '', items: points }]
-  const terms = (text: string) =>
-    [...new Set((text.match(/[A-Za-z][A-Za-z-]{3,}/g) ?? []).map((word) => word.toLowerCase()))]
-  const shown = (text: string, term: string) => {
-    const found = (text.match(new RegExp(`[A-Za-z][A-Za-z-]{3,}`, 'g')) ?? []).find((word) => word.toLowerCase() === term)
-    return found ?? term
-  }
-  // The source's own vocabulary is the grouping: a run of points that keeps
-  // returning to the same term is one cluster, and that term is its heading. The
-  // source's headings are used when it has any, and this when it has none - the
-  // Electro section is one paragraph with bullets, so a heading-only rule printed
-  // twelve lines as a wall, which is the complaint this exists to answer.
-  const groups: Array<{ heading: string; items: string[]; vocab: Set<string> }> = []
-  for (const point of points) {
-    const own = terms(point)
-    let target: { heading: string; items: string[]; vocab: Set<string> } | undefined = groups[groups.length - 1]
-    const current = target
-    if (current) {
-      const shared = own.filter((term) => current.vocab.has(term))
-      if (!shared.length) target = undefined
-      else for (const term of own) current.vocab.add(term)
-    }
-    if (!target) {
-      target = { heading: '', items: [], vocab: new Set(own) }
-      groups.push(target)
-    }
-    target.items.push(point)
-  }
-  // A cluster of one is a continuation, not a topic: it joins its neighbour.
-  const merged: Array<{ heading: string; items: string[]; vocab: Set<string> }> = []
-  for (const group of groups) {
-    const previous = merged[merged.length - 1]
-    if (group.items.length === 1 && previous) {
-      previous.items.push(...group.items)
-      for (const term of group.vocab) previous.vocab.add(term)
-    } else merged.push(group)
-  }
-  if (merged.length < 2) return [{ heading: '', items: points }]
-  for (const group of merged) {
-    // The heading is the term this cluster shares most, in the source's casing.
-    const counts = new Map<string, number>()
-    for (const item of group.items) for (const term of terms(item)) counts.set(term, (counts.get(term) ?? 0) + 1)
-    const best = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]
-    group.heading = best ? shown(group.items[0], best[0]) : ''
-  }
-  return merged.map((group) => ({ heading: group.heading, items: group.items }))
-}
-
-function numericFacts(study: SectionStudy, printed: string[], limit = 12): string[] {
-  const source = [...(study.keyPoints ?? []), ...(study.practical ?? []), ...(study.examPrediction ?? [])]
-  // The block is an extract of the numbers, so a line that also appears under أهم
-  // النقط belongs here too - that is what he came to this block for. It used to
-  // skip anything already printed above it, which on a real pack meant skipping
-  // every numeric line there was: the sheet showed no numbers block at all while
-  // the key points carried "أي فرق أكبر من 1.5 ms بين الجانبين ... يعتبر مهماً".
-  void printed
-  const seen = new Set<string>()
-  const out: string[] = []
-  for (const line of source) {
-    const text = String(line ?? '').trim()
-    if (!text || looksCut(text)) continue
-    if (!NUMBER_FACT.test(text) && !BIG_NUMBER.test(text)) continue
-    // An instruction is not a fact, but deleting it took the number with it: the
-    // 1.5 ms threshold this section exists to teach was written as "ذكر القيمة
-    // العتبة لفرق زمن الكمون (1.5 ms)" and the whole block disappeared. The value
-    // is the reason the line is here, so the verb goes and the fact stays.
-    const fact = text.replace(/^(?:ذكر|اذكر|عدد|عدّد|قارن|ناقش|حدد|حدّد|عرّف|اشرح|اكتب|بيّن|وضح|احسب|صنّف|راجع)\s+/, '')
-    const key = fact.slice(0, 40).toLowerCase()
-    if (seen.has(key)) continue
-    seen.add(key)
-    out.push(fact.length > 200 ? `${fact.slice(0, 197).trimEnd()}...` : fact)
-    if (out.length >= limit) break
-  }
-  return out
-}
 
 export function CramView({ route }: { route: Route }) {
   const { lang } = useLang()
@@ -261,7 +160,7 @@ export function CramView({ route }: { route: Route }) {
 
   // The sheet is printed and handed around, so its heading is a label, not the
   // first line of the section cut mid-sentence.
-  const title = cleanSectionTitle(section.title || '', lecture?.sections.findIndex((item) => item.id === section.id))
+  const title = sectionHeading(section, lecture?.sections.findIndex((item) => item.id === section.id))
   const generated = pack ? formatDay(pack.createdAt, lang) : ''
 
   // A sheet is only worth printing if something is on it. A pack that saved with

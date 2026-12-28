@@ -47,7 +47,7 @@ function median(values: number[]): number {
 const NOT_A_HEADING =
   /will be able to|by the end of (this |the )?(lecture|chapter|session)|intended learning outcomes?|^objectives?\b/i
 
-function looksLikeHeading(line: string): boolean {
+export function looksLikeHeading(line: string): boolean {
   if (line.startsWith('# ')) return true
   // A PDF's text layer is full of double spaces and non-breaking spaces, so every
   // test here runs on a line with its whitespace collapsed. Without that, the rule
@@ -394,6 +394,36 @@ export async function extractPdf(
  * bullet and symbol characters go, a colon ends it when there is one, and a line
  * that is plainly prose falls back to the section's position.
  */
+/**
+ * The heading a section prints under.
+ *
+ * A multi-page section that the splitter opened on a page boundary was stored as
+ * "Page 1", and that became the print sheet's heading - a sheet with no title,
+ * because "Page 1" names the PDF, not the topic. The stored title is used whenever
+ * it says something; when it is only a page number, the section's own first
+ * heading names it, and the first line of its text is the last resort.
+ */
+export function sectionHeading(section: { title?: string; text?: string }, index?: number): string {
+  const raw = String(section.title ?? '').replace(/^#{1,6}\s*/, '').trim()
+  const fallback = typeof index === 'number' ? `القسم ${index + 1}` : 'قسم'
+  const placeholder = !raw || /^page\s*\d+$/i.test(raw) || /^\d+$/.test(raw)
+  if (!placeholder) return cleanSectionTitle(raw, index)
+  const lines = String(section.text ?? '')
+    .split(/\r?\n/)
+    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .filter((line) => line.length >= 3)
+  for (const line of lines) {
+    if (!looksLikeHeading(line)) continue
+    const named = cleanSectionTitle(line, index)
+    if (named && named !== fallback && named !== 'قسم' && !/^page\s*\d+$/i.test(named)) return named
+  }
+  for (const line of lines) {
+    const named = cleanSectionTitle(line, index)
+    if (named && named !== fallback && named !== 'قسم') return named
+  }
+  return cleanSectionTitle(raw, index)
+}
+
 export function cleanSectionTitle(raw: string, index?: number): string {
   const fallback = typeof index === 'number' ? `القسم ${index + 1}` : 'قسم'
   let text = String(raw ?? '')

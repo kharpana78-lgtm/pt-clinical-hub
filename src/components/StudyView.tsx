@@ -7,7 +7,7 @@ import sampleStudy from '../data/sample-study.json'
 
 import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type PdfSection } from '../lib/pdf'
 import { ocrPdf } from '../lib/ocr'
-import { cleanSectionTitle } from '../lib/pdf'
+import { sectionHeading } from '../lib/pdf'
 import { ALL_STUDY_PARTS, MIN_SECTION_CHARS, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor, varyOptions } from '../lib/study'
 import { saveItem } from '../lib/storage'
 import { setUsageContext, usageLog } from '../lib/usage'
@@ -89,8 +89,10 @@ function arabicIssueLabel(label: string, tabs: Array<{ id: string; label: string
 }
 
 /** Titles saved before the parser cleaned them keep their bullets and fragments. */
-function cleanTitle(title: string, index?: number): string {
-  return cleanSectionTitle(String(title ?? '').replace(/^#{1,6}\s*/, ''), index)
+function cleanTitle(title: string, index?: number, text?: string): string {
+  // A section the splitter opened on a page boundary is stored as "Page 1", and
+  // that was the name he read in the list. Its own first heading is its name.
+  return sectionHeading({ title: String(title ?? '').replace(/^#{1,6}\s*/, ''), text }, index)
 }
 
 export function StudyView() {
@@ -577,8 +579,14 @@ export function StudyView() {
     // function did not call it short: "asked and empty" is the condition he named,
     // not "the lane said so".
     const present = new Set(partsPresent(pack.study, text, pack.asked ?? []))
-    const asked = (pack.asked ?? []) as StudyPart[]
-    const missing = asked.filter((part) => !present.has(part)).map((part) => (PART_LABEL[part] ?? part) as string)
+    // Every part the pack should hold, asked or not. The banner is the thing that
+    // tells him to press generate, and it read the pack's own asked list - so a
+    // pack generated with two of nine parts said nothing while seven chips read
+    // ناقص. A part that was never asked is still a part that is missing.
+    const expected = new Set<StudyPart>([...ALL_STUDY_PARTS, ...((pack.asked ?? []) as StudyPart[])])
+    const missing = [...expected]
+      .filter((part) => !present.has(part))
+      .map((part) => (PART_LABEL[part] ?? part) as string)
     return Array.from(new Set([...named, ...missing]))
   }, [lecture, openSection])
 
@@ -737,7 +745,7 @@ export function StudyView() {
                   checked={Boolean(selected[section.id])}
                   onChange={(e) => setSelected((current) => ({ ...current, [section.id]: e.target.checked }))}
                 />
-                <span className="truncate text-[13px] text-ink">{cleanTitle(section.title, (lecture?.sections ?? []).findIndex((item) => item.id === section.id))}</span>
+                <span className="truncate text-[13px] text-ink">{cleanTitle(section.title, (lecture?.sections ?? []).findIndex((item) => item.id === section.id), section.text)}</span>
                 <span className="ms-auto shrink-0 text-[11px] text-muted">{section.text.split(/\s+/).length} {t('studyWords')}</span>
               </li>
             ))}
@@ -812,7 +820,7 @@ export function StudyView() {
                       )}
                     >
                       <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', done ? 'bg-ok' : 'bg-line')} />
-                      <span className="break-words text-start leading-5 line-clamp-2">{cleanTitle(section.title)}</span>
+                      <span className="break-words text-start leading-5 line-clamp-2">{cleanTitle(section.title, undefined, section.text)}</span>
                       {tooShort ? <span className="ms-auto text-[10px] text-muted">{t('studyTooShort')}</span> : null}
                       {busy === section.id ? <span className="ms-auto text-[10px] text-accent">…</span> : null}
                     </button>
@@ -892,7 +900,7 @@ export function StudyView() {
               </Card>
             ) : !currentStudy ? (
               <EmptyState
-                title={currentSection ? cleanTitle(currentSection.title) : t('studyEmptyTitle')}
+                title={currentSection ? cleanTitle(currentSection.title, undefined, currentSection.text) : t('studyEmptyTitle')}
                 body={
                   currentSection
                     ? `${t('studySectionNotGenerated')}${plannedRequests ? ` — ${t('studyWillSpend')} ${plannedRequests} ${t('studyRequests')}` : ''}`
@@ -910,6 +918,7 @@ export function StudyView() {
                     <p className="mt-1 text-[11.5px] leading-5 text-inksoft">
                       {openIssues.map((label) => arabicIssueLabel(label, tabs)).join(' · ')}
                     </p>
+                    <p className="mt-1 text-[11px] leading-5 text-muted">{t('studyIssuesAction')}</p>
                   </div>
                 ) : null}
                 {currentSection && (lecture?.packs[currentSection.id]?.flagged ?? []).length ? (

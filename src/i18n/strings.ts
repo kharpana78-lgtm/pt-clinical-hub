@@ -304,8 +304,12 @@ export const S = {
   // copy is a number that cannot change, and this one was wrong on every section
   // that was not exactly one chunk with the default parts.
   studyIssuesTitle: {
-    en: 'Some parts came back short and are marked here',
-    ar: 'أجزاء رجعت ناقصة وهي مكتوبة هنا',
+    en: 'These parts are missing and are named here',
+    ar: 'الأجزاء دي ناقصة ومكتوبة هنا',
+  },
+  studyIssuesAction: {
+    en: 'Press generate and it fills them, without paying again for the parts that are already here.',
+    ar: 'اضغط توليد، وهيكمّل الأجزاء دي، من غير ما تدفع تاني على اللي موجود.',
   },
   studyFlaggedTitle: {
     en: 'These terms were written in Arabic and should stay in English',
