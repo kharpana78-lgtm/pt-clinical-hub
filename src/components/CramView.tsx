@@ -50,7 +50,13 @@ function Bidi({ text }: { text: string }) {
 
 function numericFacts(study: SectionStudy, printed: string[], limit = 12): string[] {
   const source = [...(study.keyPoints ?? []), ...(study.practical ?? []), ...(study.examPrediction ?? [])]
-  const seen = new Set(printed.map((line) => String(line ?? '').trim().slice(0, 40).toLowerCase()))
+  // The block is an extract of the numbers, so a line that also appears under أهم
+  // النقط belongs here too - that is what he came to this block for. It used to
+  // skip anything already printed above it, which on a real pack meant skipping
+  // every numeric line there was: the sheet showed no numbers block at all while
+  // the key points carried "أي فرق أكبر من 1.5 ms بين الجانبين ... يعتبر مهماً".
+  void printed
+  const seen = new Set<string>()
   const out: string[] = []
   for (const line of source) {
     const text = String(line ?? '').trim()
