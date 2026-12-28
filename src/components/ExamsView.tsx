@@ -205,25 +205,30 @@ export function ExamsView() {
                   <ol className="mt-1 space-y-2">
                     {group.items.map((result) => (
                       <li key={`${result.question.n}-${result.question.text.slice(0, 24)}`} className="rounded-lg border border-line p-2">
-                        {/* A past paper is English inside an Arabic page. Without its
-                            own direction the question mark jumps to the front of the
-                            line and the number lands at the wrong end. */}
-                        <p className="text-[12.5px] leading-6 text-ink">
-                          <span className="text-muted" dir="ltr">
-                            {result.question.n}.{' '}
-                          </span>
-                          <span dir="auto">
-                            <LockedText text={sanitizeText(result.question.text)} />
-                          </span>
+                        {/* A past paper is English inside an Arabic page. The number
+                            and the stem share ONE direction, decided by the stem: split
+                            across two spans the number was reordered to the end of the
+                            line and rendered as "…presents1.", and before that the
+                            question mark jumped to the front. dir="auto" on the whole
+                            paragraph keeps the number at the start for an English
+                            question and at the start for an Arabic one. */}
+                        <p dir="auto" className="text-[12.5px] leading-6 text-ink">
+                          <span className="text-muted">{result.question.n}. </span>
+                          <LockedText text={sanitizeText(result.question.text)} />
                         </p>
                         {result.match ? (
                           <>
-                            <p className="mt-1 text-[11.5px] leading-5 text-inksoft">
-                              <span className="font-semibold text-ink">{t('examsWhy')}: </span>
-                              <span dir="auto">
+                            {/* The label is Arabic and the quote is the lecture's own
+                                English. Inline, the quote's words wrapped around the
+                                label and read as one broken sentence; as a block with
+                                its own direction the quote starts on its own line and
+                                reads left to right. */}
+                            <div className="mt-1 text-[11.5px] leading-5 text-inksoft">
+                              <span className="font-semibold text-ink">{t('examsWhy')}:</span>
+                              <p dir="auto" className="text-start">
                                 <LockedText text={sanitizeText(result.match.why)} />
-                              </span>
-                            </p>
+                              </p>
+                            </div>
                             <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10.5px] text-muted">
                               {/* One rare term carrying a match is honest evidence, but it
                                   is weaker than two terms agreeing, and the page says which
