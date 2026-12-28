@@ -172,8 +172,15 @@ function indexLectures(lectures: SavedLecture[]): IndexedSection[] {
   // with each other on every term, and the rule that a match has to win clearly then
   // rejected every question on that material.
   const seen = new Set<string>()
+  // The same deck uploaded a dozen times is one lecture. Counting the copies made its
+  // own subject words look common across the corpus, and the match on its own
+  // material was refused for being unremarkable.
+  const seenLectures = new Set<string>()
   for (const lecture of lectures) {
     const lectureTitle = displayTitle(lecture)
+    const fingerprintLecture = `${(lecture.sections ?? []).map((section) => String(section.text ?? '').length).join(',')}|${(lecture.sections ?? []).map((section) => String(section.text ?? '').slice(0, 60)).join('|')}`
+    if (seenLectures.has(fingerprintLecture)) continue
+    seenLectures.add(fingerprintLecture)
     for (const section of lecture.sections ?? []) {
       const text = String(section.text ?? '')
       if (text.trim().length < 40) continue
