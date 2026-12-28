@@ -497,20 +497,25 @@ export function StudyView() {
     for (const utterance of queue) synth.speak(utterance)
   }
 
-  const tabs: Array<{ id: Tab; label: string; count: number }> = useMemo(() => {
+  const tabs: Array<{ id: Tab; label: string; count: number; delivered: boolean }> = useMemo(() => {
     const study = currentStudy
+    // Whether a part was answered is the function's verdict, not the item count.
+    // A section that is not a technique answers the practical part with an empty
+    // list on purpose, and that showed as ناقص on a pack the record called whole.
+    const accepted = new Set<string>((openSection && lecture?.packs[openSection]?.parts) || [])
+    const mark = (id: Tab) => accepted.has(id)
     return [
-      { id: 'summary', label: t('studySummary'), count: study?.summary ? 1 : 0 },
-      { id: 'points', label: t('studyKeyPoints'), count: study?.keyPoints.length ?? 0 },
-      { id: 'practical', label: t('studyPractical'), count: study?.practical.length ?? 0 },
-      { id: 'questions', label: t('studyQuestions'), count: study?.questions.length ?? 0 },
-      { id: 'exam', label: t('studyExam'), count: study?.examPrediction.length ?? 0 },
-      { id: 'tables', label: t('studyTables'), count: study?.tables.length ?? 0 },
-      { id: 'cards', label: t('studyCards'), count: study?.flashcards.length ?? 0 },
-      { id: 'map', label: t('studyMindMap'), count: study?.mindMap.length ?? 0 },
-      { id: 'spoken', label: t('studySpoken'), count: study?.spokenSummary ? 1 : 0 },
+      { id: 'summary', label: t('studySummary'), count: study?.summary ? 1 : 0, delivered: mark('summary') },
+      { id: 'points', label: t('studyKeyPoints'), count: study?.keyPoints.length ?? 0, delivered: mark('points') },
+      { id: 'practical', label: t('studyPractical'), count: study?.practical.length ?? 0, delivered: mark('practical') },
+      { id: 'questions', label: t('studyQuestions'), count: study?.questions.length ?? 0, delivered: mark('questions') },
+      { id: 'exam', label: t('studyExam'), count: study?.examPrediction.length ?? 0, delivered: mark('exam') },
+      { id: 'tables', label: t('studyTables'), count: study?.tables.length ?? 0, delivered: mark('tables') },
+      { id: 'cards', label: t('studyCards'), count: study?.flashcards.length ?? 0, delivered: mark('cards') },
+      { id: 'map', label: t('studyMindMap'), count: study?.mindMap.length ?? 0, delivered: mark('map') },
+      { id: 'spoken', label: t('studySpoken'), count: study?.spokenSummary ? 1 : 0, delivered: mark('spoken') },
     ]
-  }, [currentStudy, t])
+  }, [currentStudy, t, lecture, openSection])
 
   return (
     <div className="mx-auto w-full max-w-[900px] px-4 py-5">
@@ -986,6 +991,9 @@ export function StudyView() {
                       {item.label}
                       {item.count ? (
                         <span className="ms-1 text-muted">{item.count}</span>
+                      ) : item.delivered ? (
+                        // Answered, with nothing in it: "0", not "missing".
+                        <span className="ms-1 text-muted">0</span>
                       ) : (
                         // A part with nothing in it is a state, not a blank: the
                         // reader has to be able to tell "not generated" from
