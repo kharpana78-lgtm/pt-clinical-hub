@@ -287,14 +287,30 @@ export function matchQuestion(question: string, sections: IndexedSection[], weig
   const close = Boolean(second && second.score >= best.score * 0.8)
   let why = ''
   let whyScore = 0
-  for (const line of best.section.lines) {
+  let whyAt = -1
+  for (const [index, line] of best.section.lines.entries()) {
     const hits = best.shared.filter((term) => line.terms.has(term))
     if (!hits.length) continue
     const score = hits.reduce((sum, term) => sum + weight(term), 0)
     if (score > whyScore) {
       whyScore = score
       why = line.text
+      whyAt = index
     }
+  }
+  // The lecture is stored line by line as the PDF broke it, so the line that
+  // matched usually stops at a comma: "…in the glenoid: supraspinatus,". The
+  // quote is carried forward over the following lines until the sentence ends,
+  // because a quote that stops mid-clause reads as a fault in the page.
+  if (whyAt >= 0) {
+    let extended = why
+    for (let index = whyAt + 1; index < best.section.lines.length && extended.length < 240; index += 1) {
+      if (SENTENCE_END.test(extended.trim())) break
+      const next = best.section.lines[index].text.trim()
+      if (!next) break
+      extended = `${extended.trimEnd()} ${next}`
+    }
+    why = extended
   }
   return {
     confidence: !close && (best.strong >= 2 || best.score >= 3.5) ? 'strong' : 'weak',
@@ -316,6 +332,8 @@ export function matchQuestion(question: string, sections: IndexedSection[], weig
  * reads as a mistake, so the cut goes to the last full stop that fits, and only
  * when there is none does it fall back to a word boundary with an ellipsis.
  */
+const SENTENCE_END = /[.!?؟:]\s*$/
+
 export function quoteLine(text: string, limit: number): string {
   const line = String(text ?? '').replace(/\s+/g, ' ').trim()
   if (line.length <= limit) return line
@@ -340,17 +358,17 @@ export async function matchExam(questions: ExamQuestion[]): Promise<ExamResult[]
  * held fifteen records for two files and the page drew twelve identical chips.
  * The same questions are the same paper, whichever day they were read.
  */
-export function examFingerprint(questions: ExamQuestion[]): string {
-  const text = questions.map((question) => question.text.replace(/\s+/g, ' ').trim().toLowerCase()).join('|')
-  let hash = 5381
-  for (let index = 0; index < text.length; index += 1) {
-    hash = ((hash << 5) + hash + text.charCodeAt(index)) >>> 0
-  }
-  return `${questions.length}-${hash.toString(36)}`
+export function examFingerprint(name: string, questions: ExamQuestion[]): string {
+  // Name and size, not a hash of every character: two readings of the same paper
+  // differ by an OCR character here and there, and hashing the text split them
+  // into separate exams that he then could not tell apart. A paper he re-uploads
+  // keeps its name and its question count, and that is the identity that matters.
+  const clean = String(name ?? '').replace(/\.pdf$/i, '').replace(/\s+/g, ' ').trim().toLowerCase()
+  return `${clean}|${questions.length}`
 }
 
 function fingerprintOf(exam: SavedExam): string {
-  return exam.fingerprint ?? examFingerprint(exam.questions)
+  return examFingerprint(exam.name, exam.questions ?? [])
 }
 
 export async function listExams(): Promise<SavedExam[]> {
@@ -388,9 +406,9 @@ export async function saveExam(exam: SavedExam): Promise<void> {
 export async function repairExamQuotes(): Promise<void> {
   const rows = await getKV<SavedExam[]>(KEY, [])
   if (!Array.isArray(rows) || !rows.length) return
-  const cut = /(\.\.\.|…)$/
+  const unfinished = /[^.!?؟:\s]\s*$/
   const stale = rows.filter((row) =>
-    (row.results ?? []).some((result) => result.match && cut.test(result.match.why)),
+    (row.results ?? []).some((result) => result.match && unfinished.test(result.match.why ?? '')),
   )
   if (!stale.length) return
   const fresh = await Promise.all(
