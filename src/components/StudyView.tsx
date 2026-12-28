@@ -446,7 +446,12 @@ export function StudyView() {
         // The new parts are merged with what the section already held, not written
         // over them. A run that asks only for the one missing part used to replace
         // a pack of eight with a pack of one, which loses work he already paid for.
-        const mergedStudy = priorUsable ? mergeStudies(section, [priorUsable.study, result.study]) : result.study
+        // The pack already on disk is the base, whatever prompt version wrote it.
+        // Treating an older pack as absent meant a repair that asked for one
+        // missing part wrote a pack holding only that part: eight parts he had
+        // already paid for disappeared because the prompt string had changed. A
+        // prompt version decides what to ask for, never what to keep.
+        const mergedStudy = prior?.study ? mergeStudies(section, [prior.study, result.study]) : result.study
         const saved = await savePack(current, section.id, {
           study: mergedStudy,
           // What the pack holds, not what was asked for.
@@ -465,7 +470,7 @@ export function StudyView() {
           // What the section as a whole should hold: the parts already there plus
           // the ones this run asked for.
           asked: Array.from(
-            new Set([...partsPresent(priorUsable?.study, section.text, priorUsable?.asked ?? []), ...askParts]),
+            new Set([...partsPresent(prior?.study, section.text, prior?.asked ?? []), ...askParts]),
           ),
           promptVersion: PROMPT_VERSION,
           createdAt: Date.now(),
@@ -687,7 +692,15 @@ export function StudyView() {
     const stamp = `${lecture.id}:${section.id}:${missing.join(',')}:${pack.createdAt}`
     if (autoFilledRef.current === stamp) return
     autoFilledRef.current = stamp
-    const names = missing.map((part) => PART_LABEL[part] ?? part).join('، ')
+    // The tab labels are the Arabic names; the function's English labels are for
+    // the banner. A line that said "(practical points)" on an Arabic page is the
+    // same defect the banner had.
+    const names = missing
+      .map((part) => {
+        const entry = PART_LABELS.find((item) => item.id === part)
+        return entry ? t(entry.key as never) : part
+      })
+      .join(lang === 'ar' ? '، ' : ', ')
     setAutoFill(
       lang === 'ar'
         ? `الجزء ده محفوظ ناقص (${names}). بكمّله دلوقتي: ${cost} طلب.`
