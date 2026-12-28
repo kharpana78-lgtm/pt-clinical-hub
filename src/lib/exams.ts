@@ -117,6 +117,24 @@ export function termsOf(text: string): string[] {
  * next number. A numbered line with no words after it is a page artefact, not a
  * question, and is dropped.
  */
+/**
+ * The question itself, without its answer options.
+ *
+ * A paper prints four options under each stem, and the options carry words the
+ * question is not about: "how much pain is acceptable" pulled in "maximal" and
+ * "intensity" from an option and landed in a section about stimulus intensity. The
+ * stem is what the examiner is asking, so the stem is what is matched.
+ */
+export function stemOnly(text: string): string {
+  const markers = [...text.matchAll(/\s\(?[A-Da-d][).]\s/g)]
+  // One "(B)" can be prose; a list of them is an option set.
+  if (markers.length >= 2) {
+    const cut = markers[0].index ?? -1
+    if (cut >= 12) return text.slice(0, cut).trim()
+  }
+  return text.trim()
+}
+
 export function splitQuestions(text: string): ExamQuestion[] {
   const lines = text.split(/\r?\n/).map((line) => line.replace(/\s+/g, ' ').trim())
   const out: ExamQuestion[] = []
@@ -134,7 +152,9 @@ export function splitQuestions(text: string): ExamQuestion[] {
     if (current) current.text = `${current.text} ${line}`.trim()
   }
   if (current && current.text.trim().length >= 12) out.push(current)
-  return out.filter((question) => question.text.split(' ').length >= 4)
+  return out
+    .map((question) => ({ ...question, text: stemOnly(question.text) }))
+    .filter((question) => question.text.split(' ').length >= 4)
 }
 
 interface IndexedSection {

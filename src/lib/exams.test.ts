@@ -29,7 +29,9 @@ describe('reading a past paper', () => {
     const questions = splitQuestions(PAPER)
     expect(questions.map((question) => question.n)).toEqual(['1', '2', '3'])
     expect(questions[0].text).toContain('shortest latency')
-    expect(questions[0].text).toContain('0.5 ms')
+    // The options are not part of the question: they were what dragged a rotator-cuff
+    // question into a section about stimulus intensity.
+    expect(questions[0].text).not.toContain('0.5 ms')
   })
 
   it('matches a question to the part it turns on, with the line', () => {
