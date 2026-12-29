@@ -305,10 +305,11 @@ Deno.serve(async (req: Request) => {
     model: 'recursive/flint-v1.1:free',
     jsonFormat: true,
     anonymous: true,
-    // 15 seconds: measured at 4.7 s and 14.6 s, and the reserve kept for it is 20.
-    // At 25 it was recorded "not tried (out of time)" on every request, because the
-    // slot was smaller than its own deadline.
-    deadlineMs: 15_000,
+    // 20 seconds: measured at 4.7 s and 14.6 s, so 15 was the tight edge and it
+    // timed out on a pass where it was the last rung left. The reserve kept for it
+    // is 20, and the extra five seconds only ever appear after every other free
+    // lane has already failed.
+    deadlineMs: 20_000,
   })
 
   // The paid lane is kept apart on purpose: it is never reached until every free
