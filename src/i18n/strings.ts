@@ -407,8 +407,8 @@ export const S = {
     ar: 'الاتصال قطع قبل ما الموديل يردّ. اللي خلص محفوظ، والتكملة بتبدأ من عنده.',
   },
   studyServerBusy: {
-    en: 'The server was busy and gave up on this part. Try again in a moment.',
-    ar: 'السيرفر كان مشغول ووقف عند الجزء ده. جرّب تاني بعد شوية.',
+    en: 'The models are busy right now, so this part is being tried again. Anything that finished is kept.',
+    ar: 'الموديلات مشغولة دلوقتي، فالجزء ده بيتعاد تاني. اللي خلص محفوظ.',
   },
   gradeAgain: { en: 'Forgot', ar: 'مش فاكر' },
   gradeHard: { en: 'Hard', ar: 'صعب' },

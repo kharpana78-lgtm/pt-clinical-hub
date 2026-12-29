@@ -527,7 +527,14 @@ Deno.serve(async (req: Request) => {
     } finally {
       if (wallTimer) clearTimeout(wallTimer)
     }
-    if (!response.ok) return { ok: false as const, error: `${provider.name} ${response.status}`, detail: raw.slice(0, 300) }
+    if (!response.ok) {
+      // A 429 carries the wait it wants. Reading it is the difference between
+      // backing off for two seconds and spending the reader's minute on the wrong
+      // lanes.
+      const retryAfter = Number(response.headers.get('retry-after'))
+      const waitMs = response.status === 429 && Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter * 1000, 15_000) : 0
+      return { ok: false as const, error: `${provider.name} ${response.status}`, detail: raw.slice(0, 300), waitMs }
+    }
     try {
       const parsed = JSON.parse(raw) as {
         choices?: Array<{ finish_reason?: string; message?: { content?: string | Array<{ text?: string }>; reasoning_content?: string } }>
@@ -1103,6 +1110,12 @@ Deno.serve(async (req: Request) => {
     issues: string[]
   } | null = null
   const deadRungs = new Set<string>()
+  // A lane that answered 429 is not down, it is full: groq is the fastest lane and
+  // the one most likely to be at its per-minute limit, and walking straight past it
+  // into two 25-second caps turned a rate limit into a 50-second request that ended
+  // as a 502 the page had to re-ask. The wait is short and the lane is retried
+  // inside the same request before it is given up on.
+  const cooldownUntil = new Map<string, number>()
   let emptyStreak = 0
   // One rung, tried at most twice for a transient failure. Returns the reply to
   // send, or null so the chain moves on.
@@ -1135,6 +1148,22 @@ Deno.serve(async (req: Request) => {
       // the same model again spends quota without a reason to expect a better answer.
       const callStarted = Date.now()
       let result = await call(provider, budget)
+      // A 429 is a full lane, not a dead one. Back off once and ask it again before
+      // the walk moves on: groq answers in under a second when it answers at all,
+      // and stepping straight past it into two 25-second caps is how a rate limit
+      // became a 50-second request that ended as a 502 the page had to re-ask.
+      if (!result.ok && /\b429\b/.test(result.error)) {
+        const wanted = Number((result as { waitMs?: number }).waitMs ?? 0)
+        const wait = Math.min(3_000, Math.max(1_200, wanted))
+        if (remainingBudget() > wait + 8_000) {
+          await new Promise((resolve) => setTimeout(resolve, wait))
+          result = await call(provider, budget)
+        }
+        if (!result.ok && /\b429\b/.test(result.error)) {
+          // Still full: give it a cooldown and let the other fast lanes go first.
+          cooldownUntil.set(provider.name, Date.now() + Math.min(30_000, Math.max(8_000, wanted)))
+        }
+      }
       // A 503 from the free endpoint is usually NVIDIA's own content-safety
       // screening being briefly unavailable - measured three times out of five
       // requests fired together - and it clears on a second ask. It used to fall
@@ -1252,8 +1281,24 @@ Deno.serve(async (req: Request) => {
     // second cycle exists precisely to give it that chance.
     deadRungs.clear()
     emptyStreak = 0
-    for (const group of groups) {
+    // While a lane is in a rate-limit cooldown the walk follows the speed order, so
+    // the other fast lanes are tried before the slow ones: a 429 on groq must not
+    // cost the reader two 25-second caps before the next lane that answers in
+    // seconds gets its turn.
+    const cooling = [...cooldownUntil.values()].some((until) => until > Date.now())
+    const walk = cooling
+      ? [...groups].sort((a, b) => {
+          const left = FAST_ORDER.indexOf(a.label)
+          const right = FAST_ORDER.indexOf(b.label)
+          return (left === -1 ? 99 : left) - (right === -1 ? 99 : right)
+        })
+      : groups
+    for (const group of walk) {
       for (const rung of group.rungs) {
+        if ((cooldownUntil.get(rung.name) ?? 0) > Date.now()) {
+          attempts.push({ provider: rung.name, error: 'rate limited, waiting it out' })
+          continue
+        }
         // Stop before the slot is gone, not when it is: a lane started with barely
         // the reserve left spends it, and the rung it was kept for is recorded
         // "not tried (out of time)" - a lane that exists and never answers.

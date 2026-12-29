@@ -519,7 +519,11 @@ export function StudyView() {
         // The reason he reads has to be a sentence, not the browser's own error
         // text: "Load failed" told him nothing about what to do next.
         const dropped = /connection dropped|could not be reached|load failed|failed to fetch|network/i.test(raw)
-        const busy = /HTTP 546|WORKER_RESOURCE_LIMIT/i.test(raw)
+        // A 502 with no model answering is the same class as the runtime's 546: the
+        // free lanes were full or rate-limited, nothing answered, and the part is
+        // asked again. He should read that as "busy, trying again", never as the
+        // function's own sentence listing rungs he has no use for.
+        const busy = /HTTP 546|WORKER_RESOURCE_LIMIT|no model answered|HTTP 502|HTTP 503|rate.?limit/i.test(raw)
         const reason = timedOut
           ? t('studyTimeout')
           : dropped
