@@ -430,12 +430,7 @@ Deno.serve(async (req: Request) => {
   // another run, so the kill is not a clean wall-clock line and this budget does not
   // claim to sit under a fixed one: it sits under the lowest observed kill with room
   // left for the error path to be written and sent.
-  // One clock for the whole part, not one per request. The page sends what is left
-  // of the part's own window; a retry therefore spends the first pass's remainder
-  // instead of starting a fresh minute, and a part cannot take two full budgets.
-  const partLeftMs = Number(payload.remainingMs)
-  const partCapMs = Number.isFinite(partLeftMs) && partLeftMs > 0 ? Math.max(8_000, partLeftMs - 2_000) : Number.POSITIVE_INFINITY
-  const TOTAL_BUDGET_MS = Math.min(payload.heavy === true ? (attemptNo >= 2 ? 70_000 : 60_000) : 30_000, partCapMs)
+  const TOTAL_BUDGET_MS = payload.heavy === true ? (attemptNo >= 2 ? 70_000 : 60_000) : 30_000
   const budgetStarted = Date.now()
   const remainingBudget = () => TOTAL_BUDGET_MS - (Date.now() - budgetStarted)
   // First pass versus retry. A lane on the first pass has to hand over quickly:
