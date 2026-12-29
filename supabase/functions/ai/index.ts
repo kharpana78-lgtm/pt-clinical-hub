@@ -1198,6 +1198,18 @@ Deno.serve(async (req: Request) => {
         !r.ok &&
         /429|503|unreachable|non-JSON|content safety/i.test(r.error) &&
         Date.now() - callStarted < 5_000
+      // An answer that is real prose instead of JSON is the commonest failure in the
+      // whole chain, and it is cheap to fix: the same lane, asked once more with the
+      // one instruction it ignored. It is not retried after a long wait, and it is
+      // not retried when the answer arrived cut off.
+      const unreadable = result.ok && wantsJson && !looksUsable(result.text) && Date.now() - callStarted < 30_000
+      if (unreadable && remainingBudget() > 12_000) {
+        const stricter = [
+          ...(payload.messages as Array<{ role: string; content: string }>),
+          { role: 'user', content: 'Return ONLY the JSON object. No sentence before it, no sentence after it, no code fence, no explanation. Valid JSON only.' },
+        ]
+        result = await call(provider, budget, stricter)
+      }
       if (transient(result)) result = await call(provider, budget)
       const missing = result.ok ? missingParts(result.text, askedParts) : []
       const renamed = result.ok ? arabicStructureHits(result.text) : []
