@@ -256,7 +256,12 @@ Deno.serve(async (req: Request) => {
   // the one that produced the full-size pack. It gets a deadline above its own
   // worst case and it only runs on a retry pass, where nothing else is competing
   // for the clock.
-  const LATE_DEADLINE_MS = 88_000
+  // 60 seconds, not 88. A retry budget of 70 s cannot fit an 88-second rung, and
+  // the first retry after the budget changed proved it: groq-2 was recorded "not
+  // tried (needs 88s, 70s left)" - the strongest free writer skipped on every retry
+  // because its own deadline was larger than the whole budget. A rung that can never
+  // start is worse than a slower one that does.
+  const LATE_DEADLINE_MS = 60_000
   for (const provider of providers) {
     if (provider.model === 'openai/gpt-oss-120b') {
       provider.late = true
@@ -418,7 +423,19 @@ Deno.serve(async (req: Request) => {
   // A heavy first pass gets 60 seconds, not 45: three free lanes at the 25-second
   // cap need 75, and at 45 the walk ran out after three lanes and fell through to
   // the paid one with the free chain unfinished.
-  const TOTAL_BUDGET_MS = payload.heavy === true ? (attemptNo >= 2 ? 92_000 : 60_000) : 30_000
+  // 70 seconds on a heavy retry, not 92. Measured against the edge runtime: a retry
+  // pass that ran 81.1 s was killed with HTTP 546 and no body, so the reader got a
+  // dead connection instead of the list of what each rung said - no result and no
+  // explanation, which is the worst outcome there is. 89.3 s returned normally on
+  // another run, so the kill is not a clean wall-clock line and this budget does not
+  // claim to sit under a fixed one: it sits under the lowest observed kill with room
+  // left for the error path to be written and sent.
+  // One clock for the whole part, not one per request. The page sends what is left
+  // of the part's own window; a retry therefore spends the first pass's remainder
+  // instead of starting a fresh minute, and a part cannot take two full budgets.
+  const partLeftMs = Number(payload.remainingMs)
+  const partCapMs = Number.isFinite(partLeftMs) && partLeftMs > 0 ? Math.max(8_000, partLeftMs - 2_000) : Number.POSITIVE_INFINITY
+  const TOTAL_BUDGET_MS = Math.min(payload.heavy === true ? (attemptNo >= 2 ? 70_000 : 60_000) : 30_000, partCapMs)
   const budgetStarted = Date.now()
   const remainingBudget = () => TOTAL_BUDGET_MS - (Date.now() - budgetStarted)
   // First pass versus retry. A lane on the first pass has to hand over quickly:

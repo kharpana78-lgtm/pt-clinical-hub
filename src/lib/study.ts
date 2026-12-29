@@ -914,6 +914,12 @@ export async function studySection(
     let attempt = 0
     let split = false
     let splitCount = 2
+    // One clock for this part, across every pass. A retry gets what the first pass
+    // left of it, never a fresh window: a live part took 98 seconds because the
+    // first request spent its minute and the retry spent another.
+    const PART_BUDGET_MS = task.route === 'heavy' ? 65_000 : 30_000
+    const partDeadline = Date.now() + PART_BUDGET_MS
+    const partLeft = () => partDeadline - Date.now()
     // The output cap is the ask, and the ask is what makes a request slow: the
     // same model answered a summary in 1,228 tokens and 19 seconds where a
     // 6,000-token multi-part answer took 143. Only the questions need the room.
@@ -943,7 +949,17 @@ export async function studySection(
         // `attempt` is the pass, so the proxy knows a retry can spend the clock on
         // the one lane that writes at length. Without it the slow rung and the fast
         // rung competed on every pass, and the slow one won by being first.
-        { maxTokens: tokens, signal, heavy: true, parts: group, route, attempt: attempt + 1 },
+        {
+          maxTokens: tokens,
+          signal,
+          heavy: true,
+          parts: group,
+          route,
+          attempt: attempt + 1,
+          // What is left of the part's window, so the function's budget and the
+          // request's own deadline both end when the part's clock does.
+          remainingMs: Math.max(0, partLeft()),
+        },
       )
       const parsed = pickAskedParts(parseStudyJson(reply.text), group)
       return { reply, parsed }
@@ -1060,6 +1076,10 @@ export async function studySection(
         break
       } catch (error) {
         attempt += 1
+        // A retry with no window left is not a retry: it would send a request the
+        // part's own clock can only refuse, and the reader would wait for it. The
+        // part fails here, with the reason, instead of stalling to the page ceiling.
+        if (partLeft() < 12_000) throw new Error('the part ran out of its time window')
         // The failed call is still in the usage log, and it still spent quota, but
         // it is not a request the pack delivered: counting it made the pack read
         // "6 طلب" against an estimate of 5, and the extra one bought nothing. The

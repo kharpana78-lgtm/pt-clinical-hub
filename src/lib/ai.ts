@@ -118,6 +118,13 @@ async function proxyChat(
     route?: string
     /** Which pass this is for the part. A retry is where a slow lane gets its turn. */
     attempt?: number
+    /**
+     * What is left of the part's own window, in milliseconds. One clock covers the
+     * whole part, so a retry spends the first pass's remainder instead of starting a
+     * fresh window of its own: measured on a live part, a first pass plus a retry
+     * added up to 98 seconds against a 65-second promise.
+     */
+    remainingMs?: number
   },
 ): Promise<AiReply> {
   const started = Date.now()
@@ -131,6 +138,9 @@ async function proxyChat(
     parts: options.parts,
     route: options.route,
     attempt: options.attempt ?? 1,
+    // The function's own budget is capped by this, so the part cannot be given a
+    // fresh minute on a retry.
+    remainingMs: options.remainingMs,
   })
   // A stalled upstream must not become a silent wait. The proxy holds its own
   // timeout per provider; this is the backstop for the whole call, and it is
@@ -146,7 +156,7 @@ async function proxyChat(
   // client saw "Failed to fetch" with no attempt list, and it could not tell a
   // stuck lane from a lost connection. Now the function runs out first and
   // answers with what each rung said.
-  const deadline = Date.now() + (options.heavy ? 135000 : 40000)
+  const deadline = Date.now() + Math.min(options.heavy ? 135000 : 40000, options.remainingMs ?? Number.POSITIVE_INFINITY)
   // The clock this call owns, kept where the failure handler can read it: a
   // request that ends because the caller cancelled it is not a timeout, and the
   // only way to tell the two apart afterwards is to know whether this fired.
@@ -186,7 +196,8 @@ async function proxyChat(
     // like a cap firing at a lane that has no three-second cap, and it was reported
     // as one. Our own clock has not fired in that case, so it is named as what it
     // is: cancelled because the other lane answered first.
-    const cancelledByCaller = abortedNow && options.signal?.aborted === true && ownTimeout?.aborted !== true
+    const ownAborted = (ownTimeout as AbortSignal | null)?.aborted === true
+    const cancelledByCaller = abortedNow && options.signal?.aborted === true && !ownAborted
     if (cancelledByCaller) {
       void recordUsage({
         ok: false,
@@ -357,6 +368,7 @@ export async function aiChat(
     parts?: string[]
     route?: string
     attempt?: number
+    remainingMs?: number
   } = {},
 ): Promise<AiReply> {
   const config = readAiConfig()
