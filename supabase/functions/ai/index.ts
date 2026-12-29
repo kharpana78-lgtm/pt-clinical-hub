@@ -287,30 +287,12 @@ Deno.serve(async (req: Request) => {
     }
   }
 
-  // Kilo's gateway, unauthenticated, one model by name.
-  //
-  // The last free rung: it holds no place in FAST_ORDER or HEAVY_ORDER, it is not
-  // part of the cycles, and it runs once after every cycle has been walked and
-  // before the paid lane. Its value is headroom - it stops a request falling to
-  // the paid lane when the six ahead are spent.
-  //
-  // One model, named. Their router (kilo-auto/free) was measured sending the ask
-  // to nvidia/nemotron-3.5-super-vl:free, and Recursive's terms say they train on
-  // what is sent to them. He was told that plainly and chose to keep the rung; the
-  // redaction layer in the page runs in front of it like every other lane.
-  providers.push({
-    name: 'kilo',
-    url: 'https://ai-gateway.kilo.ai/api/v1/chat/completions',
-    key: '',
-    model: 'recursive/flint-v1.1:free',
-    jsonFormat: true,
-    anonymous: true,
-    // 20 seconds: measured at 4.7 s and 14.6 s, so 15 was the tight edge and it
-    // timed out on a pass where it was the last rung left. The reserve kept for it
-    // is 20, and the extra five seconds only ever appear after every other free
-    // lane has already failed.
-    deadlineMs: 20_000,
-  })
+  // The last free rung was removed on 29 December. It was Kilo's gateway, and
+  // across four live packs it never answered once: unreachable, timed out, failed,
+  // and 70.7 s on a rung given 20. Two attempts to bound it cost two rounds and
+  // bought nothing, so it is gone rather than tuned. What it was for - headroom
+  // before the paid lane - is now the free cycles' job, and they are walked four
+  // times before the paid lane is reached.
 
   // The paid lane is kept apart on purpose: it is never reached until every free
   // provider has been tried, twice over, in order.
@@ -330,10 +312,6 @@ Deno.serve(async (req: Request) => {
    * service that is already down. A cycle is nvidia, then gemini, then groq,
    * then cerebras, and the second cycle starts at the top.
    */
-  // Kilo is not part of the cycles: it is the last resort, run once after every
-  // free cycle, with its own reserved slot.
-  const lastResort: Provider[] = providers.filter((provider) => provider.name === 'kilo')
-
   const groups: Array<{ label: string; rungs: Provider[] }> = []
   const groupOf = (label: string) => groups.find((group) => group.label === label)
   const addToGroup = (label: string, provider: Provider) => {
@@ -342,7 +320,6 @@ Deno.serve(async (req: Request) => {
     else groups.push({ label, rungs: [provider] })
   }
   for (const provider of providers) {
-    if (provider.name === 'kilo') continue
     addToGroup(provider.name.replace(/-\d+$/, '').replace(/-alt$/, ''), provider)
   }
 
@@ -438,12 +415,10 @@ Deno.serve(async (req: Request) => {
   // At 42 it added that much to every heavy request's total and still recorded
   // "not tried (out of time)": the reserve was being spent by the lanes ahead of it
   // rather than kept for it.
-  const KILO_RESERVE_MS = lastResort.length ? 20_000 : 0
   // A heavy first pass gets 60 seconds, not 45: three free lanes at the 25-second
   // cap need 75, and at 45 the walk ran out after three lanes and fell through to
   // the paid one with the free chain unfinished.
-  const TOTAL_BUDGET_MS =
-    (payload.heavy === true ? (attemptNo >= 2 ? 92_000 : 60_000) : 30_000) + KILO_RESERVE_MS
+  const TOTAL_BUDGET_MS = payload.heavy === true ? (attemptNo >= 2 ? 92_000 : 60_000) : 30_000
   const budgetStarted = Date.now()
   const remainingBudget = () => TOTAL_BUDGET_MS - (Date.now() - budgetStarted)
   // First pass versus retry. A lane on the first pass has to hand over quickly:
@@ -512,7 +487,7 @@ Deno.serve(async (req: Request) => {
           // The Kilo rung thinks before it writes and its thinking is charged to the
           // same ceiling; at the lane's normal ceiling it finished "length" with no
           // content at all. It gets room for the reasoning and the answer.
-          max_tokens: Math.min(provider.name === 'kilo' ? Math.max(maxTokens, 3000) : maxTokens, 16000),
+          max_tokens: Math.min(maxTokens, 16000),
           // Only the providers that document this field get it. NVIDIA's endpoint
           // answers 503 when it receives a field it does not expect, which is how
           // the free lane looked "down" while it was answering curl perfectly.
@@ -1270,7 +1245,10 @@ Deno.serve(async (req: Request) => {
         // Stop before the slot is gone, not when it is: a lane started with barely
         // the reserve left spends it, and the rung it was kept for is recorded
         // "not tried (out of time)" - a lane that exists and never answers.
-        if (KILO_RESERVE_MS && remainingBudget() <= KILO_RESERVE_MS + FIRST_PASS_CAP_MS) break cycles
+        // One first-pass cap is kept in hand, so the last rung the walk starts can
+        // finish inside the budget instead of being cut at its edge. With the last
+        // free rung gone there is no separate reserve to protect.
+        if (remainingBudget() <= FIRST_PASS_CAP_MS) break cycles
         // The slow rung is the retry lane. On the first pass it is skipped with a
         // name, not silently dropped, so the attempt list still says what exists.
         if (rung.late && attemptNo < 2) {
@@ -1281,10 +1259,6 @@ Deno.serve(async (req: Request) => {
         if (reply) return reply
       }
     }
-  }
-  for (const rung of lastResort) {
-    const reply = await tryRung(rung)
-    if (reply) return reply
   }
   // The paid lane runs only on a retry pass. On a first pass it is not reached even
   // when the free walk runs out of clock: measured this morning, a first pass that
