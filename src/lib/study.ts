@@ -200,8 +200,28 @@ export function buildUserPrompt(
     part.count > 1
       ? `This is part ${part.index} of ${part.count} of the section. Cover only what is in this part.`
       : ''
+  // When only some parts are asked for, the ask has to carry the shape of those
+  // parts. The system prompt describes the full nine-key object, and a request that
+  // asked for one key while the system prompt demanded nine came back as prose, as a
+  // fenced block, or as a half-written object - which the function then reported as
+  // "missing practical" on lane after lane. Measured on a real 252-word section: four
+  // lanes, four failures, none of them a missing answer, all of them an unreadable
+  // one. The shape below is the same object limited to the keys actually asked for.
+  const shapes: Record<StudyPart, string> = {
+    summary: '"summary": "6-10 lines of Arabic explanation"',
+    points: '"keyPoints": ["8-14 short exam-ready points, Arabic with the English terms"]',
+    practical:
+      '"practical": ["5 ordered steps in Arabic: the patient\'s position, the hand placement, what the student asks the patient to do, and what counts as a positive finding; English terms stay in English"]',
+    questions:
+      '"questions": [{"stem": "...", "options": ["a","b","c","d"], "answer": 0, "whyRight": "...", "whyWrong": ["...","...","..."]}]',
+    exam: '"examPrediction": ["5-8 statements of what is most likely to be asked"]',
+    tables: '"tables": [{"title": "...", "columns": ["c1","c2"], "rows": [["r1c1","r1c2"]]}]',
+    cards: '"flashcards": [{"front": "...", "back": "..."}]',
+    map: '"mindMap": [{"label": "...", "children": ["...","...","..."]}]',
+    spoken: '"spokenSummary": "60-90 second spoken summary in Modern Standard Arabic"',
+  }
   const wanted = parts.length && parts.length < ALL_STUDY_PARTS.length
-    ? `Fill only these keys, and leave the others out: ${parts.map((id) => PART_INSTRUCTION[id]).join(', ')}.`
+    ? `Return ONLY this JSON object, with exactly these keys and nothing else, no code fence and no sentence before or after it:\n{${parts.map((id) => shapes[id]).join(', ')}}`
     : 'Fill every key in the JSON.'
   return `Lecture: ${lectureTitle}
 Section: ${section.title}

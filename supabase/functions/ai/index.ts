@@ -1285,7 +1285,12 @@ Deno.serve(async (req: Request) => {
         ms: Date.now() - rungStarted,
         error: !result.ok
           ? result.error
-          : missing.length
+          // An answer that is not JSON is not a missing part. Reporting it as one is
+          // what sent the tester - and me - looking for a missing mind map on four
+          // lanes when every lane had answered and every answer was unreadable.
+          : !looksUsable(result.text)
+            ? 'unreadable answer (not JSON)'
+            : missing.length
             ? `missing ${missing.join(', ')}`
             : renamed.length
               ? `renamed ${renamed.length} structure${renamed.length > 1 ? 's' : ''} in Arabic`
