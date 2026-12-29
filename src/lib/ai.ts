@@ -147,8 +147,13 @@ async function proxyChat(
   // stuck lane from a lost connection. Now the function runs out first and
   // answers with what each rung said.
   const deadline = Date.now() + (options.heavy ? 135000 : 40000)
+  // The clock this call owns, kept where the failure handler can read it: a
+  // request that ends because the caller cancelled it is not a timeout, and the
+  // only way to tell the two apart afterwards is to know whether this fired.
+  let ownTimeout: AbortSignal | null = null
   const attempt = (remainingMs: number) => {
     const timeout = AbortSignal.timeout(Math.max(5000, remainingMs))
+    ownTimeout = timeout
     const signal = options.signal ? AbortSignal.any([options.signal, timeout]) : timeout
     return fetch(`${supabaseUrl}/functions/v1/ai`, {
       method: 'POST',
@@ -175,6 +180,22 @@ async function proxyChat(
     // the clock or the network. "No provider" was the state of every failure row
     // tonight, and it is why the 80-second lane took an hour to name.
     const abortedNow = /abort|timeout|timed out/i.test(String(error))
+    // A heavy ask is hedged: two lanes race, and the loser is cancelled the moment
+    // the winner lands. That cancellation is not a failure and it is not a timeout.
+    // Measured at 3,363 ms it was logged as "client timeout at 3s", which reads
+    // like a cap firing at a lane that has no three-second cap, and it was reported
+    // as one. Our own clock has not fired in that case, so it is named as what it
+    // is: cancelled because the other lane answered first.
+    const cancelledByCaller = abortedNow && options.signal?.aborted === true && ownTimeout?.aborted !== true
+    if (cancelledByCaller) {
+      void recordUsage({
+        ok: false,
+        ms: Date.now() - started,
+        model: 'cancelled (the other lane answered first)',
+        provider: options.heavy ? 'heavy lane (cancelled)' : 'light lane (cancelled)',
+      })
+      throw new Error('The run was stopped')
+    }
     void recordUsage({
       ok: false,
       ms: Date.now() - started,

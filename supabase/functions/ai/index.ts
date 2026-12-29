@@ -473,10 +473,32 @@ Deno.serve(async (req: Request) => {
         detail: '',
       }
     }
+    // The deadline has to cover the body, not just the request. The abort signal
+    // alone was measured failing that: a rung whose own deadline was 20 seconds
+    // recorded 67,454 ms, because the lane answered its headers early and then
+    // streamed the body for a minute, and the signal never cut a body already in
+    // flight. The timer below rejects whatever is in flight - headers or body - at
+    // the cap; the abort is kept as well, so the socket is closed instead of left
+    // open behind a request nobody is waiting for.
+    const wallMs = Math.max(5_000, Math.min(cap, left))
+    const controller = new AbortController()
+    let wallTimer: ReturnType<typeof setTimeout> | null = null
+    const wall = new Promise<never>((_, reject) => {
+      wallTimer = setTimeout(() => {
+        controller.abort()
+        reject(new Error('deadline exceeded'))
+      }, wallMs)
+    })
+    // If the call wins the race, this promise still rejects at the cap later. It is
+    // handled here so a finished request never surfaces as an unhandled rejection.
+    wall.catch(() => {})
+    let raw = ''
     try {
-      response = await fetch(provider.url, {
-        signal: AbortSignal.timeout(Math.max(5_000, Math.min(cap, left))),
-        method: 'POST',
+      const raced = await Promise.race([
+        (async () => {
+          const res = await fetch(provider.url, {
+            signal: controller.signal,
+            method: 'POST',
         headers: {
           ...(provider.anonymous ? {} : { Authorization: `Bearer ${provider.key}` }),
           'Content-Type': 'application/json',
@@ -496,13 +518,28 @@ Deno.serve(async (req: Request) => {
           // the free lane looked "down" while it was answering curl perfectly.
           ...(provider.jsonFormat === true && wantsJson ? { response_format: { type: 'json_object' } } : {}),
         }),
-      })
+          })
+          // Read inside the same race: a body that never ends is the failure this
+          // wall exists for.
+          const text = await res.text()
+          return { res, text }
+        })(),
+        wall,
+      ])
+      response = raced.res
+      raw = raced.text
     } catch (error) {
-      // A dead host or a dropped connection is a provider failure, never a crash.
-      const timedOut = String(error).includes('abort') || String(error).includes('timeout')
-      return { ok: false as const, error: timedOut ? `${provider.name} timed out` : `${provider.name} unreachable`, detail: String(error).slice(0, 200) }
+      // A dead host, a dropped connection or the deadline above is a provider
+      // failure, never a crash. Matched case-insensitively: Deno's abort reads
+      // "AbortError: The operation was aborted", and that capital A was enough to
+      // label a timed-out rung "unreachable" - a different fault, with a different
+      // fix, and the label is what the page shows.
+      const said = String(error)
+      const timedOut = /deadline exceeded|abort|timed out|timeout/i.test(said)
+      return { ok: false as const, error: timedOut ? `${provider.name} timed out` : `${provider.name} unreachable`, detail: said.slice(0, 200) }
+    } finally {
+      if (wallTimer) clearTimeout(wallTimer)
     }
-    const raw = await response.text()
     if (!response.ok) return { ok: false as const, error: `${provider.name} ${response.status}`, detail: raw.slice(0, 300) }
     try {
       const parsed = JSON.parse(raw) as {
