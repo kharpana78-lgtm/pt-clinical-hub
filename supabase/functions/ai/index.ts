@@ -443,7 +443,7 @@ Deno.serve(async (req: Request) => {
   // need only gives a slow lane more of the reader's time.
   const FIRST_PASS_CAP_MS = payload.heavy === true ? 25_000 : 20_000
   const CALL_TIMEOUT_MS = attemptNo >= 2 ? (payload.heavy === true ? 60_000 : 25_000) : FIRST_PASS_CAP_MS
-  const call = async (provider: Provider, maxTokens: number) => {
+  const call = async (provider: Provider, maxTokens: number, overrideMessages?: unknown[]) => {
     let response: Response
     const left = remainingBudget()
     if (left < 12_000) {
@@ -494,7 +494,7 @@ Deno.serve(async (req: Request) => {
         },
         body: JSON.stringify({
           model: provider.model,
-          messages: payload.messages,
+          messages: overrideMessages ?? payload.messages,
           temperature: payload.temperature ?? 0.2,
           // The Kilo rung thinks before it writes and its thinking is charged to the
           // same ceiling; at the lane's normal ceiling it finished "length" with no
@@ -1110,6 +1110,22 @@ Deno.serve(async (req: Request) => {
     issues: string[]
   } | null = null
   const deadRungs = new Set<string>()
+  // The best answer that was real JSON but short of a part. It used to be thrown
+  // away whole and the same full question was asked down every other lane, at 10 to
+  // 25 seconds a lane, and then the page asked the whole part again. Keeping it means
+  // the missing piece can be asked for on its own, which is one short call.
+  // Set when a good answer is only a piece or two short: the walk stops there and the
+  // missing piece is asked for on its own, because another lane is 10-25 seconds and
+  // the fill is seconds.
+  let stopWalk = false
+  let bestPartial: {
+    text: string
+    model?: string
+    provider: string
+    usage: Record<string, unknown>
+    finish?: string
+    missing: string[]
+  } | null = null
   // A lane that answered 429 is not down, it is full: groq is the fastest lane and
   // the one most likely to be at its per-minute limit, and walking straight past it
   // into two 25-second caps turned a rate limit into a 50-second request that ended
@@ -1219,6 +1235,19 @@ Deno.serve(async (req: Request) => {
       // than both - his words, and they apply to the language floor exactly as they
       // apply to a renamed structure.
       if (result.ok && looksUsable(result.text) && looksHealthy(result.text, askedInArabic)) {
+        // Keep the fullest answer seen so far, so a missing piece costs one small
+        // ask instead of another full walk.
+        if (missing.length && missing.length <= 2) stopWalk = true
+        if (missing.length && (!bestPartial || missing.length < bestPartial.missing.length)) {
+          bestPartial = {
+            text: result.text,
+            model: result.model,
+            provider: provider.name,
+            usage: result.usage as Record<string, unknown>,
+            finish: result.finish,
+            missing: [...missing],
+          }
+        }
         const issues = missing.map((part) => PART_RULES[part]?.label ?? part)
         if (renamed.length || issues.length) {
           const entry = {
@@ -1275,48 +1304,121 @@ Deno.serve(async (req: Request) => {
   // Four cycles, not two: he decided the paid lane must not be reached until the
   // free lanes have been walked four full times, so a request that ends up costing
   // him money has had every free chance first.
+  /**
+   * Ask for the missing pieces alone.
+   *
+   * A lane that returns real JSON short of one part used to cost a full walk of the
+   * other lanes and then a full re-ask from the page: measured at 50-70 seconds for a
+   * single missing mind map. The answer that was already good is kept, and the one
+   * piece it lacked is asked for on its own - one short call, merged into the answer.
+   */
+  const fillMissingParts = async (partial: NonNullable<typeof bestPartial>) => {
+    if (remainingBudget() < 12_000) return null
+    const keys = partial.missing.map((part) => PART_RULES[part]?.key ?? part)
+    const fastRungs = [...groups]
+      .sort((a, b) => {
+        const left = FAST_ORDER.indexOf(a.label)
+        const right = FAST_ORDER.indexOf(b.label)
+        return (left === -1 ? 99 : left) - (right === -1 ? 99 : right)
+      })
+      .flatMap((group) => group.rungs)
+      .filter((rung) => !rung.late)
+    const instruction = `You already answered this ask. These keys came back missing or empty: ${keys.join(', ')}. Return ONLY a JSON object with exactly those keys, filled properly, in the same language and style as the rest, and nothing else.`
+    const messages = [
+      ...(payload.messages as Array<{ role: string; content: string }>),
+      { role: 'user', content: instruction },
+    ]
+    const parseObject = (value: string): Record<string, unknown> | null => {
+      const body = stripFence(value)
+      const start = body.indexOf('{')
+      const end = body.lastIndexOf('}')
+      if (start === -1 || end <= start) return null
+      try {
+        return JSON.parse(body.slice(start, end + 1)) as Record<string, unknown>
+      } catch {
+        return null
+      }
+    }
+    for (const rung of fastRungs.slice(0, 3)) {
+      const reply = await call(rung, 1500, messages)
+      if (!reply.ok) {
+        attempts.push({ provider: rung.name, error: `fill: ${reply.error}` })
+        continue
+      }
+      const filled = parseObject(reply.text)
+      const base = parseObject(partial.text)
+      if (!filled || !base) {
+        attempts.push({ provider: rung.name, error: 'fill: unreadable answer' })
+        continue
+      }
+      const merged = { ...base, ...filled }
+      const text = JSON.stringify(merged)
+      const still = missingParts(text, askedParts)
+      if (still.length === 0) {
+        attempts.push({ provider: rung.name, model: reply.model, error: 'filled the missing parts' })
+        return {
+          text,
+          model: `${partial.model ?? 'unknown'} + ${reply.model ?? rung.name}`,
+          provider: `${partial.provider} + ${rung.name}`,
+          usage: partial.usage,
+          fellBack: true,
+          finish: 'stop',
+          attempts,
+          delivered: askedParts,
+        }
+      }
+      attempts.push({ provider: rung.name, error: `fill: still missing ${still.join(', ')}` })
+    }
+    return null
+  }
+
   const FREE_CYCLES = 4
+  const fastRank = (rung: Provider) => {
+    const label = rung.name.replace(/-\d+$/, '').replace(/-alt$/, '')
+    const index = FAST_ORDER.indexOf(label)
+    return index === -1 ? 99 : index
+  }
   cycles: for (let cycle = 1; cycle <= FREE_CYCLES; cycle += 1) {
     // Each cycle starts clean: what was empty a minute ago may answer now, and the
     // second cycle exists precisely to give it that chance.
     deadRungs.clear()
     emptyStreak = 0
-    // While a lane is in a rate-limit cooldown the walk follows the speed order, so
-    // the other fast lanes are tried before the slow ones: a 429 on groq must not
-    // cost the reader two 25-second caps before the next lane that answers in
-    // seconds gets its turn.
-    const cooling = [...cooldownUntil.values()].some((until) => until > Date.now())
-    const walk = cooling
-      ? [...groups].sort((a, b) => {
-          const left = FAST_ORDER.indexOf(a.label)
-          const right = FAST_ORDER.indexOf(b.label)
-          return (left === -1 ? 99 : left) - (right === -1 ? 99 : right)
-        })
-      : groups
-    for (const group of walk) {
-      for (const rung of group.rungs) {
-        if ((cooldownUntil.get(rung.name) ?? 0) > Date.now()) {
-          attempts.push({ provider: rung.name, error: 'rate limited, waiting it out' })
-          continue
-        }
-        // Stop before the slot is gone, not when it is: a lane started with barely
-        // the reserve left spends it, and the rung it was kept for is recorded
-        // "not tried (out of time)" - a lane that exists and never answers.
-        // One first-pass cap is kept in hand, so the last rung the walk starts can
-        // finish inside the budget instead of being cut at its edge. With the last
-        // free rung gone there is no separate reserve to protect.
-        if (remainingBudget() <= FIRST_PASS_CAP_MS) break cycles
-        // The slow rung is the retry lane. On the first pass it is skipped with a
-        // name, not silently dropped, so the attempt list still says what exists.
-        if (rung.late && attemptNo < 2) {
-          attempts.push({ provider: rung.name, error: `${rung.model} held for the retry pass` })
-          continue
-        }
-        const reply = await tryRung(rung)
-        if (reply) return reply
+    // A queue rather than a fixed walk, so the order can change mid-cycle: the
+    // moment a lane answers 429 the rest of the queue is sorted by speed, and the
+    // next lane that answers in seconds goes before the ones that hold a 25-second
+    // cap. Measured: groq 429 at 3.1 s, then two NVIDIA rungs burned 25 s each and
+    // the request ended as a 502 after 54 s.
+    const queue = groups.flatMap((group) => group.rungs)
+    while (queue.length) {
+      const rung = queue.shift() as Provider
+      // Stop before the slot is gone, not when it is: a lane started with barely
+      // the budget left spends it, and the rung behind it is never reached.
+      if (remainingBudget() <= FIRST_PASS_CAP_MS) break cycles
+      if ((cooldownUntil.get(rung.name) ?? 0) > Date.now()) {
+        attempts.push({ provider: rung.name, error: 'rate limited, waiting it out' })
+        continue
+      }
+      // The slow rung is the retry lane. On the first pass it is skipped with a
+      // name, not silently dropped, so the attempt list still says what exists.
+      if (rung.late && attemptNo < 2) {
+        attempts.push({ provider: rung.name, error: `${rung.model} held for the retry pass` })
+        continue
+      }
+      const reply = await tryRung(rung)
+      if (reply) return reply
+      if (stopWalk) break cycles
+      if (queue.length && [...cooldownUntil.values()].some((until) => until > Date.now())) {
+        queue.sort((a, b) => fastRank(a) - fastRank(b))
       }
     }
   }
+  // One short ask for what the best answer lacked, before the paid lane is reached
+  // and before the page is asked to try the whole part again.
+  if (bestPartial && bestPartial.missing.length) {
+    const filled = await fillMissingParts(bestPartial)
+    if (filled) return json(filled)
+  }
+
   // The paid lane runs only on a retry pass. On a first pass it is not reached even
   // when the free walk runs out of clock: measured this morning, a first pass that
   // spent its budget on three free lanes called arena at 1.5 seconds, which is his
