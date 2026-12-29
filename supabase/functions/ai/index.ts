@@ -149,6 +149,8 @@ Deno.serve(async (req: Request) => {
     workersAi?: boolean
     /** The endpoint takes no key at all, so no Authorization header is sent. */
     anonymous?: boolean
+    /** This rung costs money. It is never named in the attempt list unless it ran. */
+    paid?: boolean
   }
 
   const providers: Provider[] = []
@@ -162,11 +164,13 @@ Deno.serve(async (req: Request) => {
   // returning nothing inside 105s, and lightning returning an empty answer on one
   // of its two runs. The slow and the unreliable ones stay in the list, last, so a
   // rung can be re-ordered with one line rather than rewritten.
+  // inkling-2-small is gone: on a retry pass it took its whole 60-second cap and
+  // returned nothing, twice. A rung that spends a minute to say nothing is worse
+  // than a rung that is not there, and the four above it cover the same upstream.
   const NVIDIA_FREE_MODELS = [
     'thinkingmachines/inkling-2-mini',
     'qwen/qwen4-35b-a3b',
     'nvidia/nemotron-3.5-super-vl-120b-a12b',
-    'thinkingmachines/inkling-2-small',
     'nvidia/nemotron-3.5-lightning-30b-a3b',
   ]
   const nvidiaKey = Deno.env.get('NVIDIA_API_KEY') ?? ''
@@ -312,9 +316,9 @@ Deno.serve(async (req: Request) => {
   const paid: Provider[] = []
   const arenaKey = Deno.env.get('ARENA_API_KEY') ?? ''
   if (arenaKey) {
-    paid.push({ name: 'arena', url: 'https://api.arena.ai/v1/chat/completions', key: arenaKey, model: payload.model || 'arena-auto' })
+    paid.push({ name: 'arena', url: 'https://api.arena.ai/v1/chat/completions', key: arenaKey, model: payload.model || 'arena-auto' , paid: true })
     // The same provider with a different route: used when the first route fails.
-    paid.push({ name: 'arena-alt', url: 'https://api.arena.ai/v1/chat/completions', key: arenaKey, model: payload.model || 'arena-auto' })
+    paid.push({ name: 'arena-alt', url: 'https://api.arena.ai/v1/chat/completions', key: arenaKey, model: payload.model || 'arena-auto', paid: true })
   }
 
   /**
@@ -1078,6 +1082,14 @@ Deno.serve(async (req: Request) => {
   // One rung, tried at most twice for a transient failure. Returns the reply to
   // send, or null so the chain moves on.
   const tryRung = async (provider: Provider): Promise<Response | null> => {
+    // A paid lane that was not called does not appear in the attempt list at all.
+    // Naming it "not tried (out of time)" read, on the page, as a lane that had
+    // been reached - and this morning that is exactly how a reader concluded his
+    // money had gone out. Only a real call to a paid lane is recorded.
+    const note = (entry: { provider: string; model?: string; ms?: number; error?: string }) => {
+      if (provider.paid && /not tried|held for|skipped/i.test(String(entry.error ?? ''))) return
+      attempts.push(entry)
+    }
     // Every rung is timed. The attempt list used to say which lane failed and not
     // how long it held the request, so "gemini-flash-lite failed" could not be told
     // apart from "gemini-flash-lite spent 88 seconds failing".
@@ -1086,7 +1098,7 @@ Deno.serve(async (req: Request) => {
     // for the rest of it. Reaching a rung that answers with an empty string is
     // worse than not having it: it looks like an answer and costs the wait.
     if (deadRungs.has(provider.name)) {
-      attempts.push({ provider: provider.name, error: 'skipped after an empty answer' })
+      note({ provider: provider.name, error: 'skipped after an empty answer' })
       return null
     }
     {
@@ -1181,7 +1193,7 @@ Deno.serve(async (req: Request) => {
       if (emptyStreak >= 2 && provider.name.startsWith('nvidia-free')) {
         for (const rest of providers) if (rest.name.startsWith('nvidia-free')) deadRungs.add(rest.name)
       }
-      attempts.push({
+      note({
         provider: provider.name,
         // The model, not just the lane: "groq" is two different models with
         // different latencies, and a failure record without the model cannot say
@@ -1217,7 +1229,10 @@ Deno.serve(async (req: Request) => {
     emptyStreak = 0
     for (const group of groups) {
       for (const rung of group.rungs) {
-        if (KILO_RESERVE_MS && remainingBudget() <= KILO_RESERVE_MS) break cycles
+        // Stop before the slot is gone, not when it is: a lane started with barely
+        // the reserve left spends it, and the rung it was kept for is recorded
+        // "not tried (out of time)" - a lane that exists and never answers.
+        if (KILO_RESERVE_MS && remainingBudget() <= KILO_RESERVE_MS + FIRST_PASS_CAP_MS) break cycles
         // The slow rung is the retry lane. On the first pass it is skipped with a
         // name, not silently dropped, so the attempt list still says what exists.
         if (rung.late && attemptNo < 2) {
@@ -1242,10 +1257,6 @@ Deno.serve(async (req: Request) => {
     for (const rung of paid) {
       const reply = await tryRung(rung)
       if (reply) return reply
-    }
-  } else {
-    for (const rung of paid) {
-      attempts.push({ provider: rung.name, model: rung.model, ms: 0, error: `${rung.name} held for the retry pass` })
     }
   }
 
