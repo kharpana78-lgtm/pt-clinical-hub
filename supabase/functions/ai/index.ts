@@ -301,7 +301,10 @@ Deno.serve(async (req: Request) => {
     model: 'recursive/flint-v1.1:free',
     jsonFormat: true,
     anonymous: true,
-    deadlineMs: 25_000,
+    // 15 seconds: measured at 4.7 s and 14.6 s, and the reserve kept for it is 20.
+    // At 25 it was recorded "not tried (out of time)" on every request, because the
+    // slot was smaller than its own deadline.
+    deadlineMs: 15_000,
   })
 
   // The paid lane is kept apart on purpose: it is never reached until every free
@@ -359,7 +362,13 @@ Deno.serve(async (req: Request) => {
   // pass to be measured, and the measurement came back 401: the credential is not
   // accepted, so it is a lane that cannot answer yet and must not lead anything.
   // Measurement build: cloudflare leads the RETRY pass so one call measures it.
-  const HEAVY_ORDER = ['cloudflare', 'gemini', 'groq', 'nvidia-free', 'openrouter', 'cerebras']
+  // Gemini led the heavy pass and cost four long parts in a row this morning:
+  // gemini-flash-lite failed a part over roughly 350 words at 79.6 s, 76.1 s,
+  // 89.2 s and 87.8 s, and each time the next lane answered it. A lane that cannot
+  // write a long answer does not get to be first on a long ask; the lanes measured
+  // writing full packs (groq's qwen at 8-16 s, NVIDIA's inkling) go ahead of it and
+  // it stays in the chain behind them.
+  const HEAVY_ORDER = ['groq', 'nvidia-free', 'gemini', 'cerebras', 'openrouter', 'cloudflare']
   const route = String(payload.route ?? '')
   const order = route === 'heavy' ? HEAVY_ORDER : FAST_ORDER
   groups.sort((a, b) => {
@@ -420,12 +429,25 @@ Deno.serve(async (req: Request) => {
   // The last free rung gets a slot of its own: the lanes ahead of it spend the
   // whole budget before it is reached, and without this the rung was recorded as
   // "not tried (out of time)" every time - a lane that exists and never answers.
-  const KILO_RESERVE_MS = lastResort.length ? 42_000 : 0
+  // Kilo answers in 3-15 seconds when it answers at all, so its slot is 20 seconds.
+  // At 42 it added that much to every heavy request's total and still recorded
+  // "not tried (out of time)": the reserve was being spent by the lanes ahead of it
+  // rather than kept for it.
+  const KILO_RESERVE_MS = lastResort.length ? 20_000 : 0
   const TOTAL_BUDGET_MS =
     (payload.heavy === true ? (attemptNo >= 2 ? 92_000 : 45_000) : 30_000) + KILO_RESERVE_MS
   const budgetStarted = Date.now()
   const remainingBudget = () => TOTAL_BUDGET_MS - (Date.now() - budgetStarted)
-  const CALL_TIMEOUT_MS = payload.heavy === true ? 40_000 : 20_000
+  // First pass versus retry. A lane on the first pass has to hand over quickly:
+  // four long parts this morning waited 76-89 seconds on one lane before the next
+  // answered. The retry pass is where a lane that needs longer gets the clock to
+  // itself, which is what the late rungs are for.
+  // 25 seconds on a heavy first pass, not 40. Measured on a 627-word section: the
+  // free lanes that write real answers did it in 4.3 s, 13.4 s and 22.5 s, and the
+  // one that took the full 40 s answered nothing. A cap above what the useful lanes
+  // need only gives a slow lane more of the reader's time.
+  const FIRST_PASS_CAP_MS = payload.heavy === true ? 25_000 : 20_000
+  const CALL_TIMEOUT_MS = attemptNo >= 2 ? (payload.heavy === true ? 60_000 : 25_000) : FIRST_PASS_CAP_MS
   const call = async (provider: Provider, maxTokens: number) => {
     let response: Response
     const left = remainingBudget()
@@ -1053,6 +1075,10 @@ Deno.serve(async (req: Request) => {
   // One rung, tried at most twice for a transient failure. Returns the reply to
   // send, or null so the chain moves on.
   const tryRung = async (provider: Provider): Promise<Response | null> => {
+    // Every rung is timed. The attempt list used to say which lane failed and not
+    // how long it held the request, so "gemini-flash-lite failed" could not be told
+    // apart from "gemini-flash-lite spent 88 seconds failing".
+    const rungStarted = Date.now()
     // A rung that has already come back with nothing in this session is skipped
     // for the rest of it. Reaching a rung that answers with an empty string is
     // worse than not having it: it looks like an answer and costs the wait.
@@ -1067,6 +1093,7 @@ Deno.serve(async (req: Request) => {
       // Two attempts per rung at most: one retry for a transient failure, then the
       // request moves on. A quality rejection is not retried here, because asking
       // the same model again spends quota without a reason to expect a better answer.
+      const callStarted = Date.now()
       let result = await call(provider, budget)
       // A 503 from the free endpoint is usually NVIDIA's own content-safety
       // screening being briefly unavailable - measured three times out of five
@@ -1077,8 +1104,15 @@ Deno.serve(async (req: Request) => {
       // again spends another cap on the same silence. That retry is what turned
       // one stuck part into a dead connection at the runtime's wall. A 429, a 503
       // or a dropped connection does clear on a second ask.
+      // Only a failure that came back at once is worth a second ask. Measured on a
+      // 627-word section: a lane that spent its whole 25-second cap and then failed
+      // was retried, because its abort surfaced as a dropped connection, and the
+      // rung cost 48 seconds for one rejection. A retry after a full cap is the
+      // same silence bought twice.
       const transient = (r: typeof result) =>
-        !r.ok && /429|503|unreachable|non-JSON|content safety/i.test(r.error)
+        !r.ok &&
+        /429|503|unreachable|non-JSON|content safety/i.test(r.error) &&
+        Date.now() - callStarted < 5_000
       if (transient(result)) result = await call(provider, budget)
       const missing = result.ok ? missingParts(result.text, askedParts) : []
       const renamed = result.ok ? arabicStructureHits(result.text) : []
@@ -1150,6 +1184,7 @@ Deno.serve(async (req: Request) => {
         // different latencies, and a failure record without the model cannot say
         // which one held the request for 80 s.
         model: provider.model,
+        ms: Date.now() - rungStarted,
         error: !result.ok
           ? result.error
           : missing.length
