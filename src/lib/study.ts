@@ -379,13 +379,47 @@ export function packIsWhole(study: SectionStudy | null | undefined, text: string
   return asked.every((part) => present.has(part))
 }
 
-export function partsPresent(study: SectionStudy | null | undefined, sourceText = '', asked: string[] = []): StudyPart[] {
+/**
+ * The floor a new pack is held to, and the flag that decides whether it also applies
+ * to packs saved before it existed.
+ *
+ * Option 1 is what is shipped: a pack saved from tonight on is judged by the counts
+ * a normal section carries, and every pack already saved keeps exactly the reading
+ * it had. Option 2 - applying it to the old ones too - is built and off. Flipping
+ * this one constant turns it on; nothing else has to change. It is off because it
+ * would start flagging and refilling his own four lectures, and his content does not
+ * change without his word.
+ */
+export const APPLY_STRICT_FLOOR_TO_SAVED_PACKS = false
+/** Marks a pack written under the strict floor. Absent means it predates it. */
+export const STRICT_FLOOR_VERSION = 2
+
+export function partsPresent(
+  study: SectionStudy | null | undefined,
+  sourceText = '',
+  asked: string[] = [],
+  strict = false,
+): StudyPart[] {
   if (!study) return []
   const present: StudyPart[] = []
+  // The same numbers the function judges a part by, from the same text: half of what
+  // the ask asks for. A 252-word section asks for 20 key points, 5 practical points
+  // and 12 flashcards, so its floors are 10, 3 and 6. The old page floor was 3, 1
+  // and 3, which is how a 7-point, 1-practical, 5-card answer was drawn as complete
+  // while the function was calling it thin.
+  const chars = sourceText.replace(/\s/g, '').length
+  const per = (perChars: number, floor: number, ceiling: number) =>
+    Math.max(floor, Math.min(ceiling, Math.round(chars / perChars)))
+  const half = (count: number) => Math.max(1, Math.round(count / 2))
+  const pointsFloor = strict ? half(per(70, 6, 20)) : 3
+  const practicalFloor = strict ? Math.max(2, half(per(300, 2, 6))) : 1
+  const cardsFloor = strict ? Math.max(3, half(per(120, 5, 15))) : 3
+  const questionsFloor = strict ? Math.max(2, half(per(140, 4, 12))) : 2
+  const examFloor = strict ? Math.max(2, half(per(200, 3, 10))) : 2
   // 150, the same number the function's floor uses. At 200 a summary the model
   // answered and the function accepted was still counted as missing here.
   if ((study.summary ?? '').trim().length >= 150) present.push('summary')
-  if ((study.keyPoints ?? []).filter((item) => String(item ?? '').trim().length > 20).length >= 3) present.push('points')
+  if ((study.keyPoints ?? []).filter((item) => String(item ?? '').trim().length > 20).length >= pointsFloor) present.push('points')
   // A section that is not a technique answers the practical part with an empty
   // list, and the prompt asks it to. Counting that as a missing part kept "العملي
   // ناقص" on a pack that was complete and kept it in the estimate as work to do.
@@ -400,23 +434,29 @@ export function partsPresent(study: SectionStudy | null | undefined, sourceText 
   // measurement page was classified as "not a technique": العملي 0, recorded as
   // delivered, with nothing offering to fill it. A part with nothing in it is
   // work still to do, and the pack says so.
-  if (Array.isArray(study.practical) && study.practical.filter((item) => String(item ?? '').trim().length > 3).length > 0) {
+  const practicalItems = Array.isArray(study.practical) ? study.practical.filter((item) => String(item ?? '').trim().length > 3) : []
+  // One item is an answer only when it says the section has no procedure, which is
+  // what the ask tells the model to write.
+  if (
+    practicalItems.length >= practicalFloor ||
+    (practicalItems.length > 0 && /لا\s+(?:توجد|يوجد)|مفيش|not applicable/i.test(practicalItems.join(' ')))
+  ) {
     present.push('practical')
   }
   if (
     (study.questions ?? []).filter(
       (item) => String(item?.stem ?? '').trim().length > 10 && Array.isArray(item?.options) && item.options.length >= 3,
-    ).length >= 2
+    ).length >= questionsFloor
   )
     present.push('questions')
-  if ((study.examPrediction ?? []).filter((item) => String(item ?? '').trim().length > 10).length >= 2) present.push('exam')
+  if ((study.examPrediction ?? []).filter((item) => String(item ?? '').trim().length > 10).length >= examFloor) present.push('exam')
   if (
     (study.tables ?? []).filter((table) => (table?.columns ?? []).length >= 2 && (table?.rows ?? []).length >= 2).length >= 1
   )
     present.push('tables')
   if (
     (study.flashcards ?? []).filter((card) => String(card?.front ?? '').trim().length > 3 && String(card?.back ?? '').trim().length > 3)
-      .length >= 3
+      .length >= cardsFloor
   )
     present.push('cards')
   // One node is not a mind map: a map needs a centre and at least two branches.

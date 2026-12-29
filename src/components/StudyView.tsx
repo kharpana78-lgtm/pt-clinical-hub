@@ -29,6 +29,7 @@ import {
   type LectureRow,
   type SavedLecture,
   compactLectures,
+  strictFor,
 } from '../lib/lectures'
 import { triggerDownload } from '../lib/download'
 import { RedactionSettings } from './RedactionSettings'
@@ -406,7 +407,7 @@ export function StudyView() {
       // is treated as absent, which is why a prompt change regenerates a section.
       const prior = lecture.packs[section.id]
       const priorUsable = prior && prior.promptVersion === PROMPT_VERSION ? prior : null
-      const held = new Set(partsPresent(priorUsable?.study, section.text, priorUsable?.asked ?? []))
+      const held = new Set(partsPresent(priorUsable?.study, section.text, priorUsable?.asked ?? [], strictFor(priorUsable)))
       const missing = askPartsBase.filter((part) => !held.has(part))
       const askParts = missing.length ? missing : askPartsBase
       if (held.size && !missing.length) {
@@ -460,7 +461,7 @@ export function StudyView() {
           // recorded العملي as delivered with nothing in it.
           parts: Array.from(
             new Set([
-              ...partsPresent(mergedStudy, section.text, Array.from(new Set([...(prior?.asked ?? []), ...askParts]))),
+              ...partsPresent(mergedStudy, section.text, Array.from(new Set([...(prior?.asked ?? []), ...askParts])), true),
               ...(result.delivered ?? []),
             ]),
           ) as StudyPart[],
@@ -469,10 +470,12 @@ export function StudyView() {
           // What the section as a whole should hold: the parts already there plus
           // the ones this run asked for.
           asked: Array.from(
-            new Set([...partsPresent(prior?.study, section.text, prior?.asked ?? []), ...askParts]),
+            new Set([...partsPresent(prior?.study, section.text, prior?.asked ?? [], strictFor(prior)), ...askParts]),
           ),
           promptVersion: PROMPT_VERSION,
           createdAt: Date.now(),
+          // The size the pack was written at, so the floor can be recomputed exactly.
+          chars: section.text.replace(/\s/g, '').length,
           // Every run's answered calls for this section, added up. It was this
           // run's spend, so a student who generated in two passes - points first,
           // the rest after - was shown less than he spent on the section.
@@ -507,7 +510,7 @@ export function StudyView() {
         // A pack that saved without all its parts says which ones are missing and
         // keeps the rest: the reader does not lose what was already paid for.
         if (result.incomplete) {
-          const missingNow = ALL_STUDY_PARTS.filter((part) => !partsPresent(result.study, section.text, askParts).includes(part))
+          const missingNow = ALL_STUDY_PARTS.filter((part) => !partsPresent(result.study, section.text, askParts, true).includes(part))
           failed.push(
             `${section.title}: ${t('studyPartialSaved')}${missingNow.length ? ` (${missingNow.join(', ')})` : ''} — ${result.incomplete}`,
           )
@@ -603,7 +606,7 @@ export function StudyView() {
     )
     return targets.reduce((sum, section) => {
       const held = new Set(
-        partsPresent(lecture.packs[section.id]?.study, section.text, lecture.packs[section.id]?.asked ?? []),
+        partsPresent(lecture.packs[section.id]?.study, section.text, lecture.packs[section.id]?.asked ?? [], strictFor(lecture.packs[section.id])),
       )
       const missing = parts.filter((part) => !held.has(part))
       if (held.size && !missing.length) return sum
@@ -671,7 +674,7 @@ export function StudyView() {
     // A part that was asked for and holds nothing is named here even when the
     // function did not call it short: "asked and empty" is the condition he named,
     // not "the lane said so".
-    const present = new Set(partsPresent(pack.study, text, pack.asked ?? []))
+    const present = new Set(partsPresent(pack.study, text, pack.asked ?? [], strictFor(pack)))
     // Every part the pack should hold, asked or not. The banner is the thing that
     // tells him to press generate, and it read the pack's own asked list - so a
     // pack generated with two of nine parts said nothing while seven chips read
@@ -692,7 +695,7 @@ export function StudyView() {
     const section = lecture.sections.find((item) => item.id === openSection)
     const pack = lecture.packs[openSection]
     if (!section || !pack?.study) return
-    const held = new Set(partsPresent(pack.study, section.text, pack.asked ?? []))
+    const held = new Set(partsPresent(pack.study, section.text, pack.asked ?? [], strictFor(pack)))
     const missing = ALL_STUDY_PARTS.filter((part) => !held.has(part))
     if (!missing.length) return
     const cost = estimateWork(section, missing).tasks

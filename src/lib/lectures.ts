@@ -17,7 +17,14 @@
  */
 import { deleteKV, getKV, setKV } from './storage'
 import { MAX_SECTION_CHARS, resplitStoredSections, type PdfSection } from './pdf'
-import { ALL_STUDY_PARTS, partsPresent, type SectionStudy, type StudyPart } from './study'
+import {
+  ALL_STUDY_PARTS,
+  APPLY_STRICT_FLOOR_TO_SAVED_PACKS,
+  STRICT_FLOOR_VERSION,
+  partsPresent,
+  type SectionStudy,
+  type StudyPart,
+} from './study'
 
 const PREFIX = 'lecture:'
 const LEGACY_KEY = 'study.lectures'
@@ -43,6 +50,14 @@ export interface LecturePack {
   droppedQuestions?: number
   /** The parts this run asked for, so thinness is judged against them. */
   asked?: string[]
+  /**
+   * The floor this pack was written under. 2 means it was judged by the counts a
+   * normal section carries; absent means it predates that and is read exactly as it
+   * was. Nothing rewrites the old ones unless the flag above is turned on.
+   */
+  floor?: number
+  /** The section's size when the pack was written, so the floor can be recomputed. */
+  chars?: number
   costUsd?: number | null
   tokens?: { prompt?: number; completion?: number }
 }
@@ -304,8 +319,24 @@ export async function deleteLecture(id: string): Promise<void> {
   if (!gone.includes(id)) await setKV(DELETED_KEY, [...gone, id])
 }
 
+/**
+ * Whether this pack is read by the strict floor: packs written from tonight on are,
+ * and the ones saved before it are not - unless the flag is turned on, which is the
+ * one switch option 2 needs.
+ */
+export const strictFor = (pack?: { floor?: number } | null): boolean =>
+  APPLY_STRICT_FLOOR_TO_SAVED_PACKS || pack?.floor === STRICT_FLOOR_VERSION
+
 /** A pack the reader would not want to study from is worse than no pack. */
-export function packIsThin(study: SectionStudy | undefined | null, asked?: string[]): boolean {
+/**
+ * Whether a pack is too thin to keep.
+ *
+ * Every part it was asked for has to clear its own floor, not just one of them: the
+ * old check returned "not thin" the moment a single part looked reasonable, which is
+ * how a pack with 7 key points, 1 practical step and 5 flashcards was saved as
+ * complete. The floors are the function's own, from the section's size.
+ */
+export function packIsThin(study: SectionStudy | undefined | null, asked?: string[], chars = 0): boolean {
   if (!study) return true
   const summary = (study.summary ?? '').trim()
   const points = Array.isArray(study.keyPoints) ? study.keyPoints.filter((point) => String(point ?? '').trim()).length : 0
@@ -316,16 +347,28 @@ export function packIsThin(study: SectionStudy | undefined | null, asked?: strin
   // thin because it had no points or cards, and threw the answer away silently.
   if (asked && asked.length) {
     const wanted = new Set(asked)
-    if (wanted.has('summary') && summary.length >= 200) return false
-    if (wanted.has('points') && points >= 3) return false
-    if (wanted.has('questions') && questions >= 2) return false
-    if (wanted.has('cards') && cards >= 3) return false
-    if (wanted.has('practical') && (study.practical ?? []).filter((item) => String(item ?? '').trim().length > 10).length >= 2) return false
-    if (wanted.has('exam') && (study.examPrediction ?? []).filter((item) => String(item ?? '').trim().length > 10).length >= 2) return false
-    if (wanted.has('tables') && (study.tables ?? []).length >= 1) return false
-    if (wanted.has('map') && (study.mindMap ?? []).length >= 3) return false
-    if (wanted.has('spoken') && (study.spokenSummary ?? '').trim().length >= 120) return false
-    return true
+    // The strict path: every asked part, judged at the function's floor.
+    const per = (perChars: number, floor: number, ceiling: number) =>
+      Math.max(floor, Math.min(ceiling, Math.round(chars / perChars)))
+    const half = (count: number) => Math.max(1, Math.round(count / 2))
+    const pack = study
+    const practicalItems = (pack.practical ?? []).filter((item) => String(item ?? '').trim().length > 3)
+    const held: Record<string, boolean> = {
+      summary: summary.length >= 150,
+      points: points >= half(per(70, 6, 20)),
+      questions: questions >= Math.max(2, half(per(140, 4, 12))),
+      cards: cards >= Math.max(3, half(per(120, 5, 15))),
+      practical:
+        practicalItems.length >= Math.max(2, half(per(300, 2, 6))) ||
+        (practicalItems.length > 0 && /لا\s+(?:توجد|يوجد)|مفيش|not applicable/i.test(practicalItems.join(' '))),
+      exam: (pack.examPrediction ?? []).filter((item) => String(item ?? '').trim().length > 10).length >= Math.max(2, half(per(200, 3, 10))),
+      tables: (pack.tables ?? []).length >= 1,
+      map: (pack.mindMap ?? []).length >= 3,
+      spoken: (pack.spokenSummary ?? '').trim().length >= 120,
+    }
+    // A part the ask asked for and the answer did not reach is a thin pack, whatever
+    // the other parts look like.
+    return [...wanted].some((part) => !held[part])
   }
   if (!summary && !points) return true
   if (summary && summary.length < 120 && points < 3) return true
@@ -344,14 +387,18 @@ export async function savePack(
   pack: LecturePack,
 ): Promise<{ lecture: SavedLecture; kept: 'saved' | 'kept-existing'; reason?: string }> {
   const existing = lecture.packs[sectionId]
-  const thin = packIsThin(pack.study, pack.asked ?? pack.parts)
+  // A pack saved from tonight on is judged by the strict floor and carries the mark,
+  // so the page reads it by the same numbers it was saved under. Packs already saved
+  // have no mark and are read exactly as they were.
+  const marked = { ...pack, floor: STRICT_FLOOR_VERSION }
+  const thin = packIsThin(marked.study, marked.asked ?? marked.parts, marked.chars ?? 0)
   if (thin) {
     const reason = 'the answer was too thin to study from'
     const attempts = { ...lecture.attempts, [sectionId]: [...(lecture.attempts[sectionId] ?? []), { at: Date.now(), reason }] }
     const next = await writeLecture({ ...lecture, attempts })
     return { lecture: next, kept: existing ? 'kept-existing' : 'saved', reason: existing ? reason : undefined }
   }
-  const packs = { ...lecture.packs, [sectionId]: pack }
+  const packs = { ...lecture.packs, [sectionId]: marked }
   const next = await writeLecture({ ...lecture, packs })
   return { lecture: next, kept: 'saved' }
 }
@@ -463,7 +510,7 @@ export function packIsComplete(pack: LecturePack, sectionText = ''): boolean {
   // that came back with an empty practical still wrote "practical" into that list,
   // so the row said 2/2 over a section with a hole in it. The content is the fact;
   // the list is a claim about the content.
-  const present = new Set<string>(partsPresent(pack.study, sectionText, asked))
+  const present = new Set<string>(partsPresent(pack.study, sectionText, asked, strictFor(pack)))
   return asked.every((part) => present.has(part))
 }
 
