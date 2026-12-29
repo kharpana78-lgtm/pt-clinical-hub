@@ -434,8 +434,11 @@ Deno.serve(async (req: Request) => {
   // "not tried (out of time)": the reserve was being spent by the lanes ahead of it
   // rather than kept for it.
   const KILO_RESERVE_MS = lastResort.length ? 20_000 : 0
+  // A heavy first pass gets 60 seconds, not 45: three free lanes at the 25-second
+  // cap need 75, and at 45 the walk ran out after three lanes and fell through to
+  // the paid one with the free chain unfinished.
   const TOTAL_BUDGET_MS =
-    (payload.heavy === true ? (attemptNo >= 2 ? 92_000 : 45_000) : 30_000) + KILO_RESERVE_MS
+    (payload.heavy === true ? (attemptNo >= 2 ? 92_000 : 60_000) : 30_000) + KILO_RESERVE_MS
   const budgetStarted = Date.now()
   const remainingBudget = () => TOTAL_BUDGET_MS - (Date.now() - budgetStarted)
   // First pass versus retry. A lane on the first pass has to hand over quickly:
@@ -1230,9 +1233,20 @@ Deno.serve(async (req: Request) => {
     const reply = await tryRung(rung)
     if (reply) return reply
   }
-  for (const rung of paid) {
-    const reply = await tryRung(rung)
-    if (reply) return reply
+  // The paid lane runs only on a retry pass. On a first pass it is not reached even
+  // when the free walk runs out of clock: measured this morning, a first pass that
+  // spent its budget on three free lanes called arena at 1.5 seconds, which is his
+  // money going out on a request the free chain never finished walking. The page
+  // asks again with its own retry, and that pass is where "last resort" is true.
+  if (attemptNo >= 2) {
+    for (const rung of paid) {
+      const reply = await tryRung(rung)
+      if (reply) return reply
+    }
+  } else {
+    for (const rung of paid) {
+      attempts.push({ provider: rung.name, model: rung.model, ms: 0, error: `${rung.name} held for the retry pass` })
+    }
   }
 
   // Every lane is exhausted. If one of them answered everything but wrote a
