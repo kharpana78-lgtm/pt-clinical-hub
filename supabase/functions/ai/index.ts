@@ -1131,6 +1131,9 @@ Deno.serve(async (req: Request) => {
   // missing piece is asked for on its own, because another lane is 10-25 seconds and
   // the fill is seconds.
   let stopWalk = false
+  // Consecutive rungs that spent their whole cap with nothing: two is a dead pool.
+  let timedOutStreak = 0
+  let lastRungError = ''
   let bestPartial: {
     text: string
     model?: string
@@ -1301,6 +1304,7 @@ Deno.serve(async (req: Request) => {
       if (emptyStreak >= 2 && provider.name.startsWith('nvidia-free')) {
         for (const rest of providers) if (rest.name.startsWith('nvidia-free')) deadRungs.add(rest.name)
       }
+      lastRungError = !result.ok ? result.error : ''
       note({
         provider: provider.name,
         // The model, not just the lane: "groq" is two different models with
@@ -1420,6 +1424,13 @@ Deno.serve(async (req: Request) => {
     // the request ended as a 502 after 54 s.
     const queue = groups.flatMap((group) => group.rungs)
     while (queue.length) {
+      // Sort BEFORE taking the next rung, not after a failure: a lane skipped by a
+      // hint is a lane that is out, and the next one taken must be the fastest one
+      // still standing. Measured: with groq skipped and the sort only after a failed
+      // rung, the walk still went to a 25-second NVIDIA rung first.
+      if ([...cooldownUntil.values()].some((until) => until > Date.now())) {
+        queue.sort((a, b) => fastRank(a) - fastRank(b))
+      }
       const rung = queue.shift() as Provider
       // Stop before the slot is gone, not when it is: a lane started with barely
       // the budget left spends it, and the rung behind it is never reached.
@@ -1427,6 +1438,11 @@ Deno.serve(async (req: Request) => {
       const hint = hintFor(rung.name)
         if (hint && ((hint.until ?? 0) > Date.now() || hint.spent === true)) {
           attempts.push({ provider: rung.name, error: hint.spent === true ? 'its day is spent' : 'cooling down after a 429' })
+          // Mark it in the function's own map too, so the walk re-sorts by speed on
+          // the next turn. Measured: with groq skipped by a hint and nothing marked,
+          // the heavy order went straight into two 25-second NVIDIA rungs and the
+          // request ended at 51 s without ever reaching gemini.
+          cooldownUntil.set(rung.name, hint.spent === true ? Date.now() + 30 * 60_000 : Math.max(Date.now() + 30_000, hint.until ?? 0))
           continue
         }
         if ((cooldownUntil.get(rung.name) ?? 0) > Date.now()) {
@@ -1442,6 +1458,13 @@ Deno.serve(async (req: Request) => {
       const reply = await tryRung(rung)
       if (reply) return reply
       if (stopWalk) break cycles
+        // A pool that has gone quiet is not walked to the end. Two rungs in a row
+        // that each spent their whole cap without a byte is the shape of a dead pool,
+        // and walking four more spends another two minutes to learn the same thing:
+        // measured at 4 minutes and 17 requests on one part while every provider was
+        // degraded. The page is told, in one sentence, and keeps what landed.
+        timedOutStreak = /timed out|deadline exceeded/i.test((lastRungError ?? '')) ? timedOutStreak + 1 : 0
+        if (timedOutStreak >= 2) break cycles
       if (queue.length && [...cooldownUntil.values()].some((until) => until > Date.now())) {
         queue.sort((a, b) => fastRank(a) - fastRank(b))
       }
