@@ -1,7 +1,7 @@
-const RUN_WALL_MS = 4 * 60_000
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { formatWhen } from '../lib/when'
 import { useLang } from '../i18n/LanguageProvider'
+import { runOverTime } from '../lib/runclock'
 import { clearAiConfig, clearKeyFallback, readKeyFallback } from '../lib/ai'
 import { LockedText } from '../i18n/termLock'
 import sampleStudy from '../data/sample-study.json'
@@ -398,7 +398,9 @@ export function StudyView() {
     // before a single request went out. A start time is set when the run starts, and
     // the guard below is a function of the time since it.
     const runStartedAt = Date.now()
-    const runOverTime = () => Date.now() - runStartedAt > RUN_WALL_MS
+    // The wall lives in one tested place: a clock that never started is a run with
+    // its whole wall ahead of it, never a run that is over.
+    const overTime = () => runOverTime(runStartedAt)
     let targets = chosen.length ? chosen : lecture.sections
     // A stray page is not a section: it has no material to ask nine parts about,
     // and offering it a pack spends requests on nothing.
@@ -446,7 +448,7 @@ export function StudyView() {
       // no request in flight. Past this, the run stops STARTING new sections, keeps
       // everything that landed, and says so. It is checked before the work, never
       // instead of it, and it is false on the first section of a fresh run.
-      if (runOverTime()) {
+      if (overTime()) {
         failed.push(`${section.title}: ${t('studyRunStopped')}`)
         break
       }
