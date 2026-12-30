@@ -132,6 +132,19 @@ Deno.serve(async (req: Request) => {
   // rung's turn, which is exactly how a section hung at 80.7 s four times in a row
   // while a lane that answers in 8 s sat behind it in the same group.
   const attemptNo = Math.max(1, Number(payload.attempt ?? 1))
+  /**
+   * What the page already knows about each lane, from its own persisted ledger.
+   *
+   * The function has no memory between requests, and a lane that answered 429 ten
+   * seconds ago will answer 429 again. The page keeps the record - it sees every
+   * response and every attempt list - so it sends what it knows: which lanes are in
+   * a cooldown and how many requests each has spent today. A lane in cooldown is
+   * skipped by name instead of being discovered again at the cost of a request.
+   */
+  const laneHints: Array<{ provider?: string; until?: number; spent?: boolean }> = Array.isArray(payload.laneHints)
+    ? (payload.laneHints as Array<{ provider?: string; until?: number; spent?: boolean }>)
+    : []
+  const hintFor = (name: string) => laneHints.find((hint) => hint?.provider === name)
 
   interface Provider {
     name: string
@@ -1411,7 +1424,12 @@ Deno.serve(async (req: Request) => {
       // Stop before the slot is gone, not when it is: a lane started with barely
       // the budget left spends it, and the rung behind it is never reached.
       if (remainingBudget() <= FIRST_PASS_CAP_MS) break cycles
-      if ((cooldownUntil.get(rung.name) ?? 0) > Date.now()) {
+      const hint = hintFor(rung.name)
+        if (hint && ((hint.until ?? 0) > Date.now() || hint.spent === true)) {
+          attempts.push({ provider: rung.name, error: hint.spent === true ? 'its day is spent' : 'cooling down after a 429' })
+          continue
+        }
+        if ((cooldownUntil.get(rung.name) ?? 0) > Date.now()) {
         attempts.push({ provider: rung.name, error: 'rate limited, waiting it out' })
         continue
       }
