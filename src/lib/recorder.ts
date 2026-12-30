@@ -51,6 +51,63 @@ export interface RecSession {
   chunks: RecChunk[]
 }
 
+/**
+ * The audio lives in its OWN database, not in the app's key-value store.
+ *
+ * The app's store is the thing that syncs between his devices: a record put there
+ * is pushed to the other device on the next sync. A lecture's audio is minutes of
+ * a person's voice, and it must not upload itself because he happened to sync his
+ * notes. Keeping the blobs in a separate database that the sync never reads makes
+ * that impossible by construction rather than by remembering to exclude a prefix.
+ */
+const AUDIO_DB = 'pt-hub-audio'
+const AUDIO_STORE = 'chunks'
+
+function audioDb(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open(AUDIO_DB, 1)
+    open.onupgradeneeded = () => {
+      if (!open.result.objectStoreNames.contains(AUDIO_STORE)) open.result.createObjectStore(AUDIO_STORE)
+    }
+    open.onsuccess = () => resolve(open.result)
+    open.onerror = () => reject(open.error)
+  })
+}
+
+async function putAudio(key: string, blob: Blob): Promise<void> {
+  const db = await audioDb()
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(AUDIO_STORE, 'readwrite')
+    tx.objectStore(AUDIO_STORE).put(blob, key)
+    tx.oncomplete = () => resolve()
+    tx.onerror = () => reject(tx.error)
+  })
+  db.close()
+}
+
+async function getAudio(key: string): Promise<Blob | null> {
+  const db = await audioDb()
+  const value = await new Promise<Blob | null>((resolve, reject) => {
+    const tx = db.transaction(AUDIO_STORE, 'readonly')
+    const request = tx.objectStore(AUDIO_STORE).get(key)
+    request.onsuccess = () => resolve((request.result as Blob | undefined) ?? null)
+    request.onerror = () => reject(request.error)
+  })
+  db.close()
+  return value
+}
+
+async function dropAudio(key: string): Promise<void> {
+  const db = await audioDb()
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(AUDIO_STORE, 'readwrite')
+    tx.objectStore(AUDIO_STORE).delete(key)
+    tx.oncomplete = () => resolve()
+    tx.onerror = () => reject(tx.error)
+  })
+  db.close()
+}
+
 const SESSION_KEY = (id: string) => `rec.session:${id}`
 const CURRENT_KEY = 'rec.current'
 
@@ -80,15 +137,17 @@ export async function startSession(title: string, now = Date.now()): Promise<Rec
 }
 
 /**
- * Add a chunk to the session. The blob is kept beside the record, keyed by the
- * chunk id, so the record itself stays small and readable.
+ * Add a chunk to the session. The audio goes to the local-only audio store, keyed
+ * by the chunk id, so the synced record stays small and the recording never leaves
+ * the device it was made on.
  */
 export async function appendChunk(sessionId: string, blob: Blob, seconds: number): Promise<RecSession | null> {
   const session = await readSession(sessionId)
   if (!session) return null
   const index = session.chunks.length
   const id = `${sessionId}:${index}`
-  await setKV(`rec.blob:${id}`, blob)
+  // Local only: this never travels to another device.
+  await putAudio(id, blob)
   const chunk: RecChunk = { id, index, seconds: Math.max(1, Math.round(seconds)), status: 'queued', tries: 0 }
   const next: RecSession = {
     ...session,
@@ -99,7 +158,17 @@ export async function appendChunk(sessionId: string, blob: Blob, seconds: number
 }
 
 export async function readChunkBlob(chunkId: string): Promise<Blob | null> {
-  return (await getKV<Blob | null>(`rec.blob:${chunkId}`, null)) ?? null
+  return getAudio(chunkId)
+}
+
+/**
+ * Once a minute is transcribed, its audio can go: the words are what the lecture
+ * is kept as, and holding an hour of opus on a phone for nothing is how a device
+ * runs out of space mid-lecture. The record stays, so the transcript still knows
+ * which minute it was.
+ */
+export async function releaseChunkAudio(chunkId: string): Promise<void> {
+  await dropAudio(chunkId)
 }
 
 /** Base64 without a spread: a one-minute opus chunk is far past the argument limit. */
@@ -209,6 +278,9 @@ export async function runQueue(
         continue
       }
       session = await updateChunk(session.id, chunk.id, { status: 'done', text: reply.text, tries, heldForQuota: false })
+      // The words are kept, the audio is not: an hour of opus held for nothing is
+      // how a phone runs out of space in the middle of the next lecture.
+      await releaseChunkAudio(chunk.id).catch(() => undefined)
       break
     }
   }
