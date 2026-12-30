@@ -151,6 +151,19 @@ Deno.serve(async (req: Request) => {
     anonymous?: boolean
     /** This rung costs money. It is never named in the attempt list unless it ran. */
     paid?: boolean
+    /**
+     * Send chat_template_kwargs { enable_thinking: false } to this rung.
+     *
+     * Do not remove this as noise. Measured on 30 December: qwen4-35b-a3b on NVIDIA
+     * defaults to thinking on, and a thinking model with a 3,000-token ceiling spends
+     * all of it reasoning and returns finish_reason "length" with an EMPTY content
+     * field and a 200 status. Fourteen attempts across four models failed that way.
+     * With this flag set the same heavy ask answered in 8.5-11.4 seconds, four times
+     * out of five, with valid JSON. Raising the ceiling instead of setting this only
+     * makes it think longer. The flag is per provider because the other lanes reject
+     * a field they do not document.
+     */
+    noThink?: boolean
   }
 
   const providers: Provider[] = []
@@ -178,6 +191,8 @@ Deno.serve(async (req: Request) => {
     NVIDIA_FREE_MODELS.forEach((model, index) => {
       providers.push({
         name: index === 0 ? 'nvidia-free' : `nvidia-free-${index + 1}`,
+        // Only the model measured with it: see noThink above.
+        noThink: model === 'qwen/qwen4-35b-a3b',
         url: 'https://integrate.api.nvidia.com/v1/chat/completions',
         key: nvidiaKey,
         model,
@@ -504,6 +519,9 @@ Deno.serve(async (req: Request) => {
           // answers 503 when it receives a field it does not expect, which is how
           // the free lane looked "down" while it was answering curl perfectly.
           ...(provider.jsonFormat === true && wantsJson ? { response_format: { type: 'json_object' } } : {}),
+          // See Provider.noThink: a thinking model with a token ceiling reasons until
+          // it is cut and never writes the answer.
+          ...(provider.noThink ? { chat_template_kwargs: { enable_thinking: false } } : {}),
         }),
           })
           // Read inside the same race: a body that never ends is the failure this
