@@ -187,13 +187,13 @@ export default function WhiteboardView() {
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <h3 className="text-[15px] font-semibold">{board.title}</h3>
-            <span className="text-[11px] text-muted">
+            <span className="text-[11px] text-muted" dir="ltr">
               {step + 1} / {board.steps.length}
             </span>
           </div>
 
           <div className="overflow-hidden rounded-2xl border border-line bg-white">
-            <svg viewBox="0 0 100 62" className="block h-auto w-full" role="img" aria-label={board.title}>
+            <svg viewBox="0 0 100 62" className="block h-auto max-h-[58vh] w-full" role="img" aria-label={board.title}>
               <rect x="0" y="0" width="100" height="62" fill="#ffffff" />
               {visible.map((shape, index) => {
                 const key = `${index}`
@@ -203,7 +203,7 @@ export default function WhiteboardView() {
                       key={key}
                       x={shape.x}
                       y={shape.y}
-                      fontSize={shape.size ?? 4.6}
+                      fontSize={(shape.size ?? 4.6) * 0.52}
                       textAnchor="middle"
                       fill="#0f172a"
                       fontFamily="'Cairo', 'Noto Naskh Arabic', system-ui"
@@ -215,12 +215,12 @@ export default function WhiteboardView() {
                 if (shape.k === 'b') {
                   return (
                     <g key={key}>
-                      <rect x={shape.x} y={shape.y} width={shape.w} height={shape.h} rx="1.6" fill="#f8fafc" stroke="#0f172a" strokeWidth="0.5" />
+                      <rect x={shape.x} y={shape.y} width={shape.w} height={shape.h} rx="1.6" fill="#f8fafc" stroke="#0f172a" strokeWidth="0.3" />
                       {shape.text ? (
                         <text
                           x={shape.x + shape.w / 2}
                           y={shape.y + shape.h / 2 + 1.4}
-                          fontSize="3.4"
+                          fontSize="1.9"
                           textAnchor="middle"
                           fill="#0f172a"
                           fontFamily="'Cairo', 'Noto Naskh Arabic', system-ui"
@@ -235,12 +235,12 @@ export default function WhiteboardView() {
                   const angle = Math.atan2(shape.y2 - shape.y1, shape.x2 - shape.x1) * (180 / Math.PI)
                   return (
                     <g key={key}>
-                      <line x1={shape.x1} y1={shape.y1} x2={shape.x2} y2={shape.y2} stroke="#0f172a" strokeWidth="0.5" markerEnd="url(#arrow)" />
+                      <line x1={shape.x1} y1={shape.y1} x2={shape.x2} y2={shape.y2} stroke="#0f172a" strokeWidth="0.3" markerEnd="url(#arrow)" />
                       {shape.text ? (
                         <text
                           x={(shape.x1 + shape.x2) / 2}
                           y={(shape.y1 + shape.y2) / 2 - 1}
-                          fontSize="3.2"
+                          fontSize="1.8"
                           textAnchor="middle"
                           fill="#334155"
                           transform={`rotate(${angle} ${(shape.x1 + shape.x2) / 2} ${(shape.y1 + shape.y2) / 2 - 1})`}
@@ -253,16 +253,16 @@ export default function WhiteboardView() {
                   )
                 }
                 if (shape.k === 'l') {
-                  return <line key={key} x1={shape.x1} y1={shape.y1} x2={shape.x2} y2={shape.y2} stroke="#0f172a" strokeWidth="0.4" />
+                  return <line key={key} x1={shape.x1} y1={shape.y1} x2={shape.x2} y2={shape.y2} stroke="#0f172a" strokeWidth="0.25" />
                 }
                 return (
                   <g key={key}>
-                    <circle cx={shape.x} cy={shape.y} r={shape.r} fill="none" stroke="#0f172a" strokeWidth="0.5" />
+                    <circle cx={shape.x} cy={shape.y} r={shape.r} fill="none" stroke="#0f172a" strokeWidth="0.3" />
                     {shape.text ? (
                       <text
                         x={shape.x}
                         y={shape.y + 1.3}
-                        fontSize="3.2"
+                        fontSize="1.8"
                         textAnchor="middle"
                         fill="#0f172a"
                         fontFamily="'Cairo', 'Noto Naskh Arabic', system-ui"
