@@ -100,20 +100,8 @@ export function sectionIsBlank(text: string): boolean {
   return sectionWords(text) < BLANK_SECTION_WORDS
 }
 
-/**
- * One model call never carries more than this much section text.
- *
- * It was 4,000, which cut a normal lecture section into two or three asks: each
- * ask saw only its own slice, so a part answered in one slice was recorded as the
- * section's part while the rest of the section had never been read. The answer's
- * size does not grow with this number - every count in packTargets is already at
- * its ceiling by 2,500 characters - so a bigger slice costs input tokens, which
- * the free lanes have, and saves whole requests. Ten thousand characters keeps a
- * typical section in ONE ask, so every part sees the whole section; a genuinely
- * huge section still splits, and a part is then only counted when every slice of
- * it answered (see deliveredByChunk in generateSection).
- */
-export const CHUNK_CHARS = 10_000
+/** One model call never carries more than this much section text. */
+export const CHUNK_CHARS = 4000
 
 export const SYSTEM_PROMPT = `You are a physical therapy professor writing study material for a 5th-year PT student at Badr University in Cairo.
 
@@ -973,16 +961,6 @@ export async function studySection(
   // with its own floors and disagree: a table the function passed as "nothing to
   // compare" still showed as ناقص because the client wanted at least one.
   const deliveredParts = new Set<StudyPart>()
-  // Which parts each slice of the section answered. A part belongs to the section
-  // only when EVERY slice produced it: flashcards built from the first half of a
-  // section are not the section's flashcards, and the pack used to record them as
-  // delivered and draw them as done. With one slice this is the same set as before.
-  const deliveredByChunk = new Map<number, Set<StudyPart>>()
-  const noteChunk = (chunkIndex: number, parts: Array<string | StudyPart>) => {
-    const set = deliveredByChunk.get(chunkIndex) ?? new Set<StudyPart>()
-    for (const part of parts) set.add(part as StudyPart)
-    deliveredByChunk.set(chunkIndex, set)
-  }
   const openIssues: string[] = []
   const noteModel = (next: AiUsage | undefined) => {
     const label = [next?.provider, next?.model].filter(Boolean).join(' · ')
@@ -1051,7 +1029,6 @@ export async function studySection(
       usage = reply.usage
       noteModel(reply.usage)
       for (const part of (reply.delivered ?? []) as StudyPart[]) deliveredParts.add(part)
-      noteChunk(task.chunkIndex, reply.delivered ?? [])
       for (const issue of reply.issues ?? []) {
         if (!openIssues.includes(issue)) openIssues.push(issue)
       }
@@ -1286,17 +1263,7 @@ export async function studySection(
   // looking at on the same screen - "أجزاء رجعت ناقصة" over a pack that held them
   // all. An issue survives only if the merged pack really lacks that part.
   const askedAll = Array.from(new Set([...wanted, ...tasks.flatMap((task) => task.group)]))
-  // A slice that was restored from a partial pack has no reply to read, so its
-  // parts are judged from the answer that was kept.
-  tasks.forEach((task, index) => {
-    const kept = answers[index]
-    if (kept) noteChunk(task.chunkIndex, partsPresent(kept, task.text, task.group))
-  })
-  const sliceIndexes = Array.from(new Set(tasks.map((task) => task.chunkIndex)))
-  const inEverySlice = (part: StudyPart) => sliceIndexes.every((index) => deliveredByChunk.get(index)?.has(part))
-  const presentNow = new Set(
-    partsPresent(study, section.text, askedAll).filter((part) => sliceIndexes.length <= 1 || inEverySlice(part)),
-  )
+  const presentNow = new Set(partsPresent(study, section.text, askedAll))
   const issues = openIssuesFor(study, openIssues, section.text, askedAll)
   // Complete means every part the caller asked for is really in the pack - not
   // that every request came back. A request that returns an empty practical is an
