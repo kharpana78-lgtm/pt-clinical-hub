@@ -92,7 +92,18 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'too many requests, slow down' }, 429)
   }
 
-  let payload: { messages?: unknown; maxTokens?: number; temperature?: number; model?: string; json?: boolean; heavy?: boolean; attempt?: number }
+  let payload: {
+    messages?: unknown
+    maxTokens?: number
+    temperature?: number
+    model?: string
+    json?: boolean
+    heavy?: boolean
+    attempt?: number
+    /** Base64 audio for the recorder: one chunk of a lecture, not a generation. */
+    audio?: string
+    mime?: string
+  }
   const raw = await req.text()
   if (raw.length > MAX_BODY_BYTES) return json({ error: 'request too large' }, 413)
   try {
@@ -102,6 +113,55 @@ Deno.serve(async (req: Request) => {
   }
   if (!Array.isArray(payload.messages) || payload.messages.length === 0) {
     return json({ error: 'messages is required' }, 400)
+  }
+
+  // A recording is not a generation. The recorder sends a lecture in sixty-second
+  // chunks, each one transcribed by whisper on its own key and its own quota
+  // (1,800 audio-seconds an hour, 7,200 a day), so this branch runs BEFORE the
+  // chat allowance is spent: a student whose day of generation is finished can
+  // still record and transcribe, and a recording never eats a chat request.
+  if (typeof payload.audio === 'string' && payload.audio) {
+    const audioKey = Deno.env.get('GROQ_AUDIO_KEY') ?? Deno.env.get('GROQ_API_KEY') ?? ''
+    if (!audioKey) return json({ error: 'transcription is not configured' }, 500)
+    // 12 MB of base64 is about nine minutes of opus; a chunk is a minute, so this
+    // only fires on a body that is not what the recorder sends.
+    if (payload.audio.length > 16_000_000) return json({ error: 'audio chunk too large' }, 413)
+    let bytes: Uint8Array
+    try {
+      const binary = atob(payload.audio)
+      bytes = new Uint8Array(binary.length)
+      for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i)
+    } catch {
+      return json({ error: 'audio is not valid base64' }, 400)
+    }
+    const form = new FormData()
+    form.append('file', new Blob([bytes], { type: payload.mime || 'audio/webm' }), 'chunk.webm')
+    // turbo is the cheap whisper: 216x realtime, and a minute of lecture comes back
+    // in about a second. Arabic is named so the model does not spend the first
+    // seconds guessing the language.
+    form.append('model', 'whisper-large-v3-turbo')
+    form.append('language', 'ar')
+    form.append('response_format', 'json')
+    form.append('temperature', '0')
+    try {
+      const res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${audioKey}` },
+        body: form,
+      })
+      const body = (await res.json().catch(() => null)) as { text?: string; error?: { message?: string } } | null
+      if (!res.ok) {
+        // The quota answer is not a failure of the recording: the chunk is kept on
+        // the device and asked again, so the words are never lost.
+        const said = body?.error?.message ?? `transcription failed (HTTP ${res.status})`
+        const limited = res.status === 429
+        return json({ error: limited ? 'audio quota reached, the chunk waits on the device' : said, retry: limited, status: res.status }, limited ? 429 : 502)
+      }
+      const text = String(body?.text ?? '').trim()
+      return json({ text, chars: text.length })
+    } catch (error) {
+      return json({ error: `transcription unreachable: ${error instanceof Error ? error.message : String(error)}`, retry: true }, 502)
+    }
   }
 
   const spend = await spendAllowance()
