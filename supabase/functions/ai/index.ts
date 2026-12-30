@@ -548,7 +548,16 @@ Deno.serve(async (req: Request) => {
     // case. A held rung spent on a first pass runs at the first-pass cap, and asking
     // whether 59 seconds can hold a 60-second rung refused it every time - which is
     // exactly how a lane is "held for the retry pass" 17 times and never runs.
-    if (cap > left) {
+    // A lane that needs sixty seconds and has fifty-four is not a lane that cannot
+    // answer: it is a lane that gets fifty-four. Twenty spaced asks on the live
+    // function recorded gpt-oss-120b "not tried (needs 60s, 54s left)" eight times
+    // in twenty, and gemini skipped the same way - the two lanes that actually
+    // carry the work, refused for the last few seconds of the budget. The rung now
+    // runs on what is left, down to a floor below which a cut call spends a request
+    // and returns nothing: under that floor it is still skipped, honestly.
+    const MIN_USEFUL_MS = 25_000
+    const usable = cap > left && left >= MIN_USEFUL_MS ? left : cap
+    if (usable > left) {
       return {
         ok: false as const,
         error: `${provider.name} not tried (needs ${Math.round(cap / 1000)}s, ${Math.round(left / 1000)}s left)`,
@@ -562,7 +571,7 @@ Deno.serve(async (req: Request) => {
     // flight. The timer below rejects whatever is in flight - headers or body - at
     // the cap; the abort is kept as well, so the socket is closed instead of left
     // open behind a request nobody is waiting for.
-    const wallMs = Math.max(5_000, Math.min(cap, left))
+    const wallMs = Math.max(5_000, Math.min(usable, left))
     const controller = new AbortController()
     let wallTimer: ReturnType<typeof setTimeout> | null = null
     const wall = new Promise<never>((_, reject) => {
