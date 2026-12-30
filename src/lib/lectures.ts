@@ -536,7 +536,11 @@ export function packProgress(lecture: SavedLecture): { ready: number; total: num
     // as missing, because the content is the fact and the list is a claim about it.
     const listed = new Set<string>(pack.parts ?? [])
     const present = new Set<string>(partsPresent(pack.study, section.text, askedParts, false))
-    const heldParts = askedParts.filter((part) => present.has(part) && (listed.size === 0 || listed.has(part)))
+    // The row and the chips above it read ONE list: the parts the function accepted
+    // for this pack. Judged separately they disagreed on screen - six chips with
+    // content and a row that said four - and a reader who sees two numbers for the
+    // same pack trusts neither. A pack with no list at all is counted by content.
+    const heldParts = askedParts.filter((part) => (listed.size ? listed.has(part) : present.has(part)))
     held += heldParts.length
     asked += askedParts.length
     const whole = packIsComplete(pack, section.text)
