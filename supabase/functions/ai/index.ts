@@ -470,7 +470,7 @@ Deno.serve(async (req: Request) => {
   // need only gives a slow lane more of the reader's time.
   const FIRST_PASS_CAP_MS = payload.heavy === true ? 25_000 : 20_000
   const CALL_TIMEOUT_MS = attemptNo >= 2 ? (payload.heavy === true ? 60_000 : 25_000) : FIRST_PASS_CAP_MS
-  const call = async (provider: Provider, maxTokens: number, overrideMessages?: unknown[]) => {
+  const call = async (provider: Provider, maxTokens: number, overrideMessages?: unknown[], capOverrideMs?: number) => {
     let response: Response
     const left = remainingBudget()
     if (left < 12_000) {
@@ -479,11 +479,18 @@ Deno.serve(async (req: Request) => {
     // A rung whose own measured worst case cannot fit in what is left is not
     // started: starting it is what turned a slow lane into a cut call at the
     // budget's edge, which the page could only report as a timeout with no model.
-    const cap = provider.deadlineMs ?? CALL_TIMEOUT_MS
-    if (provider.deadlineMs && left < provider.deadlineMs) {
+    // The rung's own cap, or the smaller cap this pass gives it: a held rung that is
+    // spent on a first pass runs at the first-pass cap, so the pass still ends inside
+    // its budget instead of waiting out a 60-second rung.
+    const cap = Math.min(provider.deadlineMs ?? CALL_TIMEOUT_MS, typeof capOverrideMs === 'number' ? capOverrideMs : Number.POSITIVE_INFINITY)
+    // Judged against the cap this attempt actually gets, not the rung's own worst
+    // case. A held rung spent on a first pass runs at the first-pass cap, and asking
+    // whether 59 seconds can hold a 60-second rung refused it every time - which is
+    // exactly how a lane is "held for the retry pass" 17 times and never runs.
+    if (cap > left) {
       return {
         ok: false as const,
-        error: `${provider.name} not tried (needs ${Math.round(provider.deadlineMs / 1000)}s, ${Math.round(left / 1000)}s left)`,
+        error: `${provider.name} not tried (needs ${Math.round(cap / 1000)}s, ${Math.round(left / 1000)}s left)`,
         detail: '',
       }
     }
@@ -1153,6 +1160,9 @@ Deno.serve(async (req: Request) => {
   let stopWalk = false
   // Consecutive rungs that spent their whole cap with nothing: two is a dead pool.
   let timedOutStreak = 0
+  // Set when a lane answers 429: the held rung is spent on this pass, capped so the
+  // pass still ends inside its budget.
+  let lateUnlocked = false
   let lastRungError = ''
   let bestPartial: {
     text: string
@@ -1171,7 +1181,7 @@ Deno.serve(async (req: Request) => {
   let emptyStreak = 0
   // One rung, tried at most twice for a transient failure. Returns the reply to
   // send, or null so the chain moves on.
-  const tryRung = async (provider: Provider): Promise<Response | null> => {
+  const tryRung = async (provider: Provider, capMs?: number): Promise<Response | null> => {
     // A paid lane that was not called does not appear in the attempt list at all.
     // Naming it "not tried (out of time)" read, on the page, as a lane that had
     // been reached - and this morning that is exactly how a reader concluded his
@@ -1199,7 +1209,7 @@ Deno.serve(async (req: Request) => {
       // request moves on. A quality rejection is not retried here, because asking
       // the same model again spends quota without a reason to expect a better answer.
       const callStarted = Date.now()
-      let result = await call(provider, budget)
+      let result = await call(provider, budget, undefined, capMs)
       // A 429 is a full lane, not a dead one. Back off once and ask it again before
       // the walk moves on: groq answers in under a second when it answers at all,
       // and stepping straight past it into two 25-second caps is how a rate limit
@@ -1214,6 +1224,12 @@ Deno.serve(async (req: Request) => {
         if (!result.ok && /\b429\b/.test(result.error)) {
           // Still full: give it a cooldown and let the other fast lanes go first.
           cooldownUntil.set(provider.name, Date.now() + Math.min(30_000, Math.max(8_000, wanted)))
+          // A full lane is the one case where the held rung runs on THIS pass. Over
+          // twenty probes groq was tried 27 times with 16 429s, while the second Groq
+          // lane - a different model with its own headroom - was recorded "held for the
+          // retry pass" 17 times and never ran once. A held lane that never runs costs
+          // a slot in the ladder and buys nothing.
+          lateUnlocked = true
         }
       }
       // A 503 from the free endpoint is usually NVIDIA's own content-safety
@@ -1471,11 +1487,11 @@ Deno.serve(async (req: Request) => {
       }
       // The slow rung is the retry lane. On the first pass it is skipped with a
       // name, not silently dropped, so the attempt list still says what exists.
-      if (rung.late && attemptNo < 2) {
+      if (rung.late && attemptNo < 2 && !lateUnlocked) {
         attempts.push({ provider: rung.name, error: `${rung.model} held for the retry pass` })
         continue
       }
-      const reply = await tryRung(rung)
+      const reply = await tryRung(rung, rung.late && attemptNo < 2 ? FIRST_PASS_CAP_MS : undefined)
       if (reply) return reply
       if (stopWalk) break cycles
         // A pool that has gone quiet is not walked to the end. Two rungs in a row
