@@ -335,7 +335,10 @@ export const S = {
   studySampleOpen: { en: 'Open the sample', ar: 'افتح النموذج' },
   studySampleTitle: { en: 'Sample: Rotator cuff', ar: 'نموذج: الكفة المدورة' },
   studySampleSection: { en: 'Rotator cuff (sample)', ar: 'الكفة المدورة (نموذج)' },
-  studySampleNoteShort: { en: 'Generated from the section text only', ar: 'متولد من نص الجزء فقط' },
+  // What it said - "generated from the section text only" - read in Arabic as
+  // "generated from only PART of the section", which sounded like a truncated
+  // pack. It means the pack comes from this section's own text, not the lecture.
+  studySampleNoteShort: { en: "Written from this section's own text", ar: 'متولد من نص القسم ده، مش من المحاضرة كلها' },
   studyUpload: { en: 'Upload lecture PDF', ar: 'ارفع محاضرة PDF' },
   studyTextPages: {
     en: 'Text was read from',
