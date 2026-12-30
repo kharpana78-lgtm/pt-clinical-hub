@@ -164,6 +164,17 @@ Deno.serve(async (req: Request) => {
     anonymous?: boolean
     /** This rung costs money. It is never named in the attempt list unless it ran. */
     paid?: boolean
+    /**
+     * Send chat_template_kwargs { enable_thinking: false } to this rung.
+     *
+     * Do not remove as noise. Measured 30 Dec on qwen4-35b-a3b: with thinking on (the
+     * default) it spends the whole output ceiling reasoning and returns a 200 with an
+     * EMPTY content field and finish_reason "length" - 14 attempts across four models
+     * failed that way. With this flag the same heavy ask answered in 8.5-11.4 s, four
+     * times out of five. Raising the ceiling instead only makes it think longer. Per
+     * provider because the other lanes reject a field they do not document.
+     */
+    noThink?: boolean
   }
 
   const providers: Provider[] = []
@@ -191,6 +202,8 @@ Deno.serve(async (req: Request) => {
     NVIDIA_FREE_MODELS.forEach((model, index) => {
       providers.push({
         name: index === 0 ? 'nvidia-free' : `nvidia-free-${index + 1}`,
+        // Only the model measured with it: see noThink above.
+        noThink: model === 'qwen/qwen4-35b-a3b',
         url: 'https://integrate.api.nvidia.com/v1/chat/completions',
         key: nvidiaKey,
         model,
@@ -513,11 +526,17 @@ Deno.serve(async (req: Request) => {
           // The Kilo rung thinks before it writes and its thinking is charged to the
           // same ceiling; at the lane's normal ceiling it finished "length" with no
           // content at all. It gets room for the reasoning and the answer.
-          max_tokens: Math.min(maxTokens, 16000),
+          // The no-think rung writes its answer in one pass with no reasoning budget to
+          // spend first, and at 1,200 it was cut before it finished. 1,600 is the size
+          // it answered at in the measurement (8.5-11.4 s).
+          max_tokens: Math.min(provider.noThink ? Math.max(maxTokens, 1600) : maxTokens, 16000),
           // Only the providers that document this field get it. NVIDIA's endpoint
           // answers 503 when it receives a field it does not expect, which is how
           // the free lane looked "down" while it was answering curl perfectly.
           ...(provider.jsonFormat === true && wantsJson ? { response_format: { type: 'json_object' } } : {}),
+          // See Provider.noThink: a thinking model with a token ceiling reasons until it
+          // is cut and never writes the answer.
+          ...(provider.noThink ? { chat_template_kwargs: { enable_thinking: false } } : {}),
         }),
           })
           // Read inside the same race: a body that never ends is the failure this

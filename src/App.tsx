@@ -123,6 +123,8 @@ function Shell() {
         return <ReviewView />
       case 'oral':
         return <OralView />
+      case 'whiteboard':
+        return <WhiteboardView />
       case 'sources':
         return <SourcesView />
       case 'muscles':
