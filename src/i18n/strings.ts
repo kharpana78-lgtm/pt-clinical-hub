@@ -406,10 +406,6 @@ export const S = {
     en: 'The connection dropped before the model answered. What finished is saved, and it carries on from there.',
     ar: 'الاتصال قطع قبل ما الموديل يردّ. اللي خلص محفوظ، والتكملة بتبدأ من عنده.',
   },
-  studyRunStopped: {
-    en: 'the run reached its time limit. What landed is saved, and the rest fills when you open the section again.',
-    ar: 'الوقت المسموح للجلسة خلص. اللي خلص محفوظ، والباقي بيكمل لما تفتح الجزء تاني.',
-  },
   studyServerBusy: {
     en: 'The models are busy right now, so this part is being tried again. Anything that finished is kept.',
     ar: 'الموديلات مشغولة دلوقتي، فالجزء ده بيتعاد تاني. اللي خلص محفوظ.',

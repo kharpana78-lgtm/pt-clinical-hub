@@ -103,77 +103,6 @@ function waitForOnline(capMs: number): Promise<void> {
   })
 }
 
-/**
- * What each lane has left, as far as this device can tell.
- *
- * The function has no memory between requests, so a lane that answered 429 ten
- * seconds ago is asked again on the next part and answers 429 again. Every response
- * carries the attempt list, which names the lane and what it said, so the page is
- * the one place that can keep the record. It is persisted, it survives a reload, and
- * it travels with each request as a hint: a lane in a cooldown, or one whose day is
- * spent, is skipped by name instead of being discovered at the cost of a request.
- */
-const LEDGER_KEY = 'lane.ledger.v1'
-type LaneRecord = { requests: number; ok: number; failures: number; cooldownUntil: number; last429At: number; day: string }
-type Ledger = { day: string; lanes: Record<string, LaneRecord> }
-
-const today = () => new Date().toISOString().slice(0, 10)
-
-function readLedger(): Ledger {
-  try {
-    const raw = localStorage.getItem(LEDGER_KEY)
-    const parsed = raw ? (JSON.parse(raw) as Ledger) : null
-    if (parsed && parsed.day === today() && parsed.lanes) return parsed
-  } catch {
-    /* a broken ledger costs a lane, never the run */
-  }
-  return { day: today(), lanes: {} }
-}
-
-function writeLedger(ledger: Ledger): void {
-  try {
-    localStorage.setItem(LEDGER_KEY, JSON.stringify(ledger))
-  } catch {
-    /* ignore */
-  }
-}
-
-/** The hints a request carries: which lanes to skip, and why. */
-function laneHints(): Array<{ provider: string; until?: number; spent?: boolean }> {
-  const ledger = readLedger()
-  return Object.entries(ledger.lanes).map(([provider, record]) => ({
-    provider,
-    until: record.cooldownUntil || undefined,
-    // Three 429s in a quarter of an hour is a lane whose day is gone, not a lane
-    // that needs a pause. Asking it again spends the reader's time and the quota.
-    spent: record.cooldownUntil > Date.now() + 10 * 60_000 ? true : undefined,
-  }))
-}
-
-/** Fold one response's attempt list into the ledger. */
-function noteLanes(attempts: Array<{ provider?: string; error?: string }> | undefined): void {
-  if (!attempts || !attempts.length) return
-  const ledger = readLedger()
-  const now = Date.now()
-  for (const attempt of attempts) {
-    const name = attempt.provider
-    if (!name) continue
-    const record = ledger.lanes[name] ?? { requests: 0, ok: 0, failures: 0, cooldownUntil: 0, last429At: 0, day: today() }
-    record.requests += 1
-    if (/\b429\b/.test(attempt.error ?? '')) {
-      record.failures += 1
-      record.last429At = now
-      record.cooldownUntil = Math.max(record.cooldownUntil, now + (record.failures >= 3 ? 30 * 60_000 : 60_000))
-    } else if (/filled the missing parts|timed out|unreachable|503|empty/i.test(attempt.error ?? '')) {
-      record.failures += 1
-    } else {
-      record.ok += 1
-    }
-    ledger.lanes[name] = record
-  }
-  writeLedger(ledger)
-}
-
 /** Calls the Supabase function that holds the project's own model key. */
 async function proxyChat(
   messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
@@ -202,8 +131,6 @@ async function proxyChat(
     parts: options.parts,
     route: options.route,
     attempt: options.attempt ?? 1,
-    // What this device already knows: a lane in cooldown is skipped by name.
-    laneHints: laneHints(),
   })
   // A stalled upstream must not become a silent wait. The proxy holds its own
   // timeout per provider; this is the backstop for the whole call, and it is
@@ -321,9 +248,6 @@ async function proxyChat(
       }
     | null
   const ms = Date.now() - started
-  // Every response carries what each lane said, which is the only record the page
-  // gets of a lane that refused. Fold it in before deciding anything else.
-  noteLanes(body?.attempts as Array<{ provider?: string; error?: string }> | undefined)
 
   if (!response.ok || !body || body.error) {
     // A failed attempt spends quota exactly like a good one, so it is counted.
