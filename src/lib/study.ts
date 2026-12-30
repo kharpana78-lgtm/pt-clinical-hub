@@ -424,8 +424,17 @@ export function partsPresent(
   // and 3, which is how a 7-point, 1-practical, 5-card answer was drawn as complete
   // while the function was calling it thin.
   const chars = sourceText.replace(/\s/g, '').length
+  // The same rule the function's validator uses: a short section cannot carry the
+  // counts of a long one, so its minimum halves. Without this the page called a
+  // pack thin that the function had just accepted - the two floors judged the same
+  // answer by different numbers, and the reader saw a repair offered for a section
+  // the engine considered done.
+  const shortSection = chars < 2500
   const per = (perChars: number, floor: number, ceiling: number) =>
-    Math.max(floor, Math.min(ceiling, Math.round(chars / perChars)))
+    Math.max(
+      shortSection ? Math.max(1, Math.round(floor / 2)) : floor,
+      Math.min(ceiling, Math.round(chars / perChars)),
+    )
   const half = (count: number) => Math.max(1, Math.round(count / 2))
   const pointsFloor = strict ? half(per(70, 6, 20)) : 3
   const practicalFloor = strict ? Math.max(2, half(per(300, 2, 6))) : 1
