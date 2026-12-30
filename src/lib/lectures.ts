@@ -530,10 +530,16 @@ export function packProgress(lecture: SavedLecture): { ready: number; total: num
     const pack = lecture.packs[section.id]
     if (!pack) return false
     const askedParts: string[] = pack.asked?.length ? pack.asked : [...ALL_STUDY_PARTS]
-    const present = new Set<string>(partsPresent(pack.study, section.text, askedParts, strictFor(pack)))
-    held += askedParts.filter((part) => present.has(part)).length
+    // The count has to agree with the chips above it, or the page says six parts and
+    // the row says four. The chips read the parts the function accepted; the row
+    // reads the same list, and a part on that list with nothing in it still counts
+    // as missing, because the content is the fact and the list is a claim about it.
+    const listed = new Set<string>(pack.parts ?? [])
+    const present = new Set<string>(partsPresent(pack.study, section.text, askedParts, false))
+    const heldParts = askedParts.filter((part) => present.has(part) && (listed.size === 0 || listed.has(part)))
+    held += heldParts.length
     asked += askedParts.length
-    const whole = askedParts.every((part) => present.has(part))
+    const whole = packIsComplete(pack, section.text)
     if (!whole) partial += 1
     return whole
   }).length

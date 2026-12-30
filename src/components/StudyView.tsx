@@ -879,7 +879,7 @@ export function StudyView() {
                     <span
                       className={cx(
                         'h-1.5 w-1.5 shrink-0 rounded-full',
-                        row.asked ? (row.held === row.asked ? 'bg-ok' : 'bg-warn') : row.ready ? 'bg-ok' : 'bg-line',
+                        row.asked ? (row.held === row.asked && row.partial === 0 ? 'bg-ok' : 'bg-warn') : row.ready ? 'bg-ok' : 'bg-line',
                       )}
                     />
                     <span className="truncate text-[12.5px] text-ink">{row.title}</span>
