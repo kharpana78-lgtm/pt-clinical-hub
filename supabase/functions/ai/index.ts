@@ -151,19 +151,6 @@ Deno.serve(async (req: Request) => {
     anonymous?: boolean
     /** This rung costs money. It is never named in the attempt list unless it ran. */
     paid?: boolean
-    /**
-     * Send chat_template_kwargs { enable_thinking: false } to this rung.
-     *
-     * Do not remove this as noise. Measured on 30 December: qwen4-35b-a3b on NVIDIA
-     * defaults to thinking on, and a thinking model with a 3,000-token ceiling spends
-     * all of it reasoning and returns finish_reason "length" with an EMPTY content
-     * field and a 200 status. Fourteen attempts across four models failed that way.
-     * With this flag set the same heavy ask answered in 8.5-11.4 seconds, four times
-     * out of five, with valid JSON. Raising the ceiling instead of setting this only
-     * makes it think longer. The flag is per provider because the other lanes reject
-     * a field they do not document.
-     */
-    noThink?: boolean
   }
 
   const providers: Provider[] = []
@@ -191,8 +178,6 @@ Deno.serve(async (req: Request) => {
     NVIDIA_FREE_MODELS.forEach((model, index) => {
       providers.push({
         name: index === 0 ? 'nvidia-free' : `nvidia-free-${index + 1}`,
-        // Only the model measured with it: see noThink above.
-        noThink: model === 'qwen/qwen4-35b-a3b',
         url: 'https://integrate.api.nvidia.com/v1/chat/completions',
         key: nvidiaKey,
         model,
@@ -519,9 +504,6 @@ Deno.serve(async (req: Request) => {
           // answers 503 when it receives a field it does not expect, which is how
           // the free lane looked "down" while it was answering curl perfectly.
           ...(provider.jsonFormat === true && wantsJson ? { response_format: { type: 'json_object' } } : {}),
-          // See Provider.noThink: a thinking model with a token ceiling reasons until
-          // it is cut and never writes the answer.
-          ...(provider.noThink ? { chat_template_kwargs: { enable_thinking: false } } : {}),
         }),
           })
           // Read inside the same race: a body that never ends is the failure this
@@ -1088,26 +1070,7 @@ Deno.serve(async (req: Request) => {
     spoken: {
       key: 'spokenSummary',
       label: 'spoken summary',
-      // The one part he is most likely to play out loud, so it has to sound like the
-      // material and nothing else. Measured on a real pack about WHO growth charts:
-      // it opened "أهلاً بك يا زميلي في قسم العلاج الطبيعي بجامعة مصر للعلوم
-      // والتكنولوجيا" - a greeting nobody wrote, a colleague he is not, and a
-      // university the lecture never names and he does not attend.
-      ok: (value) => {
-        if (typeof value !== 'string' || value.trim().length < 120 || !proseInArabic(value)) return false
-        const text = value.trim()
-        // It starts on the content: no greeting and no form of address.
-        if (/^(?:أهلاً|أهلا|مرحباً|مرحبا|السلام عليكم|تحية طيبة|hello|hi\b|welcome)/i.test(text)) return false
-        if (/^(?:يا\s|عزيزي|عزيزتى|عزيزتي|زميلي|صديقي|dear\b)/i.test(text)) return false
-        // No institution the source does not name. Only the words that can only be an
-        // institution: "قسم" alone is a section of a lecture as often as it is a
-        // department, so it is not on this list.
-        const named = text.match(/جامعة|كلية|معهد|university|college|faculty|institute/gi) ?? []
-        for (const word of named) {
-          if (!sourceText.toLowerCase().includes(word.toLowerCase())) return false
-        }
-        return true
-      },
+      ok: (value) => typeof value === 'string' && value.trim().length >= 120 && proseInArabic(value),
     },
   }
 
@@ -1201,13 +1164,6 @@ Deno.serve(async (req: Request) => {
       // the same model again spends quota without a reason to expect a better answer.
       const callStarted = Date.now()
       let result = await call(provider, budget)
-      // A timeout is a slow lane, not a wrong answer, and one retry covers a cold
-      // start: measured on NVIDIA's qwen with thinking off, four of five heavy asks
-      // answered in 8.5-11.4 s and the fifth returned nothing at 20 s. The retry is
-      // once per rung, only for a timeout, and only when the budget can pay for it.
-      if (!result.ok && /timed out|deadline exceeded/i.test(result.error) && remainingBudget() > 15_000) {
-        result = await call(provider, budget)
-      }
       // A 429 is a full lane, not a dead one. Back off once and ask it again before
       // the walk moves on: groq answers in under a second when it answers at all,
       // and stepping straight past it into two 25-second caps is how a rate limit

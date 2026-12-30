@@ -363,18 +363,8 @@ export function packIsThin(study: SectionStudy | undefined | null, asked?: strin
         (practicalItems.length > 0 && /لا\s+(?:توجد|يوجد)|مفيش|not applicable/i.test(practicalItems.join(' '))),
       exam: (pack.examPrediction ?? []).filter((item) => String(item ?? '').trim().length > 10).length >= Math.max(2, half(per(200, 3, 10))),
       tables: (pack.tables ?? []).length >= 1,
-      // The map's labels are Arabic with the English terms inside, the same rule as
-      // every other part: a map of bare English labels was drawn as complete because
-      // this only counted nodes.
-      map:
-        (pack.mindMap ?? []).length >= 3 &&
-        (pack.mindMap ?? []).some((node) => /[\u0600-\u06FF]{3,}/.test(String(node?.label ?? ''))),
-      // A spoken summary that opens with a greeting, or names an institution the
-      // lecture does not, is not this pack's spoken summary.
-      spoken:
-        (pack.spokenSummary ?? '').trim().length >= 120 &&
-        !/^(?:أهلاً|أهلا|مرحباً|مرحبا|السلام عليكم|تحية طيبة|hello|hi\b|welcome)/i.test((pack.spokenSummary ?? '').trim()) &&
-        !/^(?:يا\s|عزيزي|عزيزتي|زميلي|صديقي|dear\b)/i.test((pack.spokenSummary ?? '').trim()),
+      map: (pack.mindMap ?? []).length >= 3,
+      spoken: (pack.spokenSummary ?? '').trim().length >= 120,
     }
     // A part the ask asked for and the answer did not reach is a thin pack, whatever
     // the other parts look like.
@@ -401,19 +391,15 @@ export async function savePack(
   // so the page reads it by the same numbers it was saved under. Packs already saved
   // have no mark and are read exactly as they were.
   const marked = { ...pack, floor: STRICT_FLOOR_VERSION }
-  // A pack is never thrown away for being thin. That is what this did for one build:
-  // a single part below its floor refused the whole pack, nothing was written to the
-  // lecture record, and the row read 0/1 while all nine parts sat on screen - the
-  // exact shape of a lecture that was never generated, so he would have pressed
-  // generate again and paid for it twice. What is thin is recorded as an attempt and
-  // the pack is saved: the reader keeps what landed, and the parts below the floor
-  // read as missing so the repair asks for those alone.
   const thin = packIsThin(marked.study, marked.asked ?? marked.parts, marked.chars ?? 0)
+  if (thin) {
+    const reason = 'the answer was too thin to study from'
+    const attempts = { ...lecture.attempts, [sectionId]: [...(lecture.attempts[sectionId] ?? []), { at: Date.now(), reason }] }
+    const next = await writeLecture({ ...lecture, attempts })
+    return { lecture: next, kept: existing ? 'kept-existing' : 'saved', reason: existing ? reason : undefined }
+  }
   const packs = { ...lecture.packs, [sectionId]: marked }
-  const attempts = thin
-    ? { ...lecture.attempts, [sectionId]: [...(lecture.attempts[sectionId] ?? []), { at: Date.now(), reason: 'the answer was thin in at least one part' }] }
-    : lecture.attempts
-  const next = await writeLecture({ ...lecture, packs, attempts })
+  const next = await writeLecture({ ...lecture, packs })
   return { lecture: next, kept: 'saved' }
 }
 

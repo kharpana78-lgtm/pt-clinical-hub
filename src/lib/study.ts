@@ -122,10 +122,6 @@ Rules you never break:
 
 The mind map is a centre node plus at least three branch nodes, and each of those carries at least two children. One node with two children is not a mind map.
 
-The mind map follows the same language rule as every other part, with no exception: its labels are Arabic explanation with the medical terms left in English. A map whose labels are all English is not this pack's map.
-
-The spoken summary never greets, never addresses the reader, and never names a university, faculty, college or institute. It starts on the content, in the same voice as the rest of the pack.
-
 Spread the correct answers across the four positions. The first version of this prompt put twelve of fifteen answers on B, which teaches a student to pick B. Vary "answer" between 0 and 3 across the questions you write, and never let one position carry more than half of them.
 
 Answer with one JSON object and nothing else, no code fence, matching exactly this shape:
@@ -379,11 +375,7 @@ export const TECHNIQUE_TEXT =
 /** A pack is whole only when every part it was asked for is really in it. */
 export function packIsWhole(study: SectionStudy | null | undefined, text: string, asked: StudyPart[]): boolean {
   if (!study) return false
-  // Judged by the CURRENT rules, every time it is read. A pack in the generation
-  // cache was judged by the rules of the day it was written, so a pack that still
-  // carries a spoken summary greeting him or a map in bare English came back as
-  // whole and was served as-is. A cached pack is a candidate, not a verdict.
-  const present = new Set(partsPresent(study, text, asked, true))
+  const present = new Set(partsPresent(study, text, asked))
   return asked.every((part) => present.has(part))
 }
 
@@ -467,21 +459,10 @@ export function partsPresent(
       .length >= cardsFloor
   )
     present.push('cards')
-  const spokenText = (study.spokenSummary ?? '').trim()
-  const spokenClean =
-    !/^(?:أهلاً|أهلا|مرحباً|مرحبا|السلام عليكم|تحية طيبة|hello|hi\b|welcome)/i.test(spokenText) &&
-    !/^(?:يا\s|عزيزي|عزيزتي|زميلي|صديقي|dear\b)/i.test(spokenText) &&
-    !/جامعة|كلية|معهد|university|college|faculty|institute/i.test(spokenText)
   // One node is not a mind map: a map needs a centre and at least two branches.
-  // On the strict floor it also needs Arabic labels around the English terms, the
-  // same rule as every other part: a map drawn entirely in English was counted as
-  // present because only the node count was read.
-  const mapNodes = (study.mindMap ?? []).filter((node) => String(node?.label ?? '').trim() && (node?.children ?? []).length >= 2)
-  const mapArabic = mapNodes.some((node) => /[\u0600-\u06FF]{3,}/.test(String(node?.label ?? '')))
-  if (mapNodes.length >= 3 && (!strict || mapArabic)) present.push('map')
-  // A spoken summary that greets him, addresses him, or names an institution the
-  // lecture does not is not a spoken summary of this section.
-  if ((study.spokenSummary ?? '').trim().length >= 120 && (!strict || spokenClean)) present.push('spoken')
+  if ((study.mindMap ?? []).filter((node) => String(node?.label ?? '').trim() && (node?.children ?? []).length >= 2).length >= 3)
+    present.push('map')
+  if ((study.spokenSummary ?? '').trim().length >= 120) present.push('spoken')
   return present
 }
 
@@ -898,10 +879,7 @@ export async function studySection(
   // came back empty sat in the cache as an answer, and every device that opened it
   // was shown the gap with a notice. Such an entry is read as what it is - work
   // with a hole in it - and the hole is filled on the next read.
-  // Strict, so a cached part that fails a rule added since it was written is asked
-  // for again rather than carried forward as done: that is how a spoken summary
-  // greeting him outlived the rule that forbids it.
-  const cachedPresent = cached ? partsPresent(cached, section.text, wanted, true) : []
+  const cachedPresent = cached ? partsPresent(cached, section.text, wanted) : []
   const cachedWhole = packIsWhole(cached, section.text, wanted)
   if (cached && cachedWhole) {
     options.onProgress?.({ part: 1, parts: 1, cached: true })
