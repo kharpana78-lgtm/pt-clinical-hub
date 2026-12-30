@@ -1,3 +1,4 @@
+const RUN_WALL_MS = 4 * 60_000
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { formatWhen } from '../lib/when'
 import { useLang } from '../i18n/LanguageProvider'
@@ -374,6 +375,7 @@ export function StudyView() {
     // on his first real deck. Ticking parts still narrows what is asked for inside
     // each section, and the cost line under the button prices the whole press
     // before he makes it.
+    let runStarted = 0
     let targets = chosen.length ? chosen : lecture.sections
     // A stray page is not a section: it has no material to ask nine parts about,
     // and offering it a pack spends requests on nothing.
@@ -416,6 +418,15 @@ export function StudyView() {
       }
       setBusy(section.id)
       setProgress(`${position + 1}/${targets.length}`)
+      // A run has a wall of its own. The tester watched a spinner for 5 minutes 20
+      // with no request in flight and no way to tell whether to wait or press again:
+      // the per-request caps cannot promise anything about a run of nine sections.
+      // Past this, the run stops starting new work, keeps everything that landed, and
+      // says so. The rest fills on the next open.
+      if (Date.now() - runStarted > RUN_WALL_MS) {
+        failed.push(`${section.title}: ${t('studyRunStopped')}`)
+        break
+      }
       const work = estimateWork(section, askParts)
       // The deadline is sized to the work instead of a flat 150 seconds: one
       // request per chunk per pair of parts, at the 30-90 seconds a request takes.
@@ -427,6 +438,7 @@ export function StudyView() {
         timer = setTimeout(() => reject(new Error('timeout')), budgetMs)
       })
       setUsageContext({ lectureId: current.id, sectionId: section.id })
+      if (!runStarted) runStarted = Date.now()
       const before = (await usageLog()).length
       try {
         const result = await Promise.race([studySection(section as PdfSection, current.title, {

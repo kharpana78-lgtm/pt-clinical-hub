@@ -391,12 +391,18 @@ export async function savePack(
   // so the page reads it by the same numbers it was saved under. Packs already saved
   // have no mark and are read exactly as they were.
   const marked = { ...pack, floor: STRICT_FLOOR_VERSION }
+  // A pack is never thrown away for being thin: that refusal left the lecture record
+  // empty and the row read 0/1 while all nine parts sat on screen. Thin is recorded
+  // as an attempt, the pack is saved, and the parts under the floor read as missing so
+  // the repair asks for those alone.
   const thin = packIsThin(marked.study, marked.asked ?? marked.parts, marked.chars ?? 0)
   if (thin) {
-    const reason = 'the answer was too thin to study from'
-    const attempts = { ...lecture.attempts, [sectionId]: [...(lecture.attempts[sectionId] ?? []), { at: Date.now(), reason }] }
-    const next = await writeLecture({ ...lecture, attempts })
-    return { lecture: next, kept: existing ? 'kept-existing' : 'saved', reason: existing ? reason : undefined }
+    const attempts = {
+      ...lecture.attempts,
+      [sectionId]: [...(lecture.attempts[sectionId] ?? []), { at: Date.now(), reason: 'the answer was thin in at least one part' }],
+    }
+    const packs = { ...lecture.packs, [sectionId]: marked }
+    return { lecture: await writeLecture({ ...lecture, packs, attempts }), kept: 'saved' }
   }
   const packs = { ...lecture.packs, [sectionId]: marked }
   const next = await writeLecture({ ...lecture, packs })

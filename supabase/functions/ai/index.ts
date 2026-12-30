@@ -258,10 +258,11 @@ Deno.serve(async (req: Request) => {
     'qwen/qwen3.8-27b',
     'openai/gpt-oss-120b',
   ])
-  addOpenAiCompatible('cerebras', 'https://api.cerebras.ai/v1/chat/completions', Deno.env.get('CEREBRAS_API_KEY') ?? '', [
-    'llama3.3-70b',
-    'llama3.1-8b',
-  ])
+  // Cerebras is deliberately absent. Its rate-limits page says there is no
+  // permanently free tier: the free trial is $5 of credits granted only after a
+  // verified payment method is added, the credits expire in 30 days, and the API
+  // stays inactive without the card. A lane that can never run is worse than no lane:
+  // it is a name in the order that costs a timeout to discover.
 
   // The rung whose real latency is ~82 s, measured twice on the student's own deck
   // (81.7 s and a success at the same second, against failures at 80.7-81.7 s).
@@ -328,7 +329,7 @@ Deno.serve(async (req: Request) => {
    * Not one entry per rung: five NVIDIA names sit behind one upstream, so a
    * "second cycle" that walked all five again would spend the whole cycle on a
    * service that is already down. A cycle is nvidia, then gemini, then groq,
-   * then cerebras, and the second cycle starts at the top.
+   * then openrouter, and the second cycle starts at the top.
    */
   const groups: Array<{ label: string; rungs: Provider[] }> = []
   const groupOf = (label: string) => groups.find((group) => group.label === label)
@@ -353,7 +354,7 @@ Deno.serve(async (req: Request) => {
   // the fast lane, the heavy parts to the lane that writes at length. A part that
   // comes back empty or short is judged on its own below, so the request moves on
   // to the next provider rather than the pack saving with a hole.
-  const FAST_ORDER = ['groq', 'gemini', 'nvidia-free', 'openrouter', 'cerebras', 'cloudflare']
+  const FAST_ORDER = ['groq', 'gemini', 'nvidia-free', 'openrouter', 'cloudflare']
   // Heavy asks used to open on NVIDIA, which takes 60-150 s a call and failed the
   // same two parts nine times in a row on a real deck. It now opens on the lanes
   // that answer in seconds; the per-part floor rejects a thin answer and the
@@ -368,7 +369,7 @@ Deno.serve(async (req: Request) => {
   // write a long answer does not get to be first on a long ask; the lanes measured
   // writing full packs (groq's qwen at 8-16 s, NVIDIA's inkling) go ahead of it and
   // it stays in the chain behind them.
-  const HEAVY_ORDER = ['groq', 'nvidia-free', 'gemini', 'cerebras', 'openrouter', 'cloudflare']
+  const HEAVY_ORDER = ['groq', 'nvidia-free', 'gemini', 'openrouter', 'cloudflare']
   const route = String(payload.route ?? '')
   const order = route === 'heavy' ? HEAVY_ORDER : FAST_ORDER
   groups.sort((a, b) => {

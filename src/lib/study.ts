@@ -375,7 +375,11 @@ export const TECHNIQUE_TEXT =
 /** A pack is whole only when every part it was asked for is really in it. */
 export function packIsWhole(study: SectionStudy | null | undefined, text: string, asked: StudyPart[]): boolean {
   if (!study) return false
-  const present = new Set(partsPresent(study, text, asked))
+  // Judged by the CURRENT rules every time it is read. A pack in the generation cache
+  // was judged by the rules of the day it was written, so one that still carries a
+  // spoken summary greeting him, or a map in bare English, came back as whole and was
+  // served as-is. A cached pack is a candidate, not a verdict.
+  const present = new Set(partsPresent(study, text, asked, true))
   return asked.every((part) => present.has(part))
 }
 
@@ -879,7 +883,9 @@ export async function studySection(
   // came back empty sat in the cache as an answer, and every device that opened it
   // was shown the gap with a notice. Such an entry is read as what it is - work
   // with a hole in it - and the hole is filled on the next read.
-  const cachedPresent = cached ? partsPresent(cached, section.text, wanted) : []
+  // Strict, so a cached part that fails a rule added since it was written is asked for
+  // again rather than carried forward as done.
+  const cachedPresent = cached ? partsPresent(cached, section.text, wanted, true) : []
   const cachedWhole = packIsWhole(cached, section.text, wanted)
   if (cached && cachedWhole) {
     options.onProgress?.({ part: 1, parts: 1, cached: true })
