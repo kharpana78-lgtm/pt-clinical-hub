@@ -1070,7 +1070,26 @@ Deno.serve(async (req: Request) => {
     spoken: {
       key: 'spokenSummary',
       label: 'spoken summary',
-      ok: (value) => typeof value === 'string' && value.trim().length >= 120 && proseInArabic(value),
+      // The one part he is most likely to play out loud, so it has to sound like the
+      // material and nothing else. Measured on a real pack about WHO growth charts:
+      // it opened "أهلاً بك يا زميلي في قسم العلاج الطبيعي بجامعة مصر للعلوم
+      // والتكنولوجيا" - a greeting nobody wrote, a colleague he is not, and a
+      // university the lecture never names and he does not attend.
+      ok: (value) => {
+        if (typeof value !== 'string' || value.trim().length < 120 || !proseInArabic(value)) return false
+        const text = value.trim()
+        // It starts on the content: no greeting and no form of address.
+        if (/^(?:أهلاً|أهلا|مرحباً|مرحبا|السلام عليكم|تحية طيبة|hello|hi\b|welcome)/i.test(text)) return false
+        if (/^(?:يا\s|عزيزي|عزيزتى|عزيزتي|زميلي|صديقي|dear\b)/i.test(text)) return false
+        // No institution the source does not name. Only the words that can only be an
+        // institution: "قسم" alone is a section of a lecture as often as it is a
+        // department, so it is not on this list.
+        const named = text.match(/جامعة|كلية|معهد|university|college|faculty|institute/gi) ?? []
+        for (const word of named) {
+          if (!sourceText.toLowerCase().includes(word.toLowerCase())) return false
+        }
+        return true
+      },
     },
   }
 

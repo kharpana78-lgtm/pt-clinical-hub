@@ -363,8 +363,18 @@ export function packIsThin(study: SectionStudy | undefined | null, asked?: strin
         (practicalItems.length > 0 && /لا\s+(?:توجد|يوجد)|مفيش|not applicable/i.test(practicalItems.join(' '))),
       exam: (pack.examPrediction ?? []).filter((item) => String(item ?? '').trim().length > 10).length >= Math.max(2, half(per(200, 3, 10))),
       tables: (pack.tables ?? []).length >= 1,
-      map: (pack.mindMap ?? []).length >= 3,
-      spoken: (pack.spokenSummary ?? '').trim().length >= 120,
+      // The map's labels are Arabic with the English terms inside, the same rule as
+      // every other part: a map of bare English labels was drawn as complete because
+      // this only counted nodes.
+      map:
+        (pack.mindMap ?? []).length >= 3 &&
+        (pack.mindMap ?? []).some((node) => /[\u0600-\u06FF]{3,}/.test(String(node?.label ?? ''))),
+      // A spoken summary that opens with a greeting, or names an institution the
+      // lecture does not, is not this pack's spoken summary.
+      spoken:
+        (pack.spokenSummary ?? '').trim().length >= 120 &&
+        !/^(?:أهلاً|أهلا|مرحباً|مرحبا|السلام عليكم|تحية طيبة|hello|hi\b|welcome)/i.test((pack.spokenSummary ?? '').trim()) &&
+        !/^(?:يا\s|عزيزي|عزيزتي|زميلي|صديقي|dear\b)/i.test((pack.spokenSummary ?? '').trim()),
     }
     // A part the ask asked for and the answer did not reach is a thin pack, whatever
     // the other parts look like.
