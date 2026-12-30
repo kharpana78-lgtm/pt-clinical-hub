@@ -521,13 +521,23 @@ export function packIsComplete(pack: LecturePack, sectionText = ''): boolean {
   return asked.every((part) => present.has(part))
 }
 
-export function packProgress(lecture: SavedLecture): { ready: number; total: number } {
+export function packProgress(lecture: SavedLecture): { ready: number; total: number; held: number; asked: number; partial: number } {
   const total = lecture.sections.length
+  let held = 0
+  let asked = 0
+  let partial = 0
   const ready = lecture.sections.filter((section) => {
     const pack = lecture.packs[section.id]
-    return pack ? packIsComplete(pack, section.text) : false
+    if (!pack) return false
+    const askedParts: string[] = pack.asked?.length ? pack.asked : [...ALL_STUDY_PARTS]
+    const present = new Set<string>(partsPresent(pack.study, section.text, askedParts, strictFor(pack)))
+    held += askedParts.filter((part) => present.has(part)).length
+    asked += askedParts.length
+    const whole = askedParts.every((part) => present.has(part))
+    if (!whole) partial += 1
+    return whole
   }).length
-  return { ready, total }
+  return { ready, total, held, asked, partial }
 }
 
 /** One row per lecture for the list page, without loading every section text twice. */
@@ -538,6 +548,11 @@ export interface LectureRow {
   sectionCount: number
   ready: number
   total: number
+  /** Parts a saved pack holds, and the parts its own run asked for. */
+  held: number
+  asked: number
+  /** Sections whose pack exists but is not whole: work still to do. */
+  partial: number
   updatedAt: number
   openedAt: number
   attempts: number
@@ -567,6 +582,9 @@ export async function lectureRows(): Promise<LectureRow[]> {
       sectionCount: lecture.sectionCount,
       ready: progress.ready,
       total: progress.total,
+      held: progress.held,
+      asked: progress.asked,
+      partial: progress.partial,
       missing: Boolean(lecture.recordMissing),
       updatedAt: lecture.updatedAt,
       openedAt: lecture.openedAt,

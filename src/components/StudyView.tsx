@@ -58,6 +58,23 @@ const PART_LABELS: Array<{ id: StudyPart; key: string }> = [
 
 const sample = sampleStudy as unknown as SectionStudy & { _meta?: { note?: string } }
 
+/**
+ * The lane that wrote the last part of this run, read from the answers themselves.
+ *
+ * The record used to name `usage.model`, which is whatever the last call reported
+ * and, on a run that ended in failures, was the label the page asked with - a pack
+ * of free answers came out stamped "arena-router", the paid route. Nothing was
+ * charged, but a record that reads like money was spent is worse than no record.
+ * `models` holds "provider · model" per answered part, so the first half of the
+ * last entry is the lane that actually answered.
+ */
+function answeredLane(result: { models?: string[]; usage?: { model?: string; provider?: string } }): string | undefined {
+  const answered = (result.models ?? []).filter(Boolean)
+  const last = answered[answered.length - 1]
+  const lane = last ? last.split(' · ')[0] : ''
+  return lane || undefined
+}
+
 type Tab = 'summary' | 'points' | 'practical' | 'questions' | 'exam' | 'tables' | 'cards' | 'map' | 'spoken'
 
 /**
@@ -497,8 +514,8 @@ export function StudyView() {
           // run's spend, so a student who generated in two passes - points first,
           // the rest after - was shown less than he spent on the section.
           requests: (prior?.requests ?? 0) + (result.requests ?? work.tasks),
-          model: result.usage?.model,
-          provider: result.usage?.provider,
+          model: answeredLane(result) ?? result.usage?.model,
+          provider: result.usage?.provider ?? answeredLane(result),
           models: result.models,
           flagged: result.flagged,
           issues: result.issues,
@@ -859,10 +876,18 @@ export function StudyView() {
                     className="flex min-w-0 flex-1 items-center gap-2 text-start"
                     onClick={() => void openLecture(row.id)}
                   >
-                    <span className={cx('h-1.5 w-1.5 shrink-0 rounded-full', row.ready ? 'bg-ok' : 'bg-line')} />
+                    <span
+                      className={cx(
+                        'h-1.5 w-1.5 shrink-0 rounded-full',
+                        row.asked ? (row.held === row.asked ? 'bg-ok' : 'bg-warn') : row.ready ? 'bg-ok' : 'bg-line',
+                      )}
+                    />
                     <span className="truncate text-[12.5px] text-ink">{row.title}</span>
                     <span className="ms-auto shrink-0 text-[11px] text-muted">
-                      {row.ready}/{row.total} · {row.pageCount} {t('studyPages')}
+                      {row.asked
+                        ? `${row.held}/${row.asked} ${t('studyPartsUnit')}`
+                        : `${row.ready}/${row.total}`}{' '}
+                      · {row.pageCount} {t('studyPages')}
                     </span>
                   </button>
                 )}
@@ -1345,9 +1370,11 @@ export function StudyView() {
                             .map((entry) => entry.split(' · ')[0])
                             .filter((name, index, all) => all.indexOf(name) === index)
                             .join(', ')})`
-                        : lecture.packs[openSection].model || '—'}
+                        // One lane answered, and the record names the lane that did,
+                        // never a label the page asked with.
+                        : (lecture.packs[openSection].models ?? [])[0] || lecture.packs[openSection].model || '—'}
                     {lecture.packs[openSection].model !== 'cache' &&
-                    (lecture.packs[openSection].models ?? []).length <= 1 &&
+                    (lecture.packs[openSection].models ?? []).length === 0 &&
                     lecture.packs[openSection].provider
                       ? ` · ${lecture.packs[openSection].provider}`
                       : ''}

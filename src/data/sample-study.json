@@ -155,7 +155,6 @@
   ],
   "spokenSummary": "الـ Rotator cuff فيه أربع عضلات، وهي الـ Supraspinatus و الـ Infraspinatus و الـ Teres minor و الـ Subscapularis. وأهمها للامتحان الـ Supraspinatus، لأنها تبدأ أول 15 degrees من الـ abduction، وهذه نقطة تُسأل كثيرًا. والاختبارات السريرية في النص اثنان: الـ External rotation lag sign ويختبر الـ Infraspinatus، والـ Drop arm test وإذا كان إيجابيًا يشير إلى full-thickness Supraspinatus tear. وهناك finding ثالث خاص بالألم، وهو الـ Painful arc الذي يحدث بين 60 و 120 degrees، ويدل على Subacromial pain. أي أنه إذا ورد عليك سؤال عن أول 15 degrees abduction فاختر Supraspinatus، وإذا ورد External rotation lag sign فاختر Infraspinatus، وإذا ورد Drop arm test فاختر full-thickness Supraspinatus tear، وإذا ورد painful arc من 60 إلى 120 فاختر Subacromial pain. وبهذا يكون هذا القسم كاملًا.",
   "_meta": {
-    "note": "Sample output from the study engine (Arena arena-auto) for the shoulder Rotator cuff section. Used to preview the study view without a key.",
-    "model": "arena-router"
+    "note": "Sample output from the study engine on the shoulder Rotator cuff section. Used to preview the study view without a key."
   }
 }

@@ -370,6 +370,10 @@ export const S = {
   studyLecture: { en: 'Lecture', ar: 'محاضرة' },
   studySectionsFound: { en: 'Sections found', ar: 'الأجزاء التي تم العثور عليها' },
   studyPages: { en: 'pages', ar: 'صفحة' },
+  // The row counts the parts a pack holds, not the sections it was split into: a
+  // saved pack with six of nine parts read "0/1" and looked like a lecture that
+  // was never generated, which is the one thing it is not.
+  studyPartsUnit: { en: 'parts', ar: 'جزء' },
   studySections: { en: 'sections', ar: 'جزء' },
   studyWords: { en: 'words', ar: 'كلمة' },
   studyUseLecture: { en: 'Use this lecture', ar: 'استخدم هذه المحاضرة' },
