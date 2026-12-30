@@ -846,9 +846,19 @@ Deno.serve(async (req: Request) => {
   // The same counts the page asks for, computed from the same text, so the floor
   // and the ask describe one pack. The page's numbers live in packTargets() in
   // src/lib/study.ts; these have to move together.
+  // A short section cannot carry the same counts as a long one, and the floors had
+  // a fixed minimum that ignored the size: a 900-character slide still had to
+  // produce six key points, four questions and five flashcards before a lane was
+  // believed, so every lane was "short" on a section with almost nothing in it and
+  // the same ask went round the whole ladder. Below 2,500 characters the minimum
+  // halves, which is the same ratio the ask already uses.
+  const shortSection = sourceChars < 2500
   const target = (() => {
     const per = (chars: number, floor: number, ceiling: number) =>
-      Math.max(floor, Math.min(ceiling, Math.round(sourceChars / chars)))
+      Math.max(
+        shortSection ? Math.max(1, Math.round(floor / 2)) : floor,
+        Math.min(ceiling, Math.round(sourceChars / chars)),
+      )
     return {
       points: per(70, 6, 20),
       questions: per(140, 4, 12),
@@ -1007,7 +1017,7 @@ Deno.serve(async (req: Request) => {
       // not a list rule at all, it is a demand to repeat the whole source.
       ok: (value) =>
         typeof value === 'string' &&
-        value.trim().length >= 150 &&
+        value.trim().length >= (shortSection ? 110 : 150) &&
         proseInArabic(value) &&
         (listedTerms.length > 12 || listCoverage(value) >= 0.6),
     },
@@ -1021,7 +1031,7 @@ Deno.serve(async (req: Request) => {
       // went missing.
       ok: (value) =>
         Array.isArray(value) &&
-        distinctItems(value, 20).length >= Math.max(3, half(target.points)) &&
+        distinctItems(value, 20).length >= Math.max(shortSection ? 2 : 3, half(target.points)) &&
         mostlyInArabic(value, 0.75) &&
         (sourceMeasures.size === 0 ||
           value.some((point) => {
@@ -1230,6 +1240,11 @@ Deno.serve(async (req: Request) => {
   let stopWalk = false
   // Consecutive rungs that spent their whole cap with nothing: two is a dead pool.
   let timedOutStreak = 0
+  // The one-part repair, reachable from inside the walk. It is defined below the
+  // walk because it uses the same groups; this holder is how the walk asks for a
+  // missing part the moment it sees one instead of after four cycles of other lanes.
+  let fillMissingNow: ((partial: NonNullable<typeof bestPartial>) => Promise<Record<string, unknown> | null>) | null = null
+  let fillTried = false
   // Set when a lane answers 429: the held rung is spent on this pass, capped so the
   // pass still ends inside its budget.
   let lateUnlocked = false
@@ -1511,6 +1526,7 @@ Deno.serve(async (req: Request) => {
     }
     return null
   }
+  fillMissingNow = fillMissingParts
 
   const FREE_CYCLES = 4
   const fastRank = (rung: Provider) => {
@@ -1563,6 +1579,16 @@ Deno.serve(async (req: Request) => {
       }
       const reply = await tryRung(rung, rung.late && attemptNo < 2 ? FIRST_PASS_CAP_MS : undefined)
       if (reply) return reply
+      // A lane answered, and the answer is real JSON short of a part. Ask for that
+      // part alone NOW, while the answer is in hand: the alternative is walking
+      // every other lane at 10-25 seconds each to be told the same thing, and then
+      // asking the page to try the whole part again. Once per request: a fill that
+      // came back still short is not asked twice.
+      if (!fillTried && bestPartial?.missing.length && fillMissingNow && remainingBudget() >= 12_000) {
+        fillTried = true
+        const filled = await fillMissingNow(bestPartial)
+        if (filled) return json(filled)
+      }
       if (stopWalk) break cycles
         // A pool that has gone quiet is not walked to the end. Two rungs in a row
         // that each spent their whole cap without a byte is the shape of a dead pool,
