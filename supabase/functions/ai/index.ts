@@ -1201,6 +1201,13 @@ Deno.serve(async (req: Request) => {
       // the same model again spends quota without a reason to expect a better answer.
       const callStarted = Date.now()
       let result = await call(provider, budget)
+      // A timeout is a slow lane, not a wrong answer, and one retry covers a cold
+      // start: measured on NVIDIA's qwen with thinking off, four of five heavy asks
+      // answered in 8.5-11.4 s and the fifth returned nothing at 20 s. The retry is
+      // once per rung, only for a timeout, and only when the budget can pay for it.
+      if (!result.ok && /timed out|deadline exceeded/i.test(result.error) && remainingBudget() > 15_000) {
+        result = await call(provider, budget)
+      }
       // A 429 is a full lane, not a dead one. Back off once and ask it again before
       // the walk moves on: groq answers in under a second when it answers at all,
       // and stepping straight past it into two 25-second caps is how a rate limit
