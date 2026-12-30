@@ -111,9 +111,6 @@ Deno.serve(async (req: Request) => {
   } catch {
     return json({ error: 'body must be JSON' }, 400)
   }
-  if (!Array.isArray(payload.messages) || payload.messages.length === 0) {
-    return json({ error: 'messages is required' }, 400)
-  }
 
   // A recording is not a generation. The recorder sends a lecture in sixty-second
   // chunks, each one transcribed by whisper on its own key and its own quota
@@ -162,6 +159,10 @@ Deno.serve(async (req: Request) => {
     } catch (error) {
       return json({ error: `transcription unreachable: ${error instanceof Error ? error.message : String(error)}`, retry: true }, 502)
     }
+  }
+
+  if (!Array.isArray(payload.messages) || payload.messages.length === 0) {
+    return json({ error: 'messages is required' }, 400)
   }
 
   const spend = await spendAllowance()
