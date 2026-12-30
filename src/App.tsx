@@ -19,6 +19,7 @@ import { MistakesView } from './components/MistakesView'
 import { ExamsView } from './components/ExamsView'
 import { ReviewView } from './components/ReviewView'
 import { OralView } from './components/OralView'
+import RecorderView from './components/RecorderView'
 import WhiteboardView from './components/WhiteboardView'
 import { SourcesView } from './components/SourcesView'
 import { MuscleIndex } from './components/MuscleIndex'
@@ -126,6 +127,8 @@ function Shell() {
         return <OralView />
       case 'whiteboard':
         return <WhiteboardView />
+      case 'recorder':
+        return <RecorderView />
       case 'sources':
         return <SourcesView />
       case 'muscles':

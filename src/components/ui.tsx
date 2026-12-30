@@ -222,6 +222,14 @@ export const MoonIcon = ({ className }: IconProps) => (
   </svg>
 )
 
+export const MicIcon = ({ className }: IconProps) => (
+  <svg {...svgProps(className)}>
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0" />
+    <path d="M12 18v3" />
+  </svg>
+)
+
 export const SparkIcon = ({ className }: IconProps) => (
   <svg {...svgProps(className)}>
     <path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9 12 3.5Z" />

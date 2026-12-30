@@ -2,7 +2,7 @@ import { useLang } from '../i18n/LanguageProvider'
 import regionsData from '../data/regions.json'
 import type { RegionRecord } from '../types'
 import type { Route, View } from '../lib/router'
-import { cx, CardsIcon, QuizIcon, CaseIcon, FolderIcon, BookIcon, SparkIcon, CubeIcon, MuscleIcon } from './ui'
+import { cx, CardsIcon, QuizIcon, CaseIcon, FolderIcon, BookIcon, SparkIcon, CubeIcon, MuscleIcon, MicIcon } from './ui'
 
 const regions = regionsData as RegionRecord[]
 
@@ -139,6 +139,7 @@ export function LeftRail({ route, onNavigate }: Props) {
           {tool('review', t('reviewNav'), <BookIcon className="h-[18px] w-[18px]" />)}
           {tool('oral', t('oralNav'), <SparkIcon className="h-[18px] w-[18px]" />)}
           {tool('whiteboard', t('whiteboardNav'), <CubeIcon className="h-[18px] w-[18px]" />)}
+          {tool('recorder', t('recorderNav'), <MicIcon className="h-[18px] w-[18px]" />)}
           {tool('case', t('caseBank'), <CaseIcon className="h-[18px] w-[18px]" />)}
           {tool('library', t('library'), <FolderIcon className="h-[18px] w-[18px]" />)}
           {tool('sources', t('sourcesNav'), <BookIcon className="h-[18px] w-[18px]" />)}
