@@ -1236,7 +1236,10 @@ export async function studySection(
             await settle(mergeStudies(section, merged))
             break
           }
-          const label = tasks.length > 1 ? ` (part ${part.index} of ${part.count})` : ''
+          // Arabic, because the sentence around it is Arabic: a failure line that read
+      // "... وهو يكمّل من عند اللي وقف. (part 1 of 5)" put English inside a sentence he
+      // reads in Arabic.
+      const label = tasks.length > 1 ? ` (الجزء ${part.index} من ${part.count})` : ''
           throw new Error(`${message}${label}`)
         }
         // A cut or late answer is the size of the ask, not the model: the same

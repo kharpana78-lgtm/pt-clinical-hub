@@ -426,15 +426,13 @@ Deno.serve(async (req: Request) => {
   // before the paid lane - is now the free cycles' job, and they are walked four
   // times before the paid lane is reached.
 
-  // The paid lane is kept apart on purpose: it is never reached until every free
-  // provider has been tried, twice over, in order.
-  const paid: Provider[] = []
-  const arenaKey = Deno.env.get('ARENA_API_KEY') ?? ''
-  if (arenaKey) {
-    paid.push({ name: 'arena', url: 'https://api.arena.ai/v1/chat/completions', key: arenaKey, model: payload.model || 'arena-auto' , paid: true })
-    // The same provider with a different route: used when the first route fails.
-    paid.push({ name: 'arena-alt', url: 'https://api.arena.ai/v1/chat/completions', key: arenaKey, model: payload.model || 'arena-auto', paid: true })
-  }
+  // THERE IS NO PAID LANE. It is not disabled by a flag, not hidden behind an env
+  // var, and not reachable on a retry pass: the rungs are gone from this function.
+  //
+  // His rule is that the site costs nothing now or later, and a lane that answers
+  // when the free ones are exhausted is a bill waiting for a bad minute. The bad
+  // minute is exactly when nobody is watching. So when the free chain is exhausted
+  // the answer is a sentence, not a charge - see FREE_EXHAUSTED below.
 
   /**
    * The free chain, one entry per distinct provider.
@@ -491,7 +489,7 @@ Deno.serve(async (req: Request) => {
     return (left === -1 ? 99 : left) - (right === -1 ? 99 : right)
   })
 
-  if (!providers.length && !paid.length) return json({ error: 'no model provider is configured on this function' }, 500)
+  if (!providers.length) return json({ error: 'no model provider is configured on this function' }, 500)
 
   const stripFence = (value: string) => value.replace(/```(?:json)?/gi, '').trim()
 
@@ -1658,18 +1656,6 @@ Deno.serve(async (req: Request) => {
     if (filled) return json(filled)
   }
 
-  // The paid lane runs only on a retry pass. On a first pass it is not reached even
-  // when the free walk runs out of clock: measured this morning, a first pass that
-  // spent its budget on three free lanes called arena at 1.5 seconds, which is his
-  // money going out on a request the free chain never finished walking. The page
-  // asks again with its own retry, and that pass is where "last resort" is true.
-  if (attemptNo >= 2) {
-    for (const rung of paid) {
-      const reply = await tryRung(rung)
-      if (reply) return reply
-    }
-  }
-
   // Every lane is exhausted. If one of them answered everything but wrote a
   // structure name in Arabic, that answer ships with the flag rather than leaving a
   // hole in the pack: he asked for a visible error over a missing part.
@@ -1688,20 +1674,24 @@ Deno.serve(async (req: Request) => {
     })
   }
 
-  // The page shows this sentence, so it names what actually happened on each rung
-  // rather than a generic failure: with one free lane there is no silent recovery.
-  const reasons = attempts.map((a) => `${a.provider}: ${a.error}`).join(' · ')
-  // The lane that was actually last on the wire, so a failure row can name one
-  // provider and one model instead of repeating the whole rotation into the field
-  // that is supposed to hold the answer to "which lane dropped this".
-  const lastTried = [...attempts].reverse().find((attempt) => attempt.model)
+  // The terminal path: every free lane is exhausted, and there is no paid lane to
+  // fall back to. What the reader gets is a sentence that says so and says what
+  // happened to his work, not a rung list and not a charge. The page shows
+  // `error` as it is when `code` is free-exhausted, so the words below are what he
+  // actually reads.
   return json(
     {
-      error: `no model answered (${reasons})`,
+      error: 'اللينكات المجانية كلها مشغولة دلوقتي، ومفيش أي حاجة اتخصمت. اللي خلص محفوظ زي ما هو، واضغط توليد تاني بعد شوية وهو يكمّل من عند اللي وقف.',
+      code: 'free-exhausted',
       attempts,
-      lastProvider: lastTried?.provider,
-      lastModel: lastTried?.model,
+      lastProvider: [...attempts].reverse().find((attempt) => attempt.provider)?.provider,
+      lastModel: [...attempts].reverse().find((attempt) => attempt.model)?.model,
     },
-    502,
+    503,
   )
+
+  // Nothing above returned, so this is unreachable: the terminal path is the
+  // sentence at the end of the walk, and keeping a second one here would be a
+  // rung list dressed as an answer.
+  return json({ error: 'no model answered', code: 'free-exhausted', attempts }, 503)
 })
