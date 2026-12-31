@@ -391,24 +391,30 @@ Deno.serve(async (req: Request) => {
     addOpenAiCompatible('groq-3', 'https://api.groq.com/openai/v1/chat/completions', groqKey2, ['qwen/qwen3.8-27b'])
     addOpenAiCompatible('groq-4', 'https://api.groq.com/openai/v1/chat/completions', groqKey2, ['openai/gpt-oss-120b'])
   }
-  // OVHcloud AI Endpoints, named by the owner. Anonymous access: no key at all,
-  // 2 requests a minute per IP and per model, no daily cap, and the provider states
-  // it does not store or share the data. Measured from this machine today with no
-  // credential: Meta-Llama-3_3-70B-Instruct answered HTTP 200 in 0.30 s with clean
-  // content, and two reasoning models answered 200 in 0.5 s but spent a 10-token
-  // ceiling on their reasoning, so the plain instruct model is the lane.
-  // A trickle that never runs dry: late, so it only runs when the fast lanes have
-  // had their turn, and its own 30-second deadline keeps it from holding a part.
-  providers.push({
-    name: 'ovh',
-    url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
-    key: '',
-    model: 'Meta-Llama-3_3-70B-Instruct',
-    jsonFormat: true,
-    anonymous: true,
-    late: true,
-    deadlineMs: 30_000,
-  })
+  // Gemma 4 on the Gemini key the function already holds. Google's own pricing page
+  // lists Gemma 4 as free of charge on the Free tier (no paid tier at all), and the
+  // published free limits are 30 RPM and 14,400 requests a day PER MODEL - two models
+  // here, so 28,800 requests a day of headroom behind the flash lanes. No new account,
+  // no new secret, no card.
+  //
+  // They are their own group ('gemini-gemma'), which is in neither order list, so they
+  // sort behind every measured lane and only answer when the lanes ahead of them are
+  // spent or parked. Capacity is what they add; they do not lead a part.
+  // jsonFormat is deliberately off: the flash lanes take response_format, and a lane
+  // that 400s on a field it does not document is a rung that can never answer. The
+  // parser already strips a fenced answer.
+  const geminiKey = Deno.env.get('GEMINI_API_KEY') ?? ''
+  if (geminiKey) {
+    for (const [index, model] of ['gemma-4-31b-it', 'gemma-4-26b-a4b-it'].entries()) {
+      providers.push({
+        name: index === 0 ? 'gemini-gemma' : `gemini-gemma-${index + 1}`,
+        url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+        key: geminiKey,
+        model,
+        deadlineMs: 20_000,
+      })
+    }
+  }
   // Cerebras is deliberately absent. Its rate-limits page says there is no
   // permanently free tier: the free trial is $5 of credits granted only after a
   // verified payment method is added, the credits expire in 30 days, and the API
@@ -453,7 +459,7 @@ Deno.serve(async (req: Request) => {
   const cfAccount = Deno.env.get('CLOUDFLARE_ACCOUNT_ID') ?? ''
   const cfToken = Deno.env.get('CLOUDFLARE_API_TOKEN') ?? ''
   if (cfAccount && cfToken) {
-    for (const model of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct']) {
+    for (const model of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/zai-org/glm-4.7-flash']) {
       providers.push({
         name: model.includes('70b') ? 'cloudflare' : 'cloudflare-2',
         url: `https://api.cloudflare.com/client/v4/accounts/${cfAccount}/ai/run/${model}`,
