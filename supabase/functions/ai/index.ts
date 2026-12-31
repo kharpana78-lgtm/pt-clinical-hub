@@ -355,6 +355,14 @@ Deno.serve(async (req: Request) => {
     'gemini-flash-lite-latest',
     'gemini-flash-latest',
   ])
+  // Its own deadline, from its own measured answers. On the hour to 16:17 gemini
+  // was the only lane answering consistently: median real answer 16.1 s, slowest
+  // 38.5 s. The shared 25-second retry cap was cutting it mid-answer, which reads
+  // as a failure and sends the request to a lane that answers nothing. A lane is
+  // cut below its own worst case, not at a round number that suits no one.
+  for (const provider of providers) {
+    if (provider.name.startsWith('gemini')) provider.deadlineMs = 45_000
+  }
   // The ids are read from the key's own model list (28 December 2026), not from
   // memory: llama-3.3-70b-versatile and llama-3.1-8b-instant answered 404 on this
   // key, which is a rung that exists and can never answer.

@@ -57,8 +57,15 @@ export interface AiReply {
  */
 const LEDGER_KEY = 'lane.ledger.v1'
 const FAILS_TO_PARK = 3
-const FAIL_WINDOW_MS = 10 * 60_000
-const PARK_MS = 5 * 60_000
+// Thirty minutes, not ten: measured on the last hour of the log, a lane that is
+// down fails 35 times in an hour with gaps longer than ten minutes between them,
+// so the ten-minute window reset the count and the lane was never parked.
+const FAIL_WINDOW_MS = 30 * 60_000
+// Parked for half an hour, not five minutes. This is the probe: a lane with no
+// answer in the last hour is out of the ladder, and it comes back the moment one
+// of these half-hourly probes answers. A lane dead at four in the afternoon is
+// often fine at two in the morning, and the rebuild depends on exactly that.
+const PARK_MS = 30 * 60_000
 
 interface LaneRecord {
   fails: number
