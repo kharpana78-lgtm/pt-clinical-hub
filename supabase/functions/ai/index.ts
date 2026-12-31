@@ -379,6 +379,18 @@ Deno.serve(async (req: Request) => {
     'qwen/qwen3.8-27b',
     'openai/gpt-oss-120b',
   ])
+  // A second Groq key, the owner's own, made on 31 December. Groq's free plan gives
+  // each model 100 requests a day per key, so the same two models on a separate key
+  // is another 200 requests a day, measured from Groq's own rate-limit headers on
+  // this key the minute it was made: 99 of 100 remaining on both models.
+  // The names are new (groq-3, groq-4) so the parking ledger and the lane hints keep
+  // telling the two keys apart; the group label is still "groq", so the ordering
+  // that puts Groq first puts these behind the first key's two rungs, not ahead.
+  const groqKey2 = Deno.env.get('GROQ_API_KEY_2') ?? ''
+  if (groqKey2) {
+    addOpenAiCompatible('groq-3', 'https://api.groq.com/openai/v1/chat/completions', groqKey2, ['qwen/qwen3.8-27b'])
+    addOpenAiCompatible('groq-4', 'https://api.groq.com/openai/v1/chat/completions', groqKey2, ['openai/gpt-oss-120b'])
+  }
   // OVHcloud AI Endpoints, named by the owner. Anonymous access: no key at all,
   // 2 requests a minute per IP and per model, no daily cap, and the provider states
   // it does not store or share the data. Measured from this machine today with no
