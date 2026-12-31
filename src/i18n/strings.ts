@@ -34,6 +34,19 @@ export const S = {
   whiteboardNav: { en: 'Whiteboard', ar: 'السبورة' },
   recorderNav: { en: 'Recorder', ar: 'المسجّل' },
   recorderTitle: { en: 'Record a lecture', ar: 'سجّل محاضرة' },
+  recorderTitleLabel: { en: 'Lecture name', ar: 'اسم المحاضرة' },
+  recorderWhereName: {
+    en: 'This name is saved with the transcript, so you can find the lecture later.',
+    ar: 'الاسم ده بيتحفظ مع النص، عشان تلاقي المحاضرة بعدين.',
+  },
+  recorderWhereTranscript: {
+    en: 'The transcript appears below while you record, a piece at a time, so you can see it is working.',
+    ar: 'النص بيظهر تحت وانت بتسجّل، جزء ورا جزء، عشان تشوف إنه شغال.',
+  },
+  recorderWhatHappens: {
+    en: 'When you stop, it finishes whatever is still queued, then the whole text is here to copy or keep. Nothing is thrown away if the page closes.',
+    ar: 'لما توقف، بيكمّل اللي لسه في الطابور، وبعدها النص كله هنا تنقله أو تحفظه. مفيش حاجة بتضيع لو الصفحة اتقفلت.',
+  },
   recorderIntro: {
     en: 'Press record and the lecture is written down while you listen: a minute at a time, transcribed as it goes, kept on this device if the connection or the free quota stops.',
     ar: 'اضغط تسجيل والمحاضرة بتتكتب وانت بتسمع: دقيقة بدقيقة، بتتنقل وهي ماشية، ومحفوظة على الجهاز لو النت قطع أو الحصة المجانية وقفت.',
@@ -85,6 +98,10 @@ export const S = {
   whiteboardRepeat: { en: 'Say it again', ar: 'قولها تاني' },
   whiteboardNoLecture: { en: 'No lecture (general explanation)', ar: 'من غير محاضرة (شرح عام)' },
   whiteboardMaterialOn: { en: 'Built from the lecture you chose', ar: 'الشرح من المحاضرة اللي اخترتها' },
+  whiteboardMaterialLoading: {
+    en: 'Reading this lecture so the board draws from it',
+    ar: 'بقرا المحاضرة دي عشان السبورة ترسم منها',
+  },
   whiteboardMaterialOff: { en: 'Nothing to draw from yet: pick a lecture so the board uses your material', ar: 'مفيش مادة لسه: اختار محاضرة عشان السبورة تستخدم مادتك' },
   whiteboardStopped: { en: 'Stopped.', ar: 'اتوقف.' },
   whiteboardFailed: { en: 'The board did not come back. Try again.', ar: 'السبورة مرجعتش. جرّب تاني.' },

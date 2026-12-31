@@ -36,6 +36,9 @@ export default function RecorderView() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [heldForQuota, setHeldForQuota] = useState(false)
+  // The name the transcript is saved under. It was hidden until after the first
+  // recording, so the page never said what the lecture would be called.
+  const [title, setTitle] = useState('')
 
   const recorder = useRef<MediaRecorder | null>(null)
   const stream = useRef<MediaStream | null>(null)
@@ -115,7 +118,7 @@ export default function RecorderView() {
     try {
       const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
       stream.current = mic
-      const fresh = await startSession(t('recorderDefaultTitle'))
+      const fresh = await startSession(title.trim() || t('recorderDefaultTitle'))
       sessionRef.current = fresh.id
       setSession(fresh)
       // A codec every browser that runs this page can write; Safari needs the
@@ -170,6 +173,26 @@ export default function RecorderView() {
   return (
     <div className="mx-auto w-full max-w-[900px] px-4 py-5">
       <SectionHeading title={t('recorderTitle')} sub={t('recorderIntro')} />
+
+      {!recording && !session ? (
+        <Card className="mt-4 p-4">
+          <label className="block text-[12px] font-semibold text-ink" htmlFor="recorder-title">
+            {t('recorderTitleLabel')}
+          </label>
+          <input
+            id="recorder-title"
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+            placeholder={t('recorderDefaultTitle')}
+            className="mt-1.5 w-full rounded-xl border border-line bg-card px-3 py-2 text-[13px] text-ink"
+          />
+          <p className="mt-1.5 text-[11.5px] leading-5 text-muted">{t('recorderWhereName')}</p>
+          <ul className="mt-2 space-y-1 text-[11.5px] leading-5 text-muted">
+            <li>· {t('recorderWhereTranscript')}</li>
+            <li>· {t('recorderWhatHappens')}</li>
+          </ul>
+        </Card>
+      ) : null}
 
       <Card className="mt-4 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">

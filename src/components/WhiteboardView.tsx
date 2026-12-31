@@ -30,7 +30,15 @@ export default function WhiteboardView() {
   const abort = useRef<AbortController | null>(null)
 
   useEffect(() => {
-    void lectureRows().then(setLectures).catch(() => setLectures([]))
+    void lectureRows()
+      .then((rows) => {
+        setLectures(rows)
+        // A lecture is chosen for him. The board used to open on "no lecture" with a
+        // line saying there was nothing to draw from, which read as blocked while a
+        // lecture was sitting right there in the list.
+        setLectureId((current) => current || rows[0]?.id || '')
+      })
+      .catch(() => setLectures([]))
   }, [])
 
   // The section text is the board's material when one is chosen: a board built from
@@ -131,16 +139,28 @@ export default function WhiteboardView() {
           <select
             value={lectureId}
             onChange={(event) => setLectureId(event.target.value)}
-            className="min-h-9 rounded-xl border border-line bg-card px-2 text-[12px]"
+            // The list itself is drawn by the browser, not by the page, so the
+            // colour has to be on the option as well: a dark theme left the popup
+            // light with near-white text, and the chosen lecture read as a blank box.
+            className="min-h-9 rounded-xl border border-line bg-card px-2 text-[12px] text-ink"
+            style={{ color: 'var(--ink)', backgroundColor: 'var(--card)' }}
           >
-            <option value="">{t('whiteboardNoLecture')}</option>
+            <option value="" style={{ color: 'var(--ink)', backgroundColor: 'var(--card)' }}>
+              {t('whiteboardNoLecture')}
+            </option>
             {lectures.map((row) => (
-              <option key={row.id} value={row.id}>
+              <option key={row.id} value={row.id} style={{ color: 'var(--ink)', backgroundColor: 'var(--card)' }}>
                 {row.title}
               </option>
             ))}
           </select>
-          <span className="text-[11px] text-muted">{material ? t('whiteboardMaterialOn') : t('whiteboardMaterialOff')}</span>
+          <span className="text-[11px] text-muted">
+            {material
+              ? t('whiteboardMaterialOn')
+              : lectures.length
+                ? t('whiteboardMaterialLoading')
+                : t('whiteboardMaterialOff')}
+          </span>
         </div>
         <textarea
           value={question}
