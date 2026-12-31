@@ -480,6 +480,17 @@ export function StudyView() {
           },
         }), stop])
         clearTimeout(timer)
+        // What actually answered, from the one instrument that records every call.
+        // The pack used to name its lane from the run's own answer object, and that
+        // object could carry a name the usage log had no successful row for - a pack
+        // of free answers stamped with the paid route. The log is the fact; the
+        // record now names the lanes the log says answered, and when there is more
+        // than one it names them all instead of picking the most expensive one.
+        const answeredRows = (await usageLog()).slice(before).filter((row) => row.ok)
+        const answeredLanes = Array.from(
+          new Set(answeredRows.map((row) => [row.provider, row.model].filter(Boolean).join(' · ')).filter(Boolean)),
+        )
+        const lastAnswered = answeredRows[answeredRows.length - 1]
         // The new parts are merged with what the section already held, not written
         // over them. A run that asks only for the one missing part used to replace
         // a pack of eight with a pack of one, which loses work he already paid for.
@@ -516,9 +527,9 @@ export function StudyView() {
           // run's spend, so a student who generated in two passes - points first,
           // the rest after - was shown less than he spent on the section.
           requests: (prior?.requests ?? 0) + (result.requests ?? work.tasks),
-          model: answeredLane(result) ?? result.usage?.model,
-          provider: result.usage?.provider ?? answeredLane(result),
-          models: result.models,
+          model: lastAnswered?.provider || answeredLane(result) || result.usage?.model,
+          provider: lastAnswered?.provider ?? result.usage?.provider ?? answeredLane(result),
+          models: answeredLanes.length ? answeredLanes : result.models,
           flagged: result.flagged,
           issues: result.issues,
           costUsd: result.usage?.cost ?? null,
