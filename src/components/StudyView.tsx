@@ -464,6 +464,10 @@ export function StudyView() {
       })
       setUsageContext({ lectureId: current.id, sectionId: section.id })
       const before = (await usageLog()).length
+      // The log is capped, so an index is not a stable mark: entries fall off the
+      // front and `.slice(before)` starts returning nothing. The press's own start
+      // time is the mark that cannot drift.
+      const pressStartedAt = Date.now()
       try {
         const result = await Promise.race([studySection(section as PdfSection, current.title, {
           signal: deadline.signal,
@@ -486,7 +490,7 @@ export function StudyView() {
         // of free answers stamped with the paid route. The log is the fact; the
         // record now names the lanes the log says answered, and when there is more
         // than one it names them all instead of picking the most expensive one.
-        const answeredRows = (await usageLog()).slice(before).filter((row) => row.ok)
+        const answeredRows = (await usageLog()).filter((row) => row.ok && row.at >= pressStartedAt)
         const answeredLanes = Array.from(
           new Set(answeredRows.map((row) => [row.provider, row.model].filter(Boolean).join(' · ')).filter(Boolean)),
         )
