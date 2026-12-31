@@ -795,7 +795,7 @@ const PART_INSTRUCTION: Record<StudyPart, string> = {
 
 
 /** Bump when the prompt changes, so old answers are not reused. */
-export const PROMPT_VERSION = 'v6'
+export const PROMPT_VERSION = 'v7'
 /**
  * The pack cache lives in the same IndexedDB-backed store as the saved lectures
  * rather than in localStorage. localStorage fills at a few megabytes, and when it

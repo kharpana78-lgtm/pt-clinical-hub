@@ -107,8 +107,25 @@ const ISSUE_TO_TAB: Record<string, string> = {
   'spoken summary': 'spoken',
 }
 
+// A label the function wrote as a part id ("keyPoints") is the same defect as an
+// English id inside an Arabic sentence: the page has a name for that part, and it
+// is not the code's spelling of it.
+const PART_ALIASES: Record<string, string> = {
+  keypoints: 'points',
+  examprediction: 'exam',
+  flashcard: 'cards',
+  flashcards: 'cards',
+  mindmap: 'map',
+  spokensummary: 'spoken',
+  practicalpoints: 'practical',
+}
+
 function arabicIssueLabel(label: string, tabs: Array<{ id: string; label: string }>): string {
-  const tabId = ISSUE_TO_TAB[label]
+  const key = String(label).toLowerCase().replace(/[^a-z]/g, '')
+  const direct = ['summary', 'points', 'practical', 'questions', 'exam', 'tables', 'cards', 'map', 'spoken'].includes(key)
+    ? key
+    : undefined
+  const tabId = ISSUE_TO_TAB[label] ?? PART_ALIASES[key] ?? direct
   return (tabId && tabs.find((tab) => tab.id === tabId)?.label) || label
 }
 
