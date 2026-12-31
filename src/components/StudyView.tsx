@@ -11,7 +11,7 @@ import { ocrPdf } from '../lib/ocr'
 import { sectionHeading } from '../lib/pdf'
 import { recordMistake } from '../lib/mistakes'
 import { ALL_STUDY_PARTS, mergeRepair, sectionIsBlank, sectionIsMaterial, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor, varyOptions } from '../lib/study'
-import { saveItem } from '../lib/storage'
+import { deleteKV, getKV, saveItem, setKV } from '../lib/storage'
 import { setUsageContext, usageLog } from '../lib/usage'
 import {
   deleteLecture,
@@ -148,6 +148,11 @@ export function StudyView() {
   // of the list cannot wipe what he is typing.
   const [autoFill, setAutoFill] = useState('')
   const autoFilledRef = useRef('')
+  // A pack that stopped half-built leaves a marker. It is what turns "press generate
+  // again from the start" into "continue from the four parts that are missing", and
+  // it survives a reload because the pool comes back on its own schedule, not ours.
+  const resumeKey = (lectureId: string, sectionId: string) => `study.resume:${lectureId}:${sectionId}`
+  const RESUME_AFTER_MS = 3 * 60_000
   const [summaryBusy, setSummaryBusy] = useState(false)
   const [summaryError, setSummaryError] = useState('')
   const [editingTitle, setEditingTitle] = useState<string | null>(null)
@@ -562,6 +567,11 @@ export function StudyView() {
         // keeps the rest: the reader does not lose what was already paid for.
         if (result.incomplete) {
           const missingNow = ALL_STUDY_PARTS.filter((part) => !partsPresent(result.study, section.text, askParts, true).includes(part))
+          // The marker says which parts are still owed. A run that stopped because
+          // the free lanes were spent is not a failure to start over from.
+          if (missingNow.length) {
+            await setKV(resumeKey(current.id, section.id), { parts: missingNow, at: Date.now() })
+          }
           failed.push(
             `${section.title}: ${t('studyPartialSaved')}${missingNow.length ? ` (${missingNow.join(', ')})` : ''} — ${result.incomplete}`,
           )
@@ -743,14 +753,25 @@ export function StudyView() {
   // his decision: the button prices it and waits for the press.
   useEffect(() => {
     if (!lecture || !openSection || busy) return
+    void (async () => {
     const section = lecture.sections.find((item) => item.id === openSection)
     const pack = lecture.packs[openSection]
     if (!section || !pack?.study) return
     const held = new Set(partsPresent(pack.study, section.text, pack.asked ?? [], strictFor(pack)))
     const missing = ALL_STUDY_PARTS.filter((part) => !held.has(part))
-    if (!missing.length) return
+    if (!missing.length) {
+      // Whole again: the marker has done its job.
+      await deleteKV(resumeKey(lecture.id, section.id)).catch(() => undefined)
+      return
+    }
     const cost = estimateWork(section, missing).tasks
-    if (cost > 2) return
+    // A hole of one or two parts is repaired on the spot: it is one request and the
+    // reader is looking at the gap. A bigger hole is resumed only when a previous
+    // run left a marker for it AND the backoff has passed, so a bad pool is not
+    // hammered and the work is not thrown away either.
+    const marker = await getKV<{ parts?: string[]; at?: number } | null>(resumeKey(lecture.id, section.id), null)
+    const resumable = Boolean(marker && marker.at && Date.now() - marker.at >= RESUME_AFTER_MS)
+    if (cost > 2 && !resumable) return
     const stamp = `${lecture.id}:${section.id}:${missing.join(',')}:${pack.createdAt}`
     if (autoFilledRef.current === stamp) return
     autoFilledRef.current = stamp
@@ -768,7 +789,11 @@ export function StudyView() {
         ? `الجزء ده محفوظ ناقص (${names}). بكمّله دلوقتي: ${cost} طلب.`
         : `This saved part is missing ${names}. Filling it now: ${cost} request.`,
     )
+    // The marker is spent the moment the resume starts: if this attempt also stops
+    // short, the run writes a new one with a new time.
+    if (resumable) await deleteKV(resumeKey(lecture.id, section.id)).catch(() => undefined)
     void generate({ sectionId: section.id, parts: missing, silent: true }).finally(() => setAutoFill(''))
+    })()
   }, [lecture, openSection, busy, lang])
 
   const tabs: Array<{ id: Tab; label: string; count: number; delivered: boolean }> = useMemo(() => {
