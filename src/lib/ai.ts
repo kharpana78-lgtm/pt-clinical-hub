@@ -39,6 +39,96 @@ export interface AiReply {
   delivered?: string[]
 }
 
+/**
+ * The lanes that are not answering, kept by the page because the page is the only
+ * party that sees every request.
+ *
+ * The function parks a lane after three failures in a row, but its memory is an
+ * isolate's memory: the next request can land on a different isolate, and then the
+ * streak starts again from zero. That is what happened to nvidia-free this morning -
+ * four timeouts across nineteen requests, and the parking rule never fired once,
+ * because no single isolate ever saw three of them.
+ *
+ * So the page keeps the count and sends it as `laneHints`, which the function
+ * already honours. Three real failures inside ten minutes parks the lane for five
+ * minutes, and it comes back on its own when the window passes. Failures that never
+ * left the function - "held for the retry pass", "not tried", "cooling down" - are
+ * not failures of a lane and are not counted.
+ */
+const LEDGER_KEY = 'lane.ledger.v1'
+const FAILS_TO_PARK = 3
+const FAIL_WINDOW_MS = 10 * 60_000
+const PARK_MS = 5 * 60_000
+
+interface LaneRecord {
+  fails: number
+  last: number
+  parkedUntil: number
+}
+
+type LaneLedger = Record<string, LaneRecord>
+
+function readLedger(): LaneLedger {
+  try {
+    const raw = localStorage.getItem(LEDGER_KEY)
+    return raw ? (JSON.parse(raw) as LaneLedger) : {}
+  } catch {
+    return {}
+  }
+}
+
+function writeLedger(ledger: LaneLedger): void {
+  try {
+    localStorage.setItem(LEDGER_KEY, JSON.stringify(ledger))
+  } catch {
+    /* a browser with storage off still works, it just forgets */
+  }
+}
+
+/** The hints the function takes: a parked lane is skipped by name, not discovered again. */
+function laneHints(now = Date.now()): Array<{ provider: string; until: number }> {
+  const ledger = readLedger()
+  const hints: Array<{ provider: string; until: number }> = []
+  for (const [provider, record] of Object.entries(ledger)) {
+    if (record.parkedUntil > now) hints.push({ provider, until: record.parkedUntil })
+  }
+  return hints
+}
+
+/** What the response says about the lanes, folded into the ledger. */
+function noteLanes(body: {
+  provider?: string
+  attempts?: Array<{ provider?: string; error?: string }>
+} | null): void {
+  if (!body) return
+  const now = Date.now()
+  const ledger = readLedger()
+  const touch = (name: string, failed: boolean) => {
+    if (!name) return
+    const record = ledger[name] ?? { fails: 0, last: 0, parkedUntil: 0 }
+    if (!failed) {
+      ledger[name] = { fails: 0, last: now, parkedUntil: 0 }
+      return
+    }
+    const fails = now - record.last <= FAIL_WINDOW_MS ? record.fails + 1 : 1
+    ledger[name] = {
+      fails,
+      last: now,
+      parkedUntil: fails >= FAILS_TO_PARK ? now + PARK_MS : record.parkedUntil,
+    }
+  }
+  for (const attempt of body.attempts ?? []) {
+    const error = String(attempt.error ?? '')
+    // Only a real attempt that really failed counts. A lane that was skipped, held
+    // or cooling down was never asked, so it has not failed.
+    if (!error || /held for|not tried|cooling down|its day is spent|waiting it out|back in \d+ minutes/i.test(error)) continue
+    touch(String(attempt.provider ?? ''), true)
+  }
+  // The lane that answered is answering: its streak is over.
+  if (body.provider) touch(body.provider, false)
+  writeLedger(ledger)
+}
+
 const KEY_STORE = 'ai.key'
 const BASE_STORE = 'ai.base'
 const MODEL_STORE = 'ai.model'
@@ -131,6 +221,9 @@ async function proxyChat(
     parts: options.parts,
     route: options.route,
     attempt: options.attempt ?? 1,
+    // The lanes this page has watched fail three times in a row. The function skips
+    // them by name instead of spending a request discovering them again.
+    laneHints: laneHints(),
   })
   // A stalled upstream must not become a silent wait. The proxy holds its own
   // timeout per provider; this is the backstop for the whole call, and it is
@@ -248,6 +341,7 @@ async function proxyChat(
       }
     | null
   const ms = Date.now() - started
+  noteLanes(body)
 
   if (!response.ok || !body || body.error) {
     // A failed attempt spends quota exactly like a good one, so it is counted.
