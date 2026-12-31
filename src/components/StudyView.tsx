@@ -817,6 +817,23 @@ export function StudyView() {
     // Three tries is the bound: past it the marker stays as a record of what is
     // missing and the page stops trying by itself.
     const resumable = Boolean(marker && marker.at && (marker.tries ?? 0) < 3 && Date.now() - marker.at >= RESUME_AFTER_MS)
+    // Past the bound the marker is the record of what is still owed, and the page
+    // says so every time it opens. Saying it only in the run that hit the bound
+    // meant he read it once and never again, while the pack stayed half built.
+    if (marker && (marker.tries ?? 0) >= 3) {
+      const owed = (marker.parts ?? []).length
+        ? marker.parts!
+        : missing.map((part) => {
+            const entry = PART_LABELS.find((item) => item.id === part)
+            return entry ? t(entry.key as never) : part
+          })
+      setFailure(
+        lang === 'ar'
+          ? `الجزء ده وقف تلات مرات في نفس المكان، فمش هحاول تاني لوحدي. الأجزاء الناقصة: ${owed.join('، ')}. جرّب بعد شوية، أو ابعتلي وأنا أكمّله لما اللينكات ترجع.`
+          : `This part stopped three times in the same place, so I will not retry it on my own. Still missing: ${owed.join(', ')}. Try later, or tell me and I will finish it when the lanes are back.`,
+      )
+      setUnavailable(true)
+    }
     if (cost > 2 && !resumable) return
     const stamp = `${lecture.id}:${section.id}:${missing.join(',')}:${pack.createdAt}`
     if (autoFilledRef.current === stamp) return
@@ -1262,6 +1279,17 @@ export function StudyView() {
             {autoFill ? (
               <Card className="mb-3 p-3">
                 <p className="text-[11.5px] leading-5 text-muted">{autoFill}</p>
+              </Card>
+            ) : null}
+            {/* A run that ended with failures on a section that already holds a
+                pack used to have nowhere to say so: the failure card below renders
+                only when the section holds nothing. The half-built pack stayed on
+                screen with no word about what was missing or that it had stopped. */}
+            {!busy && unavailable && failure && currentStudy ? (
+              <Card className="mb-3 p-4">
+                <p className="text-[12.5px] font-medium text-ink">{t('studySomeFailed')}</p>
+                <p className="mt-1 whitespace-pre-line text-[11.5px] leading-6 text-muted">{failure}</p>
+                <p className="mt-2 text-[11px] text-muted">{t('studyFailureHint')}</p>
               </Card>
             ) : null}
             {lecture?.summary ? (
