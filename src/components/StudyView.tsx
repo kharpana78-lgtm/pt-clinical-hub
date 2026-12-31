@@ -835,9 +835,11 @@ export function StudyView() {
         ? `الجزء ده محفوظ ناقص (${names}). بكمّله دلوقتي: ${cost} طلب.`
         : `This saved part is missing ${names}. Filling it now: ${cost} request.`,
     )
-    // The marker is spent the moment the resume starts: if this attempt also stops
-    // short, the run writes a new one with a new time.
-    if (resumable) await deleteKV(resumeKey(lecture.id, section.id)).catch(() => undefined)
+    // The marker is NOT deleted here. Deleting it before the run started the count
+    // over from one every time, so the three-try bound could never be reached: a
+    // resumed run that stopped short wrote a fresh marker with tries 1 again. The
+    // run itself writes the marker when it ends short - new time, count + 1 - and
+    // removes it when the pack is whole.
     void generate({ sectionId: section.id, parts: missing, silent: true }).finally(() => setAutoFill(''))
     })()
   }, [lecture, openSection, busy, lang])
