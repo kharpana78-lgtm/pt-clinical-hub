@@ -111,13 +111,38 @@ export function redact(text: string, terms: RedactionTerm[]): Redacted {
   return { text: out, map }
 }
 
+/** Arabic letters, so a placeholder can be matched as a whole word and not as a prefix. */
+const ARABIC = '\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF'
+
+/**
+ * One pattern for one placeholder, matched as a WHOLE word.
+ *
+ * This used to be `split(placeholder).join(original)`, which is not a word match at
+ * all: the placeholder "المحاضر" is a prefix of the ordinary word "المحاضرة" (the
+ * lecture), so a summary that said "يغطي هذا الجزء من المحاضرة المراحل الحركية" came
+ * back as "من Dr. Dohaة المراحل الحركية" - the name pasted into the middle of an
+ * Arabic word, with its last letter left dangling and the word that belonged there
+ * gone. The reader gets a broken sentence and a lecturer's name in the wrong place.
+ *
+ * A placeholder now replaces only when it stands on its own: no Arabic letter before
+ * it and none after it. The same rule as the redaction side, which already refuses
+ * to eat "BUCKLE" when the term is "BUC".
+ */
+function restorePattern(placeholder: string): RegExp {
+  const body = escapeRegExp(placeholder).replace(/\ /g, '\\s+')
+  const arabic = new RegExp(`[${ARABIC}]`).test(placeholder)
+  return arabic
+    ? new RegExp(`(^|[^${ARABIC}])(${body})(?=$|[^${ARABIC}])`, 'g')
+    : new RegExp(`(^|[^A-Za-z0-9])(${body})(?=$|[^A-Za-z0-9])`, 'gi')
+}
+
 /** Puts the real words back wherever a placeholder survived into the answer. */
 export function restore(text: string, map: RedactionMap): string {
   if (!text) return text
   let out = text
   for (const [placeholder, original] of Object.entries(map)) {
     if (!placeholder) continue
-    out = out.split(placeholder).join(original)
+    out = out.replace(restorePattern(placeholder), (_match, before: string | undefined) => `${before ?? ''}${original}`)
   }
   return out
 }

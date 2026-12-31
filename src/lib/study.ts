@@ -129,10 +129,11 @@ Rules you never break:
 - The practical part is never an empty array. If the section teaches no procedure, it carries one Arabic sentence that says there is no practical part in it, so the reader sees an answer rather than a hole.
 - Size the pack to the material. A short section gets fewer questions and fewer points, and never a comparison table it has nothing to compare: return an empty array for a part the text does not support, rather than inventing one.
 - A named structure keeps its English name. Never write an Arabic name for a nerve, muscle, root, ligament or reflex: write the English term inside the Arabic sentence.
+- English is for clinical names only: muscles, nerves, bones, joints, tests, signs, reflexes, scales, measurements and eponyms. Everything else is Arabic, including everyday activities and instructions: "الجري", "المشي على السلالم", "القفز في المكان" - never "Running", "Walking up and down stairs", "Jumping in place". A phrase that a physiotherapist would say to a patient is Arabic; a name a textbook would print in English stays English.
 - This is the exact mistake to avoid: "proximal tibial and sciatic neuropathy" must not become "الاعتلال القريب للعصب الشظوي والعصعلي". It becomes "proximal tibial and sciatic neuropathy" with the Arabic explanation around it, and both nerves stay in the sentence - never drop one.
 - If you are unsure of the English spelling, copy the source's wording character for character. Do not translate it, do not approximate it, and do not leave it out.
 
-The mind map is a centre node plus at least three branch nodes, and each of those carries at least two children. One node with two children is not a mind map.
+The mind map is a centre node plus at least three branch nodes, and each of those carries at least two children. One node with two children is not a mind map. Every label in it is Arabic with the English clinical terms inside it - "المراحل الحركية المتقدمة" and "Spinal Reflexes" in the same tree, never "Motor Milestones" on its own. A mind map of bare English labels is a mind map the student cannot read.
 
 Spread the correct answers across the four positions. The first version of this prompt put twelve of fifteen answers on B, which teaches a student to pick B. Vary "answer" between 0 and 3 across the questions you write, and never let one position carry more than half of them.
 
@@ -146,8 +147,8 @@ Every "whyWrong" line names the distinction that makes that option wrong: what i
   "examPrediction": ["5-8 things most likely to be asked, as statements"],
   "tables": [{"title": "comparison title", "columns": ["c1","c2"], "rows": [["r1c1","r1c2"]]}],
   "flashcards": [{"front": "question", "back": "short answer"}],
-  "mindMap": [{"label": "<section topic>", "children": ["branch 1", "branch 2", "branch 3", "branch 4"]}, {"label": "branch 1", "children": ["detail", "detail"]}, {"label": "branch 2", "children": ["detail", "detail"]}, {"label": "branch 3", "children": ["detail", "detail"]}],
-  "spokenSummary": "60-90 second spoken summary in Modern Standard Arabic for text-to-speech, no markdown, no lists"
+  "mindMap": [{"label": "<موضوع الجزء بالعربي>", "children": ["فرع ١", "فرع ٢", "فرع ٣", "فرع ٤"]}, {"label": "فرع ١", "children": ["تفصيلة", "تفصيلة"]}, {"label": "فرع ٢", "children": ["تفصيلة", "تفصيلة"]}, {"label": "فرع ٣", "children": ["تفصيلة", "تفصيلة"]}],
+  "spokenSummary": "60-90 second spoken summary in Modern Standard Arabic for text-to-speech, no markdown, no lists; every activity named in Arabic (الجري، صعود السلالم) and only clinical names in English"
 }`
 
 /**
