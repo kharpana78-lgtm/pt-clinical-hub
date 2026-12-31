@@ -10,7 +10,7 @@ import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type P
 import { ocrPdf } from '../lib/ocr'
 import { sectionHeading } from '../lib/pdf'
 import { recordMistake } from '../lib/mistakes'
-import { ALL_STUDY_PARTS, mergeRepair, sectionIsBlank, sectionIsMaterial, PROMPT_VERSION, estimateWork, explainLine, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor, varyOptions } from '../lib/study'
+import { ALL_STUDY_PARTS, mergeRepair, sectionIsBlank, sectionIsMaterial, PROMPT_VERSION, estimateWork, explainLine, askLecture, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor, varyOptions } from '../lib/study'
 import { deleteKV, getKV, saveItem, setKV } from '../lib/storage'
 import { setUsageContext, usageLog } from '../lib/usage'
 import {
@@ -220,6 +220,11 @@ export function StudyView() {
   const [openSection, setOpenSection] = useState<string>('')
   const [line, setLine] = useState('')
   const [explaining, setExplaining] = useState(false)
+  // The per-lecture question: the thing a student asks in the hall, answered from
+  // this lecture's own words rather than from the open web.
+  const [askText, setAskText] = useState('')
+  const [askAnswer, setAskAnswer] = useState('')
+  const [asking, setAsking] = useState(false)
   const [explanation, setExplanation] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
   const anchorRef = useRef<HTMLAnchorElement>(null)
@@ -1475,6 +1480,45 @@ export function StudyView() {
 
                 <a ref={anchorRef} className="hidden" aria-hidden="true" />
                 <div className="mt-3 rounded-xl border border-line bg-panel p-2.5">
+                <div className="mb-3 rounded-xl border border-line bg-surface p-3">
+                  <p className="text-[12px] font-semibold text-ink">{t('studyAskLecture')}</p>
+                  <div className="mt-1.5 flex flex-wrap items-start gap-2">
+                    <textarea
+                      className={cx(inputClass, 'min-h-16 min-w-[220px] flex-1 text-[12.5px] leading-6')}
+                      placeholder={t('studyAskPlaceholder')}
+                      value={askText}
+                      onChange={(e) => setAskText(e.target.value)}
+                      rows={2}
+                    />
+                    <PrimaryButton
+                      className="!min-h-0 !py-1.5 text-[11.5px]"
+                      disabled={!askText.trim() || asking}
+                      onClick={async () => {
+                        setAsking(true)
+                        setAskAnswer('')
+                        try {
+                          const whole = (lecture?.sections ?? [])
+                            .map((section) => `${section.title}\n${section.text}`)
+                            .join('\n\n')
+                          setAskAnswer(await askLecture(askText, whole))
+                        } catch (err) {
+                          setAskAnswer(err instanceof Error ? err.message : 'failed')
+                        } finally {
+                          setAsking(false)
+                        }
+                      }}
+                    >
+                      {asking ? t('studyAskWorking') : t('studyAskButton')}
+                    </PrimaryButton>
+                  </div>
+                  {askAnswer ? (
+                    <p className="mt-2 whitespace-pre-line border-t border-line pt-2 text-[13px] leading-7 text-ink">
+                      <LockedText text={askAnswer} />
+                    </p>
+                  ) : (
+                    <p className="mt-1.5 text-[11px] leading-5 text-muted">{t('studyAskEmpty')}</p>
+                  )}
+                </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <input
                       className={cx(inputClass, 'h-8 min-w-[220px] flex-1 text-[12.5px]')}

@@ -550,6 +550,17 @@ export const S = {
   studyListen: { en: 'Listen', ar: 'اسمع' },
   studyExport: { en: 'Export', ar: 'تصدير' },
   studyNoPractical: { en: 'This section is not a practical technique.', ar: 'هذا الجزء ليس تقنية عملية.' },
+  studyAskLecture: { en: 'Ask about this lecture', ar: 'اسأل عن المحاضرة' },
+  studyAskPlaceholder: {
+    en: 'Any question about this lecture: why a test is done this way, what the difference is, what to say in the exam',
+    ar: 'أي سؤال عن المحاضرة دي: ليه الاختبار بيتعمل كده، إيه الفرق، تقول إيه في الامتحان',
+  },
+  studyAskButton: { en: 'Ask', ar: 'اسأل' },
+  studyAskWorking: { en: 'Answering from your lecture…', ar: 'بجاوب من محاضرتك…' },
+  studyAskEmpty: {
+    en: 'The answer uses this lecture as its source, and says so plainly when the lecture does not cover it.',
+    ar: 'الجواب بيستخدم المحاضرة دي كمصدر، وبيقولهالك صريح لو المحاضرة مش بتغطي السؤال.',
+  },
   studyExplain: { en: 'Explain', ar: 'اشرح' },
   threeDNav: { en: '3D anatomy', ar: 'تشريح ثلاثي الأبعاد' },
   threeDTitle: { en: '3D anatomy', ar: 'تشريح ثلاثي الأبعاد' },

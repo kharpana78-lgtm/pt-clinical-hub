@@ -1353,6 +1353,35 @@ Answer in Modern Standard Arabic (فصحى), with every medical term left in Eng
 Explain what the line means, why it matters clinically, and how it is usually asked in an exam.
 Six lines maximum. No preamble, no markdown, no lists.`
 
+const ASK_LECTURE_PROMPT = `You answer a 5th-year physical therapy student's question about his own lecture.
+Answer in Modern Standard Arabic (فصحى), with every medical term left in English exactly as it appears. Never Egyptian dialect.
+Use the lecture text as the only source of fact. If the lecture does not answer the question, say so in one line and then answer from standard clinical knowledge, clearly marked as outside the lecture.
+Answer the question directly first, then the reasoning. Eight lines maximum. No preamble, no markdown, no lists.`
+
+/**
+ * A question about one of his own lectures, answered from that lecture's own words.
+ *
+ * The lecture is the grounding, not decoration: this is the question he would ask in
+ * the hall, and the answer has to agree with what the lecturer said. Same redaction
+ * path as everything else, because a lecture carries the lecturer's name too.
+ */
+export async function askLecture(question: string, lectureText: string): Promise<string> {
+  if (!hasModel()) throw new Error('No model key saved on this device and no cloud proxy configured')
+  const redactionOn = await readRedactionOn()
+  const terms = redactionOn ? await readTerms() : []
+  const safeQuestion = terms.length ? redact(question, terms) : { text: question, map: {} as RedactionMap }
+  const safeContext = terms.length ? redact(lectureText.slice(0, 12000), terms) : { text: lectureText.slice(0, 12000), map: {} as RedactionMap }
+  const map = { ...safeContext.map, ...safeQuestion.map }
+  const reply = await aiChat(
+    [
+      { role: 'system', content: ASK_LECTURE_PROMPT },
+      { role: 'user', content: `The lecture (the only source of fact):\n${safeContext.text}\n\nHis question:\n${safeQuestion.text}` },
+    ],
+    { maxTokens: 800, temperature: 0.3 },
+  )
+  return Object.keys(map).length ? restoreDeep(reply.text.trim(), map) : reply.text.trim()
+}
+
 /** Instant explanation of a single line or slide fragment, with the section as context. */
 export async function explainLine(line: string, context: string): Promise<string> {
   if (!hasModel()) throw new Error('No model key saved on this device and no cloud proxy configured')
