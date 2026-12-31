@@ -81,6 +81,45 @@ async function spendAllowance(): Promise<{ allowed: boolean; used: number }> {
   }
 }
 
+/**
+ * Lanes that are demonstrably not answering, remembered across requests.
+ *
+ * qwen failed the first attempt on twenty of twenty spaced asks and was still tried
+ * first on every one of them, so every request paid an attempt for a lane that had
+ * not answered all morning. Three failures in a row inside ten minutes now parks
+ * that lane for five minutes, and it comes back on its own when the window passes:
+ * nothing to clear by hand, and a lane that starts answering again is tried again.
+ *
+ * Two rules keep it from ever costing an answer. It never fires when it would leave
+ * fewer than two lanes standing, so there is always something to ask. And it only
+ * ever skips; it never accepts an answer, so a pack cannot get thinner because of it.
+ */
+const laneStreak = new Map<string, { count: number; last: number; parkedUntil: number }>()
+const LANE_FAILS_TO_PARK = 3
+const LANE_FAIL_WINDOW_MS = 10 * 60_000
+const LANE_PARK_MS = 5 * 60_000
+
+function noteLaneFailure(name: string, error: string, now = Date.now()): void {
+  // A 429 already has its own cooldown, and a quota is not a lane being broken.
+  if (/429|quota|rate.?limit/i.test(error)) return
+  const entry = laneStreak.get(name) ?? { count: 0, last: 0, parkedUntil: 0 }
+  const count = now - entry.last <= LANE_FAIL_WINDOW_MS ? entry.count + 1 : 1
+  laneStreak.set(name, {
+    count,
+    last: now,
+    parkedUntil: count >= LANE_FAILS_TO_PARK ? now + LANE_PARK_MS : entry.parkedUntil,
+  })
+}
+
+function noteLaneAnswer(name: string): void {
+  laneStreak.delete(name)
+}
+
+function laneIsParked(name: string, now = Date.now()): boolean {
+  const entry = laneStreak.get(name)
+  return Boolean(entry && entry.parkedUntil > now && entry.count >= LANE_FAILS_TO_PARK)
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405)
@@ -1557,6 +1596,12 @@ Deno.serve(async (req: Request) => {
       // Stop before the slot is gone, not when it is: a lane started with barely
       // the budget left spends it, and the rung behind it is never reached.
       if (remainingBudget() <= FIRST_PASS_CAP_MS) break cycles
+      // Parked by three failures in a row: skipped with a name, and only while at
+      // least two other lanes are still available to answer.
+      if (laneIsParked(rung.name) && queue.filter((other) => !laneIsParked(other.name)).length >= 2) {
+        attempts.push({ provider: rung.name, error: 'not answering (3 fails in a row), back in 5 minutes' })
+        continue
+      }
       const hint = hintFor(rung.name)
         if (hint && ((hint.until ?? 0) > Date.now() || hint.spent === true)) {
           attempts.push({ provider: rung.name, error: hint.spent === true ? 'its day is spent' : 'cooling down after a 429' })
@@ -1578,7 +1623,11 @@ Deno.serve(async (req: Request) => {
         continue
       }
       const reply = await tryRung(rung, rung.late && attemptNo < 2 ? FIRST_PASS_CAP_MS : undefined)
-      if (reply) return reply
+      if (reply) {
+        noteLaneAnswer(rung.name)
+        return reply
+      }
+      noteLaneFailure(rung.name, lastRungError)
       // A lane answered, and the answer is real JSON short of a part. Ask for that
       // part alone NOW, while the answer is in hand: the alternative is walking
       // every other lane at 10-25 seconds each to be told the same thing, and then
