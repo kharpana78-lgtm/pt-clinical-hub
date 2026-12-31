@@ -184,7 +184,7 @@ export default function RecorderView() {
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             placeholder={t('recorderDefaultTitle')}
-            className="mt-1.5 w-full rounded-xl border border-line bg-card px-3 py-2 text-[13px] text-ink"
+            className="mt-1.5 w-full rounded-xl border border-line bg-surface px-3 py-2 text-[13px] text-ink"
           />
           <p className="mt-1.5 text-[11.5px] leading-5 text-muted">{t('recorderWhereName')}</p>
           <ul className="mt-2 space-y-1 text-[11.5px] leading-5 text-muted">

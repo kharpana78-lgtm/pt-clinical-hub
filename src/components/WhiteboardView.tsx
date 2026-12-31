@@ -142,14 +142,14 @@ export default function WhiteboardView() {
             // The list itself is drawn by the browser, not by the page, so the
             // colour has to be on the option as well: a dark theme left the popup
             // light with near-white text, and the chosen lecture read as a blank box.
-            className="min-h-9 rounded-xl border border-line bg-card px-2 text-[12px] text-ink"
-            style={{ color: 'var(--ink)', backgroundColor: 'var(--panel)' }}
+            className="min-h-9 rounded-xl border border-line bg-surface px-2 text-[12px] text-ink"
+            style={{ color: 'var(--ink)', backgroundColor: 'var(--surface)' }}
           >
-            <option value="" style={{ color: 'var(--ink)', backgroundColor: 'var(--panel)' }}>
+            <option value="" style={{ color: 'var(--ink)', backgroundColor: 'var(--surface)' }}>
               {t('whiteboardNoLecture')}
             </option>
             {lectures.map((row) => (
-              <option key={row.id} value={row.id} style={{ color: 'var(--ink)', backgroundColor: 'var(--panel)' }}>
+              <option key={row.id} value={row.id} style={{ color: 'var(--ink)', backgroundColor: 'var(--surface)' }}>
                 {row.title}
               </option>
             ))}
@@ -167,7 +167,7 @@ export default function WhiteboardView() {
           onChange={(event) => setQuestion(event.target.value)}
           placeholder={t('whiteboardPlaceholder')}
           rows={2}
-          className="w-full resize-none rounded-xl border border-line bg-card p-3 text-[13px] leading-6"
+          className="w-full resize-none rounded-xl border border-line bg-surface p-3 text-[13px] leading-6"
         />
         <div className="flex items-center gap-2">
           <PrimaryButton onClick={() => void start()} disabled={busy || !question.trim()}>
@@ -301,7 +301,7 @@ export default function WhiteboardView() {
             </svg>
           </div>
 
-          <p className="rounded-xl border border-line bg-card px-3 py-2 text-[13px] leading-7" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+          <p className="rounded-xl border border-line bg-surface px-3 py-2 text-[13px] leading-7" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             {board.steps[step]?.say}
           </p>
 
