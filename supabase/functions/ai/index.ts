@@ -391,30 +391,13 @@ Deno.serve(async (req: Request) => {
     addOpenAiCompatible('groq-3', 'https://api.groq.com/openai/v1/chat/completions', groqKey2, ['qwen/qwen3.8-27b'])
     addOpenAiCompatible('groq-4', 'https://api.groq.com/openai/v1/chat/completions', groqKey2, ['openai/gpt-oss-120b'])
   }
-  // Gemma 4 on the Gemini key the function already holds. Google's own pricing page
-  // lists Gemma 4 as free of charge on the Free tier (no paid tier at all), and the
-  // published free limits are 30 RPM and 14,400 requests a day PER MODEL - two models
-  // here, so 28,800 requests a day of headroom behind the flash lanes. No new account,
-  // no new secret, no card.
-  //
-  // They are their own group ('gemini-gemma'), which is in neither order list, so they
-  // sort behind every measured lane and only answer when the lanes ahead of them are
-  // spent or parked. Capacity is what they add; they do not lead a part.
-  // jsonFormat is deliberately off: the flash lanes take response_format, and a lane
-  // that 400s on a field it does not document is a rung that can never answer. The
-  // parser already strips a fenced answer.
-  const geminiKey = Deno.env.get('GEMINI_API_KEY') ?? ''
-  if (geminiKey) {
-    for (const [index, model] of ['gemma-4-31b-it', 'gemma-4-26b-a4b-it'].entries()) {
-      providers.push({
-        name: index === 0 ? 'gemini-gemma' : `gemini-gemma-${index + 1}`,
-        url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
-        key: geminiKey,
-        model,
-        deadlineMs: 20_000,
-      })
-    }
-  }
+  // OVHcloud AI Endpoints is OUT, and the measurement is the reason. Its first call
+  // answered 200 in 0.30 s, which is what made it look like a free trickle; its
+  // response headers say ratelimit-limit 1 and x-ratelimit-limit-year 1, and a second
+  // call to the same model, immediately after, came back 429 with retry-after 28847 -
+  // one request per model per YEAR per IP. Three models answering once each is what I
+  // mistook for capacity. A lane whose whole allowance is three requests a year is not
+  // a lane, and it is not a trickle either.
   // Cerebras is deliberately absent. Its rate-limits page says there is no
   // permanently free tier: the free trial is $5 of credits granted only after a
   // verified payment method is added, the credits expire in 30 days, and the API
@@ -459,7 +442,7 @@ Deno.serve(async (req: Request) => {
   const cfAccount = Deno.env.get('CLOUDFLARE_ACCOUNT_ID') ?? ''
   const cfToken = Deno.env.get('CLOUDFLARE_API_TOKEN') ?? ''
   if (cfAccount && cfToken) {
-    for (const model of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/zai-org/glm-4.7-flash']) {
+    for (const model of ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-3.1-8b-instruct']) {
       providers.push({
         name: model.includes('70b') ? 'cloudflare' : 'cloudflare-2',
         url: `https://api.cloudflare.com/client/v4/accounts/${cfAccount}/ai/run/${model}`,
@@ -544,7 +527,12 @@ Deno.serve(async (req: Request) => {
   // the fast lane, the heavy parts to the lane that writes at length. A part that
   // comes back empty or short is judged on its own below, so the request moves on
   // to the next provider rather than the pack saving with a hole.
-  const FAST_ORDER = ['groq', 'gemini', 'nvidia-free', 'openrouter', 'cloudflare', 'ovh']
+  // Ranked by today's own log (825 attempts, 21:28): groq 105 answers / 33 failures,
+  // groq-2 34 / 9, nvidia-free 36 answers against 97 failures and the slowest real
+  // answers on the chain. The fastest and the most reliable lane leads; the one that
+  // fails two times in three goes behind every lane that has not been measured as
+  // worse, including cloudflare, which is unproven rather than bad.
+  const FAST_ORDER = ['groq', 'gemini', 'cloudflare', 'nvidia-free']
   // Heavy asks used to open on NVIDIA, which takes 60-150 s a call and failed the
   // same two parts nine times in a row on a real deck. It now opens on the lanes
   // that answer in seconds; the per-part floor rejects a thin answer and the
@@ -559,7 +547,10 @@ Deno.serve(async (req: Request) => {
   // write a long answer does not get to be first on a long ask; the lanes measured
   // writing full packs (groq's qwen at 8-16 s, NVIDIA's inkling) go ahead of it and
   // it stays in the chain behind them.
-  const HEAVY_ORDER = ['groq', 'nvidia-free', 'gemini', 'openrouter', 'cloudflare', 'ovh']
+  // Same ranking, with one difference the heavy parts force: gemini writes a long
+  // answer more slowly than groq does, and nvidia-free timed out on 97 of its 133
+  // attempts today, so it is last here too.
+  const HEAVY_ORDER = ['groq', 'gemini', 'cloudflare', 'nvidia-free']
   const route = String(payload.route ?? '')
   const order = route === 'heavy' ? HEAVY_ORDER : FAST_ORDER
   groups.sort((a, b) => {
@@ -758,8 +749,16 @@ Deno.serve(async (req: Request) => {
       // backing off for two seconds and spending the reader's minute on the wrong
       // lanes.
       const retryAfter = Number(response.headers.get('retry-after'))
-      const waitMs = response.status === 429 && Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter * 1000, 15_000) : 0
-      return { ok: false as const, error: `${provider.name} ${response.status}`, detail: raw.slice(0, 300), waitMs }
+      const capped = Number.isFinite(retryAfter) && retryAfter > 0
+      // Two different numbers from one header. waitMs is how long this request will
+      // sit before it tries the same rung again, and it stays short so one request
+      // does not spend the reader's minute. untilMs is what the provider actually
+      // said: the instant that lane has capacity again. The page stores that, so a
+      // lane comes back at the moment it says it will rather than after a guessed
+      // backoff - which is what makes a fixed reset hour unnecessary.
+      const waitMs = response.status === 429 && capped ? Math.min(retryAfter * 1000, 15_000) : 0
+      const untilMs = response.status === 429 && capped ? Date.now() + retryAfter * 1000 : 0
+      return { ok: false as const, error: `${provider.name} ${response.status}`, detail: raw.slice(0, 300), waitMs, untilMs }
     }
     try {
       const parsed = JSON.parse(raw) as {
@@ -1379,6 +1378,10 @@ Deno.serve(async (req: Request) => {
   // as a 502 the page had to re-ask. The wait is short and the lane is retried
   // inside the same request before it is given up on.
   const cooldownUntil = new Map<string, number>()
+  // The instant each lane said it would have capacity again, taken from the provider's
+  // own header. The page stores it and skips the lane until then; a guessed backoff is
+  // what made a lane that came back at a reset sit unused for half an hour.
+  const spentUntil = new Map<string, number>()
   let emptyStreak = 0
   // One rung, tried at most twice for a transient failure. Returns the reply to
   // send, or null so the chain moves on.
@@ -1387,7 +1390,7 @@ Deno.serve(async (req: Request) => {
     // Naming it "not tried (out of time)" read, on the page, as a lane that had
     // been reached - and this morning that is exactly how a reader concluded his
     // money had gone out. Only a real call to a paid lane is recorded.
-    const note = (entry: { provider: string; model?: string; ms?: number; error?: string }) => {
+    const note = (entry: { provider: string; model?: string; ms?: number; error?: string; until?: number }) => {
       if (provider.paid && /not tried|held for|skipped/i.test(String(entry.error ?? ''))) return
       attempts.push(entry)
     }
@@ -1425,6 +1428,8 @@ Deno.serve(async (req: Request) => {
         if (!result.ok && /\b429\b/.test(result.error)) {
           // Still full: give it a cooldown and let the other fast lanes go first.
           cooldownUntil.set(provider.name, Date.now() + Math.min(30_000, Math.max(8_000, wanted)))
+          const told = Number((result as { untilMs?: number }).untilMs ?? 0)
+          if (told > Date.now()) spentUntil.set(provider.name, told)
           // A full lane is the one case where the held rung runs on THIS pass. Over
           // twenty probes groq was tried 27 times with 16 429s, while the second Groq
           // lane - a different model with its own headroom - was recorded "held for the
@@ -1544,6 +1549,9 @@ Deno.serve(async (req: Request) => {
       lastRungError = !result.ok ? result.error : ''
       note({
         provider: provider.name,
+        // Carried to the page so the lane is parked until the provider said it is
+        // ready, not for a fixed window.
+        until: spentUntil.get(provider.name),
         // The model, not just the lane: "groq" is two different models with
         // different latencies, and a failure record without the model cannot say
         // which one held the request for 80 s.

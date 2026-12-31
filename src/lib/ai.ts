@@ -105,12 +105,12 @@ function laneHints(now = Date.now()): Array<{ provider: string; until: number }>
 /** What the response says about the lanes, folded into the ledger. */
 function noteLanes(body: {
   provider?: string
-  attempts?: Array<{ provider?: string; error?: string }>
+  attempts?: Array<{ provider?: string; error?: string; until?: number }>
 } | null): void {
   if (!body) return
   const now = Date.now()
   const ledger = readLedger()
-  const touch = (name: string, failed: boolean) => {
+  const touch = (name: string, failed: boolean, until = 0) => {
     if (!name) return
     const record = ledger[name] ?? { fails: 0, last: 0, parkedUntil: 0 }
     if (!failed) {
@@ -118,10 +118,14 @@ function noteLanes(body: {
       return
     }
     const fails = now - record.last <= FAIL_WINDOW_MS ? record.fails + 1 : 1
+    // The provider's own answer beats our guess. A 429 carries the instant the lane
+    // has capacity again, so the lane is parked until exactly then - that is what
+    // replaces a fixed reset hour with a clock each lane keeps for itself.
+    const told = until > now ? until : 0
     ledger[name] = {
       fails,
       last: now,
-      parkedUntil: fails >= FAILS_TO_PARK ? now + PARK_MS : record.parkedUntil,
+      parkedUntil: told || (fails >= FAILS_TO_PARK ? now + PARK_MS : record.parkedUntil),
     }
   }
   for (const attempt of body.attempts ?? []) {
@@ -129,7 +133,7 @@ function noteLanes(body: {
     // Only a real attempt that really failed counts. A lane that was skipped, held
     // or cooling down was never asked, so it has not failed.
     if (!error || /held for|not tried|cooling down|its day is spent|waiting it out|back in \d+ minutes/i.test(error)) continue
-    touch(String(attempt.provider ?? ''), true)
+    touch(String(attempt.provider ?? ''), true, Number((attempt as { until?: number }).until ?? 0))
   }
   // The lane that answered is answering: its streak is over.
   if (body.provider) touch(body.provider, false)

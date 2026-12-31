@@ -725,7 +725,6 @@ export const FAST_PARTS: StudyPart[] = ['summary', 'points', 'exam', 'tables', '
  * the slow one at 44-47, so a hedge at 12 seconds leaves every normal ask alone
  * and turns the slow one into about 20 instead of 45.
  */
-const HEDGE_MS = 12_000
 /** The long asks: these need a model that will write at length. */
 export const HEAVY_PARTS: StudyPart[] = ['practical', 'cards', 'map', 'spoken']
 
@@ -1034,13 +1033,13 @@ export async function studySection(
     // One request, one answer. Counted and parsed in one place so a retry can
     // change the size of the ask without changing anything else about it.
     //
-    // Two lanes, one answer. Four of a pack's five asks come back in 3-9 seconds
-    // and the fifth sat at 44-47 seconds with the whole pack waiting on it, because
-    // the heavy parts go to the lane that writes at length. So a heavy ask is
-    // hedged: if it is still out after HEDGE_MS, the same ask goes down the fast
-    // lane too, and the first complete answer is the only one that is used. The
-    // other request is aborted the moment the winner lands, so nothing it wrote is
-    // read, parsed, merged or shown - the pack is assembled from the winner alone.
+    // One ask, one lane. This used to be hedged - the same ask started a second
+    // time after HEDGE_MS and the loser aborted - and the log priced it: 66
+    // "heavy lane (cancelled)" and 40 "aborted client-side" entries in a single day,
+    // each one a request the provider had already begun answering. The hedge bought
+    // a rescue for the odd slow part and paid for it with a third of the day's
+    // allowance. The function's own ladder now walks lanes inside one request, which
+    // is the rescue without the double spend.
     const askRaw = async (
       route: 'fast' | 'heavy',
       group: typeof task.group,
@@ -1090,73 +1089,19 @@ export async function studySection(
       return accept(answer)
     }
     /**
-     * A heavy ask, with the fast lane as a hedge. The winner is decided once and
-     * only its answer is parsed and merged; the loser's controller is aborted at
-     * that instant, and its promise is left handled so a late rejection from the
-     * aborted request cannot surface as a pack failure.
+     * A heavy ask, on one lane.
+     *
+     * It used to be hedged: the same ask was started a second time on the fast lane
+     * after a short wait, and whichever lost was aborted. The log says what that
+     * cost - 66 "heavy lane (cancelled)" and 40 "aborted client-side" entries in one
+     * day, every one of them a request the provider had already begun answering and
+     * a slot of the day's allowance spent for nothing. Sixty percent of the day's
+     * attempts produced nothing, and the hedge was a third of that. One ask, one
+     * lane, and the ladder inside the function decides where it goes.
      */
     const askHeavy = async (group: typeof task.group, tokens: number, asked: string): Promise<SectionStudy> => {
       if (task.route !== 'heavy') return askGroup(group, tokens, asked)
-      const controllers: AbortController[] = []
-      const newLane = () => {
-        const controller = new AbortController()
-        controllers.push(controller)
-        return controller
-      }
-      // The page's own cancel must reach both lanes, whichever are open.
-      const cancel = () => controllers.forEach((controller) => controller.abort())
-      options.signal?.addEventListener('abort', cancel, { once: true })
-      const answer = await new Promise<Awaited<ReturnType<typeof askRaw>>>((resolve, reject) => {
-        let decided = false
-        let failed = 0
-        let hedgeTimer: ReturnType<typeof setTimeout> | null = null
-        // Every lane except the winner is aborted here, and the winner is left
-        // alone: aborting the winner's own controller marked a good answer as
-        // cancelled and left the real loser running to completion, which spent the
-        // quota the abort was there to save.
-        const finish = (win: Awaited<ReturnType<typeof askRaw>>, winner: AbortController) => {
-          if (decided) return
-          decided = true
-          if (hedgeTimer) {
-            clearTimeout(hedgeTimer)
-            hedgeTimer = null
-          }
-          controllers.forEach((controller) => {
-            if (controller !== winner) controller.abort()
-          })
-          options.signal?.removeEventListener('abort', cancel)
-          resolve(win)
-        }
-        const fail = (error: unknown) => {
-          failed += 1
-          // Give up only when every lane that was started has failed. A hedge still
-          // out keeps the task alive after the first lane died; a first lane that
-          // dies before the hedge fires fails the task at once, exactly as it did
-          // before the hedge existed, so a 429 still retries in a second.
-          if (decided || failed < controllers.length) return
-          decided = true
-          if (hedgeTimer) {
-            clearTimeout(hedgeTimer)
-            hedgeTimer = null
-          }
-          controllers.forEach((controller) => controller.abort())
-          options.signal?.removeEventListener('abort', cancel)
-          reject(error)
-        }
-        const first = newLane()
-        askRaw('heavy', group, tokens, asked, first.signal).then(
-          (win) => finish(win, first),
-          (error) => fail(error),
-        )
-        hedgeTimer = setTimeout(() => {
-          hedgeTimer = null
-          const second = newLane()
-          askRaw('fast', group, tokens, asked, second.signal).then(
-            (win) => finish(win, second),
-            (error) => fail(error),
-          )
-        }, HEDGE_MS)
-      })
+      const answer = await askRaw('heavy', group, tokens, asked, options.signal)
       return accept(answer)
     }
     const settle = async (study: SectionStudy) => {
