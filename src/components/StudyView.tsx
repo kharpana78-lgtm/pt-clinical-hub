@@ -153,6 +153,27 @@ export function StudyView() {
   // it survives a reload because the pool comes back on its own schedule, not ours.
   const resumeKey = (lectureId: string, sectionId: string) => `study.resume:${lectureId}:${sectionId}`
   const RESUME_AFTER_MS = 3 * 60_000
+  // A run that ends with parts still missing leaves ONE marker for the next open to
+  // pick up, whether it saved a partial pack or died on an error. It used to be
+  // written only on the partial-save path, so a run that failed outright spent the
+  // old marker and left none: the pack was stranded with no retry and no sentence.
+  // Every ending now goes through here, and the count is what bounds it.
+  const noteShortfall = async (
+    lectureId: string,
+    section: PdfSection,
+    pack: Parameters<typeof strictFor>[0] | undefined,
+  ): Promise<{ missing: string[]; tries: number } | null> => {
+    const held = new Set(partsPresent(pack?.study, section.text, pack?.asked ?? [], strictFor(pack)))
+    const missing = ALL_STUDY_PARTS.filter((part) => !held.has(part))
+    if (!missing.length) {
+      await deleteKV(resumeKey(lectureId, section.id)).catch(() => undefined)
+      return null
+    }
+    const previous = await getKV<{ tries?: number } | null>(resumeKey(lectureId, section.id), null)
+    const tries = Math.min(3, (previous?.tries ?? 0) + 1)
+    await setKV(resumeKey(lectureId, section.id), { parts: missing, at: Date.now(), tries })
+    return { missing, tries }
+  }
   const [summaryBusy, setSummaryBusy] = useState(false)
   const [summaryError, setSummaryError] = useState('')
   const [editingTitle, setEditingTitle] = useState<string | null>(null)
@@ -569,20 +590,19 @@ export function StudyView() {
           const missingNow = ALL_STUDY_PARTS.filter((part) => !partsPresent(result.study, section.text, askParts, true).includes(part))
           // The marker says which parts are still owed. A run that stopped because
           // the free lanes were spent is not a failure to start over from.
-          if (missingNow.length) {
-            // Counted, not just timed: a pack that stops, resumes and stops again
-            // would otherwise cycle until the pool recovered, which on a spent day
-            // is all afternoon. Three tries, then the page says so and stops.
-            const previous = await getKV<{ tries?: number } | null>(resumeKey(current.id, section.id), null)
-            const tries = Math.min(3, (previous?.tries ?? 0) + 1)
-            await setKV(resumeKey(current.id, section.id), { parts: missingNow, at: Date.now(), tries })
-            if (tries >= 3) {
-              setFailure(
-                lang === 'ar'
-                  ? `الجزء ده وقف تلات مرات في نفس المكان، فمش هحاول تاني لوحدي. الأجزاء الناقصة: ${missingNow.join('، ')}. جرّب بعد شوية، أو ابعتلي وأنا أكمّله لما اللينكات ترجع.`
-                  : `This part stopped three times in the same place, so I will not retry it on my own. Still missing: ${missingNow.join(', ')}. Try later, or tell me and I will finish it when the lanes are back.`,
-              )
-            }
+          // Counted, not just timed: a pack that stops, resumes and stops again
+          // would otherwise cycle until the pool recovered, which on a spent day
+          // is all afternoon. Three tries, then the page says so and stops.
+          const shortfall = missingNow.length ? await noteShortfall(current.id, section, saved.lecture.packs[section.id]) : null
+          if (shortfall && shortfall.tries >= 3) {
+            // Pushed into the run's own list, not set on its own: the end of the run
+            // writes the list, so a sentence set here was overwritten by the summary
+            // line and he never read it.
+            failed.push(
+              lang === 'ar'
+                ? `الجزء ده وقف تلات مرات في نفس المكان، فمش هحاول تاني لوحدي. الأجزاء الناقصة: ${shortfall.missing.join('، ')}. جرّب بعد شوية، أو ابعتلي وأنا أكمّله لما اللينكات ترجع.`
+                : `This part stopped three times in the same place, so I will not retry it on my own. Still missing: ${shortfall.missing.join(', ')}. Try later, or tell me and I will finish it when the lanes are back.`,
+            )
           }
           failed.push(
             `${section.title}: ${t('studyPartialSaved')}${missingNow.length ? ` (${missingNow.join(', ')})` : ''} — ${result.incomplete}`,
@@ -623,6 +643,18 @@ export function StudyView() {
           costUsd: last?.costUsd ?? null,
         })
         setLecture(current)
+        // An error is an ending too. The parts already held stay held, so the marker
+        // this leaves is what makes the next open continue instead of start over -
+        // and what lets the three-try bound fire on the failure path, which is the
+        // one a spent pool produces most often.
+        const shortfall = await noteShortfall(current.id, section, current.packs[section.id])
+        if (shortfall && shortfall.tries >= 3) {
+          failed.push(
+            lang === 'ar'
+              ? `الجزء ده وقف تلات مرات في نفس المكان، فمش هحاول تاني لوحدي. الأجزاء الناقصة: ${shortfall.missing.join('، ')}. جرّب بعد شوية، أو ابعتلي وأنا أكمّله لما اللينكات ترجع.`
+              : `This part stopped three times in the same place, so I will not retry it on my own. Still missing: ${shortfall.missing.join(', ')}. Try later, or tell me and I will finish it when the lanes are back.`,
+          )
+        }
       } finally {
         setBusy('')
       }
