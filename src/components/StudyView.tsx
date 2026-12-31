@@ -120,13 +120,30 @@ const PART_ALIASES: Record<string, string> = {
   practicalpoints: 'practical',
 }
 
-function arabicIssueLabel(label: string, tabs: Array<{ id: string; label: string }>): string {
+const PART_NAME_KEYS: Record<string, string> = {
+  summary: 'studySummary',
+  points: 'studyKeyPoints',
+  practical: 'studyPractical',
+  questions: 'studyQuestions',
+  exam: 'studyExam',
+  tables: 'studyTables',
+  cards: 'studyCards',
+  map: 'studyMindMap',
+  spoken: 'studySpoken',
+}
+
+/** Any spelling of a part - id, the function's label, a camelCase variant - to its tab id. */
+function partTab(label: string): string | undefined {
   const key = String(label).toLowerCase().replace(/[^a-z]/g, '')
-  const direct = ['summary', 'points', 'practical', 'questions', 'exam', 'tables', 'cards', 'map', 'spoken'].includes(key)
-    ? key
-    : undefined
-  const tabId = ISSUE_TO_TAB[label] ?? PART_ALIASES[key] ?? direct
-  return (tabId && tabs.find((tab) => tab.id === tabId)?.label) || label
+  const direct = Object.prototype.hasOwnProperty.call(PART_NAME_KEYS, key) ? key : undefined
+  return ISSUE_TO_TAB[label] ?? PART_ALIASES[key] ?? direct
+}
+
+/** The name this page shows for a part, in the reader's language. Never the id. */
+function partName(label: string, t: (key: never) => string, _lang: string): string {
+  const tab = partTab(label)
+  const key = tab ? PART_NAME_KEYS[tab] : undefined
+  return key ? t(key as never) : label
 }
 
 /** Titles saved before the parser cleaned them keep their bullets and fragments. */
@@ -175,16 +192,9 @@ export function StudyView() {
   // written only on the partial-save path, so a run that failed outright spent the
   // old marker and left none: the pack was stranded with no retry and no sentence.
   // Every ending now goes through here, and the count is what bounds it.
-  // The sentence that names what is still owed has to use the page's own part
-  // names. It read "summary، practical، questions…" - the function's ids - on an
-  // Arabic page, which is the same defect the banner had.
-  const partNames = (ids: string[]) =>
-    ids
-      .map((id) => {
-        const entry = PART_LABELS.find((item) => item.id === id)
-        return entry ? t(entry.key as never) : id
-      })
-      .join(lang === 'ar' ? '، ' : ', ')
+  // ONE place turns a part id, or the function's own label for a part, into the
+  // name this page shows. Every card and every status line goes through it.
+  const partNames = (ids: string[]) => ids.map((id) => partName(id, t, lang)).join(lang === 'ar' ? '، ' : ', ')
   const noteShortfall = async (
     lectureId: string,
     section: PdfSection,
@@ -610,7 +620,9 @@ export function StudyView() {
           delete next[section.id]
           return next
         })
-        if (saved.kept === 'kept-existing') failed.push(`${section.title}: ${saved.reason ?? ''}`)
+        // Same rule: the section by the name the list shows. The kept-existing reason
+        // is the function's English, so it is not put in front of the reader.
+        if (saved.kept === 'kept-existing') failed.push(`${cleanTitle(section.title, undefined, section.text)}: ${t('studyPartialSaved')}`)
         // A pack that saved without all its parts says which ones are missing and
         // keeps the rest: the reader does not lose what was already paid for.
         if (result.incomplete) {
@@ -632,7 +644,10 @@ export function StudyView() {
             )
           }
           failed.push(
-            `${section.title}: ${t('studyPartialSaved')}${missingNow.length ? ` (${missingNow.join(', ')})` : ''} — ${result.incomplete}`,
+            // The reader's line: the section under the name the list shows, the parts
+            // by the page's names, and none of the function's English diagnostic -
+            // that stays in the attempt record, where it is useful and unread.
+            `${cleanTitle(section.title, undefined, section.text)}: ${t('studyPartialSaved')}${missingNow.length ? ` (${partNames(missingNow)})` : ''}`,
           )
         }
       } catch (err) {
@@ -1373,7 +1388,7 @@ export function StudyView() {
                   <div className="mb-3 rounded-xl border border-warn bg-panel p-2.5">
                     <p className="text-[12px] font-semibold text-ink">{t('studyIssuesTitle')}</p>
                     <p className="mt-1 text-[11.5px] leading-5 text-inksoft">
-                      {openIssues.map((label) => arabicIssueLabel(label, tabs)).join(' · ')}
+                      {openIssues.map((label) => partName(label, t, lang)).join(' · ')}
                     </p>
                     <p className="mt-1 text-[11px] leading-5 text-muted">{t('studyIssuesAction')}</p>
                   </div>

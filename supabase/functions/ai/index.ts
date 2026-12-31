@@ -379,6 +379,24 @@ Deno.serve(async (req: Request) => {
     'qwen/qwen3.8-27b',
     'openai/gpt-oss-120b',
   ])
+  // OVHcloud AI Endpoints, named by the owner. Anonymous access: no key at all,
+  // 2 requests a minute per IP and per model, no daily cap, and the provider states
+  // it does not store or share the data. Measured from this machine today with no
+  // credential: Meta-Llama-3_3-70B-Instruct answered HTTP 200 in 0.30 s with clean
+  // content, and two reasoning models answered 200 in 0.5 s but spent a 10-token
+  // ceiling on their reasoning, so the plain instruct model is the lane.
+  // A trickle that never runs dry: late, so it only runs when the fast lanes have
+  // had their turn, and its own 30-second deadline keeps it from holding a part.
+  providers.push({
+    name: 'ovh',
+    url: 'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions',
+    key: '',
+    model: 'Meta-Llama-3_3-70B-Instruct',
+    jsonFormat: true,
+    anonymous: true,
+    late: true,
+    deadlineMs: 30_000,
+  })
   // Cerebras is deliberately absent. Its rate-limits page says there is no
   // permanently free tier: the free trial is $5 of credits granted only after a
   // verified payment method is added, the credits expire in 30 days, and the API
@@ -465,7 +483,12 @@ Deno.serve(async (req: Request) => {
   // nvidia-free-3 / nvidia-free-4 / openrouter answered nothing at all across every
   // call they were given. Asking them costs seconds on every request and returns
   // nothing, so they are out of the ladder until one of them answers again.
-  const DEAD_LANE = /^(cloudflare|cloudflare-2|nvidia-free-2|nvidia-free-3|nvidia-free-4|openrouter|openrouter-2|openrouter-3)$/
+  // cloudflare is out of this list on the owner's word: Workers AI gives 10,000
+  // Neurons a day and 300 requests a minute on the free plan, resetting at midnight
+  // UTC, and its earlier 82-92% failure rate was measured on a lane that had no
+  // working credential (a 401, recorded on the retry pass). It stays late, so it
+  // never leads a part, and its own 30-second deadline bounds it.
+  const DEAD_LANE = /^(nvidia-free-2|nvidia-free-3|nvidia-free-4|openrouter|openrouter-2|openrouter-3)$/
   for (let index = providers.length - 1; index >= 0; index -= 1) {
     if (DEAD_LANE.test(providers[index].name)) providers.splice(index, 1)
   }
@@ -503,7 +526,7 @@ Deno.serve(async (req: Request) => {
   // the fast lane, the heavy parts to the lane that writes at length. A part that
   // comes back empty or short is judged on its own below, so the request moves on
   // to the next provider rather than the pack saving with a hole.
-  const FAST_ORDER = ['groq', 'gemini', 'nvidia-free', 'openrouter', 'cloudflare']
+  const FAST_ORDER = ['groq', 'gemini', 'nvidia-free', 'openrouter', 'cloudflare', 'ovh']
   // Heavy asks used to open on NVIDIA, which takes 60-150 s a call and failed the
   // same two parts nine times in a row on a real deck. It now opens on the lanes
   // that answer in seconds; the per-part floor rejects a thin answer and the
@@ -518,7 +541,7 @@ Deno.serve(async (req: Request) => {
   // write a long answer does not get to be first on a long ask; the lanes measured
   // writing full packs (groq's qwen at 8-16 s, NVIDIA's inkling) go ahead of it and
   // it stays in the chain behind them.
-  const HEAVY_ORDER = ['groq', 'nvidia-free', 'gemini', 'openrouter', 'cloudflare']
+  const HEAVY_ORDER = ['groq', 'nvidia-free', 'gemini', 'openrouter', 'cloudflare', 'ovh']
   const route = String(payload.route ?? '')
   const order = route === 'heavy' ? HEAVY_ORDER : FAST_ORDER
   groups.sort((a, b) => {
