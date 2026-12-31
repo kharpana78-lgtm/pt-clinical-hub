@@ -158,6 +158,16 @@ export function StudyView() {
   // written only on the partial-save path, so a run that failed outright spent the
   // old marker and left none: the pack was stranded with no retry and no sentence.
   // Every ending now goes through here, and the count is what bounds it.
+  // The sentence that names what is still owed has to use the page's own part
+  // names. It read "summary، practical، questions…" - the function's ids - on an
+  // Arabic page, which is the same defect the banner had.
+  const partNames = (ids: string[]) =>
+    ids
+      .map((id) => {
+        const entry = PART_LABELS.find((item) => item.id === id)
+        return entry ? t(entry.key as never) : id
+      })
+      .join(lang === 'ar' ? '، ' : ', ')
   const noteShortfall = async (
     lectureId: string,
     section: PdfSection,
@@ -600,8 +610,8 @@ export function StudyView() {
             // line and he never read it.
             failed.push(
               lang === 'ar'
-                ? `الجزء ده وقف تلات مرات في نفس المكان، فمش هحاول تاني لوحدي. الأجزاء الناقصة: ${shortfall.missing.join('، ')}. جرّب بعد شوية، أو ابعتلي وأنا أكمّله لما اللينكات ترجع.`
-                : `This part stopped three times in the same place, so I will not retry it on my own. Still missing: ${shortfall.missing.join(', ')}. Try later, or tell me and I will finish it when the lanes are back.`,
+                ? `الجزء ده وقف تلات مرات في نفس المكان، فمش هحاول تاني لوحدي. الأجزاء الناقصة: ${partNames(shortfall.missing)}. جرّب بعد شوية، أو ابعتلي وأنا أكمّله لما اللينكات ترجع.`
+                : `This part stopped three times in the same place, so I will not retry it on my own. Still missing: ${partNames(shortfall.missing)}. Try later, or tell me and I will finish it when the lanes are back.`,
             )
           }
           failed.push(
@@ -651,8 +661,8 @@ export function StudyView() {
         if (shortfall && shortfall.tries >= 3) {
           failed.push(
             lang === 'ar'
-              ? `الجزء ده وقف تلات مرات في نفس المكان، فمش هحاول تاني لوحدي. الأجزاء الناقصة: ${shortfall.missing.join('، ')}. جرّب بعد شوية، أو ابعتلي وأنا أكمّله لما اللينكات ترجع.`
-              : `This part stopped three times in the same place, so I will not retry it on my own. Still missing: ${shortfall.missing.join(', ')}. Try later, or tell me and I will finish it when the lanes are back.`,
+              ? `الجزء ده وقف تلات مرات في نفس المكان، فمش هحاول تاني لوحدي. الأجزاء الناقصة: ${partNames(shortfall.missing)}. جرّب بعد شوية، أو ابعتلي وأنا أكمّله لما اللينكات ترجع.`
+              : `This part stopped three times in the same place, so I will not retry it on my own. Still missing: ${partNames(shortfall.missing)}. Try later, or tell me and I will finish it when the lanes are back.`,
           )
         }
       } finally {
@@ -821,16 +831,11 @@ export function StudyView() {
     // says so every time it opens. Saying it only in the run that hit the bound
     // meant he read it once and never again, while the pack stayed half built.
     if (marker && (marker.tries ?? 0) >= 3) {
-      const owed = (marker.parts ?? []).length
-        ? marker.parts!
-        : missing.map((part) => {
-            const entry = PART_LABELS.find((item) => item.id === part)
-            return entry ? t(entry.key as never) : part
-          })
+      const owed = partNames((marker.parts ?? []).length ? marker.parts! : (missing as string[]))
       setFailure(
         lang === 'ar'
-          ? `الجزء ده وقف تلات مرات في نفس المكان، فمش هحاول تاني لوحدي. الأجزاء الناقصة: ${owed.join('، ')}. جرّب بعد شوية، أو ابعتلي وأنا أكمّله لما اللينكات ترجع.`
-          : `This part stopped three times in the same place, so I will not retry it on my own. Still missing: ${owed.join(', ')}. Try later, or tell me and I will finish it when the lanes are back.`,
+          ? `الجزء ده وقف تلات مرات في نفس المكان، فمش هحاول تاني لوحدي. الأجزاء الناقصة: ${owed}. جرّب بعد شوية، أو ابعتلي وأنا أكمّله لما اللينكات ترجع.`
+          : `This part stopped three times in the same place, so I will not retry it on my own. Still missing: ${owed}. Try later, or tell me and I will finish it when the lanes are back.`,
       )
       setUnavailable(true)
     }
