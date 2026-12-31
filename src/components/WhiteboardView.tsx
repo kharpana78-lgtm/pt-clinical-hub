@@ -143,13 +143,13 @@ export default function WhiteboardView() {
             // colour has to be on the option as well: a dark theme left the popup
             // light with near-white text, and the chosen lecture read as a blank box.
             className="min-h-9 rounded-xl border border-line bg-card px-2 text-[12px] text-ink"
-            style={{ color: 'var(--ink)', backgroundColor: 'var(--card)' }}
+            style={{ color: 'var(--ink)', backgroundColor: 'var(--panel)' }}
           >
-            <option value="" style={{ color: 'var(--ink)', backgroundColor: 'var(--card)' }}>
+            <option value="" style={{ color: 'var(--ink)', backgroundColor: 'var(--panel)' }}>
               {t('whiteboardNoLecture')}
             </option>
             {lectures.map((row) => (
-              <option key={row.id} value={row.id} style={{ color: 'var(--ink)', backgroundColor: 'var(--card)' }}>
+              <option key={row.id} value={row.id} style={{ color: 'var(--ink)', backgroundColor: 'var(--panel)' }}>
                 {row.title}
               </option>
             ))}
