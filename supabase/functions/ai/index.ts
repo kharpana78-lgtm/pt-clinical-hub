@@ -389,9 +389,19 @@ Deno.serve(async (req: Request) => {
   // because its own deadline was larger than the whole budget. A rung that can never
   // start is worse than a slower one that does.
   const LATE_DEADLINE_MS = 60_000
+  // The held rung is qwen now, not gpt-oss. gpt-oss carries the day: it has 63 of
+  // its hundred left where qwen has 9, so qwen is the one kept back for a retry
+  // pass and for the thin pool. Held rungs are skipped on a first pass, so leaving
+  // gpt-oss held would have kept the fast-but-spent lane in front - which is
+  // exactly what the first probe after the reorder showed: gpt-oss "held for the
+  // retry pass", qwen answering, on 9 requests left.
   for (const provider of providers) {
-    if (provider.model === 'openai/gpt-oss-120b') {
+    if (provider.model === 'qwen/qwen3.8-27b') {
       provider.late = true
+      provider.deadlineMs = LATE_DEADLINE_MS
+    }
+    if (provider.model === 'openai/gpt-oss-120b') {
+      provider.late = false
       provider.deadlineMs = LATE_DEADLINE_MS
     }
   }
