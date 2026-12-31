@@ -442,6 +442,16 @@ Deno.serve(async (req: Request) => {
    * service that is already down. A cycle is nvidia, then gemini, then groq,
    * then openrouter, and the second cycle starts at the top.
    */
+  // Lanes that failed nine times in ten are not lanes, they are delays. Measured on
+  // today's log: cloudflare-2 92% failed, cloudflare 82%, nvidia-free-2 77%, and
+  // nvidia-free-3 / nvidia-free-4 / openrouter answered nothing at all across every
+  // call they were given. Asking them costs seconds on every request and returns
+  // nothing, so they are out of the ladder until one of them answers again.
+  const DEAD_LANE = /^(cloudflare|cloudflare-2|nvidia-free-2|nvidia-free-3|nvidia-free-4|openrouter|openrouter-2|openrouter-3)$/
+  for (let index = providers.length - 1; index >= 0; index -= 1) {
+    if (DEAD_LANE.test(providers[index].name)) providers.splice(index, 1)
+  }
+
   const groups: Array<{ label: string; rungs: Provider[] }> = []
   const groupOf = (label: string) => groups.find((group) => group.label === label)
   const addToGroup = (label: string, provider: Provider) => {
@@ -451,6 +461,16 @@ Deno.serve(async (req: Request) => {
   }
   for (const provider of providers) {
     addToGroup(provider.name.replace(/-\d+$/, '').replace(/-alt$/, ''), provider)
+  }
+  // Groq holds two models with separate daily counters. The ladder used to try the
+  // fast one first, which spent its 100 requests by early afternoon and left the
+  // whole site on the slow lanes for the rest of the day: measured at 09:15 the
+  // fast lane had room and answered in 2-3 s, at 14:15 it had 9 of 100 left and
+  // every ask fell through to gpt-oss and gemini. The order is reversed: gpt-oss
+  // carries the day, and qwen's hundred is kept for when the pool is thin.
+  const groqGroup = groups.find((group) => group.label === 'groq')
+  if (groqGroup) {
+    groqGroup.rungs.sort((a, b) => Number(b.model.includes('gpt-oss')) - Number(a.model.includes('gpt-oss')))
   }
 
   // Speed first, and his call: Groq answers the same ask in a fraction of the time

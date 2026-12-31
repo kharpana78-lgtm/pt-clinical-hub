@@ -570,7 +570,19 @@ export function StudyView() {
           // The marker says which parts are still owed. A run that stopped because
           // the free lanes were spent is not a failure to start over from.
           if (missingNow.length) {
-            await setKV(resumeKey(current.id, section.id), { parts: missingNow, at: Date.now() })
+            // Counted, not just timed: a pack that stops, resumes and stops again
+            // would otherwise cycle until the pool recovered, which on a spent day
+            // is all afternoon. Three tries, then the page says so and stops.
+            const previous = await getKV<{ tries?: number } | null>(resumeKey(current.id, section.id), null)
+            const tries = Math.min(3, (previous?.tries ?? 0) + 1)
+            await setKV(resumeKey(current.id, section.id), { parts: missingNow, at: Date.now(), tries })
+            if (tries >= 3) {
+              setFailure(
+                lang === 'ar'
+                  ? `الجزء ده وقف تلات مرات في نفس المكان، فمش هحاول تاني لوحدي. الأجزاء الناقصة: ${missingNow.join('، ')}. جرّب بعد شوية، أو ابعتلي وأنا أكمّله لما اللينكات ترجع.`
+                  : `This part stopped three times in the same place, so I will not retry it on my own. Still missing: ${missingNow.join(', ')}. Try later, or tell me and I will finish it when the lanes are back.`,
+              )
+            }
           }
           failed.push(
             `${section.title}: ${t('studyPartialSaved')}${missingNow.length ? ` (${missingNow.join(', ')})` : ''} — ${result.incomplete}`,
@@ -769,8 +781,10 @@ export function StudyView() {
     // reader is looking at the gap. A bigger hole is resumed only when a previous
     // run left a marker for it AND the backoff has passed, so a bad pool is not
     // hammered and the work is not thrown away either.
-    const marker = await getKV<{ parts?: string[]; at?: number } | null>(resumeKey(lecture.id, section.id), null)
-    const resumable = Boolean(marker && marker.at && Date.now() - marker.at >= RESUME_AFTER_MS)
+    const marker = await getKV<{ parts?: string[]; at?: number; tries?: number } | null>(resumeKey(lecture.id, section.id), null)
+    // Three tries is the bound: past it the marker stays as a record of what is
+    // missing and the page stops trying by itself.
+    const resumable = Boolean(marker && marker.at && (marker.tries ?? 0) < 3 && Date.now() - marker.at >= RESUME_AFTER_MS)
     if (cost > 2 && !resumable) return
     const stamp = `${lecture.id}:${section.id}:${missing.join(',')}:${pack.createdAt}`
     if (autoFilledRef.current === stamp) return
