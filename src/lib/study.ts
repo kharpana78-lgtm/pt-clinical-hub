@@ -359,10 +359,18 @@ export function weakPart(part: StudyPart, study: SectionStudy | null | undefined
  * know which side is right - only the source does - so it names the lines that
  * carry a pair and sends the reader to the page.
  */
-const PAIR_SIDES: Array<[RegExp, RegExp]> = [
+// A verdict pair is a fact the reader can memorise backwards. A plain opposition -
+// flexion against extension, an increase against a decrease - is ordinary anatomy
+// and would flag half the page, so those are named only when the line itself frames
+// them as a contrast (بينما، لكن، مقابل، عكس، rather than, whereas).
+const CONTRAST_CUE = /بينما|لكن|مقابل|عكس|في مقابل|rather than|instead of|whereas|while the/i
+const PAIR_SIDES: Array<[RegExp, RegExp, RegExp?]> = [
   [/إيجابي|موجب|positive/i, /سلبي|سالب|negative/i],
   [/طبيعي|normal/i, /غير طبيعي|غير\s*الطبيعي|مرضي|abnormal/i],
   [/مبكر|early/i, /متأخر|late/i],
+  [/ثني|flexion/i, /بسط|extension/i, CONTRAST_CUE],
+  [/زيادة|increase|يرتفع|higher/i, [/نقص|decrease|ينخفض|lower/i][0], CONTRAST_CUE],
+  [/أعلى|higher/i, /أقل|lower/i, CONTRAST_CUE],
 ]
 
 export interface PairLine {
@@ -405,7 +413,7 @@ export function pairedReview(study: SectionStudy | null | undefined): PairLine[]
     const lines: string[] = []
     pairLinesOf(value, lines)
     for (const line of lines) {
-      const pair = PAIR_SIDES.find(([a, b]) => a.test(line) && b.test(line))
+      const pair = PAIR_SIDES.find(([a, b, cue]) => a.test(line) && b.test(line) && (!cue || cue.test(line)))
       if (!pair) continue
       const key = `${part}|${line}`
       if (seen.has(key)) continue
@@ -805,6 +813,156 @@ export function parseStudyJson(raw: string): SectionStudy {
   }
   Object.defineProperty(study, 'droppedQuestions', { value: droppedQuestions, enumerable: false })
   return study
+}
+
+/**
+ * The write-time check for a pair the answer turned round.
+ *
+ * The Landau reflex came back with the flexed position as the positive response and
+ * 3-12 months hung on the negative one: fluent Arabic, the source read backwards.
+ * The prompt now demands the pair be copied before it is explained, but a rule in a
+ * prompt is a request, not a guarantee, so the answer is checked against the source
+ * before it is written into the pack.
+ *
+ * How it decides, with no model and no guessing: the source's own positive sentence
+ * and negative sentence are the two sides, and their Latin terms and numbers are
+ * what belongs to each. The answer's own two halves are read the same way. A half
+ * that carries the other side's terms, or a range the source hangs on no side at
+ * all, is a part that is not written: it comes back as missing and the page asks
+ * for it again, which is the one verdict that cannot teach him the inversion.
+ */
+const PAIR_STOPWORDS = new Set([
+  'the','and','of','in','with','a','an','to','is','are','be','or','at','on','for','by','from','that','this','which','as','it',
+  'its','their','not','no','both','also','may','can','will','has','have','when','while','into','than','then','there','these',
+  'those','was','were','one','two','response','responses','positive','negative','reflex','normal','abnormal','age','months',
+])
+
+function sideTokens(text: string): Set<string> {
+  const out = new Set<string>()
+  for (const raw of text.toLowerCase().match(/[a-z][a-z-]{2,}|\d+(?:[.,]\d+)?/g) ?? []) {
+    const token = raw.replace(/^-+|-+$/g, '')
+    if (!token) continue
+    if (/^\d/.test(token)) out.add(token)
+    else if (!PAIR_STOPWORDS.has(token)) out.add(token)
+  }
+  return out
+}
+
+function sourcePairSides(text: string): { pos: Set<string>; neg: Set<string> } {
+  const pos = new Set<string>()
+  const neg = new Set<string>()
+  for (const sentence of text.split(/(?<=[.!?])\s+|\n+/)) {
+    const isPos = /\bpositive\b/i.test(sentence)
+    const isNeg = /\bnegative\b/i.test(sentence)
+    if (isPos === isNeg) continue
+    for (const token of sideTokens(sentence)) (isPos ? pos : neg).add(token)
+  }
+  return { pos, neg }
+}
+
+/**
+ * The clauses of a line, each with the side it names and the tokens it gives that
+ * side. Judged clause by clause, because one line can carry the positive response,
+ * the negative response and a neutral age in three separate sentences, and reading
+ * the whole line as one side is what made the corrected summary look swapped.
+ */
+function clauseSides(line: string): Array<{ side: 'pos' | 'neg'; tokens: Set<string>; text: string }> {
+  const out: Array<{ side: 'pos' | 'neg'; tokens: Set<string>; text: string }> = []
+  for (const raw of line.split(/[.؟?!؛\n]+/)) {
+    const clause = raw.trim()
+    if (clause.length < 4) continue
+    const posMatch = /(إيجابي|موجب|positive)/i.exec(clause)
+    const negMatch = /(سلبي|سالب|negative)/i.exec(clause)
+    if (posMatch && negMatch) {
+      const first = posMatch.index <= negMatch.index ? 'pos' : 'neg'
+      const firstAt = first === 'pos' ? posMatch.index + posMatch[0].length : negMatch.index + negMatch[0].length
+      const secondAt = first === 'pos' ? negMatch.index : posMatch.index
+      const second = first === 'pos' ? 'neg' : 'pos'
+      out.push({ side: first, tokens: sideTokens(clause.slice(firstAt, Math.max(firstAt, secondAt))), text: clause.slice(firstAt, Math.max(firstAt, secondAt)) })
+      out.push({ side: second, tokens: sideTokens(clause.slice(secondAt)), text: clause.slice(secondAt) })
+      continue
+    }
+    if (posMatch) out.push({ side: 'pos', tokens: sideTokens(clause.slice(posMatch.index + posMatch[0].length)), text: clause.slice(posMatch.index + posMatch[0].length) })
+    else if (negMatch) out.push({ side: 'neg', tokens: sideTokens(clause.slice(negMatch.index + negMatch[0].length)), text: clause.slice(negMatch.index + negMatch[0].length) })
+  }
+  return out
+}
+
+export interface SwapFinding {
+  part: StudyPart
+  line: string
+  reason: string
+}
+
+export function swapCheck(study: SectionStudy | null | undefined, sourceText: string): SwapFinding[] {
+  if (!study || !sourceText) return []
+  const source = sourcePairSides(sourceText)
+  if (!source.pos.size || !source.neg.size) return []
+  // A term the source puts on both sides decides nothing.
+  const shared = new Set([...source.pos].filter((token) => source.neg.has(token)))
+  const pos = new Set([...source.pos].filter((token) => !shared.has(token)))
+  const neg = new Set([...source.neg].filter((token) => !shared.has(token)))
+  const parts: Array<[StudyPart, unknown]> = [
+    ['summary', study.summary],
+    ['points', study.keyPoints],
+    ['practical', study.practical],
+    ['questions', study.examPrediction],
+    ['cards', study.flashcards],
+    ['map', study.mindMap],
+    ['spoken', study.spokenSummary],
+  ]
+  const findings: SwapFinding[] = []
+  const range = /(\d+)\s*(?:إلى|to|[-–])\s*(\d+)/
+  for (const [part, value] of parts) {
+    const lines: string[] = []
+    pairLinesOf(value, lines)
+    for (const line of lines) {
+      for (const clause of clauseSides(line)) {
+        const against = clause.side === 'pos' ? pos : neg
+        const other = clause.side === 'pos' ? neg : pos
+        const onOther = [...clause.tokens].filter((token) => other.has(token) && !/^\d/.test(token)).length
+        const onOwn = [...clause.tokens].filter((token) => against.has(token) && !/^\d/.test(token)).length
+        // A range the source never gives this side: the Landau age sat on the
+        // negative response while the source gave it to the reflex itself.
+        const match = range.exec(clause.text)
+        const numbers = match ? [match[1], match[2]] : []
+        // Only when the source gives that range to the other side: an age the source
+        // states on its own line belongs to neither side, and rejecting that would
+        // throw away correct summaries.
+        const rangeUnsupported = numbers.length > 0 && numbers.some((n) => other.has(n)) && !numbers.some((n) => against.has(n))
+        const reason =
+          onOther > 0 && onOwn === 0
+            ? clause.side === 'pos'
+              ? 'the positive side carries what the source gives the negative'
+              : 'the negative side carries what the source gives the positive'
+            : rangeUnsupported
+              ? `a range is attached to the ${clause.side === 'pos' ? 'positive' : 'negative'} side, which the source does not give it`
+              : ''
+        if (reason && !findings.some((entry) => entry.part === part && entry.line === line)) {
+          findings.push({ part, line, reason })
+        }
+      }
+    }
+  }
+  return findings
+}
+
+/** A part the pair check refused: emptied so it reads as missing, never as delivered. */
+function dropPart(study: SectionStudy, part: StudyPart): void {
+  const field: Record<StudyPart, keyof SectionStudy> = {
+    summary: 'summary',
+    points: 'keyPoints',
+    practical: 'practical',
+    questions: 'questions',
+    exam: 'examPrediction',
+    tables: 'tables',
+    cards: 'flashcards',
+    map: 'mindMap',
+    spoken: 'spokenSummary',
+  }
+  const list: StudyPart[] = ['points', 'practical', 'questions', 'exam', 'tables', 'cards', 'map']
+  const target = study as unknown as Record<string, unknown>
+  target[field[part]] = list.includes(part) ? [] : ''
 }
 
 /** The function's issue labels, mapped back to the part they name. */
@@ -1361,6 +1519,17 @@ export async function studySection(
   // The parts the cache already held are part of this pack, not discarded: the run
   // asked only for the hole, and the answer is the whole section.
   const study = mergeStudies(section, seed ? [seed, ...landed] : landed)
+  // A pair the answer turned round is not written into the pack. The prompt asks
+  // for the pair to be copied from the source; this is what happens when it was not.
+  const swapped = swapCheck(study, section.text)
+  const refused = new Set<StudyPart>()
+  for (const finding of swapped) {
+    if (refused.has(finding.part)) continue
+    refused.add(finding.part)
+    dropPart(study, finding.part)
+    const label = PART_LABEL_TO_PART[finding.part]
+    if (label && !openIssues.includes(label)) openIssues.push(label)
+  }
   // One verdict per part, and it is the pack's own: a lane can call a part short
   // and a later lane can fill it, and the banner then named parts the reader was
   // looking at on the same screen - "أجزاء رجعت ناقصة" over a pack that held them
