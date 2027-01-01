@@ -309,6 +309,46 @@ export function chunkSectionText(text: string, maxChars = CHUNK_CHARS): string[]
  * completeness count and a regenerate all read it.
  */
 /** The issues a pack should still show: only the parts it does not actually hold. */
+/**
+ * The two checks the rebuild proved were missing, applied where the pack is written.
+ *
+ * A mind map whose labels are English prose, and a card set smaller than the pack it
+ * replaced, both used to be written and shown as delivered: the function judged them
+ * missing and the page judged them whole, which is two verdicts on one answer - the
+ * defect this project keeps producing. They are checked here, next to the pack, so a
+ * part that fails is a part the page asks for again instead of a part he reads.
+ */
+export function weakPart(part: StudyPart, study: SectionStudy | null | undefined, priorCards = 0): boolean {
+  if (!study) return true
+  if (part === 'map') {
+    const nodes: Array<{ label?: unknown; children?: unknown }> = []
+    const walk = (node: unknown) => {
+      if (!node || typeof node !== 'object') return
+      const n = node as { label?: unknown; children?: unknown }
+      nodes.push(n)
+      if (Array.isArray(n.children)) n.children.forEach(walk)
+    }
+    if (Array.isArray(study.mindMap)) study.mindMap.forEach(walk)
+    else walk(study.mindMap as unknown)
+    const strings: string[] = []
+    for (const node of nodes) {
+      if (typeof node.label === 'string') strings.push(node.label)
+      if (Array.isArray(node.children)) for (const child of node.children) if (typeof child === 'string') strings.push(child)
+    }
+    const arabic = (value: string) => (value.match(/[\u0600-\u06FF]/g) ?? []).length
+    const withArabic = strings.filter((value) => arabic(value) >= 6).length
+    const total = strings.reduce((sum, value) => sum + arabic(value), 0)
+    return !(withArabic >= 2 && total >= 24)
+  }
+  if (part === 'cards') {
+    const cards = Array.isArray(study.flashcards) ? study.flashcards.length : 0
+    // Never fewer than the pack it replaces held: a rebuild that halves his cards is
+    // a rebuild that took study material away, whatever else it improved.
+    return cards < Math.max(3, priorCards)
+  }
+  return false
+}
+
 export function openIssuesFor(
   study: SectionStudy | null | undefined,
   issues: string[] | undefined,

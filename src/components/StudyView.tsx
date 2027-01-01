@@ -10,7 +10,7 @@ import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type P
 import { ocrPdf } from '../lib/ocr'
 import { sectionHeading } from '../lib/pdf'
 import { recordMistake } from '../lib/mistakes'
-import { ALL_STUDY_PARTS, mergeRepair, sectionIsBlank, sectionIsMaterial, PROMPT_VERSION, estimateWork, explainLine, askLecture, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, openIssuesFor, varyOptions } from '../lib/study'
+import { ALL_STUDY_PARTS, mergeRepair, sectionIsBlank, sectionIsMaterial, PROMPT_VERSION, estimateWork, explainLine, askLecture, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, weakPart, openIssuesFor, varyOptions } from '../lib/study'
 import { deleteKV, getKV, saveItem, setKV } from '../lib/storage'
 import { setUsageContext, usageLog } from '../lib/usage'
 import {
@@ -608,7 +608,21 @@ export function StudyView() {
           droppedQuestions: result.droppedQuestions ?? 0,
           tokens: { prompt: result.usage?.promptTokens, completion: result.usage?.completionTokens },
         })
-        current = saved.lecture
+        // A part the pack claims but that fails its own check is not delivered: it
+        // is named missing, so the marker carries it and the next run asks for it
+        // instead of leaving him to read an English mind map or a thinner deck.
+        const priorPack = lecture.packs[section.id]
+        const weak = saved.lecture.packs[section.id]
+        const weakParts = (['map', 'cards'] as const).filter((part) =>
+          weakPart(part, weak?.study, priorPack?.study?.flashcards?.length ?? 0),
+        )
+        if (weakParts.length) {
+          const kept = (weak.parts ?? []).filter((part) => !weakParts.includes(part as never))
+          const patched = { ...weak, parts: kept }
+          current = await savePack(saved.lecture, section.id, patched).then((again) => again.lecture)
+        } else {
+          current = saved.lecture
+        }
         setLecture(current)
         // The list counts finished packs, and it used to be refreshed only when the
         // whole press finished: a two-part lecture read "0/2" through the entire
