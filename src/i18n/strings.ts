@@ -550,6 +550,12 @@ export const S = {
   studyListen: { en: 'Listen', ar: 'اسمع' },
   studyExport: { en: 'Export', ar: 'تصدير' },
   studyNoPractical: { en: 'This section is not a practical technique.', ar: 'هذا الجزء ليس تقنية عملية.' },
+  studyBrokenRow: { en: '· one part could not be read', ar: '· جزء فيه مشكلة ومش مقروء' },
+  studyViewCrashed: {
+    en: 'This page could not be drawn. Your lectures are safe on this device - open another page, then come back.',
+    ar: 'الصفحة دي مش قادرة تترسم. محاضراتك محفوظة على الجهاز ده - افتح صفحة تانية وارجع تاني.',
+  },
+  studyViewCrashedBack: { en: 'Back to the lectures', ar: 'رجوع للمحاضرات' },
   studyAskLecture: { en: 'Ask about this lecture', ar: 'اسأل عن المحاضرة' },
   studyAskPlaceholder: {
     en: 'Any question about this lecture: why a test is done this way, what the difference is, what to say in the exam',

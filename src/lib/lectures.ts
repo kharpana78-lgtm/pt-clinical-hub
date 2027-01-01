@@ -521,12 +521,19 @@ export function packIsComplete(pack: LecturePack, sectionText = ''): boolean {
   return asked.every((part) => present.has(part))
 }
 
-export function packProgress(lecture: SavedLecture): { ready: number; total: number; held: number; asked: number; partial: number } {
+export function packProgress(lecture: SavedLecture): { ready: number; total: number; held: number; asked: number; partial: number; broken: number } {
   const total = lecture.sections.length
   let held = 0
   let asked = 0
   let partial = 0
+  // One record with a shape this code does not expect used to blank the whole page,
+  // not just its own lecture: the list read every pack on the way past, and the
+  // first throw took the render with it. A section that cannot be read is counted
+  // as broken and the rest of the list is still drawn - the damage stays with the
+  // record that caused it.
+  let broken = 0
   const ready = lecture.sections.filter((section) => {
+    try {
     const pack = lecture.packs[section.id]
     if (!pack) return false
     const askedParts: string[] = pack.asked?.length ? pack.asked : [...ALL_STUDY_PARTS]
@@ -546,8 +553,12 @@ export function packProgress(lecture: SavedLecture): { ready: number; total: num
     const whole = packIsComplete(pack, section.text)
     if (!whole) partial += 1
     return whole
+    } catch {
+      broken += 1
+      return false
+    }
   }).length
-  return { ready, total, held, asked, partial }
+  return { ready, total, held, asked, partial, broken }
 }
 
 /** One row per lecture for the list page, without loading every section text twice. */
@@ -563,6 +574,8 @@ export interface LectureRow {
   asked: number
   /** Sections whose pack exists but is not whole: work still to do. */
   partial: number
+  /** Sections whose saved pack could not be read at all. */
+  broken: number
   updatedAt: number
   openedAt: number
   attempts: number

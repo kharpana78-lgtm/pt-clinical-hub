@@ -14,6 +14,7 @@ import { QuizView } from './components/QuizView'
 import { LibraryView } from './components/LibraryView'
 import { CaseView } from './components/CaseView'
 import { StudyView } from './components/StudyView'
+import { ViewBoundary } from './components/ViewBoundary'
 import { CramView } from './components/CramView'
 import { MistakesView } from './components/MistakesView'
 import { ExamsView } from './components/ExamsView'
@@ -161,7 +162,11 @@ function Shell() {
       {route.view === 'home' ? null : <SyncBanner />}
       <div className={route.view === 'home' ? 'relative flex min-h-0 flex-1 bg-[#0a0b0d]' : 'relative flex min-h-0 flex-1'}>
         <LeftRail route={route} onNavigate={navigate} />
-        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto scroll-area">{view}</main>
+        <main className="min-h-0 min-w-0 flex-1 overflow-y-auto scroll-area">
+          {/* A view that throws loses itself, not the site: the shell, the nav and
+              every other page stay. */}
+          <ViewBoundary key={route.view}>{view}</ViewBoundary>
+        </main>
         {route.view === 'home' ? null : <RightPanel route={route} onNavigate={navigate} />}
       </div>
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onNavigate={navigate} />

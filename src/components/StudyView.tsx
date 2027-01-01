@@ -1050,6 +1050,7 @@ export function StudyView() {
                       {row.asked
                         ? `${row.held}/${row.asked} ${t('studyPartsUnit')}`
                         : `${row.ready}/${row.total}`}{' '}
+                      {row.broken ? <span className="text-bad">{t('studyBrokenRow')}</span> : null}{' '}
                       · {row.pageCount} {t('studyPages')}
                     </span>
                   </button>
