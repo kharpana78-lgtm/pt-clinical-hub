@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { formatWhen } from '../lib/when'
+import { readerError } from '../lib/readerError'
 import { useLang } from '../i18n/LanguageProvider'
 import { runOverTime } from '../lib/runclock'
 import { clearAiConfig, clearKeyFallback, readKeyFallback } from '../lib/ai'
@@ -303,7 +304,7 @@ export function StudyView() {
       setLecture(saved)
       setRows(await lectureRows())
     } catch (error) {
-      setSummaryError(error instanceof Error ? error.message : lang === 'ar' ? 'الملخص فشل. جرّب تاني.' : 'The summary failed. Try again.')
+      setSummaryError(readerError(error, lang))
     } finally {
       setSummaryBusy(false)
     }
@@ -352,7 +353,7 @@ export function StudyView() {
       setSelected(Object.fromEntries(sections.map((section) => [section.id, true])))
       setScanned(null)
     } catch (err) {
-      setError(err instanceof Error ? err.message : t('studyScannedEmpty'))
+      setError(readerError(err, lang))
     } finally {
       setBusy('')
       setProgress('')
@@ -380,7 +381,7 @@ export function StudyView() {
         setScanned({ file, pages: err.pageCount })
         setError('')
       } else {
-        setError(err instanceof Error ? err.message : t('studyExtractFailed'))
+        setError(readerError(err, lang))
       }
     } finally {
       setBusy('')
@@ -672,22 +673,10 @@ export function StudyView() {
       } catch (err) {
         clearTimeout(timer)
         const raw = err instanceof Error ? err.message : 'failed'
-        const timedOut = /abort|timeout|timed out|did not answer in time/i.test(raw)
-        // The reason he reads has to be a sentence, not the browser's own error
-        // text: "Load failed" told him nothing about what to do next.
+        // The reason he reads is always a sentence in his language: the classifier
+        // lives in one place so no diagnostic of the proxy's can reach the page.
         const dropped = /connection dropped|could not be reached|load failed|failed to fetch|network/i.test(raw)
-        // A 502 with no model answering is the same class as the runtime's 546: the
-        // free lanes were full or rate-limited, nothing answered, and the part is
-        // asked again. He should read that as "busy, trying again", never as the
-        // function's own sentence listing rungs he has no use for.
-        const busy = /HTTP 546|WORKER_RESOURCE_LIMIT|no model answered|HTTP 502|HTTP 503|rate.?limit/i.test(raw)
-        const reason = timedOut
-          ? t('studyTimeout')
-          : dropped
-            ? t('studyConnectionLost')
-            : busy
-              ? t('studyServerBusy')
-              : raw
+        const reason = readerError(err, lang)
         // A run that died because the page went away should pick itself up when
         // the page comes back, once, without asking him to press generate again.
         resumeRef.current = dropped ? { sectionId: section.id, parts, tried: false } : null
@@ -1517,7 +1506,7 @@ export function StudyView() {
                             .join('\n\n')
                           setAskAnswer(await askLecture(askText, whole))
                         } catch (err) {
-                          setAskAnswer(err instanceof Error ? err.message : 'failed')
+                          setAskAnswer(readerError(err, lang))
                         } finally {
                           setAsking(false)
                         }
@@ -1550,7 +1539,7 @@ export function StudyView() {
                         try {
                           setExplanation(await explainLine(line, currentSection?.text ?? ''))
                         } catch (err) {
-                          setExplanation(err instanceof Error ? err.message : 'failed')
+                          setExplanation(readerError(err, lang))
                         } finally {
                           setExplaining(false)
                         }

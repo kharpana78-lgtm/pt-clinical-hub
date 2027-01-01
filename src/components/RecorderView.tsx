@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLang } from '../i18n/LanguageProvider'
+import { readerError } from '../lib/readerError'
 import {
   CHUNK_SECONDS,
   appendChunk,
@@ -29,7 +30,7 @@ import { Card, PrimaryButton, SecondaryButton, SectionHeading } from './ui'
  * where the transcript goes afterwards.
  */
 export default function RecorderView() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const [session, setSession] = useState<RecSession | null>(null)
   const [recording, setRecording] = useState(false)
   const [elapsed, setElapsed] = useState(0)
@@ -77,7 +78,7 @@ export default function RecorderView() {
       const next = await runQueue(sessionRef.current, (state) => setHeldForQuota(state.heldForQuota === true))
       if (next) setSession(next)
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : String(failure))
+      setError(readerError(failure, lang))
     } finally {
       runner.current = false
       setBusy(false)
@@ -154,7 +155,7 @@ export default function RecorderView() {
           ? t('recorderMicDenied')
           : /secure|https/i.test(said)
             ? t('recorderNeedsHttps')
-            : said,
+            : readerError(failure, lang),
       )
     }
   }, [refresh, t, takeChunk])

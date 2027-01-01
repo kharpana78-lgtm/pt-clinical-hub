@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLang } from '../i18n/LanguageProvider'
+import { readerError } from '../lib/readerError'
 import { buildBoard, type Board, type Shape } from '../lib/whiteboard'
 import { bestArabicVoice, splitPhrases } from '../lib/speech'
 import { lectureRows, readLecture, type LectureRow } from '../lib/lectures'
@@ -117,7 +118,7 @@ export default function WhiteboardView() {
       say(0, false)
     } catch (err) {
       const message = err instanceof Error ? err.message : ''
-      setError(/abort|stop/i.test(message) ? t('whiteboardStopped') : message || t('whiteboardFailed'))
+      setError(/abort|stop/i.test(message) ? t('whiteboardStopped') : readerError(err, lang))
     } finally {
       setBusy(false)
     }

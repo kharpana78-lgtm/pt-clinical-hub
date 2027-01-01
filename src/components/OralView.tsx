@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLang } from '../i18n/LanguageProvider'
+import { readerError } from '../lib/readerError'
 import { LockedText } from '../i18n/termLock'
 import { sanitizeText } from '../lib/sanitize'
 import {
@@ -161,7 +162,7 @@ export function OralView() {
       const result = await gradeAnswer(current.question, answer)
       setVerdict(result)
     } catch (error) {
-      setFailure(error instanceof Error ? error.message : ar ? 'التقييم فشل. جرّب تاني.' : 'Grading failed. Try again.')
+      setFailure(readerError(error, lang))
     } finally {
       setBusy(false)
     }

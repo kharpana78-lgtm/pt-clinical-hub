@@ -495,6 +495,22 @@ export const S = {
     en: 'The models are busy right now, so this part is being tried again. Anything that finished is kept.',
     ar: 'الموديلات مشغولة دلوقتي، فالجزء ده بيتعاد تاني. اللي خلص محفوظ.',
   },
+  studyCutOff: {
+    en: 'The answer was cut off before it finished. Try again.',
+    ar: 'الإجابة اتقطعت قبل ما تخلص. جرّب تاني.',
+  },
+  studyEmptyAnswer: {
+    en: 'The model sent back an empty answer. Try again.',
+    ar: 'الموديل رجّع رد فاضي. جرّب تاني.',
+  },
+  studyBadAnswer: {
+    en: 'The answer came back unreadable. Try again.',
+    ar: 'الرد رجع مش مفهوم. جرّب تاني.',
+  },
+  studyFailedGeneric: {
+    en: 'The request did not finish. Try again.',
+    ar: 'الطلب ما كمّلش. جرّب تاني.',
+  },
   gradeAgain: { en: 'Forgot', ar: 'مش فاكر' },
   gradeHard: { en: 'Hard', ar: 'صعب' },
   gradeGood: { en: 'Good', ar: 'تمام' },
