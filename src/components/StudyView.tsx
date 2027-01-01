@@ -11,7 +11,7 @@ import { NoTextLayerError, extractPdf, sectionise, type ExtractedLecture, type P
 import { ocrPdf } from '../lib/ocr'
 import { sectionHeading } from '../lib/pdf'
 import { recordMistake } from '../lib/mistakes'
-import { ALL_STUDY_PARTS, mergeRepair, sectionIsBlank, sectionIsMaterial, PROMPT_VERSION, estimateWork, explainLine, askLecture, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, weakPart, openIssuesFor, varyOptions } from '../lib/study'
+import { ALL_STUDY_PARTS, mergeRepair, sectionIsBlank, sectionIsMaterial, PROMPT_VERSION, estimateWork, explainLine, askLecture, mergeStudies, studySection, type SectionStudy, type StudyPart, partsPresent, weakPart, openIssuesFor, pairedReview, varyOptions } from '../lib/study'
 import { deleteKV, getKV, saveItem, setKV } from '../lib/storage'
 import { setUsageContext, usageLog } from '../lib/usage'
 import {
@@ -841,6 +841,15 @@ export function StudyView() {
     return Array.from(new Set([...named, ...missing]))
   }, [lecture, openSection])
 
+  // The lines that carry a paired response, named for the reader. The check cannot
+  // know which side is right - only the source page does - so it points at the
+  // lines and says where to look. This is the Landau class of error: a fluent
+  // summary that answers the question backwards.
+  const pairLines = useMemo(() => {
+    const pack = lecture?.packs[openSection]
+    return pack ? pairedReview(pack.study) : []
+  }, [lecture, openSection])
+
   // A saved pack with a hole in it is repaired when it is opened, not when someone
   // remembers to press. The hole is usually one part, which is one request, and the
   // page says what it is doing and what it costs while it does it. A bigger gap is
@@ -1414,6 +1423,20 @@ export function StudyView() {
                         <li key={flag.term} className="text-[11.5px] leading-5 text-inksoft">
                           {flag.term}
                           {flag.expected ? ` → ${flag.expected}` : ''}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {currentSection && pairLines.length ? (
+                  <div className="mb-3 rounded-xl border border-warn bg-panel p-2.5">
+                    <p className="text-[12px] font-semibold text-ink">{t('studyPairTitle')}</p>
+                    <p className="mt-1 text-[11px] leading-5 text-muted">{t('studyPairBody')}</p>
+                    <ul className="mt-1.5 space-y-1">
+                      {pairLines.slice(0, 4).map((entry) => (
+                        <li key={`${entry.part}|${entry.line}`} className="text-[11.5px] leading-5 text-inksoft">
+                          <span className="text-muted">[{partName(PART_LABEL[entry.part] ?? entry.part, t, lang)}]</span>{' '}
+                          {entry.line.length > 220 ? `${entry.line.slice(0, 220)}…` : entry.line}
                         </li>
                       ))}
                     </ul>

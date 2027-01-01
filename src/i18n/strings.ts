@@ -495,6 +495,14 @@ export const S = {
     en: 'The models are busy right now, so this part is being tried again. Anything that finished is kept.',
     ar: 'الموديلات مشغولة دلوقتي، فالجزء ده بيتعاد تاني. اللي خلص محفوظ.',
   },
+  studyPairTitle: {
+    en: 'Lines that carry a paired response - check them against the source page',
+    ar: 'سطور فيها زوج متضاد — راجعها من صفحة المصدر',
+  },
+  studyPairBody: {
+    en: 'This check does not say which side is right; the source does. These lines put a positive against a negative, or normal against abnormal, so make sure each side sits where the page puts it.',
+    ar: 'الفحص ده مش بيقول أنهي جهة صح، المصدر هو اللي يقول. السطور دي فيها إيجابي مقابل سلبي، أو طبيعي مقابل غير طبيعي، فتأكد إن كل جهة في مكانها زي الصفحة.',
+  },
   studyCutOff: {
     en: 'The answer was cut off before it finished. Try again.',
     ar: 'الإجابة اتقطعت قبل ما تخلص. جرّب تاني.',

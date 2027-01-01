@@ -132,6 +132,8 @@ Rules you never break:
 - English is for clinical names only: muscles, nerves, bones, joints, tests, signs, reflexes, scales, measurements and eponyms. Everything else is Arabic, including everyday activities and instructions: "الجري", "المشي على السلالم", "القفز في المكان" - never "Running", "Walking up and down stairs", "Jumping in place". A phrase that a physiotherapist would say to a patient is Arabic; a name a textbook would print in English stays English.
 - This is the exact mistake to avoid: "proximal tibial and sciatic neuropathy" must not become "الاعتلال القريب للعصب الشظوي والعصعلي". It becomes "proximal tibial and sciatic neuropathy" with the Arabic explanation around it, and both nerves stay in the sentence - never drop one.
 - If you are unsure of the English spelling, copy the source's wording character for character. Do not translate it, do not approximate it, and do not leave it out.
+- A definition, or a paired response, is taken from the source before it is explained. When the text defines a term, or gives a positive and a negative response, a normal and an abnormal result, or a first and a second part of a manoeuvre, the source decides which is which: the positive response is the one the source calls positive, carrying the movement the source names for it, and the age or value belongs to the side the source puts it on. Read the pair off the text, then explain it. Never write a pair from memory, never reorder it, and never move a number from one side to the other.
+- This is the exact mistake to avoid: the Landau reflex was written with the spine and legs staying flexed as the positive response and 3-12 months as the age of the negative one, which is the source read backwards. The text says the positive response is extension of head, neck and legs, the negative is spine and legs staying flexed, and 3-12 months is the age at which the reflex is normal. A student who memorises the inversion answers the question backwards, and a correct summary around it makes the error harder to catch.
 
 The mind map is a centre node plus at least three branch nodes, and each of those carries at least two children. One node with two children is not a mind map. Every label in it is Arabic with the English clinical terms inside it - "المراحل الحركية المتقدمة" and "Spinal Reflexes" in the same tree, never "Motor Milestones" on its own. A mind map of bare English labels is a mind map the student cannot read.
 
@@ -347,6 +349,72 @@ export function weakPart(part: StudyPart, study: SectionStudy | null | undefined
     return cards < Math.max(3, priorCards)
   }
   return false
+}
+
+/**
+ * The pairs that invert a fact when they are swapped: positive/negative and
+ * normal/abnormal. A summary that hangs the flexed position on the positive side
+ * and the age on the negative one reads fluently and answers the question
+ * backwards, which is what the Landau reflex did on 1 January. The check does not
+ * know which side is right - only the source does - so it names the lines that
+ * carry a pair and sends the reader to the page.
+ */
+const PAIR_SIDES: Array<[RegExp, RegExp]> = [
+  [/إيجابي|موجب|positive/i, /سلبي|سالب|negative/i],
+  [/طبيعي|normal/i, /غير طبيعي|غير\s*الطبيعي|مرضي|abnormal/i],
+  [/مبكر|early/i, /متأخر|late/i],
+]
+
+export interface PairLine {
+  part: StudyPart
+  line: string
+}
+
+function pairLinesOf(value: unknown, out: string[], depth = 0): void {
+  if (depth > 6 || value == null) return
+  if (typeof value === 'string') {
+    for (const line of value.split(/\n+/)) {
+      const text = line.trim()
+      if (text.length > 3) out.push(text)
+    }
+    return
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) pairLinesOf(item, out, depth + 1)
+    return
+  }
+  if (typeof value === 'object') {
+    for (const item of Object.values(value as Record<string, unknown>)) pairLinesOf(item, out, depth + 1)
+  }
+}
+
+export function pairedReview(study: SectionStudy | null | undefined): PairLine[] {
+  if (!study) return []
+  const parts: Array<[StudyPart, unknown]> = [
+    ['summary', study.summary],
+    ['points', study.keyPoints],
+    ['practical', study.practical],
+    ['questions', study.examPrediction],
+    ['cards', study.flashcards],
+    ['map', study.mindMap],
+    ['spoken', study.spokenSummary],
+  ]
+  const seen = new Set<string>()
+  const found: PairLine[] = []
+  for (const [part, value] of parts) {
+    const lines: string[] = []
+    pairLinesOf(value, lines)
+    for (const line of lines) {
+      const pair = PAIR_SIDES.find(([a, b]) => a.test(line) && b.test(line))
+      if (!pair) continue
+      const key = `${part}|${line}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      found.push({ part, line })
+      if (found.length >= 12) return found
+    }
+  }
+  return found
 }
 
 export function openIssuesFor(
